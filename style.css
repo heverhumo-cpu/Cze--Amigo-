@@ -1,0 +1,164 @@
+
+:root {
+  --cream: #FFF0D5;
+  --orange: #E97827;
+  --green: #32A663;
+  --blue: #0047AB;
+  --brown: #49301F;
+  --white: #FFFFFF;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--cream);
+  color: var(--brown);
+  line-height: 1.6;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 6%;
+  background: var(--white);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--blue);
+  font-size: 21px;
+  font-weight: bold;
+}
+
+.logo-icon {
+  font-size: 30px;
+}
+
+.menu-button {
+  border: none;
+  background: var(--cream);
+  color: var(--blue);
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 22px;
+}
+
+main {
+  width: 90%;
+  max-width: 900px;
+  margin: 30px auto;
+}
+
+.welcome {
+  background: var(--white);
+  border-radius: 24px;
+  padding: 35px 25px;
+  text-align: center;
+  box-shadow: 0 5px 18px rgba(73, 48, 31, 0.08);
+}
+
+.eyebrow {
+  color: var(--green);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.welcome h1 {
+  font-size: 30px;
+  line-height: 1.2;
+  margin-bottom: 15px;
+}
+
+.welcome p:not(.eyebrow) {
+  margin-bottom: 22px;
+}
+
+.primary-button {
+  background: var(--orange);
+  color: var(--white);
+  border: none;
+  padding: 14px 25px;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.levels {
+  margin-top: 35px;
+}
+
+.levels h2,
+.progress h2 {
+  margin-bottom: 18px;
+}
+
+.level-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.level-card {
+  background: var(--white);
+  color: var(--blue);
+  border: 2px solid var(--blue);
+  border-radius: 15px;
+  padding: 18px 5px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.level-card:first-child {
+  background: var(--green);
+  color: var(--white);
+  border-color: var(--green);
+}
+
+.progress {
+  background: var(--white);
+  padding: 25px;
+  margin-top: 30px;
+  border-radius: 20px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  font-size: 13px;
+  color: var(--brown);
+}
+
+button {
+  transition: transform 0.2s ease;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 480px) {
+  .welcome h1 {
+    font-size: 25px;
+  }
+
+  .level-grid {
+    gap: 7px;
+  }
+
+  .level-card {
+    padding: 14px 3px;
+    font-size: 16px;
+  }
+}
