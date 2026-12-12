@@ -16,48 +16,183 @@
 <body>
 
   <header class="header">
-    <div class="logo">
+    <a href="#inicio" class="logo">
       <span class="logo-icon">🦅</span>
       <span>Cześć Amigo</span>
-    </div>
+    </a>
 
     <button class="menu-button" aria-label="Abrir menú">
       ☰
     </button>
   </header>
 
-  <main>
+  <main id="inicio">
+
+    <!-- PRESENTACIÓN -->
 
     <section class="welcome">
-      <p class="eyebrow">TWÓJ POLSKI ZACZYNA SIĘ TUTAJ</p>
 
-      <h1>¡Aprende polaco a tu ritmo!</h1>
+      <p class="eyebrow">
+        TWÓJ POLSKI ZACZYNA SIĘ TUTAJ
+      </p>
+
+      <div class="mascot">
+        <span>🦅</span>
+        <p>¡Hola! Soy tu compañero de polaco.</p>
+      </div>
+
+      <h1>¡Tu aventura con el polaco comienza aquí!</h1>
 
       <p>
-        Desde tus primeras palabras hasta conversaciones
-        reales en polaco.
+        Aprende, practica y descubre un nuevo idioma
+        paso a paso. Desde tus primeras palabras
+        hasta conversaciones reales.
       </p>
 
       <button class="primary-button">
         Comenzar a aprender
       </button>
+
     </section>
 
-    <section class="levels">
+    <!-- NIVELES -->
+
+    <section class="levels" id="niveles">
+
       <h2>Elige tu nivel</h2>
 
+      <p class="section-description">
+        Encuentra el punto de partida adecuado para ti.
+      </p>
+
       <div class="level-grid">
-        <button class="level-card">A0</button>
+
+        <button class="level-card selected">A0</button>
         <button class="level-card">A1</button>
         <button class="level-card">A2</button>
         <button class="level-card">B1</button>
         <button class="level-card">B2</button>
+
       </div>
+
     </section>
 
+    <!-- ÁREAS DE APRENDIZAJE -->
+
+    <section class="learning">
+
+      <h2>¿Qué quieres aprender hoy?</h2>
+
+      <p class="section-description">
+        Explora las diferentes áreas de aprendizaje.
+      </p>
+
+      <div class="feature-grid">
+
+        <a href="#vocabulario" class="feature-card vocabulary">
+          <span class="feature-icon">📚</span>
+          <h3>Vocabulario</h3>
+          <p>Aprende palabras y expresiones nuevas.</p>
+          <span class="feature-link">Explorar →</span>
+        </a>
+
+        <a href="#gramatica" class="feature-card grammar">
+          <span class="feature-icon">✍️</span>
+          <h3>Gramática</h3>
+          <p>Comprende las reglas del idioma polaco.</p>
+          <span class="feature-link">Explorar →</span>
+        </a>
+
+        <a href="#conversaciones" class="feature-card conversations">
+          <span class="feature-icon">💬</span>
+          <h3>Conversaciones</h3>
+          <p>Practica situaciones de la vida real.</p>
+          <span class="feature-link">Explorar →</span>
+        </a>
+
+        <a href="#ejercicios" class="feature-card exercises">
+          <span class="feature-icon">🎯</span>
+          <h3>Ejercicios</h3>
+          <p>Pon a prueba lo que has aprendido.</p>
+          <span class="feature-link">Explorar →</span>
+        </a>
+
+      </div>
+
+    </section>
+
+    <!-- FRASE DEL DÍA -->
+
+    <section class="daily-phrase">
+
+      <p class="eyebrow">POLACO DEL DÍA</p>
+
+      <h2>Dzień dobry!</h2>
+
+      <p class="translation">¡Buenos días! / ¡Buen día!</p>
+
+      <p class="pronunciation">
+        Pronunciación: DYEN DÓ-bri
+      </p>
+
+    </section>
+
+    <!-- PROGRESO -->
+
     <section class="progress">
+
       <h2>Tu aprendizaje</h2>
-      <p>Tu progreso aparecerá aquí.</p>
+
+      <p>¡Cada palabra aprendida es un paso adelante!</p>
+
+      <div class="progress-info">
+        <span>Progreso general</span>
+        <span>0 %</span>
+      </div>
+
+      <div class="progress-bar">
+        <div class="progress-fill"></div>
+      </div>
+
+      <div class="progress-details">
+        <div>
+          <strong>0</strong>
+          <span>Lecciones</span>
+        </div>
+
+        <div>
+          <strong>0</strong>
+          <span>Palabras</span>
+        </div>
+
+        <div>
+          <strong>0</strong>
+          <span>Puntos</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- DESTINOS DE APRENDIZAJE -->
+
+    <section class="content-sections" id="vocabulario">
+      <h2>Vocabulario</h2>
+      <p>Próximamente encontrarás aquí tus listas de palabras y expresiones.</p>
+    </section>
+
+    <section class="content-sections" id="gramatica">
+      <h2>Gramática</h2>
+      <p>Aprenderemos las reglas y los siete casos del polaco.</p>
+    </section>
+
+    <section class="content-sections" id="conversaciones">
+      <h2>Conversaciones</h2>
+      <p>Practicarás diálogos de situaciones cotidianas.</p>
+    </section>
+
+    <section class="content-sections" id="ejercicios">
+      <h2>Ejercicios</h2>
+      <p>Encontrarás actividades para practicar y reforzar tus conocimientos.</p>
     </section>
 
   </main>
