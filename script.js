@@ -14,7 +14,7 @@ function showScreen(screenName) {
 
   if (!targetScreen) return;
 
-  screens.forEach((screen) => {
+    document.querySelectorAll("[data-screen]").forEach((screen) => {
     screen.hidden = true;
   });
 
