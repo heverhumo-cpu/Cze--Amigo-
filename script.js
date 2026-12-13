@@ -229,11 +229,11 @@ if (startCafeButton) {
   cafeMissionPanel = document.createElement("section");
 
   cafeMissionPanel.id = "cafe-mission-stage";
-  cafeMissionPanel.className = "app-screen content-sections";
+  cafeMissionPanel.className = "app-screen";
   cafeMissionPanel.dataset.screen = "cafe-mission";
   cafeMissionPanel.hidden = true;
 
-  document.body.appendChild(cafeMissionPanel);
+  document.querySelector("main").appendChild(cafeMissionPanel);
 
 }
 
