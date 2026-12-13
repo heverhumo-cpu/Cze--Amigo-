@@ -1,13 +1,13 @@
 
 // =====================================
-// CZEŚĆ AMIGO - SISTEMA DE NAVEGACIÓN
+// CZEŚĆ AMIGO - NAVEGACIÓN
 // =====================================
 
 const screens = document.querySelectorAll("[data-screen]");
 const navigationLinks = document.querySelectorAll("[data-view]");
 
-// Mostrar un módulo
-function showScreen(screenName, updateHistory = true) {
+// Mostrar módulo
+function showScreen(screenName) {
 
   const targetScreen = document.querySelector(
     `[data-screen="${screenName}"]`
@@ -15,15 +15,15 @@ function showScreen(screenName, updateHistory = true) {
 
   if (!targetScreen) return;
 
-  // Ocultar todas las pantallas
+  // Ocultar todos los módulos
   screens.forEach((screen) => {
     screen.hidden = true;
   });
 
-  // Mostrar la pantalla seleccionada
+  // Mostrar módulo seleccionado
   targetScreen.hidden = false;
 
-  // Actualizar enlaces activos
+  // Actualizar navegación activa
   navigationLinks.forEach((link) => {
 
     const isActive = link.dataset.view === screenName;
@@ -31,25 +31,16 @@ function showScreen(screenName, updateHistory = true) {
     link.classList.toggle("active", isActive);
 
     if (link.closest(".main-navigation")) {
+
       if (isActive) {
         link.setAttribute("aria-current", "page");
       } else {
         link.removeAttribute("aria-current");
       }
+
     }
 
   });
-
-  // Guardar navegación en el historial
-  if (updateHistory) {
-    if (window.location.hash !== `#${screenName}`) {
-      history.pushState(
-        { screen: screenName },
-        "",
-        `#${screenName}`
-      );
-    }
-  }
 
   // Volver arriba
   window.scrollTo({
@@ -60,33 +51,43 @@ function showScreen(screenName, updateHistory = true) {
 }
 
 // =====================================
-// CLICS DE NAVEGACIÓN
+// NAVEGACIÓN MEDIANTE ENLACES
 // =====================================
 
 navigationLinks.forEach((link) => {
 
   link.addEventListener("click", (event) => {
 
+    const screenName = link.dataset.view;
+
+    if (!document.querySelector(`[data-screen="${screenName}"]`)) {
+      return;
+    }
+
     event.preventDefault();
 
-    showScreen(link.dataset.view);
+    if (window.location.hash !== `#${screenName}`) {
+      window.location.hash = screenName;
+    } else {
+      showScreen(screenName);
+    }
 
   });
 
 });
 
 // =====================================
-// GESTO Y BOTÓN DE RETROCESO
+// DETECTAR CAMBIOS Y RETROCESO
 // =====================================
 
-window.addEventListener("popstate", () => {
+window.addEventListener("hashchange", () => {
 
-  const previousScreen = window.location.hash.replace("#", "");
+  const screenName = window.location.hash.replace("#", "");
 
-  if (document.querySelector(`[data-screen="${previousScreen}"]`)) {
-    showScreen(previousScreen, false);
+  if (document.querySelector(`[data-screen="${screenName}"]`)) {
+    showScreen(screenName);
   } else {
-    showScreen("inicio", false);
+    showScreen("inicio");
   }
 
 });
@@ -124,12 +125,8 @@ levelCards.forEach((card) => {
 const initialScreen = window.location.hash.replace("#", "");
 
 if (document.querySelector(`[data-screen="${initialScreen}"]`)) {
-  showScreen(initialScreen, false);
+  showScreen(initialScreen);
 } else {
-  showScreen("inicio", false);
-  history.replaceState(
-    { screen: "inicio" },
-    "",
-    "#inicio"
-  );
+  history.replaceState(null, "", "#inicio");
+  showScreen("inicio");
 }
