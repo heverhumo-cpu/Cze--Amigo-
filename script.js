@@ -120,6 +120,87 @@ levelCards.forEach((card) => {
 const startCafeButton = document.getElementById("start-cafe-mission");
 
 const cafeMissionKey = "cze-amigo-cafe-mission-v1";
+// =====================================
+// SISTEMA CENTRAL DE PROGRESO
+// =====================================
+
+const progressKey = "cze-amigo-progress-v1";
+
+function loadProgress() {
+
+  let savedProgress = {};
+
+  try {
+    savedProgress = JSON.parse(
+      localStorage.getItem(progressKey)
+    ) || {};
+  } catch (error) {
+    savedProgress = {};
+  }
+
+  const currentProgress = {
+
+    xp: Number.isFinite(Number(savedProgress.xp))
+      ? Math.max(0, Number(savedProgress.xp))
+      : 0,
+
+    completedMissions: Array.isArray(savedProgress.completedMissions)
+      ? savedProgress.completedMissions
+      : []
+
+  };
+
+  // Recuperar la misión si ya estaba completada
+  // con la versión anterior de la aplicación.
+
+  const oldMissionCompleted =
+    localStorage.getItem(cafeMissionKey) === "true";
+
+  if (
+    oldMissionCompleted &&
+    !currentProgress.completedMissions.includes("cafe-01")
+  ) {
+
+    currentProgress.completedMissions.push("cafe-01");
+    currentProgress.xp += 50;
+
+    localStorage.setItem(
+      progressKey,
+      JSON.stringify(currentProgress)
+    );
+
+  }
+
+  return currentProgress;
+
+}
+
+const progress = loadProgress();
+
+function renderProgress() {
+
+  const homeXP = document.getElementById("home-xp");
+  const homeMissions = document.getElementById("home-missions");
+  const profileXP = document.getElementById("profile-xp");
+
+  if (homeXP) {
+    homeXP.textContent = progress.xp + " XP";
+  }
+
+  if (homeMissions) {
+    homeMissions.textContent =
+      progress.completedMissions.length;
+  }
+
+  if (profileXP) {
+    profileXP.textContent = progress.xp;
+  }
+
+}
+
+// Mostrar el progreso guardado al abrir la aplicación.
+
+renderProgress();
 
 let cafeStep = 0;
 let cafeAnswered = false;
