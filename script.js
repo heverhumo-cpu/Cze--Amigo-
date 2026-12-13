@@ -7,26 +7,25 @@ const screens = document.querySelectorAll("[data-screen]");
 const navigationLinks = document.querySelectorAll("[data-view]");
 
 // Mostrar un módulo
-function showScreen(screenName) {
+function showScreen(screenName, updateHistory = true) {
 
   const targetScreen = document.querySelector(
     `[data-screen="${screenName}"]`
   );
 
-  if (!targetScreen) {
-    return;
-  }
+  if (!targetScreen) return;
 
-  // Ocultar todos los módulos
+  // Ocultar todas las pantallas
   screens.forEach((screen) => {
     screen.hidden = true;
   });
 
-  // Mostrar el módulo seleccionado
+  // Mostrar la pantalla seleccionada
   targetScreen.hidden = false;
 
-  // Actualizar navegación activa
+  // Actualizar enlaces activos
   navigationLinks.forEach((link) => {
+
     const isActive = link.dataset.view === screenName;
 
     link.classList.toggle("active", isActive);
@@ -38,30 +37,57 @@ function showScreen(screenName) {
         link.removeAttribute("aria-current");
       }
     }
+
   });
 
-  // Actualizar dirección sin recargar
-  history.replaceState(null, "", `#${screenName}`);
+  // Guardar navegación en el historial
+  if (updateHistory) {
+    if (window.location.hash !== `#${screenName}`) {
+      history.pushState(
+        { screen: screenName },
+        "",
+        `#${screenName}`
+      );
+    }
+  }
 
-  // Volver al inicio de la pantalla
+  // Volver arriba
   window.scrollTo({
     top: 0,
     behavior: "smooth"
   });
+
 }
 
-// Eventos de navegación
+// =====================================
+// CLICS DE NAVEGACIÓN
+// =====================================
+
 navigationLinks.forEach((link) => {
 
   link.addEventListener("click", (event) => {
 
     event.preventDefault();
 
-    const screenName = link.dataset.view;
-
-    showScreen(screenName);
+    showScreen(link.dataset.view);
 
   });
+
+});
+
+// =====================================
+// GESTO Y BOTÓN DE RETROCESO
+// =====================================
+
+window.addEventListener("popstate", () => {
+
+  const previousScreen = window.location.hash.replace("#", "");
+
+  if (document.querySelector(`[data-screen="${previousScreen}"]`)) {
+    showScreen(previousScreen, false);
+  } else {
+    showScreen("inicio", false);
+  }
 
 });
 
@@ -98,7 +124,12 @@ levelCards.forEach((card) => {
 const initialScreen = window.location.hash.replace("#", "");
 
 if (document.querySelector(`[data-screen="${initialScreen}"]`)) {
-  showScreen(initialScreen);
+  showScreen(initialScreen, false);
 } else {
-  showScreen("inicio");
+  showScreen("inicio", false);
+  history.replaceState(
+    { screen: "inicio" },
+    "",
+    "#inicio"
+  );
 }
