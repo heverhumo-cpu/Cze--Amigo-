@@ -6,7 +6,6 @@
 const screens = document.querySelectorAll("[data-screen]");
 const navigationLinks = document.querySelectorAll("[data-view]");
 
-// Mostrar módulo
 function showScreen(screenName) {
 
   const targetScreen = document.querySelector(
@@ -15,15 +14,12 @@ function showScreen(screenName) {
 
   if (!targetScreen) return;
 
-  // Ocultar todos los módulos
   screens.forEach((screen) => {
     screen.hidden = true;
   });
 
-  // Mostrar módulo seleccionado
   targetScreen.hidden = false;
 
-  // Actualizar navegación activa
   navigationLinks.forEach((link) => {
 
     const isActive = link.dataset.view === screenName;
@@ -42,7 +38,6 @@ function showScreen(screenName) {
 
   });
 
-  // Volver arriba
   window.scrollTo({
     top: 0,
     behavior: "smooth"
@@ -117,6 +112,409 @@ levelCards.forEach((card) => {
   });
 
 });
+
+// =====================================
+// MISIÓN 01 - UN CAFÉ EN POLONIA
+// =====================================
+
+const startCafeButton = document.getElementById("start-cafe-mission");
+
+const cafeMissionKey = "cze-amigo-cafe-mission-v1";
+
+let cafeStep = 0;
+let cafeAnswered = false;
+
+const cafeMission = [
+
+  {
+    speaker: "Camarera",
+    polish: "Dzień dobry!",
+    translation: "¡Buenos días!",
+    pronunciation: "DYEN DO-bri",
+    question: "La camarera te saluda. ¿Qué respondes?",
+
+    options: [
+      "Dzień dobry",
+      "Dobranoc",
+      "Do widzenia"
+    ],
+
+    correct: 0,
+
+    explanation: "¡Exacto! Dzień dobry es una forma habitual y educada de saludar durante el día."
+  },
+
+  {
+    speaker: "Camarera",
+    polish: "Co podać?",
+    translation: "¿Qué te sirvo?",
+    pronunciation: "Tso PO-dach",
+    question: "Quieres pedir un café. ¿Qué dices?",
+
+    options: [
+      "Dziękuję",
+      "Poproszę kawę",
+      "Do widzenia"
+    ],
+
+    correct: 1,
+
+    explanation: "¡Muy bien! Poproszę kawę significa «Un café, por favor». Es una expresión muy útil para pedir algo."
+  },
+
+  {
+    speaker: "Camarera",
+    polish: "Czy coś jeszcze?",
+    translation: "¿Algo más?",
+    pronunciation: "Chi chosh YESH-che",
+    question: "No quieres pedir nada más. ¿Qué respondes?",
+
+    options: [
+      "Dzień dobry",
+      "Poproszę kawę",
+      "Nie, dziękuję"
+    ],
+
+    correct: 2,
+
+    explanation: "¡Correcto! Nie, dziękuję significa «No, gracias»."
+  },
+
+  {
+    speaker: "Camarera",
+    polish: "Kartą czy gotówką?",
+    translation: "¿Con tarjeta o en efectivo?",
+    pronunciation: "KAR-tom chi go-TUUF-kom",
+    question: "Quieres pagar con tarjeta. ¿Qué dices?",
+
+    options: [
+      "Kartą, proszę",
+      "Nie, dziękuję",
+      "Dzień dobry"
+    ],
+
+    correct: 0,
+
+    explanation: "¡Excelente! Kartą, proszę significa «Con tarjeta, por favor»."
+  },
+
+  {
+    speaker: "Camarera",
+    polish: "Proszę. Miłego dnia!",
+    translation: "Aquí tiene. ¡Que tenga un buen día!",
+    pronunciation: "PRO-she. Mi-WE-go DNIA",
+    question: "Recibes tu café. ¿Cómo te despides?",
+
+    options: [
+      "Co podać?",
+      "Dziękuję, do widzenia",
+      "Poproszę kawę"
+    ],
+
+    correct: 1,
+
+    explanation: "¡Perfecto! Has terminado la conversación de forma educada: «Gracias, hasta luego»."
+  }
+
+];
+
+// =====================================
+// CREAR PANTALLA DE LA MISIÓN
+// =====================================
+
+let cafeMissionPanel = null;
+
+if (startCafeButton) {
+
+  const missionContainer = startCafeButton.closest(".content-sections");
+
+  cafeMissionPanel = document.createElement("section");
+
+  cafeMissionPanel.id = "cafe-mission-stage";
+  cafeMissionPanel.className = "content-sections";
+  cafeMissionPanel.hidden = true;
+
+  missionContainer.insertAdjacentElement(
+    "afterend",
+    cafeMissionPanel
+  );
+
+}
+
+// =====================================
+// MOSTRAR UNA ETAPA
+// =====================================
+
+function renderCafeStep() {
+
+  if (!cafeMissionPanel) return;
+
+  cafeAnswered = false;
+
+  const step = cafeMission[cafeStep];
+
+  cafeMissionPanel.innerHTML = `
+
+    <p class="eyebrow">MISIÓN 01 · UN CAFÉ EN POLONIA</p>
+
+    <h2>☕ La conversación</h2>
+
+    <p>Etapa ${cafeStep + 1} de ${cafeMission.length}</p>
+
+    <div class="daily-phrase">
+
+      <p><strong>${step.speaker}</strong></p>
+
+      <h2>${step.polish}</h2>
+
+      <p class="translation">${step.translation}</p>
+
+      <p class="pronunciation">
+        Pronunciación aproximada: ${step.pronunciation}
+      </p>
+
+    </div>
+
+    <h3>${step.question}</h3>
+
+    <div id="cafe-options"></div>
+
+    <div id="cafe-feedback" aria-live="polite"></div>
+
+    <button
+      type="button"
+      class="primary-button"
+      id="cafe-next"
+      hidden>
+      Continuar →
+    </button>
+
+    <button
+      type="button"
+      class="primary-button"
+      id="cafe-retry"
+      hidden>
+      Intentar de nuevo
+    </button>
+
+    <button
+      type="button"
+      class="primary-button"
+      id="cafe-exit">
+      Volver a misiones
+    </button>
+
+  `;
+
+  const optionsContainer = document.getElementById("cafe-options");
+
+  step.options.forEach((option, index) => {
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "feature-card";
+    button.textContent = option;
+    button.style.width = "100%";
+    button.style.marginTop = "10px";
+    button.dataset.answer = index;
+
+    optionsContainer.appendChild(button);
+
+  });
+
+  document.getElementById("cafe-next").addEventListener(
+    "click",
+    nextCafeStep
+  );
+
+  document.getElementById("cafe-retry").addEventListener(
+    "click",
+    renderCafeStep
+  );
+
+  document.getElementById("cafe-exit").addEventListener(
+    "click",
+    exitCafeMission
+  );
+
+}
+
+// =====================================
+// COMPROBAR RESPUESTA
+// =====================================
+
+if (cafeMissionPanel) {
+
+  cafeMissionPanel.addEventListener("click", (event) => {
+
+    const answerButton = event.target.closest("[data-answer]");
+
+    if (!answerButton || cafeAnswered) return;
+
+    const selectedAnswer = Number(answerButton.dataset.answer);
+    const step = cafeMission[cafeStep];
+
+    const feedback = document.getElementById("cafe-feedback");
+    const nextButton = document.getElementById("cafe-next");
+    const retryButton = document.getElementById("cafe-retry");
+
+    cafeAnswered = true;
+
+    if (selectedAnswer === step.correct) {
+
+      feedback.innerHTML = `
+        <div class="progress">
+          <h3>¡Muy bien! ✓</h3>
+          <p>${step.explanation}</p>
+        </div>
+      `;
+
+      nextButton.hidden = false;
+
+    } else {
+
+      feedback.innerHTML = `
+        <div class="content-sections">
+          <h3>¡Vamos a aprender!</h3>
+          <p>La respuesta correcta era:</p>
+          <h2>${step.options[step.correct]}</h2>
+          <p>${step.explanation}</p>
+        </div>
+      `;
+
+      retryButton.hidden = false;
+
+    }
+
+  });
+
+}
+
+// =====================================
+// AVANZAR EN LA MISIÓN
+// =====================================
+
+function nextCafeStep() {
+
+  cafeStep++;
+
+  if (cafeStep < cafeMission.length) {
+
+    renderCafeStep();
+
+  } else {
+
+    completeCafeMission();
+
+  }
+
+}
+
+// =====================================
+// COMPLETAR MISIÓN
+// =====================================
+
+function completeCafeMission() {
+
+  const alreadyCompleted =
+    localStorage.getItem(cafeMissionKey) === "true";
+
+  if (!alreadyCompleted) {
+    localStorage.setItem(cafeMissionKey, "true");
+  }
+
+  cafeMissionPanel.innerHTML = `
+
+    <div class="welcome">
+
+      <p class="eyebrow">MISIÓN COMPLETADA</p>
+
+      <div class="mascot">
+        <span>🦅</span>
+        <p>¡Lo has conseguido! Tu primera aventura ha terminado.</p>
+      </div>
+
+      <h2>¡Gratulacje!</h2>
+
+      <p>
+        Has completado tu primer pedido en polaco.
+        Ya sabes saludar, pedir un café y pagar con tarjeta.
+      </p>
+
+      <h2>⭐ ${alreadyCompleted ? "Misión completada" : "+50 XP"}</h2>
+
+      <p>
+        ${alreadyCompleted
+          ? "Ya habías obtenido la recompensa de esta misión."
+          : "Has ganado 50 puntos de experiencia."}
+      </p>
+
+      <button
+        type="button"
+        class="primary-button"
+        id="cafe-finish">
+        Volver a misiones →
+      </button>
+
+    </div>
+
+  `;
+
+  document.getElementById("cafe-finish").addEventListener(
+    "click",
+    exitCafeMission
+  );
+
+}
+
+// =====================================
+// SALIR DE LA MISIÓN
+// =====================================
+
+function exitCafeMission() {
+
+  if (cafeMissionPanel) {
+    cafeMissionPanel.hidden = true;
+  }
+
+  cafeStep = 0;
+
+  if (cafeMissionPanel) {
+    cafeMissionPanel.innerHTML = "";
+  }
+
+  if (cafeMissionPanel) {
+    cafeMissionPanel.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }
+
+}
+
+// =====================================
+// INICIAR MISIÓN
+// =====================================
+
+if (startCafeButton && cafeMissionPanel) {
+
+  startCafeButton.addEventListener("click", () => {
+
+    cafeStep = 0;
+
+    cafeMissionPanel.hidden = false;
+
+    renderCafeStep();
+
+    cafeMissionPanel.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+  });
+
+}
 
 // =====================================
 // INICIAR APLICACIÓN
