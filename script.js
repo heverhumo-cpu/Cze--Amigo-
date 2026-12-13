@@ -499,14 +499,13 @@ if (startCafeButton && cafeMissionPanel) {
 
     cafeStep = 0;
 
-    cafeMissionPanel.hidden = false;
-
     renderCafeStep();
 
-    cafeMissionPanel.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
+    if (window.location.hash !== "#cafe-mission") {
+      window.location.hash = "cafe-mission";
+    } else {
+      showScreen("cafe-mission");
+    }
 
   });
 
