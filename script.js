@@ -495,11 +495,22 @@ function nextCafeStep() {
 function completeCafeMission() {
 
   const alreadyCompleted =
-    localStorage.getItem(cafeMissionKey) === "true";
+    progress.completedMissions.includes("cafe-01");
 
   if (!alreadyCompleted) {
-    localStorage.setItem(cafeMissionKey, "true");
+
+    progress.xp += 50;
+
+    progress.completedMissions.push("cafe-01");
+
+    localStorage.setItem(
+      progressKey,
+      JSON.stringify(progress)
+    );
+
   }
+
+  renderProgress();
 
   cafeMissionPanel.innerHTML = `
 
