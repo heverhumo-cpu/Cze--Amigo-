@@ -470,21 +470,12 @@ function completeCafeMission() {
 
 function exitCafeMission() {
 
-  if (cafeMissionPanel) {
-    cafeMissionPanel.hidden = true;
-  }
-
   cafeStep = 0;
 
-  if (cafeMissionPanel) {
-    cafeMissionPanel.innerHTML = "";
-  }
-
-  if (cafeMissionPanel) {
-    cafeMissionPanel.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
+  if (window.location.hash !== "#misiones") {
+    window.location.hash = "misiones";
+  } else {
+    showScreen("misiones");
   }
 
 }
