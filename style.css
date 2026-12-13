@@ -759,3 +759,91 @@ footer {
   }
 
 }
+/* =====================================
+   TARJETAS DE AVENTURA
+===================================== */
+
+.feature-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(0, 71, 171, 0.08);
+  border-radius: 22px;
+  background: linear-gradient(145deg, #FFFFFF, #FFFCF6);
+  box-shadow: 0 7px 20px rgba(73, 48, 31, 0.07);
+  padding: 22px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(73, 48, 31, 0.12);
+  border-color: rgba(0, 71, 171, 0.25);
+}
+
+.feature-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 17px;
+  background: var(--blue-metal);
+  color: white;
+  font-size: 30px;
+  margin-bottom: 15px;
+  box-shadow: 0 5px 12px rgba(0, 71, 171, 0.18);
+}
+
+.feature-card h3 {
+  color: var(--blue);
+  font-size: 19px;
+  margin-bottom: 7px;
+}
+
+.feature-card p {
+  color: #806D5B;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.feature-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: #21834A;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+/* TARJETAS DESTACADAS */
+
+.feature-grid .feature-card:first-child {
+  border-top: 4px solid transparent;
+  border-image: var(--green-metal) 1;
+}
+
+.feature-grid .feature-card:nth-child(2) {
+  border-top: 4px solid transparent;
+  border-image: var(--orange-metal) 1;
+}
+
+.feature-grid .feature-card:nth-child(3) {
+  border-top: 4px solid transparent;
+  border-image: var(--blue-metal) 1;
+}
+
+/* AJUSTES MÓVILES */
+
+@media (max-width: 600px) {
+
+  .feature-card {
+    padding: 17px;
+    border-radius: 19px;
+  }
+
+  .feature-icon {
+    width: 52px;
+    height: 52px;
+    font-size: 27px;
+  }
+
+}
