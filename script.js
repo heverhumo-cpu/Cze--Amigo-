@@ -226,18 +226,14 @@ let cafeMissionPanel = null;
 
 if (startCafeButton) {
 
-  const missionContainer = startCafeButton.closest(".content-sections");
-
   cafeMissionPanel = document.createElement("section");
 
   cafeMissionPanel.id = "cafe-mission-stage";
-  cafeMissionPanel.className = "content-sections";
+  cafeMissionPanel.className = "app-screen content-sections";
+  cafeMissionPanel.dataset.screen = "cafe-mission";
   cafeMissionPanel.hidden = true;
 
-  missionContainer.insertAdjacentElement(
-    "afterend",
-    cafeMissionPanel
-  );
+  document.body.appendChild(cafeMissionPanel);
 
 }
 
