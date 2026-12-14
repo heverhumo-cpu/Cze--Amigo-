@@ -4,712 +4,800 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <meta name="theme-color" content="#FFF0D5">
-  <meta name="description" content="Aprende polaco desde cero con Cześć Amigo.">
-
-  <title>Cześć Amigo - Aprende polaco</title>
-
+  <meta name="description" content="Aprende polaco desde cero con Cześć Amigo. Cursos, misiones y aventuras para desenvolverte en Polonia.">
+  <title>Cześć Amigo | Aprende polaco</title>
   <link rel="stylesheet" href="style.css">
-
   <style>
     [hidden] {
       display: none !important;
     }
   </style>
+  <script src="script.js" defer></script>
 </head>
 
 <body>
 
-  <!-- CABECERA -->
+  <!-- =====================================
+       CABECERA Y NAVEGACIÓN
+  ====================================== -->
 
   <header class="header">
     <a href="#inicio" class="logo" data-view="inicio">
       <span class="logo-icon">🦅</span>
       <span>Cześć Amigo</span>
     </a>
+
+    <nav class="main-navigation">
+      <button class="nav-link active" data-view="inicio">Inicio</button>
+      <button class="nav-link" data-view="misiones">Misiones</button>
+      <button class="nav-link" data-view="cursos">Cursos</button>
+      <button class="nav-link" data-view="pasaporte">Pasaporte</button>
+      <button class="nav-link" data-view="perfil">Mi perfil</button>
+    </nav>
   </header>
-
-  <!-- NAVEGACIÓN PRINCIPAL -->
-
-  <nav class="main-navigation" aria-label="Navegación principal">
-
-    <a href="#inicio" data-view="inicio">Inicio</a>
-    <a href="#misiones" data-view="misiones">Misiones</a>
-    <a href="#cursos" data-view="cursos">Cursos</a>
-    <a href="#pasaporte" data-view="pasaporte">Pasaporte</a>
-    <a href="#perfil" data-view="perfil">Mi perfil</a>
-
-  </nav>
 
   <main>
 
-    <!-- =================================
-         MÓDULO 1: INICIO
-    ================================== -->
+    <!-- =====================================
+         INICIO
+    ====================================== -->
 
     <section id="inicio" class="app-screen" data-screen="inicio">
 
-      <!-- BIENVENIDA -->
-
       <section class="welcome">
-
-        <p class="eyebrow">TWÓJ POLSKI ZACZYNA SIĘ TUTAJ</p>
-
-        <div class="mascot">
-          <span>🦅</span>
-          <p>¡Hola! Tu aventura por Polonia comienza conmigo.</p>
-        </div>
-
-        <h1>¡Cześć, aventurero!</h1>
-
-        <p>
-          Aprende polaco para desenvolverte en la vida real.
-          Cada palabra te acerca un poco más a Polonia.
-        </p>
-
-        <a href="#cursos" class="primary-button" data-view="cursos">
-          Comenzar a aprender →
-        </a>
-
-      </section>
-
-      <!-- PROGRESO DEL ESTUDIANTE -->
-
-      <section class="progress">
-
-        <p class="eyebrow">TU AVENTURA</p>
-
-        <h2>Tu progreso</h2>
-
-        <div class="rank-display">
-
-          <span id="home-rank-icon">🌱</span>
-
-          <div>
-            <p>Tu rango actual</p>
-            <h3 id="home-rank-name">Principiante</h3>
-          </div>
-
-        </div>
-
-        <div class="progress-info">
-          <span id="home-rank">Principiante</span>
-          <span id="home-xp">0 XP</span>
-        </div>
-
-        <div
-          class="progress-bar"
-          role="progressbar"
-          aria-label="Progreso hacia el siguiente rango"
-          aria-valuemin="0"
-          aria-valuemax="100"
-          aria-valuenow="0"
-          id="home-rank-bar">
-
-          <div
-            class="progress-fill"
-            id="home-rank-fill">
-          </div>
-
-        </div>
-
-        <p id="home-rank-next">
-          Te faltan 100 XP para alcanzar Explorador.
-        </p>
-
-        <div class="progress-details">
-
-          <div>
-            <strong id="home-missions">0</strong>
-            <span>Misiones completadas</span>
-          </div>
-
-          <div>
-            <strong id="home-words">0</strong>
-            <span>Palabras aprendidas</span>
-          </div>
-
-          <div>
-            <strong id="home-days">0</strong>
-            <span>Días de aprendizaje</span>
-          </div>
-
-        </div>
-
-        <div class="streak-summary">
-
-          <span>🔥</span>
-
-          <div>
-            <strong id="home-streak">0 días</strong>
-            <p>Tu racha de aprendizaje</p>
-          </div>
-
-        </div>
-
-        <div class="last-achievement">
-          <p>Último logro</p>
-          <strong id="home-last-achievement">
-            Tu aventura está comenzando.
-          </strong>
-        </div>
-
-      </section>
-
-      <!-- CONTINUAR APRENDIENDO -->
-
-      <section class="content-sections">
-
-        <h2>¿Seguimos aprendiendo?</h2>
-
-        <p>
-          Tu próxima aventura está a un paso.
-        </p>
-
-        <a href="#cursos" class="feature-card" data-view="cursos">
-
-          <span class="feature-icon">📖</span>
-
-          <h3>Tu primera lección</h3>
-
+        <div class="welcome-content">
+          <span class="eyebrow">TWÓJ POLSKI ZACZYNA SIĘ TUTAJ</span>
+          <h1>¡Tu aventura por Polonia comienza aquí!</h1>
           <p>
-            Descubre los sonidos y las letras del alfabeto polaco.
+            Aprende polaco para desenvolverte en la vida real.
+            Cada palabra te acerca un poco más a Polonia.
           </p>
-
-          <span class="feature-link">Empezar lección →</span>
-
-        </a>
-
-      </section>
-
-      <!-- MISIÓN DESTACADA -->
-
-      <section class="content-sections">
-
-        <h2>Tu misión destacada</h2>
-
-        <div class="feature-card">
-
-          <span class="feature-icon">☕</span>
-
-          <h3>Un café en Polonia</h3>
-
-          <p>
-            Entra en una cafetería, saluda y pide tu primera bebida en polaco.
-          </p>
-
-          <span class="feature-link" id="cafe-mission-status">
-  Disponible en Misiones
-          </span>
-
+          <button class="primary-button" data-view="cursos">
+            Comenzar a aprender →
+          </button>
         </div>
 
+        <div class="welcome-mascot" aria-label="Águila de Cześć Amigo">
+          🦅
+        </div>
       </section>
 
-      <!-- ACCESOS PRINCIPALES -->
+      <section class="section-block">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">TU AVENTURA</span>
+            <h2>Tu progreso</h2>
+          </div>
+        </div>
 
-      <section class="content-sections">
+        <div class="progress">
 
-        <h2>Explora Cześć Amigo</h2>
+          <div class="progress-info">
+            <div class="rank-information">
+              <span id="home-rank-icon">🌱</span>
+              <div>
+                <span id="home-rank-name">Principiante</span>
+                <p id="home-rank">Rango 1</p>
+              </div>
+            </div>
+
+            <strong id="home-xp">0 XP</strong>
+          </div>
+
+          <div id="home-rank-bar" class="progress-bar">
+            <div id="home-rank-fill" class="progress-fill"></div>
+          </div>
+
+          <div class="progress-details">
+            <span id="home-rank-next">Tu próxima aventura te espera</span>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-icon">🎯</span>
+              <strong id="home-missions">0</strong>
+              <span>Misiones</span>
+            </div>
+
+            <div class="stat-card">
+              <span class="stat-icon">📚</span>
+              <strong id="home-words">0</strong>
+              <span>Palabras</span>
+            </div>
+
+            <div class="stat-card">
+              <span class="stat-icon">📅</span>
+              <strong id="home-days">0</strong>
+              <span>Días activos</span>
+            </div>
+
+            <div class="stat-card">
+              <span class="stat-icon">🔥</span>
+              <strong id="home-streak">0</strong>
+              <span>Racha</span>
+            </div>
+          </div>
+
+          <p class="last-achievement">
+            🏅 Último logro:
+            <strong id="home-last-achievement">Aún no tienes logros</strong>
+          </p>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">EMPIEZA DESDE CERO</span>
+            <h2>Tu primera lección</h2>
+          </div>
+        </div>
+
+        <article class="feature-card">
+          <div class="feature-icon">📖</div>
+          <div class="feature-content">
+            <span class="level-label">NIVEL A0</span>
+            <h3>Descubre el idioma polaco</h3>
+            <p>
+              Aprende a reconocer los sonidos, pronunciar las primeras
+              palabras y construir tus primeras frases.
+            </p>
+            <button class="text-button" data-view="cursos">
+              Explorar el curso →
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">PON EN PRÁCTICA LO APRENDIDO</span>
+            <h2>Tu misión destacada</h2>
+          </div>
+        </div>
+
+        <article class="feature-card">
+          <div class="feature-icon">☕</div>
+          <div class="feature-content">
+            <h3>Un café en Polonia</h3>
+            <p>Aprende a pedir un café y comunicarte en una cafetería.</p>
+            <span id="cafe-mission-status">Misión disponible</span>
+            <button class="text-button" data-view="misiones">
+              Ir a la misión →
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <h2>Explora tu aventura</h2>
+        </div>
 
         <div class="feature-grid">
-
-          <a href="#misiones" class="feature-card" data-view="misiones">
-            <span class="feature-icon">🗺️</span>
-            <h3>Misiones</h3>
-            <p>Resuelve situaciones de la vida real.</p>
-            <span class="feature-link">Explorar →</span>
-          </a>
-
-          <a href="#cursos" class="feature-card" data-view="cursos">
-            <span class="feature-icon">📚</span>
-            <h3>Cursos</h3>
-            <p>Avanza desde A0 hasta B2.</p>
-            <span class="feature-link">Explorar →</span>
-          </a>
-
-          <a href="#pasaporte" class="feature-card" data-view="pasaporte">
-            <span class="feature-icon">🇵🇱</span>
-            <h3>Pasaporte</h3>
-            <p>Descubre Polonia y consigue sellos.</p>
-            <span class="feature-link">Explorar →</span>
-          </a>
-
-        </div>
-
-      </section>
-
-    </section>
-
-    <!-- =================================
-         MÓDULO 2: MISIONES
-    ================================== -->
-
-    <section id="misiones" class="app-screen" data-screen="misiones">
-
-      <section class="welcome">
-
-        <p class="eyebrow">TWOJA PRZYGODA</p>
-
-        <div class="mascot">
-          <span>🦅</span>
-          <p>¡El mundo está lleno de aventuras! ¿Aceptas el desafío?</p>
-        </div>
-
-        <h1>Tus misiones</h1>
-
-        <p>
-          Aprende polaco resolviendo situaciones reales.
-          Habla, decide y descubre cómo desenvolverte en Polonia.
-        </p>
-
-      </section>
-
-      <!-- CATEGORÍAS -->
-
-      <section class="content-sections">
-
-        <h2>Explora tus aventuras</h2>
-
-        <p>Elige una situación y pon a prueba tu polaco.</p>
-
-        <div class="feature-grid">
-
-          <div class="feature-card">
-            <span class="feature-icon">☕</span>
-            <h3>Vida cotidiana</h3>
-            <p>Cafeterías, restaurantes y compras.</p>
-            <span class="feature-link" id="daily-missions-status">
-  1 misión disponible
+          <button class="feature-card" data-view="misiones">
+            <span class="feature-icon">🎯</span>
+            <span class="feature-content">
+              <strong>Misiones</strong>
+              <span>Practica situaciones reales.</span>
             </span>
-          </div>
-
-          <div class="feature-card">
-            <span class="feature-icon">🏠</span>
-            <h3>Vivienda</h3>
-            <p>Buscar alojamiento y hablar con el propietario.</p>
-            <span class="feature-link">Próximamente</span>
-          </div>
-
-          <div class="feature-card">
-            <span class="feature-icon">🚌</span>
-            <h3>Transporte</h3>
-            <p>Comprar billetes y moverte por Polonia.</p>
-            <span class="feature-link">Próximamente</span>
-          </div>
-
-          <div class="feature-card">
-            <span class="feature-icon">💼</span>
-            <h3>Trabajo</h3>
-            <p>Buscar empleo y comunicarte con compañeros.</p>
-            <span class="feature-link">Próximamente</span>
-          </div>
-
-        </div>
-
-      </section>
-
-      <!-- PRIMERA MISIÓN -->
-
-      <section class="content-sections">
-
-        <p class="eyebrow">TU PRIMER DESAFÍO</p>
-
-        <h2>☕ Un café en Polonia</h2>
-
-        <p>
-          Entras en una cafetería de Varsovia.
-          La camarera te saluda y llega el momento de hacer tu primer pedido en polaco.
-        </p>
-
-        <div class="feature-card">
-
-          <span class="feature-icon">🇵🇱</span>
-
-          <h3>Una situación real</h3>
-
-          <p>
-            Saluda, pide una bebida, comprende la respuesta
-            y termina la conversación.
-          </p>
-
-          <p><strong>Nivel:</strong> A0 · Principiante</p>
-
-          <p><strong>Recompensa:</strong> 50 XP</p>
-
-          <button
-            type="button"
-            class="primary-button"
-            id="start-cafe-mission">
-            Comenzar misión →
           </button>
 
-        </div>
+          <button class="feature-card" data-view="cursos">
+            <span class="feature-icon">📚</span>
+            <span class="feature-content">
+              <strong>Cursos</strong>
+              <span>Aprende paso a paso.</span>
+            </span>
+          </button>
 
+          <button class="feature-card" data-view="pasaporte">
+            <span class="feature-icon">🛂</span>
+            <span class="feature-content">
+              <strong>Pasaporte</strong>
+              <span>Descubre Polonia.</span>
+            </span>
+          </button>
+        </div>
       </section>
 
     </section>
 
-    <!-- =================================
-         MÓDULO 3: CURSOS
-    ================================== -->
+
+    <!-- =====================================
+         MISIONES
+    ====================================== -->
+
+    <section id="misiones" class="app-screen" data-screen="misiones" hidden>
+
+      <section class="page-heading">
+        <span class="eyebrow">APRENDE EN SITUACIONES REALES</span>
+        <h1>Tus misiones</h1>
+        <p>
+          Cada misión es una oportunidad para usar el polaco
+          en situaciones de la vida cotidiana.
+        </p>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <h2>Vida cotidiana</h2>
+          <span id="daily-missions-status">1 misión disponible</span>
+        </div>
+
+        <article class="mission-card">
+          <div class="mission-icon">☕</div>
+          <div class="mission-content">
+            <span class="level-label">NIVEL A0</span>
+            <h3>Un café en Polonia</h3>
+            <p>
+              Entra en una cafetería, saluda, pide tu bebida
+              y aprende a desenvolverte con naturalidad.
+            </p>
+            <div class="mission-reward">
+              <span>🏅 Recompensa: 50 XP</span>
+            </div>
+            <button id="start-cafe-mission" class="primary-button">
+              Comenzar misión
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <h2>Más aventuras</h2>
+        </div>
+
+        <div class="mission-grid">
+          <article class="mission-card locked">
+            <div class="mission-icon">🏠</div>
+            <div>
+              <h3>Vivienda</h3>
+              <p>Busca un apartamento y habla sobre tu hogar.</p>
+              <span>Próximamente</span>
+            </div>
+          </article>
+
+          <article class="mission-card locked">
+            <div class="mission-icon">🚌</div>
+            <div>
+              <h3>Transporte</h3>
+              <p>Compra billetes y utiliza el transporte público.</p>
+              <span>Próximamente</span>
+            </div>
+          </article>
+
+          <article class="mission-card locked">
+            <div class="mission-icon">🏭</div>
+            <div>
+              <h3>Trabajo</h3>
+              <p>Comunícate con tus compañeros y superiores.</p>
+              <span>Próximamente</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </section>
+
+
+    <!-- =====================================
+         CURSOS
+    ====================================== -->
 
     <section id="cursos" class="app-screen" data-screen="cursos" hidden>
 
-      <section class="levels">
-
-        <p class="eyebrow">UCZ SIĘ POLSKIEGO</p>
-
-        <h1>Mis cursos</h1>
-
-        <p class="section-description">
-          Todos los niveles están disponibles.
-          Encuentra tu punto de partida.
+      <section class="page-heading">
+        <span class="eyebrow">TU CAMINO HACIA EL POLACO</span>
+        <h1>Aprende polaco</h1>
+        <p>
+          Un recorrido organizado desde tus primeras palabras
+          hasta una comunicación cada vez más natural.
         </p>
-
-        <div class="level-grid">
-
-          <button class="level-card selected" type="button">A0</button>
-          <button class="level-card" type="button">A1</button>
-          <button class="level-card" type="button">A2</button>
-          <button class="level-card" type="button">B1</button>
-          <button class="level-card" type="button">B2</button>
-
-        </div>
-
       </section>
 
-      <section class="learning">
+      <section class="section-block">
+        <div class="section-heading">
+          <h2>Elige tu nivel</h2>
+        </div>
 
-        <h2>¿Qué quieres aprender hoy?</h2>
+        <div class="level-grid">
+          <button class="level-card selected" data-level="A0" aria-pressed="true">
+            <strong>A0</strong>
+            <span>Desde cero</span>
+            <small>Primer contacto con el idioma</small>
+          </button>
 
-        <p class="section-description">
-          Explora las diferentes áreas de aprendizaje.
-        </p>
+          <button class="level-card" data-level="A1" aria-pressed="false">
+            <strong>A1</strong>
+            <span>Principiante</span>
+            <small>Comunicación básica</small>
+          </button>
+
+          <button class="level-card" data-level="A2" aria-pressed="false">
+            <strong>A2</strong>
+            <span>Elemental</span>
+            <small>Situaciones cotidianas</small>
+          </button>
+
+          <button class="level-card" data-level="B1" aria-pressed="false">
+            <strong>B1</strong>
+            <span>Intermedio</span>
+            <small>Mayor independencia</small>
+          </button>
+
+          <button class="level-card" data-level="B2" aria-pressed="false">
+            <strong>B2</strong>
+            <span>Intermedio alto</span>
+            <small>Comunicación fluida</small>
+          </button>
+        </div>
+      </section>
+
+      <!-- CURSO A0 -->
+
+      <section id="course-a0-content" class="section-block">
+
+        <div class="course-introduction">
+          <span class="level-label">CURSO A0 · DESDE CERO</span>
+          <h2>Tu primer paso en polaco</h2>
+          <p>
+            No necesitas conocimientos previos. Comenzaremos
+            por los sonidos y avanzaremos hasta que puedas
+            construir tus primeras frases.
+          </p>
+
+          <div class="course-information">
+            <span>📚 6 unidades</span>
+            <span>🎯 Nivel inicial</span>
+            <span>🏅 20 XP por lección completada</span>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <h2>Tu recorrido A0</h2>
+          <p>Avanza unidad por unidad y construye una base sólida.</p>
+        </div>
+
+        <div class="course-units">
+
+          <article class="unit-card">
+            <div class="unit-number">01</div>
+            <div class="unit-content">
+              <span class="level-label">UNIDAD 1</span>
+              <h3>Alfabeto y pronunciación</h3>
+              <p>
+                Descubre las letras polacas, sus sonidos y
+                las reglas básicas de pronunciación.
+              </p>
+              <ul>
+                <li>El alfabeto polaco</li>
+                <li>Las letras especiales</li>
+                <li>Las combinaciones de letras</li>
+                <li>El acento y la pronunciación</li>
+              </ul>
+              <span class="unit-status">Primera unidad</span>
+            </div>
+          </article>
+
+          <article class="unit-card">
+            <div class="unit-number">02</div>
+            <div class="unit-content">
+              <span class="level-label">UNIDAD 2</span>
+              <h3>Saludos y presentaciones</h3>
+              <p>Aprende a saludar, despedirte y presentarte.</p>
+              <ul>
+                <li>Hola y buenos días</li>
+                <li>Despedidas</li>
+                <li>Decir tu nombre</li>
+                <li>Preguntar cómo está alguien</li>
+              </ul>
+              <span class="unit-status">Contenido del curso</span>
+            </div>
+          </article>
+
+          <article class="unit-card">
+            <div class="unit-number">03</div>
+            <div class="unit-content">
+              <span class="level-label">UNIDAD 3</span>
+              <h3>Números y datos personales</h3>
+              <p>Utiliza números y comparte información básica.</p>
+              <ul>
+                <li>Números del 0 al 100</li>
+                <li>Edad</li>
+                <li>Nacionalidad e idiomas</li>
+                <li>Teléfono y datos personales</li>
+              </ul>
+              <span class="unit-status">Contenido del curso</span>
+            </div>
+          </article>
+
+          <article class="unit-card">
+            <div class="unit-number">04</div>
+            <div class="unit-content">
+              <span class="level-label">UNIDAD 4</span>
+              <h3>La vida cotidiana</h3>
+              <p>Reconoce palabras y expresiones frecuentes.</p>
+              <ul>
+                <li>Objetos de uso diario</li>
+                <li>Alimentos y bebidas</li>
+                <li>Compras básicas</li>
+                <li>Expresiones frecuentes</li>
+              </ul>
+              <span class="unit-status">Contenido del curso</span>
+            </div>
+          </article>
+
+          <article class="unit-card">
+            <div class="unit-number">05</div>
+            <div class="unit-content">
+              <span class="level-label">UNIDAD 5</span>
+              <h3>Lugares y direcciones</h3>
+              <p>Aprende a orientarte y preguntar dónde está algo.</p>
+              <ul>
+                <li>Lugares de la ciudad</li>
+                <li>Preguntar dónde está algo</li>
+                <li>Direcciones sencillas</li>
+                <li>Ubicación y orientación</li>
+              </ul>
+              <span class="unit-status">Contenido del curso</span>
+            </div>
+          </article>
+
+          <article class="unit-card">
+            <div class="unit-number">06</div>
+            <div class="unit-content">
+              <span class="level-label">UNIDAD 6</span>
+              <h3>Tus primeras frases</h3>
+              <p>Combina lo aprendido y comienza a construir oraciones.</p>
+              <ul>
+                <li>Pronombres personales</li>
+                <li>Género de los sustantivos</li>
+                <li>Verbos básicos</li>
+                <li>Construcción de frases sencillas</li>
+              </ul>
+              <span class="unit-status">Contenido del curso</span>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- MÓDULOS DE APRENDIZAJE -->
+
+      <section class="section-block">
+        <div class="section-heading">
+          <h2>Practica tus conocimientos</h2>
+          <p>Los módulos complementan las lecciones del curso.</p>
+        </div>
 
         <div class="feature-grid">
 
-          <a href="#vocabulario" class="feature-card vocabulary" data-view="vocabulario">
-            <span class="feature-icon">📚</span>
-            <h3>Vocabulario</h3>
-            <p>Aprende palabras y expresiones nuevas.</p>
-            <span class="feature-link">Explorar →</span>
-          </a>
+          <button class="feature-card" data-view="vocabulario">
+            <span class="feature-icon">🧠</span>
+            <span class="feature-content">
+              <strong>Vocabulario</strong>
+              <span>Aprende palabras y expresiones.</span>
+            </span>
+          </button>
 
-          <a href="#gramatica" class="feature-card grammar" data-view="gramatica">
-            <span class="feature-icon">✍️</span>
-            <h3>Gramática</h3>
-            <p>Comprende las reglas del idioma polaco.</p>
-            <span class="feature-link">Explorar →</span>
-          </a>
+          <button class="feature-card" data-view="gramatica">
+            <span class="feature-icon">📝</span>
+            <span class="feature-content">
+              <strong>Gramática</strong>
+              <span>Comprende cómo funciona el polaco.</span>
+            </span>
+          </button>
 
-          <a href="#conversaciones" class="feature-card conversations" data-view="conversaciones">
+          <button class="feature-card" data-view="conversaciones">
             <span class="feature-icon">💬</span>
-            <h3>Conversaciones</h3>
-            <p>Practica situaciones de la vida real.</p>
-            <span class="feature-link">Explorar →</span>
-          </a>
+            <span class="feature-content">
+              <strong>Conversaciones</strong>
+              <span>Practica situaciones reales.</span>
+            </span>
+          </button>
 
-          <a href="#ejercicios" class="feature-card exercises" data-view="ejercicios">
-            <span class="feature-icon">🎯</span>
-            <h3>Entrenamiento</h3>
-            <p>Pon a prueba lo que has aprendido.</p>
-            <span class="feature-link">Explorar →</span>
-          </a>
+          <button class="feature-card" data-view="ejercicios">
+            <span class="feature-icon">✍️</span>
+            <span class="feature-content">
+              <strong>Ejercicios</strong>
+              <span>Comprueba lo que has aprendido.</span>
+            </span>
+          </button>
 
         </div>
-
       </section>
 
     </section>
 
-    <!-- =================================
-         MÓDULO 4: PASAPORTE
-    ================================== -->
+
+    <!-- =====================================
+         PASAPORTE
+    ====================================== -->
 
     <section id="pasaporte" class="app-screen" data-screen="pasaporte" hidden>
 
-      <section class="content-sections">
-
-        <p class="eyebrow">ODKRYWAJ POLSKĘ</p>
-
-        <h1>Pasaporte de Polonia 🇵🇱</h1>
-
+      <section class="page-heading">
+        <span class="eyebrow">DESCUBRE POLONIA</span>
+        <h1>Tu pasaporte</h1>
         <p>
-          Descubre ciudades, cultura y lugares de Polonia
-          mientras avanzas en tu aprendizaje.
+          Cada lugar que descubras será una nueva página
+          de tu aventura por Polonia.
         </p>
+      </section>
 
-        <div class="mascot">
-          <span>🦅</span>
-          <p>¡Cada misión puede llevarte a un nuevo destino!</p>
+      <section class="passport-overview">
+        <div class="passport-visual">
+          <span>🛂</span>
+          <h2>Pasaporte Cześć Amigo</h2>
+          <p>Twoja polska przygoda</p>
         </div>
 
-        <h2>Tu pasaporte</h2>
+        <div class="passport-stats">
+          <div class="stat-card">
+            <strong id="passport-destinations">0</strong>
+            <span>Destinos descubiertos</span>
+          </div>
 
-        <p>Destinos descubiertos: <strong id="passport-destinations">0</strong></p>
+          <div class="stat-card">
+            <strong id="passport-stamps">0</strong>
+            <span>Sellos obtenidos</span>
+          </div>
+        </div>
+      </section>
 
-        <p>Sellos conseguidos: <strong id="passport-stamps">0</strong></p>
-
-        <p>Tu primera aventura está por comenzar.</p>
-
+      <section class="section-block">
+        <h2>Tu colección de destinos</h2>
+        <p>
+          Aquí aparecerán los lugares que descubras
+          a medida que avances en tus aventuras.
+        </p>
+        <div id="passport-collection" class="passport-collection">
+          <div class="empty-state">
+            <span>🗺️</span>
+            <h3>Tu viaje apenas comienza</h3>
+            <p>Pronto podrás coleccionar tus primeros destinos.</p>
+          </div>
+        </div>
       </section>
 
     </section>
 
-    <!-- =================================
-         MÓDULO 5: MI PERFIL
-    ================================== -->
+
+    <!-- =====================================
+         PERFIL
+    ====================================== -->
 
     <section id="perfil" class="app-screen" data-screen="perfil" hidden>
 
-      <!-- RANGO Y EXPERIENCIA -->
-
-      <section class="progress">
-
-        <p class="eyebrow">TWÓJ POSTĘP</p>
-
+      <section class="page-heading">
+        <span class="eyebrow">TU HISTORIA DE APRENDIZAJE</span>
         <h1>Mi perfil</h1>
+        <p>Observa cómo crece tu aventura con el polaco.</p>
+      </section>
 
-        <p>¡Cada palabra aprendida es un paso adelante!</p>
+      <section class="profile-overview">
 
-        <div class="rank-display">
-
-          <span id="profile-rank-icon">🌱</span>
-
-          <div>
-            <p>Tu rango actual</p>
-            <h2 id="profile-rank-name">Principiante</h2>
+        <div class="progress">
+          <div class="progress-info">
+            <div class="rank-information">
+              <span id="profile-rank-icon">🌱</span>
+              <div>
+                <span id="profile-rank-name">Principiante</span>
+                <p id="profile-rank">Rango 1</p>
+              </div>
+            </div>
+            <strong id="profile-xp">0 XP</strong>
           </div>
 
-        </div>
-
-        <div class="progress-info">
-          <span id="profile-rank">Principiante</span>
-          <span id="profile-xp">0 XP</span>
-        </div>
-
-        <div
-          class="progress-bar"
-          role="progressbar"
-          aria-label="Progreso hacia el siguiente rango"
-          aria-valuemin="0"
-          aria-valuemax="100"
-          aria-valuenow="0"
-          id="profile-rank-bar">
-
-          <div
-            class="progress-fill"
-            id="profile-rank-fill">
+          <div id="profile-rank-bar" class="progress-bar">
+            <div id="profile-rank-fill" class="progress-fill"></div>
           </div>
 
+          <div class="progress-details">
+            <span id="profile-rank-next">Sigue aprendiendo</span>
+          </div>
         </div>
-
-        <p id="profile-rank-next">
-          Te faltan 100 XP para alcanzar Explorador.
-        </p>
 
       </section>
 
-      <!-- ESTADÍSTICAS -->
+      <section class="section-block">
+        <div class="section-heading">
+          <h2>Tus estadísticas</h2>
+        </div>
 
-      <section class="content-sections">
-
-        <h2>Mis estadísticas</h2>
-
-        <div class="progress-details">
-
-          <div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span>🎯</span>
             <strong id="profile-missions">0</strong>
             <span>Misiones</span>
           </div>
 
-          <div>
+          <div class="stat-card">
+            <span>📚</span>
             <strong id="profile-lessons">0</strong>
             <span>Lecciones</span>
           </div>
 
-          <div>
+          <div class="stat-card">
+            <span>🧠</span>
             <strong id="profile-words">0</strong>
             <span>Palabras</span>
           </div>
 
-          <div>
+          <div class="stat-card">
+            <span>📅</span>
             <strong id="profile-days">0</strong>
             <span>Días activos</span>
           </div>
 
-          <div>
+          <div class="stat-card">
+            <span>🔥</span>
             <strong id="profile-streak">0</strong>
             <span>Racha actual</span>
           </div>
 
-          <div>
+          <div class="stat-card">
+            <span>🏅</span>
             <strong id="profile-xp-total">0</strong>
             <span>XP acumulados</span>
           </div>
-
         </div>
-
       </section>
 
-      <!-- INSIGNIAS -->
-
-      <section class="content-sections">
-
-        <h2>Mis insignias 🏅</h2>
-
-        <p>
-          Cada insignia representa un logro conseguido durante tu aprendizaje.
-        </p>
-
-        <div
-          id="profile-badges"
-          class="badge-grid"
-          aria-live="polite">
-
-          <p>
-            Tus primeras insignias aparecerán aquí
-            cuando completes tus desafíos.
-          </p>
-
+      <section class="section-block">
+        <div class="section-heading">
+          <h2>Tus insignias</h2>
         </div>
-
+        <div id="profile-badges" class="badges-grid">
+          <p>Tus logros aparecerán aquí.</p>
+        </div>
       </section>
 
-      <!-- RACHA -->
+      <section class="section-block">
+        <div class="section-heading">
+          <h2>Tu constancia</h2>
+        </div>
 
-      <section class="content-sections">
-
-        <h2>Mi constancia 🔥</h2>
-
-        <div class="streak-summary">
-
-          <span>🔥</span>
-
+        <div class="streak-card">
+          <span class="streak-icon">🔥</span>
           <div>
             <strong id="profile-streak-days">0 días</strong>
-            <p>Racha actual de aprendizaje</p>
+            <p id="profile-streak-message">
+              Cada día de aprendizaje cuenta.
+            </p>
           </div>
-
         </div>
-
-        <p id="profile-streak-message">
-          Completa una actividad de aprendizaje para comenzar tu racha.
-        </p>
-
       </section>
 
-      <!-- HISTORIAL -->
-
-      <section class="content-sections">
-
-        <h2>Mi historial</h2>
-
-        <p>
-          Aquí podrás consultar tus actividades y recompensas.
-        </p>
-
-        <div
-          id="profile-history"
-          class="activity-history"
-          aria-live="polite">
-
-          <p>
-            Todavía no hay actividades registradas.
-            Tu aventura comienza con el primer desafío.
-          </p>
-
+      <section class="section-block">
+        <div class="section-heading">
+          <h2>Tu historial</h2>
         </div>
-
+        <div id="profile-history" class="history-list">
+          <p>Aquí aparecerá tu actividad.</p>
+        </div>
       </section>
 
     </section>
 
-    <!-- =================================
-         MÓDULO DE VOCABULARIO
-    ================================== -->
+
+    <!-- =====================================
+         MÓDULOS SECUNDARIOS
+    ====================================== -->
 
     <section id="vocabulario" class="app-screen" data-screen="vocabulario" hidden>
-
-      <section class="content-sections">
-
+      <section class="page-heading">
+        <button class="back-button" data-view="cursos">← Volver a cursos</button>
+        <span class="eyebrow">AMPLÍA TU VOCABULARIO</span>
         <h1>Vocabulario</h1>
-
         <p>
-          Palabras y expresiones con traducción,
-          pronunciación y audio.
+          Aprende palabras polacas con su significado,
+          pronunciación aproximada y ejemplos.
         </p>
-
       </section>
-
+      <div id="vocabulary-content" class="module-content">
+        <div class="empty-state">
+          <span>🧠</span>
+          <h2>Tu vocabulario está por comenzar</h2>
+          <p>Próximamente encontrarás aquí tus colecciones de palabras.</p>
+        </div>
+      </div>
     </section>
-
-    <!-- =================================
-         MÓDULO DE GRAMÁTICA
-    ================================== -->
 
     <section id="gramatica" class="app-screen" data-screen="gramatica" hidden>
-
-      <section class="content-sections">
-
+      <section class="page-heading">
+        <button class="back-button" data-view="cursos">← Volver a cursos</button>
+        <span class="eyebrow">COMPRENDE EL IDIOMA</span>
         <h1>Gramática</h1>
-
         <p>
-          Aprenderemos las reglas y los siete casos del polaco.
+          Aprende las estructuras del polaco con explicaciones
+          claras y ejemplos prácticos.
         </p>
-
       </section>
-
+      <div id="grammar-content" class="module-content">
+        <div class="empty-state">
+          <span>📝</span>
+          <h2>Construye una buena base</h2>
+          <p>Próximamente encontrarás aquí las lecciones de gramática.</p>
+        </div>
+      </div>
     </section>
-
-    <!-- =================================
-         MÓDULO DE CONVERSACIONES
-    ================================== -->
 
     <section id="conversaciones" class="app-screen" data-screen="conversaciones" hidden>
-
-      <section class="content-sections">
-
+      <section class="page-heading">
+        <button class="back-button" data-view="cursos">← Volver a cursos</button>
+        <span class="eyebrow">HABLA EN POLACO</span>
         <h1>Conversaciones</h1>
-
         <p>
-          Practicarás diálogos de situaciones cotidianas.
+          Practica diálogos y aprende a responder
+          en situaciones de la vida real.
         </p>
-
       </section>
-
+      <div id="conversation-content" class="module-content">
+        <div class="empty-state">
+          <span>💬</span>
+          <h2>Es hora de conversar</h2>
+          <p>Próximamente podrás practicar diálogos interactivos.</p>
+        </div>
+      </div>
     </section>
 
-    <!-- =================================
-         MÓDULO DE ENTRENAMIENTO
-    ================================== -->
-
     <section id="ejercicios" class="app-screen" data-screen="ejercicios" hidden>
-
-      <section class="content-sections">
-
-        <h1>Entrenamiento</h1>
-
+      <section class="page-heading">
+        <button class="back-button" data-view="cursos">← Volver a cursos</button>
+        <span class="eyebrow">PON A PRUEBA LO APRENDIDO</span>
+        <h1>Ejercicios</h1>
         <p>
-          Actividades para practicar y reforzar tus conocimientos.
+          Practica, recibe correcciones y comprende
+          por qué una respuesta es correcta.
         </p>
+      </section>
+      <div id="exercise-content" class="module-content">
+        <div class="empty-state">
+          <span>✍️</span>
+          <h2>Aprender también es practicar</h2>
+          <p>Próximamente encontrarás aquí ejercicios interactivos.</p>
+        </div>
+      </div>
+    </section>
 
+
+    <!-- =====================================
+         PANTALLA DE CURSO A0
+         ESTRUCTURA PARA SU IMPLEMENTACIÓN
+    ====================================== -->
+
+    <section id="curso-a0" class="app-screen" data-screen="curso-a0" hidden>
+      <section class="page-heading">
+        <button class="back-button" data-view="cursos">← Volver a cursos</button>
+        <span class="eyebrow">NIVEL A0</span>
+        <h1>Tu primer paso en polaco</h1>
+        <p>
+          Un recorrido desde el alfabeto hasta tus primeras
+          conversaciones sencillas.
+        </p>
       </section>
 
+      <div id="a0-course-lessons" class="course-lessons">
+        <p>Selecciona una unidad para comenzar.</p>
+      </div>
     </section>
 
   </main>
 
-  <!-- PIE DE PÁGINA -->
 
-  <footer>
-    <p>© 2026 Cześć Amigo</p>
-    <p>Aprende polaco, descubre Polonia.</p>
+  <!-- =====================================
+       PIE DE PÁGINA
+  ====================================== -->
+
+  <footer class="footer">
+    <p>🦅 Cześć Amigo</p>
+    <span>Tu aventura con el polaco comienza aquí.</span>
   </footer>
-
-  <script src="script.js"></script>
 
 </body>
 </html>
