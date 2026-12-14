@@ -2,104 +2,12 @@
 // ==================================================
 // CZEŚĆ AMIGO
 // MOTOR CENTRAL DE APRENDIZAJE Y PROGRESO
+// Versión 3
 // ==================================================
 
 
 // ==================================================
-// 1. NAVEGACIÓN
-// ==================================================
-
-const navigationLinks = document.querySelectorAll("[data-view]");
-
-function showScreen(screenName) {
-  const targetScreen = document.querySelector(
-    `[data-screen="${screenName}"]`
-  );
-
-  if (!targetScreen) return;
-
-  document.querySelectorAll("[data-screen]").forEach((screen) => {
-    screen.hidden = true;
-  });
-
-  targetScreen.hidden = false;
-
-  navigationLinks.forEach((link) => {
-    const isActive = link.dataset.view === screenName;
-
-    link.classList.toggle("active", isActive);
-
-    if (link.closest(".main-navigation")) {
-      if (isActive) {
-        link.setAttribute("aria-current", "page");
-      } else {
-        link.removeAttribute("aria-current");
-      }
-    }
-  });
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-
-// ==================================================
-// 2. NAVEGACIÓN MEDIANTE ENLACES
-// ==================================================
-
-navigationLinks.forEach((link) => {
-  link.addEventListener("click", (event) => {
-    const screenName = link.dataset.view;
-
-    if (!document.querySelector(`[data-screen="${screenName}"]`)) {
-      return;
-    }
-
-    event.preventDefault();
-
-    if (window.location.hash !== `#${screenName}`) {
-      window.location.hash = screenName;
-    } else {
-      showScreen(screenName);
-    }
-  });
-});
-
-window.addEventListener("hashchange", () => {
-  const screenName = window.location.hash.replace("#", "");
-
-  if (document.querySelector(`[data-screen="${screenName}"]`)) {
-    showScreen(screenName);
-  } else {
-    showScreen("inicio");
-  }
-});
-
-
-// ==================================================
-// 3. SELECCIÓN DEL NIVEL
-// ==================================================
-
-const levelCards = document.querySelectorAll(".level-card");
-
-let selectedLevel = "A0";
-
-levelCards.forEach((card) => {
-  card.addEventListener("click", () => {
-    selectedLevel = card.textContent.trim();
-
-    levelCards.forEach((item) => {
-      item.classList.remove("selected");
-    });
-
-    card.classList.add("selected");
-
-    console.log("Nivel seleccionado:", selectedLevel);
-  });
-});
-
-
-// ==================================================
-// 4. CONFIGURACIÓN DEL PROGRESO
+// 1. CONFIGURACIÓN GENERAL
 // ==================================================
 
 const progressKey = "cze-amigo-progress-v1";
@@ -114,24 +22,186 @@ const XP_REWARDS = {
   specialEvaluation: 25
 };
 
+const MODULE_SCREENS = {
+  vocabulario: "cursos",
+  gramatica: "cursos",
+  conversaciones: "cursos",
+  ejercicios: "cursos",
+  "cafe-mission": "misiones"
+};
+
+
+// ==================================================
+// 2. NAVEGACIÓN
+// ==================================================
+
+const navigationLinks = document.querySelectorAll("[data-view]");
+
+function getNavigationParent(screenName) {
+  return MODULE_SCREENS[screenName] || screenName;
+}
+
+function showScreen(screenName) {
+  const targetScreen = document.querySelector(
+    `[data-screen="${screenName}"]`
+  );
+
+  if (!targetScreen) return false;
+
+  document.querySelectorAll("[data-screen]").forEach((screen) => {
+    screen.hidden = true;
+  });
+
+  targetScreen.hidden = false;
+
+  const navigationParent = getNavigationParent(screenName);
+
+  navigationLinks.forEach((link) => {
+    const isActive = link.dataset.view === navigationParent;
+
+    link.classList.toggle("active", isActive);
+
+    if (link.closest(".main-navigation")) {
+      if (isActive) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    }
+  });
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+  return true;
+}
+
+
+// ==================================================
+// 3. CAMBIOS DE PANTALLA
+// ==================================================
+
+function navigateTo(screenName) {
+  if (!document.querySelector(`[data-screen="${screenName}"]`)) {
+    return;
+  }
+
+  const newHash = `#${screenName}`;
+
+  if (window.location.hash !== newHash) {
+    window.location.hash = screenName;
+  } else {
+    showScreen(screenName);
+  }
+}
+
+navigationLinks.forEach((link) => {
+  link.addEventListener("click", (event) => {
+    const screenName = link.dataset.view;
+
+    if (!document.querySelector(`[data-screen="${screenName}"]`)) {
+      return;
+    }
+
+    event.preventDefault();
+    navigateTo(screenName);
+  });
+});
+
+window.addEventListener("hashchange", () => {
+  const screenName = window.location.hash.slice(1);
+
+  if (showScreen(screenName)) {
+    return;
+  }
+
+  history.replaceState(null, "", "#inicio");
+  showScreen("inicio");
+});
+
+
+// ==================================================
+// 4. SELECCIÓN DEL NIVEL
+// ==================================================
+
+const levelCards = document.querySelectorAll(".level-card");
+
+let selectedLevel = "A0";
+
+levelCards.forEach((card) => {
+  const levelName = card.textContent.trim();
+
+  const isSelected = levelName === selectedLevel;
+
+  card.classList.toggle("selected", isSelected);
+  card.setAttribute("aria-pressed", String(isSelected));
+
+  card.addEventListener("click", () => {
+    selectedLevel = levelName;
+
+    levelCards.forEach((item) => {
+      const selected = item === card;
+
+      item.classList.toggle("selected", selected);
+      item.setAttribute("aria-pressed", String(selected));
+    });
+
+    console.log("Nivel seleccionado:", selectedLevel);
+  });
+});
+
 
 // ==================================================
 // 5. RANGOS DE AVENTURA
 // ==================================================
 
 const adventureRanks = [
-  { id: "beginner", name: "Principiante", icon: "🌱", minXP: 0, nextXP: 100 },
-  { id: "explorer", name: "Explorador", icon: "🧭", minXP: 100, nextXP: 250 },
-  { id: "traveler", name: "Viajero", icon: "🏡", minXP: 250, nextXP: 500 },
-  { id: "resident", name: "Residente", icon: "⭐", minXP: 500, nextXP: 1000 },
-  { id: "poland-friend", name: "Amigo de Polonia", icon: "🦅", minXP: 1000, nextXP: null }
+  {
+    id: "beginner",
+    name: "Principiante",
+    icon: "🌱",
+    minXP: 0,
+    nextXP: 100
+  },
+  {
+    id: "explorer",
+    name: "Explorador",
+    icon: "🧭",
+    minXP: 100,
+    nextXP: 250
+  },
+  {
+    id: "traveler",
+    name: "Viajero",
+    icon: "🏡",
+    minXP: 250,
+    nextXP: 500
+  },
+  {
+    id: "resident",
+    name: "Residente",
+    icon: "⭐",
+    minXP: 500,
+    nextXP: 1000
+  },
+  {
+    id: "poland-friend",
+    name: "Amigo de Polonia",
+    icon: "🦅",
+    minXP: 1000,
+    nextXP: null
+  }
 ];
 
 function getRank(xp) {
   let currentRank = adventureRanks[0];
 
   for (const rank of adventureRanks) {
-    if (xp >= rank.minXP) currentRank = rank;
+    if (xp >= rank.minXP) {
+      currentRank = rank;
+    }
   }
 
   return currentRank;
@@ -158,7 +228,10 @@ function getRankProgress(xp) {
   return {
     rank,
     nextRank,
-    percentage: Math.min(100, Math.max(0, (earned / range) * 100)),
+    percentage: Math.min(
+      100,
+      Math.max(0, (earned / range) * 100)
+    ),
     remainingXP: Math.max(0, rank.nextXP - xp),
     currentXP: earned
   };
@@ -166,7 +239,7 @@ function getRankProgress(xp) {
 
 
 // ==================================================
-// 6. INSIGNIAS
+// 6. DEFINICIÓN DE INSIGNIAS
 // ==================================================
 
 const badgeDefinitions = [
@@ -216,7 +289,7 @@ const badgeDefinitions = [
 
 
 // ==================================================
-// 7. FECHAS
+// 7. FECHAS Y CALENDARIO
 // ==================================================
 
 function getLocalDate() {
@@ -230,23 +303,44 @@ function getLocalDate() {
 }
 
 function dateToNumber(dateString) {
+  if (typeof dateString !== "string") return NaN;
+
   const parts = dateString.split("-").map(Number);
 
-  return Date.UTC(parts[0], parts[1] - 1, parts[2]) / 86400000;
+  if (
+    parts.length !== 3 ||
+    parts.some((part) => !Number.isFinite(part))
+  ) {
+    return NaN;
+  }
+
+  return Date.UTC(
+    parts[0],
+    parts[1] - 1,
+    parts[2]
+  ) / 86400000;
 }
 
 function getDateDifference(dateA, dateB) {
   return dateToNumber(dateB) - dateToNumber(dateA);
 }
 
+function formatDate(dateString) {
+  const parts = dateString.split("-");
+
+  if (parts.length !== 3) return dateString;
+
+  return `${parts[2]}/${parts[1]}/${parts[0]}`;
+}
+
 
 // ==================================================
-// 8. ESTRUCTURA INICIAL
+// 8. ESTRUCTURA DEL PROGRESO
 // ==================================================
 
 function createEmptyProgress() {
   return {
-    version: 2,
+    version: 3,
     xp: 0,
     completedMissions: [],
     completedLessons: [],
@@ -260,23 +354,31 @@ function createEmptyProgress() {
 
 
 // ==================================================
-// 9. CARGAR Y MIGRAR EL PROGRESO
+// 9. VALIDACIÓN Y CARGA DEL PROGRESO
 // ==================================================
 
 function loadProgress() {
   let savedProgress = null;
 
   try {
-    savedProgress = JSON.parse(localStorage.getItem(progressKey));
+    savedProgress = JSON.parse(
+      localStorage.getItem(progressKey)
+    );
   } catch (error) {
-    savedProgress = null;
+    console.error("No se pudo leer el progreso:", error);
   }
 
   const currentProgress = createEmptyProgress();
 
-  if (savedProgress && typeof savedProgress === "object") {
-    currentProgress.xp = Number.isFinite(Number(savedProgress.xp))
-      ? Math.max(0, Number(savedProgress.xp))
+  if (
+    savedProgress &&
+    typeof savedProgress === "object" &&
+    !Array.isArray(savedProgress)
+  ) {
+    const savedXP = Number(savedProgress.xp);
+
+    currentProgress.xp = Number.isFinite(savedXP)
+      ? Math.max(0, savedXP)
       : 0;
 
     const arrayFields = [
@@ -304,7 +406,7 @@ function loadProgress() {
 
   const cafeRewardId = "mission:cafe-01";
 
-  // Recuperar una misión antigua sin duplicar la recompensa.
+  // Recuperar una misión antigua si fuera necesario.
 
   if (
     oldMissionCompleted &&
@@ -317,12 +419,12 @@ function loadProgress() {
       !currentProgress.rewardedActivities.includes(cafeRewardId)
     ) {
       currentProgress.xp += XP_REWARDS.mission;
+
       currentProgress.rewardedActivities.push(cafeRewardId);
     }
   }
 
-  // Si la misión ya figura como completada, su recompensa
-  // debe considerarse entregada. Así nunca se vuelve a pagar.
+  // Una misión completada nunca vuelve a entregar su recompensa.
 
   if (currentProgress.completedMissions.includes("cafe-01")) {
     if (!currentProgress.rewardedActivities.includes(cafeRewardId)) {
@@ -333,18 +435,16 @@ function loadProgress() {
       currentProgress.badges.push("first-coffee");
     }
 
-    if (!currentProgress.badges.includes("first-conversation")) {
-      currentProgress.badges.push("first-conversation");
-    }
-
     try {
       localStorage.setItem(cafeMissionKey, "true");
     } catch (error) {
-      console.error("No se pudo actualizar el estado de la misión:", error);
+      console.error("No se pudo actualizar la misión:", error);
     }
   }
 
-  const uniqueArrayFields = [
+  // Eliminar elementos duplicados.
+
+  const uniqueFields = [
     "completedMissions",
     "completedLessons",
     "rewardedActivities",
@@ -353,11 +453,23 @@ function loadProgress() {
     "celebratedRanks"
   ];
 
-  uniqueArrayFields.forEach((field) => {
-    currentProgress[field] = [...new Set(currentProgress[field])];
+  uniqueFields.forEach((field) => {
+    currentProgress[field] = [
+      ...new Set(currentProgress[field])
+    ];
   });
 
-  currentProgress.activeDates.sort();
+  // Validar fechas.
+
+  currentProgress.activeDates = currentProgress.activeDates
+    .filter((date) => (
+      typeof date === "string" &&
+      /^\d{4}-\d{2}-\d{2}$/.test(date) &&
+      Number.isFinite(dateToNumber(date))
+    ))
+    .sort();
+
+  // Validar historial.
 
   currentProgress.history = currentProgress.history
     .filter((entry) => (
@@ -368,11 +480,17 @@ function loadProgress() {
     ))
     .slice(0, 100);
 
+  currentProgress.version = 3;
+
   try {
-    localStorage.setItem(progressKey, JSON.stringify(currentProgress));
+    localStorage.setItem(
+      progressKey,
+      JSON.stringify(currentProgress)
+    );
+
     localStorage.setItem(migrationKey, "true");
   } catch (error) {
-    console.error("No se pudo guardar la migración:", error);
+    console.error("No se pudo guardar el progreso:", error);
   }
 
   return currentProgress;
@@ -380,17 +498,28 @@ function loadProgress() {
 
 const progress = loadProgress();
 
+
+// ==================================================
+// 10. GUARDAR EL PROGRESO
+// ==================================================
+
 function saveProgress() {
   try {
-    localStorage.setItem(progressKey, JSON.stringify(progress));
+    localStorage.setItem(
+      progressKey,
+      JSON.stringify(progress)
+    );
+
+    return true;
   } catch (error) {
     console.error("No se pudo guardar el progreso:", error);
+    return false;
   }
 }
 
 
 // ==================================================
-// 10. HISTORIAL
+// 11. HISTORIAL DE ACTIVIDADES
 // ==================================================
 
 function addHistoryEntry(id, type, title, xp = 0) {
@@ -398,7 +527,7 @@ function addHistoryEntry(id, type, title, xp = 0) {
     (entry) => entry.id === id
   );
 
-  if (alreadyExists) return;
+  if (alreadyExists) return false;
 
   progress.history.unshift({
     id,
@@ -409,11 +538,13 @@ function addHistoryEntry(id, type, title, xp = 0) {
   });
 
   progress.history = progress.history.slice(0, 100);
+
+  return true;
 }
 
 
 // ==================================================
-// 11. DÍAS ACTIVOS
+// 12. DÍAS ACTIVOS
 // ==================================================
 
 function registerActiveDay() {
@@ -431,7 +562,7 @@ function getActiveDays() {
 
 
 // ==================================================
-// 12. RACHA
+// 13. RACHA DE APRENDIZAJE
 // ==================================================
 
 function getStreak() {
@@ -441,14 +572,20 @@ function getStreak() {
 
   const today = getLocalDate();
   const lastDate = dates[dates.length - 1];
+
   const difference = getDateDifference(lastDate, today);
 
-  if (difference > 1 || difference < 0) return 0;
+  if (difference > 1 || difference < 0) {
+    return 0;
+  }
 
   let streak = 1;
 
   for (let i = dates.length - 1; i > 0; i--) {
-    const dayDifference = getDateDifference(dates[i - 1], dates[i]);
+    const dayDifference = getDateDifference(
+      dates[i - 1],
+      dates[i]
+    );
 
     if (dayDifference === 1) {
       streak++;
@@ -462,11 +599,13 @@ function getStreak() {
 
 
 // ==================================================
-// 13. INSIGNIAS
+// 14. SISTEMA DE INSIGNIAS
 // ==================================================
 
 function unlockBadge(badgeId) {
-  if (progress.badges.includes(badgeId)) return false;
+  if (progress.badges.includes(badgeId)) {
+    return false;
+  }
 
   const badge = badgeDefinitions.find(
     (item) => item.id === badgeId
@@ -494,33 +633,62 @@ function checkBadgeMilestones() {
 
 
 // ==================================================
-// 14. REGISTRAR ACTIVIDADES
+// 15. REGISTRAR UNA ACTIVIDAD
 // ==================================================
 
-function registerActivity(activityId, title, type = "practice") {
+function registerActivity(
+  activityId,
+  title,
+  type = "practice"
+) {
+  if (
+    typeof activityId !== "string" ||
+    typeof title !== "string" ||
+    !activityId.trim() ||
+    !title.trim()
+  ) {
+    return false;
+  }
+
   const today = getLocalDate();
   const historyId = `${type}:${activityId}:${today}`;
 
   registerActiveDay();
-  addHistoryEntry(historyId, type, title, 0);
+
+  addHistoryEntry(
+    historyId,
+    type,
+    title,
+    0
+  );
+
   checkBadgeMilestones();
 
   saveProgress();
   renderProgress();
+
+  return true;
 }
 
 
 // ==================================================
-// 15. RECOMPENSAS
+// 16. SISTEMA CENTRAL DE RECOMPENSAS
 // ==================================================
 
-function awardXP(activityId, amount, title, type = "practice") {
+function awardXP(
+  activityId,
+  amount,
+  title,
+  type = "practice"
+) {
   const rewardId = `${type}:${activityId}`;
 
   if (
-    progress.rewardedActivities.includes(rewardId) ||
+    typeof activityId !== "string" ||
+    !activityId.trim() ||
     !Number.isFinite(amount) ||
-    amount <= 0
+    amount <= 0 ||
+    progress.rewardedActivities.includes(rewardId)
   ) {
     return {
       awarded: false,
@@ -544,6 +712,7 @@ function awardXP(activityId, amount, title, type = "practice") {
   );
 
   const newRank = getRank(progress.xp);
+
   let rankUp = null;
 
   if (
@@ -555,6 +724,7 @@ function awardXP(activityId, amount, title, type = "practice") {
   }
 
   checkBadgeMilestones();
+
   saveProgress();
 
   return {
@@ -566,15 +736,126 @@ function awardXP(activityId, amount, title, type = "practice") {
 
 
 // ==================================================
-// 16. MOTOR PARA OTROS MÓDULOS
+// 17. COMPLETAR UNA MISIÓN
+// Preparado para futuras misiones.
+// ==================================================
+
+function completeMission(
+  missionId,
+  title,
+  amount = XP_REWARDS.mission
+) {
+  if (
+    typeof missionId !== "string" ||
+    !missionId.trim()
+  ) {
+    return {
+      awarded: false,
+      amount: 0,
+      rankUp: null
+    };
+  }
+
+  if (progress.completedMissions.includes(missionId)) {
+    registerActivity(
+      missionId,
+      `Práctica: ${title}`,
+      "mission"
+    );
+
+    return {
+      awarded: false,
+      amount: 0,
+      rankUp: null
+    };
+  }
+
+  progress.completedMissions.push(missionId);
+
+  const result = awardXP(
+    missionId,
+    amount,
+    `Misión completada: ${title}`,
+    "mission"
+  );
+
+  saveProgress();
+  renderProgress();
+
+  return result;
+}
+
+
+// ==================================================
+// 18. COMPLETAR UNA LECCIÓN
+// Preparado para el módulo de cursos.
+// ==================================================
+
+function completeLesson(
+  lessonId,
+  title,
+  amount = XP_REWARDS.lesson
+) {
+  if (
+    typeof lessonId !== "string" ||
+    !lessonId.trim()
+  ) {
+    return {
+      awarded: false,
+      amount: 0,
+      rankUp: null
+    };
+  }
+
+  if (progress.completedLessons.includes(lessonId)) {
+    registerActivity(
+      lessonId,
+      `Repaso: ${title}`,
+      "lesson"
+    );
+
+    return {
+      awarded: false,
+      amount: 0,
+      rankUp: null
+    };
+  }
+
+  progress.completedLessons.push(lessonId);
+
+  const result = awardXP(
+    lessonId,
+    amount,
+    `Lección completada: ${title}`,
+    "lesson"
+  );
+
+  saveProgress();
+  renderProgress();
+
+  return result;
+}
+
+
+// ==================================================
+// 19. INTERFAZ PARA OTROS MÓDULOS
 // ==================================================
 
 window.CzeAmigoProgress = {
   award(activityId, amount, title, type = "practice") {
-    const result = awardXP(activityId, amount, title, type);
+    const result = awardXP(
+      activityId,
+      amount,
+      title,
+      type
+    );
 
     if (!result.awarded) {
-      registerActivity(activityId, title, type);
+      registerActivity(
+        activityId,
+        title,
+        type
+      );
     } else {
       renderProgress();
     }
@@ -582,35 +863,59 @@ window.CzeAmigoProgress = {
     return result;
   },
 
+  completeMission,
+
+  completeLesson,
+
   registerActivity,
 
   getSnapshot() {
     return {
       xp: progress.xp,
-      rank: getRank(progress.xp),
+      rank: { ...getRank(progress.xp) },
       streak: getStreak(),
       activeDays: getActiveDays(),
       completedMissions: [...progress.completedMissions],
       completedLessons: [...progress.completedLessons],
-      badges: [...progress.badges]
+      rewardedActivities: [...progress.rewardedActivities],
+      badges: [...progress.badges],
+      activeDates: [...progress.activeDates],
+      history: progress.history.map((entry) => ({ ...entry }))
     };
   }
 };
 
 
 // ==================================================
-// 17. RANGOS EN PANTALLA
+// 20. ACTUALIZAR LOS RANGOS EN PANTALLA
 // ==================================================
 
 function updateRankDisplay(prefix) {
   const data = getRankProgress(progress.xp);
 
-  const icon = document.getElementById(`${prefix}-rank-icon`);
-  const name = document.getElementById(`${prefix}-rank-name`);
-  const rankText = document.getElementById(`${prefix}-rank`);
-  const bar = document.getElementById(`${prefix}-rank-bar`);
-  const fill = document.getElementById(`${prefix}-rank-fill`);
-  const next = document.getElementById(`${prefix}-rank-next`);
+  const icon = document.getElementById(
+    `${prefix}-rank-icon`
+  );
+
+  const name = document.getElementById(
+    `${prefix}-rank-name`
+  );
+
+  const rankText = document.getElementById(
+    `${prefix}-rank`
+  );
+
+  const bar = document.getElementById(
+    `${prefix}-rank-bar`
+  );
+
+  const fill = document.getElementById(
+    `${prefix}-rank-fill`
+  );
+
+  const next = document.getElementById(
+    `${prefix}-rank-next`
+  );
 
   if (icon) icon.textContent = data.rank.icon;
   if (name) name.textContent = data.rank.name;
@@ -624,8 +929,16 @@ function updateRankDisplay(prefix) {
     bar.setAttribute("role", "progressbar");
     bar.setAttribute("aria-valuemin", "0");
     bar.setAttribute("aria-valuemax", "100");
-    bar.setAttribute("aria-valuenow", String(Math.round(data.percentage)));
-    bar.setAttribute("aria-label", "Progreso hacia el siguiente rango");
+
+    bar.setAttribute(
+      "aria-valuenow",
+      String(Math.round(data.percentage))
+    );
+
+    bar.setAttribute(
+      "aria-label",
+      "Progreso hacia el siguiente rango"
+    );
   }
 
   if (next) {
@@ -637,26 +950,36 @@ function updateRankDisplay(prefix) {
 
 
 // ==================================================
-// 18. ESTADÍSTICAS
+// 21. ACTUALIZAR ESTADÍSTICAS
 // ==================================================
 
 function updateText(id, value) {
   const element = document.getElementById(id);
 
-  if (element) element.textContent = value;
+  if (element) {
+    element.textContent = value;
+  }
 }
 
 function updateStatistics() {
   const missions = progress.completedMissions.length;
   const lessons = progress.completedLessons.length;
+
+  // El vocabulario se conectará cuando exista su módulo.
   const words = 0;
+
   const days = getActiveDays();
   const streak = getStreak();
+
+  // INICIO
 
   updateText("home-xp", `${progress.xp} XP`);
   updateText("home-missions", missions);
   updateText("home-words", words);
   updateText("home-days", days);
+  updateText("home-streak", `${streak} días`);
+
+  // PERFIL
 
   updateText("profile-xp", progress.xp);
   updateText("profile-xp-total", progress.xp);
@@ -664,12 +987,12 @@ function updateStatistics() {
   updateText("profile-lessons", lessons);
   updateText("profile-words", words);
   updateText("profile-days", days);
-
-  updateText("home-streak", `${streak} días`);
   updateText("profile-streak", streak);
   updateText("profile-streak-days", streak);
 
-  const streakMessage = document.getElementById("profile-streak-message");
+  const streakMessage = document.getElementById(
+    "profile-streak-message"
+  );
 
   if (streakMessage) {
     if (streak === 0) {
@@ -687,11 +1010,13 @@ function updateStatistics() {
 
 
 // ==================================================
-// 19. ÚLTIMO LOGRO
+// 22. ÚLTIMO LOGRO
 // ==================================================
 
 function renderLastAchievement() {
-  const element = document.getElementById("home-last-achievement");
+  const element = document.getElementById(
+    "home-last-achievement"
+  );
 
   if (!element) return;
 
@@ -704,11 +1029,9 @@ function renderLastAchievement() {
     return;
   }
 
-  // Recuperar el logro incluso si la insignia procede
-  // de una versión anterior y no tiene historial.
-
   if (progress.badges.includes("first-coffee")) {
-    element.textContent = "☕ Primer café · Misión completada";
+    element.textContent =
+      "☕ Primer café · Misión completada";
     return;
   }
 
@@ -722,11 +1045,13 @@ function renderLastAchievement() {
 
 
 // ==================================================
-// 20. INSIGNIAS EN EL PERFIL
+// 23. MOSTRAR INSIGNIAS
 // ==================================================
 
 function renderBadges() {
-  const container = document.getElementById("profile-badges");
+  const container = document.getElementById(
+    "profile-badges"
+  );
 
   if (!container) return;
 
@@ -736,6 +1061,7 @@ function renderBadges() {
     const unlocked = progress.badges.includes(badge.id);
 
     const card = document.createElement("article");
+
     card.className = unlocked
       ? "badge-card badge-unlocked"
       : "badge-card badge-locked";
@@ -753,10 +1079,23 @@ function renderBadges() {
     const description = document.createElement("p");
     description.textContent = badge.description;
 
-    const status = document.createElement("span");
-    status.textContent = unlocked ? "Conseguida" : "Pendiente";
+    const category = document.createElement("span");
+    category.className = "badge-category";
+    category.textContent = badge.category;
 
-    content.append(title, description, status);
+    const status = document.createElement("span");
+    status.className = "badge-status";
+    status.textContent = unlocked
+      ? "Conseguida"
+      : "Pendiente";
+
+    content.append(
+      title,
+      description,
+      category,
+      status
+    );
+
     card.append(icon, content);
     container.appendChild(card);
   });
@@ -764,11 +1103,13 @@ function renderBadges() {
 
 
 // ==================================================
-// 21. HISTORIAL EN EL PERFIL
+// 24. MOSTRAR HISTORIAL
 // ==================================================
 
 function renderHistory() {
-  const container = document.getElementById("profile-history");
+  const container = document.getElementById(
+    "profile-history"
+  );
 
   if (!container) return;
 
@@ -777,6 +1118,7 @@ function renderHistory() {
   if (progress.history.length === 0) {
     container.textContent =
       "Aquí aparecerán tus actividades y logros.";
+
     return;
   }
 
@@ -791,42 +1133,89 @@ function renderHistory() {
     title.textContent = entry.title;
 
     const date = document.createElement("span");
-    const parts = entry.date.split("-");
-    date.textContent = `${parts[2]}/${parts[1]}/${parts[0]}`;
+    date.textContent = formatDate(entry.date);
 
     const xp = document.createElement("span");
     xp.className = "history-xp";
-    xp.textContent = entry.xp > 0 ? `+${entry.xp} XP` : "";
+
+    xp.textContent = entry.xp > 0
+      ? `+${entry.xp} XP`
+      : "";
 
     content.append(title, date);
     item.append(content, xp);
+
     container.appendChild(item);
   });
 }
 
 
 // ==================================================
-// 22. ESTADO DE LA MISIÓN EN LA INTERFAZ
+// 25. ACTUALIZAR EL PASAPORTE
+// ==================================================
+
+function updatePassport() {
+  const destinations = document.getElementById(
+    "passport-destinations"
+  );
+
+  const stamps = document.getElementById(
+    "passport-stamps"
+  );
+
+  // No se inventan destinos ni sellos.
+  // Se conectarán cuando exista el sistema de exploración.
+
+  if (destinations) {
+    destinations.textContent = "0";
+  }
+
+  if (stamps) {
+    stamps.textContent = "0";
+  }
+}
+
+
+// ==================================================
+// 26. ESTADO DE LA MISIÓN DEL CAFÉ
 // ==================================================
 
 function updateCafeMissionDisplay() {
-  const button = document.getElementById("start-cafe-mission");
-  const status = document.getElementById("cafe-mission-status");
-  const categoryStatus = document.getElementById("daily-missions-status");
+  const button = document.getElementById(
+    "start-cafe-mission"
+  );
 
-  const completed = progress.completedMissions.includes("cafe-01");
+  const status = document.getElementById(
+    "cafe-mission-status"
+  );
+
+  const categoryStatus = document.getElementById(
+    "daily-missions-status"
+  );
+
+  const completed = progress.completedMissions.includes(
+    "cafe-01"
+  );
 
   if (button) {
     if (completed) {
       button.textContent = "Volver a practicar →";
+
       button.setAttribute(
         "aria-label",
         "Repetir la misión Un café en Polonia. Recompensa ya conseguida."
       );
-      button.title = "Misión completada. Puedes repetirla para practicar.";
+
+      button.title =
+        "Misión completada. Puedes repetirla para practicar.";
     } else {
       button.textContent = "Comenzar misión →";
-      button.setAttribute("aria-label", "Comenzar la misión Un café en Polonia");
+
+      button.setAttribute(
+        "aria-label",
+        "Comenzar la misión Un café en Polonia"
+      );
+
       button.removeAttribute("title");
     }
   }
@@ -844,8 +1233,9 @@ function updateCafeMissionDisplay() {
   }
 }
 
+
 // ==================================================
-// 23. ACTUALIZAR TODA LA INTERFAZ
+// 27. ACTUALIZACIÓN GENERAL
 // ==================================================
 
 function renderProgress() {
@@ -856,12 +1246,13 @@ function renderProgress() {
   renderLastAchievement();
   renderBadges();
   renderHistory();
+  updatePassport();
   updateCafeMissionDisplay();
 }
 
 
 // ==================================================
-// 24. CELEBRACIÓN DE NUEVO RANGO
+// 28. CELEBRACIÓN DE NUEVO RANGO
 // ==================================================
 
 function createRankCelebration(rank) {
@@ -870,20 +1261,31 @@ function createRankCelebration(rank) {
   return `
     <div class="rank-celebration">
       <div class="rank-celebration-mascot">🦅</div>
+
       <p class="eyebrow">¡NUEVO RANGO!</p>
-      <div class="rank-celebration-icon">${rank.icon}</div>
+
+      <div class="rank-celebration-icon">
+        ${rank.icon}
+      </div>
+
       <h2>¡Ahora eres ${rank.name}!</h2>
-      <p>Tu aventura por Polonia continúa. ¡Sigue aprendiendo!</p>
+
+      <p>
+        Tu aventura por Polonia continúa.
+        ¡Sigue aprendiendo!
+      </p>
     </div>
   `;
 }
 
 
 // ==================================================
-// 25. MISIÓN 01 - UN CAFÉ EN POLONIA
+// 29. MISIÓN 01 - UN CAFÉ EN POLONIA
 // ==================================================
 
-const startCafeButton = document.getElementById("start-cafe-mission");
+const startCafeButton = document.getElementById(
+  "start-cafe-mission"
+);
 
 let cafeStep = 0;
 let cafeAnswered = false;
@@ -896,9 +1298,14 @@ const cafeMission = [
     translation: "¡Buenos días!",
     pronunciation: "DYEN DO-bri",
     question: "La camarera te saluda. ¿Qué respondes?",
-    options: ["Dzień dobry", "Dobranoc", "Do widzenia"],
+    options: [
+      "Dzień dobry",
+      "Dobranoc",
+      "Do widzenia"
+    ],
     correct: 0,
-    explanation: "¡Exacto! Dzień dobry es una forma habitual y educada de saludar durante el día."
+    explanation:
+      "¡Exacto! Dzień dobry es una forma habitual y educada de saludar durante el día."
   },
   {
     speaker: "Camarera",
@@ -906,9 +1313,14 @@ const cafeMission = [
     translation: "¿Qué te sirvo?",
     pronunciation: "Tso PO-dach",
     question: "Quieres pedir un café. ¿Qué dices?",
-    options: ["Dziękuję", "Poproszę kawę", "Do widzenia"],
+    options: [
+      "Dziękuję",
+      "Poproszę kawę",
+      "Do widzenia"
+    ],
     correct: 1,
-    explanation: "¡Muy bien! Poproszę kawę significa «Un café, por favor». Es una expresión muy útil para pedir algo."
+    explanation:
+      "¡Muy bien! Poproszę kawę significa «Un café, por favor». Es una expresión muy útil para pedir algo."
   },
   {
     speaker: "Camarera",
@@ -916,9 +1328,14 @@ const cafeMission = [
     translation: "¿Algo más?",
     pronunciation: "Chi chosh YESH-che",
     question: "No quieres pedir nada más. ¿Qué respondes?",
-    options: ["Dzień dobry", "Poproszę kawę", "Nie, dziękuję"],
+    options: [
+      "Dzień dobry",
+      "Poproszę kawę",
+      "Nie, dziękuję"
+    ],
     correct: 2,
-    explanation: "¡Correcto! Nie, dziękuję significa «No, gracias»."
+    explanation:
+      "¡Correcto! Nie, dziękuję significa «No, gracias»."
   },
   {
     speaker: "Camarera",
@@ -926,9 +1343,14 @@ const cafeMission = [
     translation: "¿Con tarjeta o en efectivo?",
     pronunciation: "KAR-tom chi go-TUUF-kom",
     question: "Quieres pagar con tarjeta. ¿Qué dices?",
-    options: ["Kartą, proszę", "Nie, dziękuję", "Dzień dobry"],
+    options: [
+      "Kartą, proszę",
+      "Nie, dziękuję",
+      "Dzień dobry"
+    ],
     correct: 0,
-    explanation: "¡Excelente! Kartą, proszę significa «Con tarjeta, por favor»."
+    explanation:
+      "¡Excelente! Kartą, proszę significa «Con tarjeta, por favor»."
   },
   {
     speaker: "Camarera",
@@ -936,15 +1358,20 @@ const cafeMission = [
     translation: "Aquí tiene. ¡Que tenga un buen día!",
     pronunciation: "PRO-she. Mi-WE-go DNIA",
     question: "Recibes tu café. ¿Cómo te despides?",
-    options: ["Co podać?", "Dziękuję, do widzenia", "Poproszę kawę"],
+    options: [
+      "Co podać?",
+      "Dziękuję, do widzenia",
+      "Poproszę kawę"
+    ],
     correct: 1,
-    explanation: "¡Perfecto! Has terminado la conversación de forma educada: «Gracias, hasta luego»."
+    explanation:
+      "¡Perfecto! Has terminado la conversación de forma educada: «Gracias, hasta luego»."
   }
 ];
 
 
 // ==================================================
-// 26. CREAR LA PANTALLA DE LA MISIÓN
+// 30. CREAR LA PANTALLA DE LA MISIÓN
 // ==================================================
 
 if (startCafeButton) {
@@ -966,7 +1393,7 @@ if (startCafeButton) {
 
 
 // ==================================================
-// 27. MOSTRAR UNA ETAPA
+// 31. MOSTRAR UNA ETAPA
 // ==================================================
 
 function renderCafeStep() {
@@ -976,8 +1403,12 @@ function renderCafeStep() {
 
   const step = cafeMission[cafeStep];
 
+  if (!step) return;
+
   cafeMissionPanel.innerHTML = `
-    <p class="eyebrow">MISIÓN 01 · UN CAFÉ EN POLONIA</p>
+    <p class="eyebrow">
+      MISIÓN 01 · UN CAFÉ EN POLONIA
+    </p>
 
     <h2>☕ La conversación</h2>
 
@@ -985,8 +1416,13 @@ function renderCafeStep() {
 
     <div class="daily-phrase">
       <p><strong>${step.speaker}</strong></p>
+
       <h2>${step.polish}</h2>
-      <p class="translation">${step.translation}</p>
+
+      <p class="translation">
+        ${step.translation}
+      </p>
+
       <p class="pronunciation">
         Pronunciación aproximada: ${step.pronunciation}
       </p>
@@ -998,20 +1434,36 @@ function renderCafeStep() {
 
     <div id="cafe-feedback" aria-live="polite"></div>
 
-    <button type="button" class="primary-button" id="cafe-next" hidden>
+    <button
+      type="button"
+      class="primary-button"
+      id="cafe-next"
+      hidden
+    >
       Continuar →
     </button>
 
-    <button type="button" class="primary-button" id="cafe-retry" hidden>
+    <button
+      type="button"
+      class="primary-button"
+      id="cafe-retry"
+      hidden
+    >
       Intentar de nuevo
     </button>
 
-    <button type="button" class="primary-button" id="cafe-exit">
+    <button
+      type="button"
+      class="primary-button"
+      id="cafe-exit"
+    >
       Volver a misiones
     </button>
   `;
 
-  const optionsContainer = document.getElementById("cafe-options");
+  const optionsContainer = document.getElementById(
+    "cafe-options"
+  );
 
   step.options.forEach((option, index) => {
     const button = document.createElement("button");
@@ -1021,19 +1473,28 @@ function renderCafeStep() {
     button.textContent = option;
     button.style.width = "100%";
     button.style.marginTop = "10px";
+
     button.dataset.answer = index;
 
     optionsContainer.appendChild(button);
   });
 
-  document.getElementById("cafe-next").addEventListener("click", nextCafeStep);
-  document.getElementById("cafe-retry").addEventListener("click", renderCafeStep);
-  document.getElementById("cafe-exit").addEventListener("click", exitCafeMission);
+  document.getElementById(
+    "cafe-next"
+  ).addEventListener("click", nextCafeStep);
+
+  document.getElementById(
+    "cafe-retry"
+  ).addEventListener("click", renderCafeStep);
+
+  document.getElementById(
+    "cafe-exit"
+  ).addEventListener("click", exitCafeMission);
 }
 
 
 // ==================================================
-// 28. COMPROBAR LAS RESPUESTAS
+// 32. COMPROBAR LAS RESPUESTAS
 // ==================================================
 
 if (cafeMissionPanel) {
@@ -1042,14 +1503,35 @@ if (cafeMissionPanel) {
 
     if (!answerButton || cafeAnswered) return;
 
-    const selectedAnswer = Number(answerButton.dataset.answer);
+    const selectedAnswer = Number(
+      answerButton.dataset.answer
+    );
+
     const step = cafeMission[cafeStep];
 
-    const feedback = document.getElementById("cafe-feedback");
-    const nextButton = document.getElementById("cafe-next");
-    const retryButton = document.getElementById("cafe-retry");
+    if (!step) return;
+
+    const feedback = document.getElementById(
+      "cafe-feedback"
+    );
+
+    const nextButton = document.getElementById(
+      "cafe-next"
+    );
+
+    const retryButton = document.getElementById(
+      "cafe-retry"
+    );
 
     cafeAnswered = true;
+
+    // Evitar múltiples respuestas en la misma etapa.
+
+    cafeMissionPanel
+      .querySelectorAll("[data-answer]")
+      .forEach((button) => {
+        button.disabled = true;
+      });
 
     if (selectedAnswer === step.correct) {
       feedback.innerHTML = `
@@ -1064,8 +1546,11 @@ if (cafeMissionPanel) {
       feedback.innerHTML = `
         <div class="content-sections">
           <h3>¡Vamos a aprender!</h3>
+
           <p>La respuesta correcta era:</p>
+
           <h2>${step.options[step.correct]}</h2>
+
           <p>${step.explanation}</p>
         </div>
       `;
@@ -1077,7 +1562,7 @@ if (cafeMissionPanel) {
 
 
 // ==================================================
-// 29. AVANZAR EN LA MISIÓN
+// 33. AVANZAR EN LA MISIÓN
 // ==================================================
 
 function nextCafeStep() {
@@ -1092,12 +1577,13 @@ function nextCafeStep() {
 
 
 // ==================================================
-// 30. COMPLETAR LA MISIÓN
+// 34. COMPLETAR LA MISIÓN
 // ==================================================
 
 function completeCafeMission() {
-  const alreadyCompleted =
-    progress.completedMissions.includes("cafe-01");
+  const alreadyCompleted = progress.completedMissions.includes(
+    "cafe-01"
+  );
 
   let rewardResult = {
     awarded: false,
@@ -1106,29 +1592,27 @@ function completeCafeMission() {
   };
 
   if (!alreadyCompleted) {
-    progress.completedMissions.push("cafe-01");
-
-    rewardResult = awardXP(
+    rewardResult = completeMission(
       "cafe-01",
-      XP_REWARDS.mission,
-      "Misión completada: Un café en Polonia",
-      "mission"
+      "Un café en Polonia",
+      XP_REWARDS.mission
     );
 
     unlockBadge("first-coffee");
-    unlockBadge("first-conversation");
 
-    try {
-      localStorage.setItem(cafeMissionKey, "true");
-    } catch (error) {
-      console.error("No se pudo guardar la misión:", error);
-    }
+    saveProgress();
   } else {
     registerActivity(
       "cafe-01",
       "Práctica: Un café en Polonia",
       "mission"
     );
+  }
+
+  try {
+    localStorage.setItem(cafeMissionKey, "true");
+  } catch (error) {
+    console.error("No se pudo guardar la misión:", error);
   }
 
   saveProgress();
@@ -1138,13 +1622,25 @@ function completeCafeMission() {
     ? createRankCelebration(rewardResult.rankUp)
     : "";
 
+  const rewardMessage = rewardResult.awarded
+    ? `
+      <h2>⭐ +${rewardResult.amount} XP</h2>
+      <p>Has ganado puntos de experiencia.</p>
+    `
+    : `
+      <h2>☕ Misión completada</h2>
+      <p>Ya habías obtenido la recompensa de esta misión.</p>
+    `;
+
   cafeMissionPanel.innerHTML = `
     <div class="welcome">
       <p class="eyebrow">MISIÓN COMPLETADA</p>
 
       <div class="mascot">
         <span>🦅</span>
-        <p>¡Lo has conseguido! Tu primera aventura ha terminado.</p>
+        <p>
+          ¡Lo has conseguido! Tu primera aventura ha terminado.
+        </p>
       </div>
 
       <h2>¡Gratulacje!</h2>
@@ -1154,46 +1650,38 @@ function completeCafeMission() {
         Ya sabes saludar, pedir un café y pagar con tarjeta.
       </p>
 
-      <h2>⭐ ${rewardResult.awarded ? "+50 XP" : "Misión completada"}</h2>
-
-      <p>
-        ${rewardResult.awarded
-          ? "Has ganado 50 puntos de experiencia."
-          : "Ya habías obtenido la recompensa de esta misión."}
-      </p>
+      ${rewardMessage}
 
       ${rankCelebration}
 
-      <button type="button" class="primary-button" id="cafe-finish">
+      <button
+        type="button"
+        class="primary-button"
+        id="cafe-finish"
+      >
         Volver a misiones →
       </button>
     </div>
   `;
 
-  document.getElementById("cafe-finish").addEventListener(
-    "click",
-    exitCafeMission
-  );
+  document.getElementById(
+    "cafe-finish"
+  ).addEventListener("click", exitCafeMission);
 }
 
 
 // ==================================================
-// 31. SALIR DE LA MISIÓN
+// 35. SALIR DE LA MISIÓN
 // ==================================================
 
 function exitCafeMission() {
   cafeStep = 0;
-
-  if (window.location.hash !== "#misiones") {
-    window.location.hash = "misiones";
-  } else {
-    showScreen("misiones");
-  }
+  navigateTo("misiones");
 }
 
 
 // ==================================================
-// 32. INICIAR LA MISIÓN
+// 36. INICIAR LA MISIÓN
 // ==================================================
 
 if (startCafeButton && cafeMissionPanel) {
@@ -1201,27 +1689,25 @@ if (startCafeButton && cafeMissionPanel) {
     cafeStep = 0;
 
     renderCafeStep();
-
-    if (window.location.hash !== "#cafe-mission") {
-      window.location.hash = "cafe-mission";
-    } else {
-      showScreen("cafe-mission");
-    }
+    navigateTo("cafe-mission");
   });
 }
 
 
 // ==================================================
-// 33. INICIAR LA APLICACIÓN
+// 37. INICIAR LA APLICACIÓN
 // ==================================================
 
 renderProgress();
 
-const initialScreen = window.location.hash.replace("#", "");
+const initialScreen = window.location.hash.slice(1);
 
-if (document.querySelector(`[data-screen="${initialScreen}"]`)) {
-  showScreen(initialScreen);
-} else {
+if (initialScreen === "cafe-mission" && cafeMissionPanel) {
+  cafeStep = 0;
+  renderCafeStep();
+}
+
+if (!showScreen(initialScreen)) {
   history.replaceState(null, "", "#inicio");
   showScreen("inicio");
 }
