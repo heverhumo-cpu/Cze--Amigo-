@@ -809,27 +809,34 @@ function renderHistory() {
 // 22. ESTADO DE LA MISIÓN EN LA INTERFAZ
 // ==================================================
 
+
 function updateCafeMissionDisplay() {
   const button = document.getElementById("start-cafe-mission");
-
-  if (!button) return;
+  const status = document.getElementById("cafe-mission-status");
 
   const completed = progress.completedMissions.includes("cafe-01");
 
-  if (completed) {
-    button.textContent = "Volver a practicar →";
-    button.setAttribute(
-      "aria-label",
-      "Repetir la misión Un café en Polonia. Recompensa ya conseguida."
-    );
-    button.title = "Misión completada. Puedes repetirla para practicar.";
-  } else {
-    button.textContent = "Comenzar misión →";
-    button.setAttribute("aria-label", "Comenzar la misión Un café en Polonia");
-    button.removeAttribute("title");
+  if (button) {
+    if (completed) {
+      button.textContent = "Volver a practicar →";
+      button.setAttribute(
+        "aria-label",
+        "Repetir la misión Un café en Polonia. Recompensa ya conseguida."
+      );
+      button.title = "Misión completada. Puedes repetirla para practicar.";
+    } else {
+      button.textContent = "Comenzar misión →";
+      button.setAttribute("aria-label", "Comenzar la misión Un café en Polonia");
+      button.removeAttribute("title");
+    }
+  }
+
+  if (status) {
+    status.textContent = completed
+      ? "☕ Misión completada"
+      : "Disponible en Misiones";
   }
 }
-
 
 // ==================================================
 // 23. ACTUALIZAR TODA LA INTERFAZ
