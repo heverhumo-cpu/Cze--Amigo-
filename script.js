@@ -809,10 +809,10 @@ function renderHistory() {
 // 22. ESTADO DE LA MISIÓN EN LA INTERFAZ
 // ==================================================
 
-
 function updateCafeMissionDisplay() {
   const button = document.getElementById("start-cafe-mission");
   const status = document.getElementById("cafe-mission-status");
+  const categoryStatus = document.getElementById("daily-missions-status");
 
   const completed = progress.completedMissions.includes("cafe-01");
 
@@ -835,6 +835,12 @@ function updateCafeMissionDisplay() {
     status.textContent = completed
       ? "☕ Misión completada"
       : "Disponible en Misiones";
+  }
+
+  if (categoryStatus) {
+    categoryStatus.textContent = completed
+      ? "1 misión completada"
+      : "1 misión disponible";
   }
 }
 
