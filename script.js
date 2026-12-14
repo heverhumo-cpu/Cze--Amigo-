@@ -2,7 +2,7 @@
 // ==================================================
 // CZEŚĆ AMIGO
 // MOTOR CENTRAL DE APRENDIZAJE Y PROGRESO
-// Versión 3
+// Versión 4
 // ==================================================
 
 
@@ -10,9 +10,12 @@
 // 1. CONFIGURACIÓN GENERAL
 // ==================================================
 
-const progressKey = "cze-amigo-progress-v1";
-const cafeMissionKey = "cze-amigo-cafe-mission-v1";
-const migrationKey = "cze-amigo-progress-migration-v2";
+const STORAGE_KEYS = {
+  progress: "cze-amigo-progress-v1",
+  cafeMission: "cze-amigo-cafe-mission-v1",
+  migration: "cze-amigo-progress-migration-v2",
+  level: "cze-amigo-selected-level-v1"
+};
 
 const XP_REWARDS = {
   mission: 50,
@@ -30,131 +33,11 @@ const MODULE_SCREENS = {
   "cafe-mission": "misiones"
 };
 
-
-// ==================================================
-// 2. NAVEGACIÓN
-// ==================================================
-
-const navigationLinks = document.querySelectorAll("[data-view]");
-
-function getNavigationParent(screenName) {
-  return MODULE_SCREENS[screenName] || screenName;
-}
-
-function showScreen(screenName) {
-  const targetScreen = document.querySelector(
-    `[data-screen="${screenName}"]`
-  );
-
-  if (!targetScreen) return false;
-
-  document.querySelectorAll("[data-screen]").forEach((screen) => {
-    screen.hidden = true;
-  });
-
-  targetScreen.hidden = false;
-
-  const navigationParent = getNavigationParent(screenName);
-
-  navigationLinks.forEach((link) => {
-    const isActive = link.dataset.view === navigationParent;
-
-    link.classList.toggle("active", isActive);
-
-    if (link.closest(".main-navigation")) {
-      if (isActive) {
-        link.setAttribute("aria-current", "page");
-      } else {
-        link.removeAttribute("aria-current");
-      }
-    }
-  });
-
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
-
-  return true;
-}
+const AVAILABLE_LEVELS = ["A0", "A1", "A2", "B1", "B2"];
 
 
 // ==================================================
-// 3. CAMBIOS DE PANTALLA
-// ==================================================
-
-function navigateTo(screenName) {
-  if (!document.querySelector(`[data-screen="${screenName}"]`)) {
-    return;
-  }
-
-  const newHash = `#${screenName}`;
-
-  if (window.location.hash !== newHash) {
-    window.location.hash = screenName;
-  } else {
-    showScreen(screenName);
-  }
-}
-
-navigationLinks.forEach((link) => {
-  link.addEventListener("click", (event) => {
-    const screenName = link.dataset.view;
-
-    if (!document.querySelector(`[data-screen="${screenName}"]`)) {
-      return;
-    }
-
-    event.preventDefault();
-    navigateTo(screenName);
-  });
-});
-
-window.addEventListener("hashchange", () => {
-  const screenName = window.location.hash.slice(1);
-
-  if (showScreen(screenName)) {
-    return;
-  }
-
-  history.replaceState(null, "", "#inicio");
-  showScreen("inicio");
-});
-
-
-// ==================================================
-// 4. SELECCIÓN DEL NIVEL
-// ==================================================
-
-const levelCards = document.querySelectorAll(".level-card");
-
-let selectedLevel = "A0";
-
-levelCards.forEach((card) => {
-  const levelName = card.textContent.trim();
-
-  const isSelected = levelName === selectedLevel;
-
-  card.classList.toggle("selected", isSelected);
-  card.setAttribute("aria-pressed", String(isSelected));
-
-  card.addEventListener("click", () => {
-    selectedLevel = levelName;
-
-    levelCards.forEach((item) => {
-      const selected = item === card;
-
-      item.classList.toggle("selected", selected);
-      item.setAttribute("aria-pressed", String(selected));
-    });
-
-    console.log("Nivel seleccionado:", selectedLevel);
-  });
-});
-
-
-// ==================================================
-// 5. RANGOS DE AVENTURA
+// 2. RANGOS DE AVENTURA
 // ==================================================
 
 const adventureRanks = [
@@ -209,7 +92,7 @@ function getRank(xp) {
 
 function getRankProgress(xp) {
   const rank = getRank(xp);
-  const rankIndex = adventureRanks.indexOf(rank);
+  const index = adventureRanks.indexOf(rank);
 
   if (rank.nextXP === null) {
     return {
@@ -221,7 +104,7 @@ function getRankProgress(xp) {
     };
   }
 
-  const nextRank = adventureRanks[rankIndex + 1];
+  const nextRank = adventureRanks[index + 1];
   const range = rank.nextXP - rank.minXP;
   const earned = xp - rank.minXP;
 
@@ -239,7 +122,7 @@ function getRankProgress(xp) {
 
 
 // ==================================================
-// 6. DEFINICIÓN DE INSIGNIAS
+// 3. DEFINICIÓN DE INSIGNIAS
 // ==================================================
 
 const badgeDefinitions = [
@@ -289,7 +172,36 @@ const badgeDefinitions = [
 
 
 // ==================================================
-// 7. FECHAS Y CALENDARIO
+// 4. ESTRUCTURA DEL PROGRESO
+// ==================================================
+
+function createEmptyProgress() {
+  return {
+    version: 4,
+    xp: 0,
+    completedMissions: [],
+    completedLessons: [],
+    completedChallenges: [],
+    rewardedActivities: [],
+    learnedWords: [],
+    discoveredDestinations: [],
+    passportStamps: [],
+    badges: [],
+    activeDates: [],
+    history: [],
+    celebratedRanks: []
+  };
+}
+
+function uniqueArray(value) {
+  return Array.isArray(value)
+    ? [...new Set(value)]
+    : [];
+}
+
+
+// ==================================================
+// 5. FECHAS Y CALENDARIO
 // ==================================================
 
 function getLocalDate() {
@@ -303,22 +215,26 @@ function getLocalDate() {
 }
 
 function dateToNumber(dateString) {
-  if (typeof dateString !== "string") return NaN;
-
-  const parts = dateString.split("-").map(Number);
-
   if (
-    parts.length !== 3 ||
-    parts.some((part) => !Number.isFinite(part))
+    typeof dateString !== "string" ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(dateString)
   ) {
     return NaN;
   }
 
-  return Date.UTC(
-    parts[0],
-    parts[1] - 1,
-    parts[2]
-  ) / 86400000;
+  const [year, month, day] = dateString.split("-").map(Number);
+
+  const date = new Date(Date.UTC(year, month - 1, day));
+
+  if (
+    date.getUTCFullYear() !== year ||
+    date.getUTCMonth() !== month - 1 ||
+    date.getUTCDate() !== day
+  ) {
+    return NaN;
+  }
+
+  return Date.UTC(year, month - 1, day) / 86400000;
 }
 
 function getDateDifference(dateA, dateB) {
@@ -326,6 +242,8 @@ function getDateDifference(dateA, dateB) {
 }
 
 function formatDate(dateString) {
+  if (typeof dateString !== "string") return "";
+
   const parts = dateString.split("-");
 
   if (parts.length !== 3) return dateString;
@@ -335,40 +253,29 @@ function formatDate(dateString) {
 
 
 // ==================================================
-// 8. ESTRUCTURA DEL PROGRESO
-// ==================================================
-
-function createEmptyProgress() {
-  return {
-    version: 3,
-    xp: 0,
-    completedMissions: [],
-    completedLessons: [],
-    rewardedActivities: [],
-    badges: [],
-    activeDates: [],
-    history: [],
-    celebratedRanks: []
-  };
-}
-
-
-// ==================================================
-// 9. VALIDACIÓN Y CARGA DEL PROGRESO
+// 6. CARGA Y MIGRACIÓN DEL PROGRESO
 // ==================================================
 
 function loadProgress() {
   let savedProgress = null;
+  let oldMissionCompleted = false;
+  let migrationAlreadyDone = false;
 
   try {
     savedProgress = JSON.parse(
-      localStorage.getItem(progressKey)
+      localStorage.getItem(STORAGE_KEYS.progress)
     );
+
+    oldMissionCompleted =
+      localStorage.getItem(STORAGE_KEYS.cafeMission) === "true";
+
+    migrationAlreadyDone =
+      localStorage.getItem(STORAGE_KEYS.migration) === "true";
   } catch (error) {
-    console.error("No se pudo leer el progreso:", error);
+    console.error("Error leyendo el progreso:", error);
   }
 
-  const currentProgress = createEmptyProgress();
+  const current = createEmptyProgress();
 
   if (
     savedProgress &&
@@ -377,14 +284,18 @@ function loadProgress() {
   ) {
     const savedXP = Number(savedProgress.xp);
 
-    currentProgress.xp = Number.isFinite(savedXP)
+    current.xp = Number.isFinite(savedXP)
       ? Math.max(0, savedXP)
       : 0;
 
     const arrayFields = [
       "completedMissions",
       "completedLessons",
+      "completedChallenges",
       "rewardedActivities",
+      "learnedWords",
+      "discoveredDestinations",
+      "passportStamps",
       "badges",
       "activeDates",
       "history",
@@ -393,120 +304,100 @@ function loadProgress() {
 
     arrayFields.forEach((field) => {
       if (Array.isArray(savedProgress[field])) {
-        currentProgress[field] = savedProgress[field];
+        current[field] = savedProgress[field];
       }
     });
   }
 
-  const oldMissionCompleted =
-    localStorage.getItem(cafeMissionKey) === "true";
-
-  const migrationAlreadyDone =
-    localStorage.getItem(migrationKey) === "true";
+  // Recuperar la misión antigua sin duplicar XP.
 
   const cafeRewardId = "mission:cafe-01";
 
-  // Recuperar una misión antigua si fuera necesario.
-
   if (
     oldMissionCompleted &&
-    !currentProgress.completedMissions.includes("cafe-01")
+    !current.completedMissions.includes("cafe-01")
   ) {
-    currentProgress.completedMissions.push("cafe-01");
+    current.completedMissions.push("cafe-01");
 
     if (
       !migrationAlreadyDone &&
-      !currentProgress.rewardedActivities.includes(cafeRewardId)
+      !current.rewardedActivities.includes(cafeRewardId)
     ) {
-      currentProgress.xp += XP_REWARDS.mission;
-
-      currentProgress.rewardedActivities.push(cafeRewardId);
+      current.xp += XP_REWARDS.mission;
+      current.rewardedActivities.push(cafeRewardId);
     }
   }
 
-  // Una misión completada nunca vuelve a entregar su recompensa.
-
-  if (currentProgress.completedMissions.includes("cafe-01")) {
-    if (!currentProgress.rewardedActivities.includes(cafeRewardId)) {
-      currentProgress.rewardedActivities.push(cafeRewardId);
+  if (current.completedMissions.includes("cafe-01")) {
+    if (!current.rewardedActivities.includes(cafeRewardId)) {
+      current.rewardedActivities.push(cafeRewardId);
     }
 
-    if (!currentProgress.badges.includes("first-coffee")) {
-      currentProgress.badges.push("first-coffee");
-    }
-
-    try {
-      localStorage.setItem(cafeMissionKey, "true");
-    } catch (error) {
-      console.error("No se pudo actualizar la misión:", error);
+    if (!current.badges.includes("first-coffee")) {
+      current.badges.push("first-coffee");
     }
   }
 
-  // Eliminar elementos duplicados.
+  current.completedMissions = uniqueArray(current.completedMissions);
+  current.completedLessons = uniqueArray(current.completedLessons);
+  current.completedChallenges = uniqueArray(current.completedChallenges);
+  current.rewardedActivities = uniqueArray(current.rewardedActivities);
+  current.badges = uniqueArray(current.badges);
+  current.celebratedRanks = uniqueArray(current.celebratedRanks);
+  current.discoveredDestinations = uniqueArray(current.discoveredDestinations);
+  current.passportStamps = uniqueArray(current.passportStamps);
 
-  const uniqueFields = [
-    "completedMissions",
-    "completedLessons",
-    "rewardedActivities",
-    "badges",
-    "activeDates",
-    "celebratedRanks"
-  ];
+  current.learnedWords = current.learnedWords
+    .filter((word) => (
+      word &&
+      typeof word.id === "string" &&
+      typeof word.word === "string"
+    ));
 
-  uniqueFields.forEach((field) => {
-    currentProgress[field] = [
-      ...new Set(currentProgress[field])
-    ];
-  });
-
-  // Validar fechas.
-
-  currentProgress.activeDates = currentProgress.activeDates
-    .filter((date) => (
-      typeof date === "string" &&
-      /^\d{4}-\d{2}-\d{2}$/.test(date) &&
-      Number.isFinite(dateToNumber(date))
-    ))
+  current.activeDates = uniqueArray(current.activeDates)
+    .filter((date) => Number.isFinite(dateToNumber(date)))
     .sort();
 
-  // Validar historial.
-
-  currentProgress.history = currentProgress.history
+  current.history = current.history
     .filter((entry) => (
       entry &&
       typeof entry.id === "string" &&
       typeof entry.title === "string" &&
-      typeof entry.date === "string"
+      Number.isFinite(dateToNumber(entry.date))
     ))
     .slice(0, 100);
 
-  currentProgress.version = 3;
+  current.version = 4;
 
   try {
     localStorage.setItem(
-      progressKey,
-      JSON.stringify(currentProgress)
+      STORAGE_KEYS.progress,
+      JSON.stringify(current)
     );
 
-    localStorage.setItem(migrationKey, "true");
+    localStorage.setItem(STORAGE_KEYS.migration, "true");
+
+    if (current.completedMissions.includes("cafe-01")) {
+      localStorage.setItem(STORAGE_KEYS.cafeMission, "true");
+    }
   } catch (error) {
-    console.error("No se pudo guardar el progreso:", error);
+    console.error("No se pudo guardar la migración:", error);
   }
 
-  return currentProgress;
+  return current;
 }
 
-const progress = loadProgress();
+let progress = loadProgress();
 
 
 // ==================================================
-// 10. GUARDAR EL PROGRESO
+// 7. GUARDADO Y TRANSACCIONES
 // ==================================================
 
 function saveProgress() {
   try {
     localStorage.setItem(
-      progressKey,
+      STORAGE_KEYS.progress,
       JSON.stringify(progress)
     );
 
@@ -517,19 +408,50 @@ function saveProgress() {
   }
 }
 
+function commitProgress(mutator, shouldRender = true) {
+  const next = JSON.parse(JSON.stringify(progress));
+
+  mutator(next);
+
+  // Primero se intenta guardar el estado completo.
+  // Después se actualiza el estado activo de la aplicación.
+
+  let saved = false;
+
+  try {
+    localStorage.setItem(
+      STORAGE_KEYS.progress,
+      JSON.stringify(next)
+    );
+
+    saved = true;
+  } catch (error) {
+    console.error("No se pudo guardar el progreso:", error);
+  }
+
+  progress = next;
+
+  if (shouldRender) {
+    renderProgress();
+  }
+
+  return {
+    saved,
+    progress: next
+  };
+}
+
 
 // ==================================================
-// 11. HISTORIAL DE ACTIVIDADES
+// 8. HISTORIAL
 // ==================================================
 
-function addHistoryEntry(id, type, title, xp = 0) {
-  const alreadyExists = progress.history.some(
-    (entry) => entry.id === id
-  );
+function addHistoryEntryTo(target, id, type, title, xp = 0) {
+  if (target.history.some((entry) => entry.id === id)) {
+    return false;
+  }
 
-  if (alreadyExists) return false;
-
-  progress.history.unshift({
+  target.history.unshift({
     id,
     type,
     title,
@@ -537,22 +459,22 @@ function addHistoryEntry(id, type, title, xp = 0) {
     xp
   });
 
-  progress.history = progress.history.slice(0, 100);
+  target.history = target.history.slice(0, 100);
 
   return true;
 }
 
 
 // ==================================================
-// 12. DÍAS ACTIVOS
+// 9. DÍAS ACTIVOS Y RACHA
 // ==================================================
 
-function registerActiveDay() {
+function registerActiveDayIn(target) {
   const today = getLocalDate();
 
-  if (!progress.activeDates.includes(today)) {
-    progress.activeDates.push(today);
-    progress.activeDates.sort();
+  if (!target.activeDates.includes(today)) {
+    target.activeDates.push(today);
+    target.activeDates.sort();
   }
 }
 
@@ -560,18 +482,13 @@ function getActiveDays() {
   return progress.activeDates.length;
 }
 
+function getStreakFromDates(dates) {
+  const sorted = [...dates].sort();
 
-// ==================================================
-// 13. RACHA DE APRENDIZAJE
-// ==================================================
-
-function getStreak() {
-  const dates = [...progress.activeDates].sort();
-
-  if (dates.length === 0) return 0;
+  if (sorted.length === 0) return 0;
 
   const today = getLocalDate();
-  const lastDate = dates[dates.length - 1];
+  const lastDate = sorted[sorted.length - 1];
 
   const difference = getDateDifference(lastDate, today);
 
@@ -581,13 +498,10 @@ function getStreak() {
 
   let streak = 1;
 
-  for (let i = dates.length - 1; i > 0; i--) {
-    const dayDifference = getDateDifference(
-      dates[i - 1],
-      dates[i]
-    );
-
-    if (dayDifference === 1) {
+  for (let i = sorted.length - 1; i > 0; i--) {
+    if (
+      getDateDifference(sorted[i - 1], sorted[i]) === 1
+    ) {
       streak++;
     } else {
       break;
@@ -597,13 +511,17 @@ function getStreak() {
   return streak;
 }
 
+function getStreak() {
+  return getStreakFromDates(progress.activeDates);
+}
+
 
 // ==================================================
-// 14. SISTEMA DE INSIGNIAS
+// 10. INSIGNIAS
 // ==================================================
 
-function unlockBadge(badgeId) {
-  if (progress.badges.includes(badgeId)) {
+function unlockBadgeIn(target, badgeId) {
+  if (target.badges.includes(badgeId)) {
     return false;
   }
 
@@ -613,9 +531,10 @@ function unlockBadge(badgeId) {
 
   if (!badge) return false;
 
-  progress.badges.push(badgeId);
+  target.badges.push(badgeId);
 
-  addHistoryEntry(
+  addHistoryEntryTo(
+    target,
     `badge:${badgeId}`,
     "badge",
     `Nueva insignia: ${badge.name}`,
@@ -625,15 +544,51 @@ function unlockBadge(badgeId) {
   return true;
 }
 
-function checkBadgeMilestones() {
-  if (getStreak() >= 7) {
-    unlockBadge("consistency");
+function unlockBadge(badgeId) {
+  let unlocked = false;
+
+  commitProgress((target) => {
+    unlocked = unlockBadgeIn(target, badgeId);
+  });
+
+  return unlocked;
+}
+
+function checkBadgeMilestonesIn(target) {
+  if (getStreakFromDates(target.activeDates) >= 7) {
+    unlockBadgeIn(target, "consistency");
   }
+
+  if (target.discoveredDestinations.length >= 3) {
+    unlockBadgeIn(target, "discoverer");
+  }
+}
+
+function getBadgeStatus(badgeId) {
+  const unlocked = progress.badges.includes(badgeId);
+
+  if (unlocked) return "conseguida";
+
+  if (
+    badgeId === "consistency" &&
+    getStreak() > 0
+  ) {
+    return "en progreso";
+  }
+
+  if (
+    badgeId === "discoverer" &&
+    progress.discoveredDestinations.length > 0
+  ) {
+    return "en progreso";
+  }
+
+  return "pendiente";
 }
 
 
 // ==================================================
-// 15. REGISTRAR UNA ACTIVIDAD
+// 11. REGISTRO DE ACTIVIDADES
 // ==================================================
 
 function registerActivity(
@@ -650,29 +605,28 @@ function registerActivity(
     return false;
   }
 
-  const today = getLocalDate();
-  const historyId = `${type}:${activityId}:${today}`;
+  commitProgress((target) => {
+    const today = getLocalDate();
 
-  registerActiveDay();
+    registerActiveDayIn(target);
 
-  addHistoryEntry(
-    historyId,
-    type,
-    title,
-    0
-  );
+    addHistoryEntryTo(
+      target,
+      `activity:${type}:${activityId}:${today}`,
+      type,
+      title,
+      0
+    );
 
-  checkBadgeMilestones();
-
-  saveProgress();
-  renderProgress();
+    checkBadgeMilestonesIn(target);
+  });
 
   return true;
 }
 
 
 // ==================================================
-// 16. SISTEMA CENTRAL DE RECOMPENSAS
+// 12. MOTOR CENTRAL DE XP
 // ==================================================
 
 function awardXP(
@@ -681,14 +635,15 @@ function awardXP(
   title,
   type = "practice"
 ) {
-  const rewardId = `${type}:${activityId}`;
-
   if (
     typeof activityId !== "string" ||
     !activityId.trim() ||
+    typeof title !== "string" ||
+    !title.trim() ||
     !Number.isFinite(amount) ||
     amount <= 0 ||
-    progress.rewardedActivities.includes(rewardId)
+    typeof type !== "string" ||
+    !type.trim()
   ) {
     return {
       awarded: false,
@@ -697,47 +652,60 @@ function awardXP(
     };
   }
 
-  const previousRank = getRank(progress.xp);
+  const rewardId = `${type}:${activityId}`;
 
-  progress.rewardedActivities.push(rewardId);
-  progress.xp += amount;
-
-  registerActiveDay();
-
-  addHistoryEntry(
-    `reward:${rewardId}`,
-    type,
-    title,
-    amount
-  );
-
-  const newRank = getRank(progress.xp);
-
-  let rankUp = null;
-
-  if (
-    newRank.id !== previousRank.id &&
-    !progress.celebratedRanks.includes(newRank.id)
-  ) {
-    progress.celebratedRanks.push(newRank.id);
-    rankUp = newRank;
+  if (progress.rewardedActivities.includes(rewardId)) {
+    return {
+      awarded: false,
+      amount: 0,
+      rankUp: null
+    };
   }
 
-  checkBadgeMilestones();
-
-  saveProgress();
-
-  return {
-    awarded: true,
-    amount,
-    rankUp
+  let result = {
+    awarded: false,
+    amount: 0,
+    rankUp: null
   };
+
+  commitProgress((target) => {
+    const previousRank = getRank(target.xp);
+
+    target.rewardedActivities.push(rewardId);
+    target.xp += amount;
+
+    registerActiveDayIn(target);
+
+    addHistoryEntryTo(
+      target,
+      `reward:${rewardId}`,
+      type,
+      title,
+      amount
+    );
+
+    const newRank = getRank(target.xp);
+
+    if (
+      newRank.id !== previousRank.id &&
+      !target.celebratedRanks.includes(newRank.id)
+    ) {
+      target.celebratedRanks.push(newRank.id);
+      result.rankUp = newRank;
+    }
+
+    checkBadgeMilestonesIn(target);
+
+    result.awarded = true;
+    result.amount = amount;
+  }, false);
+
+  return result;
 }
 
 
 // ==================================================
-// 17. COMPLETAR UNA MISIÓN
-// Preparado para futuras misiones.
+// 13. COMPLETAR UNA MISIÓN
 // ==================================================
 
 function completeMission(
@@ -747,7 +715,11 @@ function completeMission(
 ) {
   if (
     typeof missionId !== "string" ||
-    !missionId.trim()
+    !missionId.trim() ||
+    typeof title !== "string" ||
+    !title.trim() ||
+    !Number.isFinite(amount) ||
+    amount <= 0
   ) {
     return {
       awarded: false,
@@ -770,25 +742,60 @@ function completeMission(
     };
   }
 
-  progress.completedMissions.push(missionId);
+  const rewardId = `mission:${missionId}`;
 
-  const result = awardXP(
-    missionId,
-    amount,
-    `Misión completada: ${title}`,
-    "mission"
-  );
+  let result = {
+    awarded: false,
+    amount: 0,
+    rankUp: null
+  };
 
-  saveProgress();
-  renderProgress();
+  commitProgress((target) => {
+    const previousRank = getRank(target.xp);
+
+    target.completedMissions.push(missionId);
+
+    if (!target.rewardedActivities.includes(rewardId)) {
+      target.rewardedActivities.push(rewardId);
+      target.xp += amount;
+
+      result.awarded = true;
+      result.amount = amount;
+
+      addHistoryEntryTo(
+        target,
+        `reward:${rewardId}`,
+        "mission",
+        `Misión completada: ${title}`,
+        amount
+      );
+    } else {
+      registerActiveDayIn(target);
+    }
+
+    const newRank = getRank(target.xp);
+
+    if (
+      newRank.id !== previousRank.id &&
+      !target.celebratedRanks.includes(newRank.id)
+    ) {
+      target.celebratedRanks.push(newRank.id);
+      result.rankUp = newRank;
+    }
+
+    if (missionId === "cafe-01") {
+      unlockBadgeIn(target, "first-coffee");
+    }
+
+    checkBadgeMilestonesIn(target);
+  }, false);
 
   return result;
 }
 
 
 // ==================================================
-// 18. COMPLETAR UNA LECCIÓN
-// Preparado para el módulo de cursos.
+// 14. COMPLETAR UNA LECCIÓN
 // ==================================================
 
 function completeLesson(
@@ -798,7 +805,11 @@ function completeLesson(
 ) {
   if (
     typeof lessonId !== "string" ||
-    !lessonId.trim()
+    !lessonId.trim() ||
+    typeof title !== "string" ||
+    !title.trim() ||
+    !Number.isFinite(amount) ||
+    amount <= 0
   ) {
     return {
       awarded: false,
@@ -821,24 +832,312 @@ function completeLesson(
     };
   }
 
-  progress.completedLessons.push(lessonId);
+  const rewardId = `lesson:${lessonId}`;
 
-  const result = awardXP(
-    lessonId,
-    amount,
-    `Lección completada: ${title}`,
-    "lesson"
-  );
+  let result = {
+    awarded: false,
+    amount: 0,
+    rankUp: null
+  };
 
-  saveProgress();
-  renderProgress();
+  commitProgress((target) => {
+    const previousRank = getRank(target.xp);
+
+    target.completedLessons.push(lessonId);
+
+    if (!target.rewardedActivities.includes(rewardId)) {
+      target.rewardedActivities.push(rewardId);
+      target.xp += amount;
+
+      result.awarded = true;
+      result.amount = amount;
+
+      addHistoryEntryTo(
+        target,
+        `reward:${rewardId}`,
+        "lesson",
+        `Lección completada: ${title}`,
+        amount
+      );
+    } else {
+      registerActiveDayIn(target);
+    }
+
+    const newRank = getRank(target.xp);
+
+    if (
+      newRank.id !== previousRank.id &&
+      !target.celebratedRanks.includes(newRank.id)
+    ) {
+      target.celebratedRanks.push(newRank.id);
+      result.rankUp = newRank;
+    }
+
+    checkBadgeMilestonesIn(target);
+  }, false);
 
   return result;
 }
 
 
 // ==================================================
-// 19. INTERFAZ PARA OTROS MÓDULOS
+// 15. DESAFÍOS Y REPASOS
+// ==================================================
+
+function completeChallenge(
+  challengeId,
+  title,
+  amount = XP_REWARDS.challenge
+) {
+  if (
+    typeof challengeId !== "string" ||
+    !challengeId.trim()
+  ) {
+    return {
+      awarded: false,
+      amount: 0,
+      rankUp: null
+    };
+  }
+
+  if (progress.completedChallenges.includes(challengeId)) {
+    registerActivity(
+      challengeId,
+      `Práctica: ${title}`,
+      "challenge"
+    );
+
+    return {
+      awarded: false,
+      amount: 0,
+      rankUp: null
+    };
+  }
+
+  const result = awardXP(
+    challengeId,
+    amount,
+    `Desafío completado: ${title}`,
+    "challenge"
+  );
+
+  if (result.awarded) {
+    commitProgress((target) => {
+      target.completedChallenges.push(challengeId);
+    }, false);
+  }
+
+  return result;
+}
+
+function completeDailyReview(
+  reviewId,
+  title,
+  amount = XP_REWARDS.dailyReview
+) {
+  return awardXP(
+    reviewId,
+    amount,
+    `Repaso diario: ${title}`,
+    "daily-review"
+  );
+}
+
+function completeSpecialEvaluation(
+  evaluationId,
+  title,
+  amount = XP_REWARDS.specialEvaluation
+) {
+  return awardXP(
+    evaluationId,
+    amount,
+    `Evaluación superada: ${title}`,
+    "special-evaluation"
+  );
+}
+
+
+// ==================================================
+// 16. REGISTRO DE VOCABULARIO
+// ==================================================
+
+function registerWord(wordId, word) {
+  if (
+    typeof wordId !== "string" ||
+    !wordId.trim() ||
+    typeof word !== "string" ||
+    !word.trim()
+  ) {
+    return false;
+  }
+
+  if (
+    progress.learnedWords.some(
+      (item) => item.id === wordId
+    )
+  ) {
+    return false;
+  }
+
+  commitProgress((target) => {
+    target.learnedWords.push({
+      id: wordId,
+      word,
+      date: getLocalDate()
+    });
+
+    registerActiveDayIn(target);
+
+    addHistoryEntryTo(
+      target,
+      `word:${wordId}`,
+      "vocabulary",
+      `Nueva palabra: ${word}`,
+      0
+    );
+
+    checkBadgeMilestonesIn(target);
+  });
+
+  return true;
+}
+
+
+// ==================================================
+// 17. PASAPORTE Y DESTINOS
+// ==================================================
+
+function discoverDestination(destinationId, title) {
+  if (
+    typeof destinationId !== "string" ||
+    !destinationId.trim() ||
+    typeof title !== "string" ||
+    !title.trim()
+  ) {
+    return false;
+  }
+
+  if (progress.discoveredDestinations.includes(destinationId)) {
+    return false;
+  }
+
+  commitProgress((target) => {
+    target.discoveredDestinations.push(destinationId);
+
+    registerActiveDayIn(target);
+
+    addHistoryEntryTo(
+      target,
+      `destination:${destinationId}`,
+      "passport",
+      `Destino descubierto: ${title}`,
+      0
+    );
+
+    checkBadgeMilestonesIn(target);
+  });
+
+  return true;
+}
+
+function addPassportStamp(stampId, title) {
+  if (
+    typeof stampId !== "string" ||
+    !stampId.trim() ||
+    typeof title !== "string" ||
+    !title.trim()
+  ) {
+    return false;
+  }
+
+  if (progress.passportStamps.includes(stampId)) {
+    return false;
+  }
+
+  commitProgress((target) => {
+    target.passportStamps.push(stampId);
+
+    addHistoryEntryTo(
+      target,
+      `stamp:${stampId}`,
+      "passport",
+      `Nuevo sello: ${title}`,
+      0
+    );
+  });
+
+  return true;
+}
+
+
+// ==================================================
+// 18. SELECCIÓN DE NIVEL
+// ==================================================
+
+function getSelectedLevel() {
+  try {
+    const savedLevel = localStorage.getItem(
+      STORAGE_KEYS.level
+    );
+
+    if (AVAILABLE_LEVELS.includes(savedLevel)) {
+      return savedLevel;
+    }
+  } catch (error) {
+    console.error("No se pudo leer el nivel:", error);
+  }
+
+  return "A0";
+}
+
+let selectedLevel = getSelectedLevel();
+
+function selectLearningLevel(level) {
+  if (!AVAILABLE_LEVELS.includes(level)) {
+    return false;
+  }
+
+  selectedLevel = level;
+
+  try {
+    localStorage.setItem(STORAGE_KEYS.level, level);
+  } catch (error) {
+    console.error("No se pudo guardar el nivel:", error);
+  }
+
+  renderLevelSelection();
+
+  return true;
+}
+
+function renderLevelSelection() {
+  document.querySelectorAll(".level-card").forEach((card) => {
+    const levelName = (
+      card.dataset.level ||
+      card.textContent.trim().match(/A0|A1|A2|B1|B2/)?.[0]
+    );
+
+    const selected = levelName === selectedLevel;
+
+    card.classList.toggle("selected", selected);
+    card.setAttribute("aria-pressed", String(selected));
+  });
+}
+
+document.querySelectorAll(".level-card").forEach((card) => {
+  card.addEventListener("click", () => {
+    const levelName = (
+      card.dataset.level ||
+      card.textContent.trim().match(/A0|A1|A2|B1|B2/)?.[0]
+    );
+
+    selectLearningLevel(levelName);
+  });
+});
+
+
+// ==================================================
+// 19. API PÚBLICA PARA TODOS LOS MÓDULOS
 // ==================================================
 
 window.CzeAmigoProgress = {
@@ -851,11 +1150,7 @@ window.CzeAmigoProgress = {
     );
 
     if (!result.awarded) {
-      registerActivity(
-        activityId,
-        title,
-        type
-      );
+      registerActivity(activityId, title, type);
     } else {
       renderProgress();
     }
@@ -864,22 +1159,49 @@ window.CzeAmigoProgress = {
   },
 
   completeMission,
-
   completeLesson,
+  completeChallenge,
+  completeDailyReview,
+  completeSpecialEvaluation,
 
   registerActivity,
+  registerWord,
+
+  unlockBadge,
+  getBadgeStatus,
+
+  discoverDestination,
+  addPassportStamp,
+
+  selectLearningLevel,
+
+  getSelectedLevel,
 
   getSnapshot() {
     return {
+      version: progress.version,
       xp: progress.xp,
       rank: { ...getRank(progress.xp) },
+      rankProgress: getRankProgress(progress.xp),
       streak: getStreak(),
       activeDays: getActiveDays(),
+
+      selectedLevel,
+
       completedMissions: [...progress.completedMissions],
       completedLessons: [...progress.completedLessons],
+      completedChallenges: [...progress.completedChallenges],
+
       rewardedActivities: [...progress.rewardedActivities],
+      learnedWords: progress.learnedWords.map((item) => ({ ...item })),
+
+      discoveredDestinations: [...progress.discoveredDestinations],
+      passportStamps: [...progress.passportStamps],
+
       badges: [...progress.badges],
       activeDates: [...progress.activeDates],
+      celebratedRanks: [...progress.celebratedRanks],
+
       history: progress.history.map((entry) => ({ ...entry }))
     };
   }
@@ -887,7 +1209,91 @@ window.CzeAmigoProgress = {
 
 
 // ==================================================
-// 20. ACTUALIZAR LOS RANGOS EN PANTALLA
+// 20. NAVEGACIÓN
+// ==================================================
+
+const navigationLinks = document.querySelectorAll("[data-view]");
+
+function getNavigationParent(screenName) {
+  return MODULE_SCREENS[screenName] || screenName;
+}
+
+function showScreen(screenName) {
+  const targetScreen = document.querySelector(
+    `[data-screen="${screenName}"]`
+  );
+
+  if (!targetScreen) return false;
+
+  document.querySelectorAll("[data-screen]").forEach((screen) => {
+    screen.hidden = true;
+  });
+
+  targetScreen.hidden = false;
+
+  const navigationParent = getNavigationParent(screenName);
+
+  navigationLinks.forEach((link) => {
+    const isActive = link.dataset.view === navigationParent;
+
+    link.classList.toggle("active", isActive);
+
+    if (link.closest(".main-navigation")) {
+      if (isActive) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    }
+  });
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+  return true;
+}
+
+function navigateTo(screenName) {
+  if (!document.querySelector(`[data-screen="${screenName}"]`)) {
+    return;
+  }
+
+  const newHash = `#${screenName}`;
+
+  if (window.location.hash !== newHash) {
+    window.location.hash = screenName;
+  } else {
+    showScreen(screenName);
+  }
+}
+
+navigationLinks.forEach((link) => {
+  link.addEventListener("click", (event) => {
+    const screenName = link.dataset.view;
+
+    if (!document.querySelector(`[data-screen="${screenName}"]`)) {
+      return;
+    }
+
+    event.preventDefault();
+    navigateTo(screenName);
+  });
+});
+
+window.addEventListener("hashchange", () => {
+  const screenName = window.location.hash.slice(1);
+
+  if (showScreen(screenName)) return;
+
+  history.replaceState(null, "", "#inicio");
+  showScreen("inicio");
+});
+
+
+// ==================================================
+// 21. ACTUALIZAR RANGOS EN PANTALLA
 // ==================================================
 
 function updateRankDisplay(prefix) {
@@ -929,12 +1335,10 @@ function updateRankDisplay(prefix) {
     bar.setAttribute("role", "progressbar");
     bar.setAttribute("aria-valuemin", "0");
     bar.setAttribute("aria-valuemax", "100");
-
     bar.setAttribute(
       "aria-valuenow",
       String(Math.round(data.percentage))
     );
-
     bar.setAttribute(
       "aria-label",
       "Progreso hacia el siguiente rango"
@@ -950,7 +1354,7 @@ function updateRankDisplay(prefix) {
 
 
 // ==================================================
-// 21. ACTUALIZAR ESTADÍSTICAS
+// 22. ESTADÍSTICAS
 // ==================================================
 
 function updateText(id, value) {
@@ -964,22 +1368,15 @@ function updateText(id, value) {
 function updateStatistics() {
   const missions = progress.completedMissions.length;
   const lessons = progress.completedLessons.length;
-
-  // El vocabulario se conectará cuando exista su módulo.
-  const words = 0;
-
+  const words = progress.learnedWords.length;
   const days = getActiveDays();
   const streak = getStreak();
-
-  // INICIO
 
   updateText("home-xp", `${progress.xp} XP`);
   updateText("home-missions", missions);
   updateText("home-words", words);
   updateText("home-days", days);
   updateText("home-streak", `${streak} días`);
-
-  // PERFIL
 
   updateText("profile-xp", progress.xp);
   updateText("profile-xp-total", progress.xp);
@@ -1010,7 +1407,7 @@ function updateStatistics() {
 
 
 // ==================================================
-// 22. ÚLTIMO LOGRO
+// 23. ÚLTIMO LOGRO
 // ==================================================
 
 function renderLastAchievement() {
@@ -1030,8 +1427,7 @@ function renderLastAchievement() {
   }
 
   if (progress.badges.includes("first-coffee")) {
-    element.textContent =
-      "☕ Primer café · Misión completada";
+    element.textContent = "☕ Primer café · Misión completada";
     return;
   }
 
@@ -1045,20 +1441,19 @@ function renderLastAchievement() {
 
 
 // ==================================================
-// 23. MOSTRAR INSIGNIAS
+// 24. INSIGNIAS EN PANTALLA
 // ==================================================
 
 function renderBadges() {
-  const container = document.getElementById(
-    "profile-badges"
-  );
+  const container = document.getElementById("profile-badges");
 
   if (!container) return;
 
   container.innerHTML = "";
 
   badgeDefinitions.forEach((badge) => {
-    const unlocked = progress.badges.includes(badge.id);
+    const status = getBadgeStatus(badge.id);
+    const unlocked = status === "conseguida";
 
     const card = document.createElement("article");
 
@@ -1083,17 +1478,20 @@ function renderBadges() {
     category.className = "badge-category";
     category.textContent = badge.category;
 
-    const status = document.createElement("span");
-    status.className = "badge-status";
-    status.textContent = unlocked
+    const badgeStatus = document.createElement("span");
+    badgeStatus.className = "badge-status";
+
+    badgeStatus.textContent = unlocked
       ? "Conseguida"
-      : "Pendiente";
+      : status === "en progreso"
+        ? "En progreso"
+        : "Pendiente";
 
     content.append(
       title,
       description,
       category,
-      status
+      badgeStatus
     );
 
     card.append(icon, content);
@@ -1103,13 +1501,11 @@ function renderBadges() {
 
 
 // ==================================================
-// 24. MOSTRAR HISTORIAL
+// 25. HISTORIAL
 // ==================================================
 
 function renderHistory() {
-  const container = document.getElementById(
-    "profile-history"
-  );
+  const container = document.getElementById("profile-history");
 
   if (!container) return;
 
@@ -1118,7 +1514,6 @@ function renderHistory() {
   if (progress.history.length === 0) {
     container.textContent =
       "Aquí aparecerán tus actividades y logros.";
-
     return;
   }
 
@@ -1151,51 +1546,32 @@ function renderHistory() {
 
 
 // ==================================================
-// 25. ACTUALIZAR EL PASAPORTE
+// 26. PASAPORTE
 // ==================================================
 
 function updatePassport() {
-  const destinations = document.getElementById(
-    "passport-destinations"
+  updateText(
+    "passport-destinations",
+    progress.discoveredDestinations.length
   );
 
-  const stamps = document.getElementById(
-    "passport-stamps"
+  updateText(
+    "passport-stamps",
+    progress.passportStamps.length
   );
-
-  // No se inventan destinos ni sellos.
-  // Se conectarán cuando exista el sistema de exploración.
-
-  if (destinations) {
-    destinations.textContent = "0";
-  }
-
-  if (stamps) {
-    stamps.textContent = "0";
-  }
 }
 
 
 // ==================================================
-// 26. ESTADO DE LA MISIÓN DEL CAFÉ
+// 27. ESTADO DE LA MISIÓN DEL CAFÉ
 // ==================================================
 
 function updateCafeMissionDisplay() {
-  const button = document.getElementById(
-    "start-cafe-mission"
-  );
+  const button = document.getElementById("start-cafe-mission");
+  const status = document.getElementById("cafe-mission-status");
+  const categoryStatus = document.getElementById("daily-missions-status");
 
-  const status = document.getElementById(
-    "cafe-mission-status"
-  );
-
-  const categoryStatus = document.getElementById(
-    "daily-missions-status"
-  );
-
-  const completed = progress.completedMissions.includes(
-    "cafe-01"
-  );
+  const completed = progress.completedMissions.includes("cafe-01");
 
   if (button) {
     if (completed) {
@@ -1235,7 +1611,7 @@ function updateCafeMissionDisplay() {
 
 
 // ==================================================
-// 27. ACTUALIZACIÓN GENERAL
+// 28. ACTUALIZACIÓN GENERAL
 // ==================================================
 
 function renderProgress() {
@@ -1248,11 +1624,12 @@ function renderProgress() {
   renderHistory();
   updatePassport();
   updateCafeMissionDisplay();
+  renderLevelSelection();
 }
 
 
 // ==================================================
-// 28. CELEBRACIÓN DE NUEVO RANGO
+// 29. CELEBRACIÓN DE NUEVO RANGO
 // ==================================================
 
 function createRankCelebration(rank) {
@@ -1280,7 +1657,7 @@ function createRankCelebration(rank) {
 
 
 // ==================================================
-// 29. MISIÓN 01 - UN CAFÉ EN POLONIA
+// 30. MISIÓN 01 - UN CAFÉ EN POLONIA
 // ==================================================
 
 const startCafeButton = document.getElementById(
@@ -1371,7 +1748,7 @@ const cafeMission = [
 
 
 // ==================================================
-// 30. CREAR LA PANTALLA DE LA MISIÓN
+// 31. CREAR LA PANTALLA DE LA MISIÓN
 // ==================================================
 
 if (startCafeButton) {
@@ -1393,7 +1770,7 @@ if (startCafeButton) {
 
 
 // ==================================================
-// 31. MOSTRAR UNA ETAPA
+// 32. MOSTRAR UNA ETAPA
 // ==================================================
 
 function renderCafeStep() {
@@ -1416,7 +1793,6 @@ function renderCafeStep() {
 
     <div class="daily-phrase">
       <p><strong>${step.speaker}</strong></p>
-
       <h2>${step.polish}</h2>
 
       <p class="translation">
@@ -1461,9 +1837,7 @@ function renderCafeStep() {
     </button>
   `;
 
-  const optionsContainer = document.getElementById(
-    "cafe-options"
-  );
+  const optionsContainer = document.getElementById("cafe-options");
 
   step.options.forEach((option, index) => {
     const button = document.createElement("button");
@@ -1473,28 +1847,24 @@ function renderCafeStep() {
     button.textContent = option;
     button.style.width = "100%";
     button.style.marginTop = "10px";
-
     button.dataset.answer = index;
 
     optionsContainer.appendChild(button);
   });
 
-  document.getElementById(
-    "cafe-next"
-  ).addEventListener("click", nextCafeStep);
+  document.getElementById("cafe-next")
+    .addEventListener("click", nextCafeStep);
 
-  document.getElementById(
-    "cafe-retry"
-  ).addEventListener("click", renderCafeStep);
+  document.getElementById("cafe-retry")
+    .addEventListener("click", renderCafeStep);
 
-  document.getElementById(
-    "cafe-exit"
-  ).addEventListener("click", exitCafeMission);
+  document.getElementById("cafe-exit")
+    .addEventListener("click", exitCafeMission);
 }
 
 
 // ==================================================
-// 32. COMPROBAR LAS RESPUESTAS
+// 33. COMPROBAR LAS RESPUESTAS
 // ==================================================
 
 if (cafeMissionPanel) {
@@ -1503,29 +1873,16 @@ if (cafeMissionPanel) {
 
     if (!answerButton || cafeAnswered) return;
 
-    const selectedAnswer = Number(
-      answerButton.dataset.answer
-    );
-
+    const selectedAnswer = Number(answerButton.dataset.answer);
     const step = cafeMission[cafeStep];
 
     if (!step) return;
 
-    const feedback = document.getElementById(
-      "cafe-feedback"
-    );
-
-    const nextButton = document.getElementById(
-      "cafe-next"
-    );
-
-    const retryButton = document.getElementById(
-      "cafe-retry"
-    );
+    const feedback = document.getElementById("cafe-feedback");
+    const nextButton = document.getElementById("cafe-next");
+    const retryButton = document.getElementById("cafe-retry");
 
     cafeAnswered = true;
-
-    // Evitar múltiples respuestas en la misma etapa.
 
     cafeMissionPanel
       .querySelectorAll("[data-answer]")
@@ -1546,11 +1903,8 @@ if (cafeMissionPanel) {
       feedback.innerHTML = `
         <div class="content-sections">
           <h3>¡Vamos a aprender!</h3>
-
           <p>La respuesta correcta era:</p>
-
           <h2>${step.options[step.correct]}</h2>
-
           <p>${step.explanation}</p>
         </div>
       `;
@@ -1562,7 +1916,7 @@ if (cafeMissionPanel) {
 
 
 // ==================================================
-// 33. AVANZAR EN LA MISIÓN
+// 34. AVANZAR EN LA MISIÓN
 // ==================================================
 
 function nextCafeStep() {
@@ -1577,45 +1931,25 @@ function nextCafeStep() {
 
 
 // ==================================================
-// 34. COMPLETAR LA MISIÓN
+// 35. COMPLETAR LA MISIÓN
 // ==================================================
 
 function completeCafeMission() {
-  const alreadyCompleted = progress.completedMissions.includes(
-    "cafe-01"
+  const rewardResult = completeMission(
+    "cafe-01",
+    "Un café en Polonia",
+    XP_REWARDS.mission
   );
 
-  let rewardResult = {
-    awarded: false,
-    amount: 0,
-    rankUp: null
-  };
-
-  if (!alreadyCompleted) {
-    rewardResult = completeMission(
-      "cafe-01",
-      "Un café en Polonia",
-      XP_REWARDS.mission
-    );
-
-    unlockBadge("first-coffee");
-
-    saveProgress();
-  } else {
-    registerActivity(
-      "cafe-01",
-      "Práctica: Un café en Polonia",
-      "mission"
-    );
-  }
-
   try {
-    localStorage.setItem(cafeMissionKey, "true");
+    localStorage.setItem(
+      STORAGE_KEYS.cafeMission,
+      "true"
+    );
   } catch (error) {
     console.error("No se pudo guardar la misión:", error);
   }
 
-  saveProgress();
   renderProgress();
 
   const rankCelebration = rewardResult.rankUp
@@ -1664,14 +1998,13 @@ function completeCafeMission() {
     </div>
   `;
 
-  document.getElementById(
-    "cafe-finish"
-  ).addEventListener("click", exitCafeMission);
+  document.getElementById("cafe-finish")
+    .addEventListener("click", exitCafeMission);
 }
 
 
 // ==================================================
-// 35. SALIR DE LA MISIÓN
+// 36. SALIR DE LA MISIÓN
 // ==================================================
 
 function exitCafeMission() {
@@ -1681,7 +2014,7 @@ function exitCafeMission() {
 
 
 // ==================================================
-// 36. INICIAR LA MISIÓN
+// 37. INICIAR LA MISIÓN
 // ==================================================
 
 if (startCafeButton && cafeMissionPanel) {
@@ -1695,7 +2028,7 @@ if (startCafeButton && cafeMissionPanel) {
 
 
 // ==================================================
-// 37. INICIAR LA APLICACIÓN
+// 38. INICIAR LA APLICACIÓN
 // ==================================================
 
 renderProgress();
@@ -1715,4 +2048,5 @@ if (!showScreen(initialScreen)) {
 
 // ==================================================
 // FIN DEL MOTOR CZEŚĆ AMIGO
+// VERSIÓN 4
 // ==================================================
