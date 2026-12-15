@@ -2622,1490 +2622,1128 @@ if (!showScreen(initialScreen)) {
   }
 
 
+ 
   // -------------------------------------------------------
-  // 2. CONTENIDO DIDÁCTICO DEL CURSO
+  // 2. CONTENIDO DIDÁCTICO COMPLETO DEL CURSO A0
+  // Sustituye el bloque A0_UNITS original por este bloque.
   // -------------------------------------------------------
+
+  // Constructores para mantener una estructura uniforme.
+  const A0V = (id, word, meaning, pronunciation) => ({
+    id, word, meaning, pronunciation
+  });
+
+  const A0E = (polish, translation, pronunciation) => ({
+    polish, translation, pronunciation
+  });
+
+  const A0Q = (question, options, correct, explanation) => ({
+    question, options, correct, explanation
+  });
+
+  const A0L = (
+    id, title, objective, explanation,
+    vocabulary, examples, questions
+  ) => ({
+    id, title, objective, explanation,
+    vocabulary, examples, questions
+  });
+
+  const A0U = (
+    id, number, title, description, objective,
+    lessons, evaluation
+  ) => ({
+    id, number, title, description, objective,
+    lessons, evaluation
+  });
 
   const A0_UNITS = [
 
     // =====================================================
-    // UNIDAD 1
+    // UNIDAD 1 · ALFABETO Y PRONUNCIACIÓN
     // =====================================================
+    A0U(
+      "a0-u1", "01",
+      "Alfabeto y pronunciación",
+      "Aprende a reconocer las letras y leer tus primeras palabras.",
+      "Identificar el alfabeto polaco, sus sonidos y la acentuación básica.",
+      [
 
-    {
-      id: "a0-u1",
-      number: "01",
-      title: "Alfabeto y pronunciación",
-      description: "Descubre cómo se escribe y cómo suena el polaco.",
-      objective: "Reconocer las letras polacas y leer palabras sencillas.",
-      lessons: [
+        A0L(
+          "a0-u1-l1",
+          "El alfabeto polaco",
+          "Reconocer las 32 letras y distinguir las vocales polacas.",
+          `El alfabeto polaco tiene 32 letras:
 
-        {
-          id: "a0-u1-l1",
-          title: "El alfabeto polaco",
-          objective: "Reconocer las letras del alfabeto y sus vocales.",
-          explanation: `
-            El alfabeto polaco tiene 32 letras. Algunas son iguales
-            a las españolas, pero otras tienen signos especiales.
+A, Ą, B, C, Ć, D, E, Ę, F, G, H, I, J, K, L, Ł,
+M, N, Ń, O, Ó, P, R, S, Ś, T, U, W, Y, Z, Ź, Ż.
 
-            Las vocales polacas son: a, ą, e, ę, i, o, ó, u, y.
+Las vocales son: A, Ą, E, Ę, I, O, Ó, U, Y.
 
-            Atención: la letra y no suena exactamente como la i española.
-            Además, ó y u representan el mismo sonido.
+Hay algunas diferencias importantes:
+• Ó y U representan el mismo sonido.
+• Y no suena igual que la I española.
+• Ą y Ę son vocales nasales. Su sonido cambia ligeramente
+  según las consonantes que las acompañan.
+• Ł se pronuncia como una U breve que enlaza con la vocal
+  siguiente; no tiene el sonido de la L española.
 
-            Las letras q, v y x aparecen principalmente en palabras
-            extranjeras y no forman parte del alfabeto polaco tradicional.
-          `,
-          vocabulary: [
-            {
-              id: "a0-word-dom",
-              word: "dom",
-              meaning: "casa",
-              pronunciation: "DOM"
-            },
-            {
-              id: "a0-word-kot",
-              word: "kot",
-              meaning: "gato",
-              pronunciation: "KOT"
-            },
-            {
-              id: "a0-word-mama",
-              word: "mama",
-              meaning: "mamá",
-              pronunciation: "MA-ma"
-            },
-            {
-              id: "a0-word-tata",
-              word: "tata",
-              meaning: "papá",
-              pronunciation: "TA-ta"
-            }
+Las letras Q, V y X no forman parte del alfabeto polaco
+tradicional. Aparecen principalmente en palabras extranjeras.
+
+Aprende las letras junto con ejemplos. No intentes conseguir
+una pronunciación perfecta desde el primer día.`,
+          [
+            A0V("a0-word-dom", "dom", "casa", "DOM"),
+            A0V("a0-word-kot", "kot", "gato", "KOT"),
+            A0V("a0-word-mama", "mama", "mamá", "MA-ma"),
+            A0V("a0-word-tata", "tata", "papá", "TA-ta"),
+            A0V("a0-u1-l1-vowel-a", "a", "vocal A", "A"),
+            A0V("a0-u1-l1-vowel-y", "y", "vocal polaca Y", "sonido entre I y E"),
+            A0V("a0-u1-l1-vowel-ó", "ó", "vocal con el mismo sonido que U", "U"),
+            A0V("a0-u1-l1-vowel-ą", "ą", "vocal nasal", "vocal nasal aproximada")
           ],
-          examples: [
-            {
-              polish: "dom",
-              translation: "casa",
-              pronunciation: "DOM"
-            },
-            {
-              polish: "mama",
-              translation: "mamá",
-              pronunciation: "MA-ma"
-            }
+          [
+            A0E("dom", "casa", "DOM"),
+            A0E("kot", "gato", "KOT"),
+            A0E("mama", "mamá", "MA-ma"),
+            A0E("tata", "papá", "TA-ta")
           ],
-          questions: [
-            {
-              question: "¿Cuántas letras tiene el alfabeto polaco?",
-              options: ["26", "32", "30"],
-              correct: 1,
-              explanation: "El alfabeto polaco tiene 32 letras."
-            },
-            {
-              question: "¿Qué letras representan el mismo sonido?",
-              options: ["ą y ę", "ó y u", "y e i"],
-              correct: 1,
-              explanation: "Ó y u representan el mismo sonido en polaco."
-            },
-            {
-              question: "¿Cuál de estas letras es una vocal polaca?",
-              options: ["ę", "sz", "cz"],
-              correct: 0,
-              explanation: "Ę es una vocal nasal del alfabeto polaco."
-            }
+          [
+            A0Q(
+              "¿Cuántas letras tiene el alfabeto polaco?",
+              ["26", "32", "30"],
+              1,
+              "El alfabeto polaco tradicional tiene 32 letras."
+            ),
+            A0Q(
+              "¿Qué dos letras representan el mismo sonido?",
+              ["Ą y Ę", "Ó y U", "Y e I"],
+              1,
+              "Ó y U se pronuncian igual en polaco."
+            ),
+            A0Q(
+              "¿Qué afirmación sobre la letra Ł es correcta?",
+              [
+                "Suena como una L española",
+                "Suena como una U breve o semivocal",
+                "No se pronuncia"
+              ],
+              1,
+              "Ł representa un sonido parecido a una U breve que enlaza con otra vocal."
+            )
           ]
-        },
+        ),
 
-        {
-          id: "a0-u1-l2",
-          title: "Letras especiales y combinaciones",
-          objective: "Distinguir los sonidos que no existen de la misma manera en español.",
-          explanation: `
-            El polaco utiliza letras con signos especiales y combinaciones
-            de dos letras que representan un solo sonido.
+        A0L(
+          "a0-u1-l2",
+          "Letras especiales y combinaciones",
+          "Reconocer los sonidos más característicos del polaco.",
+          `En polaco algunas letras llevan signos especiales.
+También existen combinaciones de dos letras que representan
+un solo sonido.
 
-            Algunos ejemplos importantes:
+Las más importantes son:
 
-            SZ: sonido parecido a una «sh».
-            CZ: parecido a «ch», pero con una articulación más marcada.
-            RZ y Ż: normalmente representan el mismo sonido.
-            CH y H: normalmente representan el mismo sonido.
-            Ś, Ć, Ń y Ź: consonantes suaves.
+SZ: sonido parecido a SH.
+CZ: parecido a CH.
+RZ y Ż: normalmente representan el mismo sonido.
+CH y H: normalmente representan el mismo sonido.
+Ś: sonido parecido a una SH suave.
+Ć: parecido a una CH suave.
+Ź: sonido parecido a una ZH suave.
+Ń: parecido a la Ñ española.
 
-            También encontrarás combinaciones como SI, CI, NI y ZI.
-            Antes de i, estas combinaciones pueden representar sonidos
-            suaves sin necesidad de escribir el signo especial.
-          `,
-          vocabulary: [
-            {
-              id: "a0-word-szkolа",
-              word: "szkoła",
-              meaning: "escuela",
-              pronunciation: "SHKO-wa"
-            },
-            {
-              id: "a0-word-czesc",
-              word: "cześć",
-              meaning: "hola / adiós informal",
-              pronunciation: "CHESHCH"
-            },
-            {
-              id: "a0-word-zaba",
-              word: "żaba",
-              meaning: "rana",
-              pronunciation: "ZHA-ba"
-            },
-            {
-              id: "a0-word-mis",
-              word: "miś",
-              meaning: "osito",
-              pronunciation: "MISH"
-            }
+La letra Ł se aproxima a una U breve.
+Por eso:
+
+szkoła → SHKÓ-ua
+krzesło → KSHÉ-suo
+
+No pronuncies la Ł como una L.
+
+La pronunciación aproximada sirve como orientación.
+Los sonidos polacos no siempre tienen un equivalente exacto
+en español.`,
+          [
+            A0V("a0-word-szkola", "szkoła", "escuela", "SHKÓ-ua"),
+            A0V("a0-word-czesc", "cześć", "hola / adiós informal", "CHÉSHCH"),
+            A0V("a0-word-zaba", "żaba", "rana", "ZHÁ-ba"),
+            A0V("a0-word-mis", "miś", "osito", "MISH"),
+            A0V("a0-u1-l2-cz", "cz", "combinación parecida a CH", "CH"),
+            A0V("a0-u1-l2-sz", "sz", "combinación parecida a SH", "SH"),
+            A0V("a0-u1-l2-rz", "rz", "sonido equivalente normalmente a Ż", "ZH"),
+            A0V("a0-u1-l2-n", "ń", "consonante nasal suave", "Ñ")
           ],
-          examples: [
-            {
-              polish: "szkoła",
-              translation: "escuela",
-              pronunciation: "SHKO-wa"
-            },
-            {
-              polish: "cześć",
-              translation: "hola / adiós",
-              pronunciation: "CHESHCH"
-            },
-            {
-              polish: "żaba",
-              translation: "rana",
-              pronunciation: "ZHA-ba"
-            }
+          [
+            A0E("szkoła", "escuela", "SHKÓ-ua"),
+            A0E("cześć", "hola / adiós informal", "CHÉSHCH"),
+            A0E("żaba", "rana", "ZHÁ-ba"),
+            A0E("miś", "osito", "MISH")
           ],
-          questions: [
-            {
-              question: "¿Qué sonido representa normalmente SZ?",
-              options: ["Una sh", "Una m", "Una t"],
-              correct: 0,
-              explanation: "SZ se aproxima al sonido «sh»."
-            },
-            {
-              question: "¿Qué letras suelen representar el mismo sonido?",
-              options: ["RZ y Ż", "SZ y CZ", "Ś y S"],
-              correct: 0,
-              explanation: "RZ y Ż representan normalmente el mismo sonido."
-            },
-            {
-              question: "¿Qué combinación aparece en la palabra cześć?",
-              options: ["SZ", "CZ", "CH"],
-              correct: 1,
-              explanation: "Cześć comienza con la combinación CZ."
-            }
+          [
+            A0Q(
+              "¿Qué sonido representa normalmente SZ?",
+              ["SH", "M", "T"],
+              0,
+              "SZ se aproxima al sonido SH."
+            ),
+            A0Q(
+              "¿Qué letras suelen representar el mismo sonido?",
+              ["RZ y Ż", "SZ y CZ", "Ś y S"],
+              0,
+              "RZ y Ż suelen representar el mismo sonido."
+            ),
+            A0Q(
+              "¿Qué combinación aparece al principio de cześć?",
+              ["SZ", "CZ", "CH"],
+              1,
+              "Cześć comienza con CZ."
+            )
           ]
-        },
+        ),
 
-        {
-          id: "a0-u1-l3",
-          title: "Acento y lectura de palabras",
-          objective: "Aplicar las reglas iniciales de acentuación y lectura.",
-          explanation: `
-            En polaco, el acento recae normalmente en la penúltima sílaba.
+        A0L(
+          "a0-u1-l3",
+          "Acento y lectura de palabras",
+          "Aplicar la regla general de acentuación al leer palabras.",
+          `En polaco, el acento recae normalmente en la penúltima
+sílaba.
 
-            Por ejemplo:
+Ejemplos:
+KAWA → KA-wa.
+KOBIETA → ko-BIE-ta.
+DZIEŃ DOBRY → DYEN DO-bri.
+DZIĘKUJĘ → dyen-KÚ-ye.
 
-            KAWA: KA-wa.
-            KOBIETA: ko-BIE-ta.
-            DZIEŃ DOBRY: DYEN DO-bri.
+En palabras de una sola sílaba, como DOM o KOT,
+no hay que buscar una penúltima sílaba.
 
-            Existen excepciones, especialmente en algunas formas verbales,
-            numerales y palabras de origen extranjero. Por ahora,
-            aprenderemos la regla general y reconoceremos las excepciones
-            cuando aparezcan.
+Existen excepciones a la regla general, por ejemplo en algunas
+formas verbales, numerales y palabras de origen extranjero.
+Las estudiaremos cuando aparezcan.
 
-            La pronunciación escrita en este curso es una aproximación
-            para hispanohablantes, no una transcripción fonética exacta.
-          `,
-          vocabulary: [
-            {
-              id: "a0-word-kawa",
-              word: "kawa",
-              meaning: "café",
-              pronunciation: "KA-va"
-            },
-            {
-              id: "a0-word-kobieta",
-              word: "kobieta",
-              meaning: "mujer",
-              pronunciation: "ko-BIE-ta"
-            },
-            {
-              id: "a0-word-dziekuje",
-              word: "dziękuję",
-              meaning: "gracias",
-              pronunciation: "dyen-KÚ-ye"
-            },
-            {
-              id: "a0-word-dzien",
-              word: "dzień",
-              meaning: "día",
-              pronunciation: "DYEN"
-            }
+En este curso, la sílaba acentuada aparece en MAYÚSCULAS.
+La pronunciación escrita es una aproximación para hispanohablantes,
+no una transcripción fonética exacta.`,
+          [
+            A0V("a0-word-kawa", "kawa", "café", "KA-va"),
+            A0V("a0-word-kobieta", "kobieta", "mujer", "ko-BIE-ta"),
+            A0V("a0-word-dziekuje", "dziękuję", "gracias", "dyen-KÚ-ye"),
+            A0V("a0-word-dzien", "dzień", "día", "DYEN"),
+            A0V("a0-u1-l3-good", "dobry", "bueno", "DO-bri"),
+            A0V("a0-u1-l3-woda", "woda", "agua", "VÓ-da")
           ],
-          examples: [
-            {
-              polish: "kawa",
-              translation: "café",
-              pronunciation: "KA-va"
-            },
-            {
-              polish: "kobieta",
-              translation: "mujer",
-              pronunciation: "ko-BIE-ta"
-            },
-            {
-              polish: "dziękuję",
-              translation: "gracias",
-              pronunciation: "dyen-KÚ-ye"
-            }
+          [
+            A0E("kawa", "café", "KA-va"),
+            A0E("kobieta", "mujer", "ko-BIE-ta"),
+            A0E("dziękuję", "gracias", "dyen-KÚ-ye"),
+            A0E("dzień", "día", "DYEN")
           ],
-          questions: [
-            {
-              question: "¿En qué sílaba suele recaer el acento polaco?",
-              options: ["Primera", "Penúltima", "Última"],
-              correct: 1,
-              explanation: "La regla general es acentuar la penúltima sílaba."
-            },
-            {
-              question: "¿Cómo se divide normalmente kawa?",
-              options: ["KA-wa", "ka-WA", "KAW-a"],
-              correct: 0,
-              explanation: "Kawa tiene dos sílabas y el acento suele ir en la penúltima."
-            },
-            {
-              question: "¿La pronunciación aproximada en español es idéntica a la fonética polaca?",
-              options: ["Sí", "No"],
-              correct: 1,
-              explanation: "Es una ayuda inicial. La pronunciación real requiere escuchar y practicar los sonidos."
-            }
+          [
+            A0Q(
+              "¿En qué sílaba suele recaer el acento polaco?",
+              ["Primera", "Penúltima", "Última"],
+              1,
+              "La regla general del polaco es acentuar la penúltima sílaba."
+            ),
+            A0Q(
+              "¿Cómo se pronuncia aproximadamente kawa?",
+              ["KA-va", "ka-VA", "KAV-a"],
+              0,
+              "Kawa tiene dos sílabas y el acento recae en la primera."
+            ),
+            A0Q(
+              "¿La guía de pronunciación en español es idéntica a la fonética polaca?",
+              ["Sí", "No"],
+              1,
+              "Es una ayuda para comenzar. La pronunciación real requiere escuchar y practicar."
+            )
           ]
-        }
+        )
       ],
-      evaluation: [
-        {
-          question: "¿Cuántas letras tiene el alfabeto polaco?",
-          options: ["26", "32", "30"],
-          correct: 1,
-          explanation: "El alfabeto polaco tiene 32 letras."
-        },
-        {
-          question: "¿Qué letras representan el mismo sonido?",
-          options: ["ó y u", "ą y ę", "y e i"],
-          correct: 0,
-          explanation: "Ó y u representan el mismo sonido."
-        },
-        {
-          question: "¿Qué sonido se aproxima a SZ?",
-          options: ["sh", "m", "t"],
-          correct: 0,
-          explanation: "SZ se aproxima al sonido «sh»."
-        },
-        {
-          question: "¿Qué letras suelen sonar igual?",
-          options: ["RZ y Ż", "S y Ś", "CZ y SZ"],
-          correct: 0,
-          explanation: "RZ y Ż suelen representar el mismo sonido."
-        },
-        {
-          question: "¿Dónde recae normalmente el acento?",
-          options: ["En la última sílaba", "En la penúltima", "En la primera"],
-          correct: 1,
-          explanation: "La regla general es la penúltima sílaba."
-        }
+      [
+        A0Q("¿Cuántas letras tiene el alfabeto polaco?", ["26", "32", "30"], 1, "Tiene 32 letras."),
+        A0Q("¿Qué letras tienen el mismo sonido?", ["Ó y U", "Ą y Ę", "Y e I"], 0, "Ó y U representan el mismo sonido."),
+        A0Q("¿Qué sonido se aproxima a SZ?", ["SH", "M", "T"], 0, "SZ se aproxima a SH."),
+        A0Q("¿Qué letras suelen sonar igual?", ["RZ y Ż", "S y Ś", "CZ y SZ"], 0, "RZ y Ż suelen sonar igual."),
+        A0Q("¿Dónde recae normalmente el acento?", ["Última", "Penúltima", "Primera"], 1, "La regla general es la penúltima sílaba.")
       ]
-    },
-
+    ),
 
     // =====================================================
-    // UNIDAD 2
+    // UNIDAD 2 · SALUDOS Y PRESENTACIONES
     // =====================================================
+    A0U(
+      "a0-u2", "02",
+      "Saludos y presentaciones",
+      "Aprende a saludar, presentarte y mantener un intercambio sencillo.",
+      "Saludar, despedirte, decir tu nombre y preguntar cómo está otra persona.",
+      [
 
-    {
-      id: "a0-u2",
-      number: "02",
-      title: "Saludos y presentaciones",
-      description: "Aprende a saludar, presentarte y conversar.",
-      objective: "Iniciar y terminar intercambios sencillos.",
-      lessons: [
+        A0L(
+          "a0-u2-l1",
+          "Saludos y despedidas",
+          "Elegir saludos y despedidas según la situación.",
+          `En polaco hay expresiones formales e informales.
 
-        {
-          id: "a0-u2-l1",
-          title: "Saludos y despedidas",
-          objective: "Utilizar saludos formales e informales.",
-          explanation: `
-            En polaco hay saludos formales e informales.
+Dzień dobry: saludo educado durante el día.
+Dobry wieczór: buenas tardes o buenas noches al llegar.
+Cześć: saludo y despedida informal.
+Do widzenia: despedida formal.
+Pa: despedida informal, parecida a «chao».
+Dobranoc: se utiliza principalmente antes de dormir.
 
-            Dzień dobry se utiliza como saludo educado durante el día.
-            Dobry wieczór significa buenas tardes o buenas noches al llegar
-            por la tarde o por la noche.
+En una tienda, oficina o consulta médica es mejor utilizar
+Dzień dobry y Do widzenia.
 
-            Cześć es informal y sirve tanto para saludar como para despedirse.
-            Do widzenia es una despedida más formal.
-
-            Dobranoc se utiliza principalmente cuando alguien se va a dormir
-            o cuando deseas buenas noches antes de dormir.
-          `,
-          vocabulary: [
-            {
-              id: "a0-word-dzien-dobry",
-              word: "Dzień dobry",
-              meaning: "Buenos días / Buenas tardes",
-              pronunciation: "DYEN DO-bri"
-            },
-            {
-              id: "a0-word-dobry-wieczor",
-              word: "Dobry wieczór",
-              meaning: "Buenas tardes / Buenas noches",
-              pronunciation: "DO-bri VIE-chur"
-            },
-            {
-              id: "a0-word-czesc",
-              word: "Cześć",
-              meaning: "Hola / Adiós informal",
-              pronunciation: "CHESHCH"
-            },
-            {
-              id: "a0-word-do-widzenia",
-              word: "Do widzenia",
-              meaning: "Hasta luego / Adiós formal",
-              pronunciation: "do vi-DZE-nia"
-            }
+Con amigos o personas cercanas puedes utilizar Cześć.`,
+          [
+            A0V("a0-word-dzien-dobry", "Dzień dobry", "buenos días / buenas tardes", "DYEN DO-bri"),
+            A0V("a0-word-dobry-wieczor", "Dobry wieczór", "buenas tardes / noches", "DO-bri VYE-chur"),
+            A0V("a0-word-czesc", "Cześć", "hola / adiós informal", "CHÉSHCH"),
+            A0V("a0-word-do-widzenia", "Do widzenia", "hasta luego / adiós formal", "do vi-DZE-nya"),
+            A0V("a0-u2-l1-pa", "Pa", "chao / adiós informal", "PA"),
+            A0V("a0-u2-l1-dobranoc", "Dobranoc", "buenas noches antes de dormir", "do-BRA-nots")
           ],
-          examples: [
-            {
-              polish: "Dzień dobry!",
-              translation: "¡Buenos días!",
-              pronunciation: "DYEN DO-bri"
-            },
-            {
-              polish: "Cześć!",
-              translation: "¡Hola!",
-              pronunciation: "CHESHCH"
-            },
-            {
-              polish: "Do widzenia!",
-              translation: "¡Hasta luego!",
-              pronunciation: "do vi-DZE-nia"
-            }
+          [
+            A0E("Dzień dobry!", "¡Buenos días!", "DYEN DO-bri"),
+            A0E("Cześć!", "¡Hola!", "CHÉSHCH"),
+            A0E("Do widzenia!", "¡Hasta luego!", "do vi-DZE-nya"),
+            A0E("Dobranoc!", "¡Buenas noches!", "do-BRA-nots")
           ],
-          questions: [
-            {
-              question: "¿Qué saludo utilizarías al entrar en una oficina?",
-              options: ["Dzień dobry", "Dobranoc", "Pa"],
-              correct: 0,
-              explanation: "Dzień dobry es un saludo educado y apropiado."
-            },
-            {
-              question: "¿Cuál es una despedida formal?",
-              options: ["Cześć", "Do widzenia", "Dzień dobry"],
-              correct: 1,
-              explanation: "Do widzenia es una despedida formal."
-            },
-            {
-              question: "¿Qué expresión es informal?",
-              options: ["Cześć", "Do widzenia", "Dobry wieczór"],
-              correct: 0,
-              explanation: "Cześć se utiliza entre personas con trato informal."
-            }
+          [
+            A0Q("¿Qué saludo utilizarías al entrar en una oficina?", ["Dzień dobry", "Dobranoc", "Pa"], 0, "Dzień dobry es un saludo educado."),
+            A0Q("¿Cuál es una despedida formal?", ["Cześć", "Do widzenia", "Dzień dobry"], 1, "Do widzenia es una despedida formal."),
+            A0Q("¿Qué expresión es informal?", ["Cześć", "Do widzenia", "Dobry wieczór"], 0, "Cześć se utiliza en situaciones informales.")
           ]
-        },
+        ),
 
-        {
-          id: "a0-u2-l2",
-          title: "Decir tu nombre",
-          objective: "Presentarte y preguntar cómo se llama otra persona.",
-          explanation: `
-            Para decir tu nombre puedes utilizar:
+        A0L(
+          "a0-u2-l2",
+          "Decir tu nombre",
+          "Presentarte y preguntar cómo se llama otra persona.",
+          `Para decir tu nombre puedes utilizar dos expresiones naturales:
 
-            Mam na imię Hever.
-            Me llamo Hever.
+Mam na imię Anna.
+Me llamo Anna.
 
-            También puedes decir:
+Nazywam się Anna.
+Me llamo Anna.
 
-            Nazywam się Hever.
-            Me llamo Hever.
+Para preguntar informalmente:
+Jak masz na imię?
+¿Cómo te llamas?
 
-            Para preguntar el nombre de alguien:
+En situaciones formales:
+Jak ma Pan na imię? (a un hombre).
+Jak ma Pani na imię? (a una mujer).
 
-            Jak masz na imię?
-            ¿Cómo te llamas?
-
-            En situaciones formales puedes utilizar:
-            Jak ma Pan na imię? (a un hombre)
-            Jak ma Pani na imię? (a una mujer)
-
-            Pan y Pani son formas de tratamiento respetuosas.
-          `,
-          vocabulary: [
-            {
-              id: "a0-word-imie",
-              word: "imię",
-              meaning: "nombre",
-              pronunciation: "Í-mye"
-            },
-            {
-              id: "a0-word-jak",
-              word: "jak",
-              meaning: "cómo",
-              pronunciation: "YAK"
-            },
-            {
-              id: "a0-word-mam",
-              word: "mam",
-              meaning: "tengo",
-              pronunciation: "MAM"
-            },
-            {
-              id: "a0-word-nazywam",
-              word: "nazywam się",
-              meaning: "me llamo",
-              pronunciation: "na-ZÍ-vam shye"
-            }
+Pan y Pani son formas respetuosas de tratamiento.
+En polaco, el nombre propio normalmente no necesita artículo.`,
+          [
+            A0V("a0-word-imie", "imię", "nombre", "Í-mye"),
+            A0V("a0-word-jak", "jak", "cómo", "YAK"),
+            A0V("a0-word-mam", "mam", "tengo", "MAM"),
+            A0V("a0-word-nazywam", "nazywam się", "me llamo", "na-ZÍ-vam shye"),
+            A0V("a0-u2-l2-pan", "Pan", "tratamiento formal para un hombre", "PAN"),
+            A0V("a0-u2-l2-pani", "Pani", "tratamiento formal para una mujer", "PA-ñi")
           ],
-          examples: [
-            {
-              polish: "Jak masz na imię?",
-              translation: "¿Cómo te llamas?",
-              pronunciation: "YAK mash na Í-mye"
-            },
-            {
-              polish: "Mam na imię Anna.",
-              translation: "Me llamo Anna.",
-              pronunciation: "MAM na Í-mye AN-na"
-            },
-            {
-              polish: "Nazywam się Carlos.",
-              translation: "Me llamo Carlos.",
-              pronunciation: "na-ZÍ-vam shye CAR-los"
-            }
+          [
+            A0E("Jak masz na imię?", "¿Cómo te llamas?", "YAK MASH na Í-mye"),
+            A0E("Mam na imię Anna.", "Me llamo Anna.", "MAM na Í-mye AN-na"),
+            A0E("Nazywam się Anna.", "Me llamo Anna.", "na-ZÍ-vam shye AN-na")
           ],
-          questions: [
-            {
-              question: "¿Cómo preguntas el nombre de una persona informalmente?",
-              options: ["Jak masz na imię?", "Ile masz lat?", "Gdzie jest?"],
-              correct: 0,
-              explanation: "Jak masz na imię? significa ¿Cómo te llamas?"
-            },
-            {
-              question: "¿Qué significa Mam na imię Anna?",
-              options: ["Tengo una hermana", "Me llamo Anna", "Anna está aquí"],
-              correct: 1,
-              explanation: "Mam na imię Anna significa Me llamo Anna."
-            },
-            {
-              question: "¿Qué forma se utiliza para dirigirse respetuosamente a una mujer?",
-              options: ["Pani", "Pan", "Ty"],
-              correct: 0,
-              explanation: "Pani es la forma de tratamiento respetuosa para una mujer."
-            }
+          [
+            A0Q("¿Cómo preguntas informalmente el nombre de alguien?", ["Jak masz na imię?", "Ile masz lat?", "Gdzie jest?"], 0, "Jak masz na imię? significa ¿Cómo te llamas?"),
+            A0Q("¿Qué significa Mam na imię Anna?", ["Tengo una hermana", "Me llamo Anna", "Anna está aquí"], 1, "Mam na imię Anna significa Me llamo Anna."),
+            A0Q("¿Qué tratamiento formal utilizas para dirigirte a una mujer?", ["Pani", "Pan", "Ty"], 0, "Pani es la forma respetuosa para una mujer.")
           ]
-        },
+        ),
 
-        {
-          id: "a0-u2-l3",
-          title: "¿Cómo estás?",
-          objective: "Preguntar y responder cómo se encuentra alguien.",
-          explanation: `
-            Una pregunta muy habitual es:
+        A0L(
+          "a0-u2-l3",
+          "¿Cómo estás?",
+          "Preguntar y responder cómo se encuentra otra persona.",
+          `Una pregunta habitual es:
 
-            Jak się masz?
-            ¿Cómo estás?
+Jak się masz?
+¿Cómo estás?
 
-            Puedes responder:
+Puedes responder:
 
-            Dobrze. Estoy bien.
-            Bardzo dobrze. Muy bien.
-            Tak sobie. Así así.
-            Źle. Mal.
+Dobrze. Estoy bien.
+Bardzo dobrze. Muy bien.
+Tak sobie. Así así.
+Źle. Mal.
 
-            Para preguntar de forma más formal:
-            Jak się Pan ma? o Jak się Pani ma?
+Para preguntar formalmente:
+Jak się Pan ma?
+Jak się Pani ma?
 
-            Dziękuję significa gracias y puede acompañar la respuesta.
-          `,
-          vocabulary: [
-            {
-              id: "a0-word-dobrze",
-              word: "dobrze",
-              meaning: "bien",
-              pronunciation: "DO-bzhe"
-            },
-            {
-              id: "a0-word-bardzo",
-              word: "bardzo",
-              meaning: "muy",
-              pronunciation: "BAR-dzo"
-            },
-            {
-              id: "a0-word-zle",
-              word: "źle",
-              meaning: "mal",
-              pronunciation: "ZHWE"
-            },
-            {
-              id: "a0-word-tak-sobie",
-              word: "tak sobie",
-              meaning: "así así",
-              pronunciation: "TAK SO-bye"
-            }
+Dziękuję significa gracias y puede acompañar la respuesta.
+Por ejemplo: Dobrze, dziękuję. Estoy bien, gracias.
+
+Recuerda que Dobrze no significa «bueno» como adjetivo,
+sino «bien» como respuesta sobre cómo estás.`,
+          [
+            A0V("a0-word-dobrze", "dobrze", "bien", "DO-bzhe"),
+            A0V("a0-word-bardzo", "bardzo", "muy", "BAR-dzo"),
+            A0V("a0-word-zle", "źle", "mal", "ZHWE"),
+            A0V("a0-word-tak-sobie", "tak sobie", "así así", "TAK SÓ-bye"),
+            A0V("a0-u2-l3-dziekuje", "dziękuję", "gracias", "dyen-KÚ-ye")
           ],
-          examples: [
-            {
-              polish: "Jak się masz?",
-              translation: "¿Cómo estás?",
-              pronunciation: "YAK shye MASH"
-            },
-            {
-              polish: "Dobrze, dziękuję.",
-              translation: "Bien, gracias.",
-              pronunciation: "DO-bzhe, dyen-KÚ-ye"
-            },
-            {
-              polish: "Bardzo dobrze!",
-              translation: "¡Muy bien!",
-              pronunciation: "BAR-dzo DO-bzhe"
-            }
+          [
+            A0E("Jak się masz?", "¿Cómo estás?", "YAK shye MASH"),
+            A0E("Dobrze, dziękuję.", "Bien, gracias.", "DO-bzhe, dyen-KÚ-ye"),
+            A0E("Bardzo dobrze!", "¡Muy bien!", "BAR-dzo DO-bzhe"),
+            A0E("Tak sobie.", "Así así.", "TAK SÓ-bye")
           ],
-          questions: [
-            {
-              question: "¿Qué significa dobrze?",
-              options: ["Mal", "Bien", "Adiós"],
-              correct: 1,
-              explanation: "Dobrze significa bien."
-            },
-            {
-              question: "¿Cómo dices muy bien?",
-              options: ["Bardzo dobrze", "Do widzenia", "Tak sobie"],
-              correct: 0,
-              explanation: "Bardzo significa muy y dobrze significa bien."
-            },
-            {
-              question: "¿Qué significa Jak się masz?",
-              options: ["¿Cómo te llamas?", "¿Dónde vives?", "¿Cómo estás?"],
-              correct: 2,
-              explanation: "Jak się masz? significa ¿Cómo estás?"
-            }
+          [
+            A0Q("¿Qué significa dobrze?", ["Mal", "Bien", "Adiós"], 1, "Dobrze significa bien."),
+            A0Q("¿Cómo dices muy bien?", ["Bardzo dobrze", "Do widzenia", "Tak sobie"], 0, "Bardzo significa muy y dobrze significa bien."),
+            A0Q("¿Qué significa Jak się masz?", ["¿Cómo te llamas?", "¿Dónde vives?", "¿Cómo estás?"], 2, "Jak się masz? significa ¿Cómo estás?")
           ]
-        }
+        )
       ],
-      evaluation: [
-        {
-          question: "¿Qué saludo es apropiado en una oficina?",
-          options: ["Dzień dobry", "Cześć", "Dobranoc"],
-          correct: 0,
-          explanation: "Dzień dobry es educado y formal."
-        },
-        {
-          question: "¿Qué significa Do widzenia?",
-          options: ["Hola", "Adiós / Hasta luego", "Gracias"],
-          correct: 1,
-          explanation: "Do widzenia es una despedida formal."
-        },
-        {
-          question: "¿Cómo preguntas el nombre de alguien?",
-          options: ["Jak masz na imię?", "Jak się masz?", "Ile kosztuje?"],
-          correct: 0,
-          explanation: "Jak masz na imię? pregunta el nombre."
-        },
-        {
-          question: "¿Qué significa dobrze?",
-          options: ["Bien", "Mal", "Nombre"],
-          correct: 0,
-          explanation: "Dobrze significa bien."
-        },
-        {
-          question: "¿Qué significa Dziękuję?",
-          options: ["Por favor", "Gracias", "Buenos días"],
-          correct: 1,
-          explanation: "Dziękuję significa gracias."
-        }
+      [
+        A0Q("¿Qué saludo es apropiado en una oficina?", ["Dzień dobry", "Cześć", "Dobranoc"], 0, "Dzień dobry es educado y apropiado."),
+        A0Q("¿Qué significa Do widzenia?", ["Hola", "Adiós / hasta luego", "Gracias"], 1, "Do widzenia es una despedida formal."),
+        A0Q("¿Cómo preguntas el nombre de alguien?", ["Jak masz na imię?", "Jak się masz?", "Ile kosztuje?"], 0, "Jak masz na imię? pregunta el nombre."),
+        A0Q("¿Qué significa dobrze?", ["Bien", "Mal", "Nombre"], 0, "Dobrze significa bien."),
+        A0Q("¿Qué significa Dziękuję?", ["Por favor", "Gracias", "Buenos días"], 1, "Dziękuję significa gracias.")
       ]
-    },
-
+    ),
 
     // =====================================================
-    // UNIDAD 3
+    // UNIDAD 3 · NÚMEROS Y DATOS PERSONALES
     // =====================================================
+    A0U(
+      "a0-u3", "03",
+      "Números y datos personales",
+      "Aprende a contar, decir tu edad y hablar de tu origen.",
+      "Utilizar números básicos y compartir información personal.",
+      [
 
-    {
-      id: "a0-u3",
-      number: "03",
-      title: "Números y datos personales",
-      description: "Aprende números, edad, nacionalidad e idiomas.",
-      objective: "Compartir información personal sencilla.",
-      lessons: [
+        A0L(
+          "a0-u3-l1",
+          "Los números del 0 al 20",
+          "Reconocer y utilizar los números del cero al veinte.",
+          `Los números aparecen en precios, teléfonos, direcciones,
+edades y horarios.
 
-        {
-          id: "a0-u3-l1",
-          title: "Los números del 0 al 20",
-          objective: "Reconocer y utilizar los primeros números.",
-          explanation: `
-            Los números aparecen constantemente en la vida cotidiana:
-            precios, teléfonos, direcciones y edades.
+Aprende primero del cero al veinte:
 
-            Aprende primero del cero al veinte.
-            Después podrás formar números mayores combinando decenas
-            y unidades.
+0 zero
+1 jeden
+2 dwa
+3 trzy
+4 cztery
+5 pięć
+6 sześć
+7 siedem
+8 osiem
+9 dziewięć
+10 dziesięć
+11 jedenaście
+12 dwanaście
+13 trzynaście
+14 czternaście
+15 piętnaście
+16 szesnaście
+17 siedemnaście
+18 osiemnaście
+19 dziewiętnaście
+20 dwadzieścia
 
-            Presta especial atención a los números que se parecen
-            entre sí por su pronunciación.
-          `,
-          vocabulary: [
-            { id: "a0-num-0", word: "zero", meaning: "cero", pronunciation: "ZE-ro" },
-            { id: "a0-num-1", word: "jeden", meaning: "uno", pronunciation: "YE-den" },
-            { id: "a0-num-2", word: "dwa", meaning: "dos", pronunciation: "DVA" },
-            { id: "a0-num-3", word: "trzy", meaning: "tres", pronunciation: "TZHI" },
-            { id: "a0-num-4", word: "cztery", meaning: "cuatro", pronunciation: "CHTE-ri" },
-            { id: "a0-num-5", word: "pięć", meaning: "cinco", pronunciation: "PYENCH" },
-            { id: "a0-num-6", word: "sześć", meaning: "seis", pronunciation: "SHESHCH" },
-            { id: "a0-num-7", word: "siedem", meaning: "siete", pronunciation: "SHYE-dem" },
-            { id: "a0-num-8", word: "osiem", meaning: "ocho", pronunciation: "O-shyem" },
-            { id: "a0-num-9", word: "dziewięć", meaning: "nueve", pronunciation: "DZHYE-vyench" },
-            { id: "a0-num-10", word: "dziesięć", meaning: "diez", pronunciation: "DZYE-shyench" }
+Presta atención a las formas de los números del 11 al 19.
+No se forman simplemente añadiendo una palabra a diez.
+
+En dwadzieścia, el acento recae en la sílaba DZIE.`,
+          [
+            A0V("a0-num-0", "zero", "cero", "ZE-ro"),
+            A0V("a0-num-1", "jeden", "uno", "YE-den"),
+            A0V("a0-num-2", "dwa", "dos", "DVA"),
+            A0V("a0-num-3", "trzy", "tres", "TZHI"),
+            A0V("a0-num-4", "cztery", "cuatro", "CHTE-ri"),
+            A0V("a0-num-5", "pięć", "cinco", "PYENCH"),
+            A0V("a0-num-6", "sześć", "seis", "SHÉSHCH"),
+            A0V("a0-num-7", "siedem", "siete", "SHYE-dem"),
+            A0V("a0-num-8", "osiem", "ocho", "Ó-shyem"),
+            A0V("a0-num-9", "dziewięć", "nueve", "DZYE-vyench"),
+            A0V("a0-num-10", "dziesięć", "diez", "DZYE-shyench"),
+            A0V("a0-num-11", "jedenaście", "once", "ye-de-NA-shche"),
+            A0V("a0-num-12", "dwanaście", "doce", "dva-NA-shche"),
+            A0V("a0-num-13", "trzynaście", "trece", "tzhi-NA-shche"),
+            A0V("a0-num-14", "czternaście", "catorce", "chte-RNA-shche"),
+            A0V("a0-num-15", "piętnaście", "quince", "pyent-NA-shche"),
+            A0V("a0-num-16", "szesnaście", "dieciséis", "shes-NA-shche"),
+            A0V("a0-num-17", "siedemnaście", "diecisiete", "shye-dem-NA-shche"),
+            A0V("a0-num-18", "osiemnaście", "dieciocho", "o-shyem-NA-shche"),
+            A0V("a0-num-19", "dziewiętnaście", "diecinueve", "dzye-vyent-NA-shche"),
+            A0V("a0-num-20", "dwadzieścia", "veinte", "dva-DZYE-shcha")
           ],
-          examples: [
-            { polish: "jeden", translation: "uno", pronunciation: "YE-den" },
-            { polish: "pięć", translation: "cinco", pronunciation: "PYENCH" },
-            { polish: "dziesięć", translation: "diez", pronunciation: "DZYE-shyench" }
+          [
+            A0E("jeden", "uno", "YE-den"),
+            A0E("pięć", "cinco", "PYENCH"),
+            A0E("dziesięć", "diez", "DZYE-shyench"),
+            A0E("dwanaście", "doce", "dva-NA-shche"),
+            A0E("dwadzieścia", "veinte", "dva-DZYE-shcha")
           ],
-          questions: [
-            {
-              question: "¿Cómo se dice dos?",
-              options: ["dwa", "trzy", "jeden"],
-              correct: 0,
-              explanation: "Dwa significa dos."
-            },
-            {
-              question: "¿Qué significa pięć?",
-              options: ["Cuatro", "Cinco", "Seis"],
-              correct: 1,
-              explanation: "Pięć significa cinco."
-            },
-            {
-              question: "¿Cómo se dice diez?",
-              options: ["siedem", "osiem", "dziesięć"],
-              correct: 2,
-              explanation: "Dziesięć significa diez."
-            }
+          [
+            A0Q("¿Cómo se dice dos?", ["dwa", "trzy", "jeden"], 0, "Dwa significa dos."),
+            A0Q("¿Qué significa pięć?", ["Cuatro", "Cinco", "Seis"], 1, "Pięć significa cinco."),
+            A0Q("¿Cómo se dice veinte?", ["dwanaście", "dwadzieścia", "dziesięć"], 1, "Dwadzieścia significa veinte.")
           ]
-        },
+        ),
 
-        {
-          id: "a0-u3-l2",
-          title: "Decir tu edad",
-          objective: "Preguntar y expresar la edad correctamente.",
-          explanation: `
-            En polaco, la edad se expresa con el verbo mieć (tener).
+        A0L(
+          "a0-u3-l2",
+          "Decir tu edad",
+          "Preguntar y expresar la edad utilizando el verbo tener.",
+          `En polaco, la edad se expresa con el verbo mieć (tener).
 
-            Mam 20 lat.
-            Tengo 20 años.
+Mam 20 lat.
+Tengo 20 años.
 
-            Para preguntar:
+Para preguntar:
+Ile masz lat?
+¿Cuántos años tienes?
 
-            Ile masz lat?
-            ¿Cuántos años tienes?
+En polaco se dice literalmente «tengo años», no «soy de años».
 
-            Observa que en polaco se dice literalmente
-            «tengo años», no «soy de años».
+La palabra que acompaña al número cambia:
+• rok: normalmente con uno.
+• lata: con dos, tres y cuatro, y algunas cantidades.
+• lat: con cinco en adelante y otras cantidades.
 
-            La palabra que acompaña al número cambia según la cantidad:
-            rok, lata o lat. Aprenderemos estas formas progresivamente.
-          `,
-          vocabulary: [
-            { id: "a0-age-ile", word: "ile", meaning: "cuánto / cuántos", pronunciation: "Í-le" },
-            { id: "a0-age-lat", word: "lat", meaning: "años", pronunciation: "LAT" },
-            { id: "a0-age-mam", word: "mam", meaning: "tengo", pronunciation: "MAM" },
-            { id: "a0-age-masz", word: "masz", meaning: "tienes", pronunciation: "MASH" }
+Por ejemplo:
+Mam jeden rok.
+Mam trzy lata.
+Mam dwadzieścia lat.
+
+En esta etapa aprende las expresiones completas.
+Más adelante estudiaremos las reglas de los números y los casos.`,
+          [
+            A0V("a0-age-ile", "ile", "cuánto / cuántos", "Í-le"),
+            A0V("a0-age-lat", "lat", "años", "LAT"),
+            A0V("a0-age-mam", "mam", "tengo", "MAM"),
+            A0V("a0-age-masz", "masz", "tienes", "MASH"),
+            A0V("a0-u3-l2-rok", "rok", "año", "ROK"),
+            A0V("a0-u3-l2-lata", "lata", "años (forma usada con 2, 3 y 4)", "LA-ta")
           ],
-          examples: [
-            { polish: "Ile masz lat?", translation: "¿Cuántos años tienes?", pronunciation: "Í-le MASH LAT" },
-            { polish: "Mam 30 lat.", translation: "Tengo 30 años.", pronunciation: "MAM TZHI-DZYESH-chi LAT" },
-            { polish: "Mam 25 lat.", translation: "Tengo 25 años.", pronunciation: "MAM DVA-DZYESH-chi PYENCH LAT" }
+          [
+            A0E("Ile masz lat?", "¿Cuántos años tienes?", "Í-le MASH LAT"),
+            A0E("Mam 30 lat.", "Tengo 30 años.", "MAM TZHI-DZYESH-chi LAT"),
+            A0E("Mam 25 lat.", "Tengo 25 años.", "MAM dva-DZYE-shcha PYENCH LAT"),
+            A0E("Mam trzy lata.", "Tengo tres años.", "MAM TZHI LA-ta")
           ],
-          questions: [
-            {
-              question: "¿Cómo preguntas cuántos años tiene alguien?",
-              options: ["Ile masz lat?", "Jak masz na imię?", "Gdzie jest?"],
-              correct: 0,
-              explanation: "Ile masz lat? significa ¿Cuántos años tienes?"
-            },
-            {
-              question: "¿Qué significa Mam 20 lat?",
-              options: ["Tengo 20 años", "Tengo 20 casas", "Soy de Polonia"],
-              correct: 0,
-              explanation: "Mam 20 lat significa Tengo 20 años."
-            },
-            {
-              question: "¿Qué verbo se utiliza para expresar la edad?",
-              options: ["być", "mieć", "iść"],
-              correct: 1,
-              explanation: "La edad se expresa con mieć, que significa tener."
-            }
+          [
+            A0Q("¿Cómo preguntas la edad?", ["Ile masz lat?", "Jak masz na imię?", "Gdzie jest?"], 0, "Ile masz lat? significa ¿Cuántos años tienes?"),
+            A0Q("¿Qué significa Mam 20 lat?", ["Tengo 20 años", "Tengo 20 casas", "Soy de Polonia"], 0, "Mam 20 lat significa Tengo 20 años."),
+            A0Q("¿Qué verbo se utiliza para expresar la edad?", ["być", "mieć", "iść"], 1, "La edad se expresa con mieć, que significa tener.")
           ]
-        },
+        ),
 
-        {
-          id: "a0-u3-l3",
-          title: "Países, nacionalidades e idiomas",
-          objective: "Decir de dónde eres y qué idioma hablas.",
-          explanation: `
-            Para decir de dónde eres puedes utilizar:
+        A0L(
+          "a0-u3-l3",
+          "Países, nacionalidades e idiomas",
+          "Decir de dónde eres y qué idioma hablas.",
+          `Para decir de dónde eres puedes utilizar:
 
-            Jestem z Kolumbii.
-            Soy de Colombia.
+Jestem z Kolumbii.
+Soy de Colombia.
 
-            Jestem z Ukrainy.
-            Soy de Ucrania.
+Jestem z Ukrainy.
+Soy de Ucrania.
 
-            Para preguntar:
+Skąd jesteś?
+¿De dónde eres?
 
-            Skąd jesteś?
-            ¿De dónde eres?
+Para hablar de idiomas:
+Mówię po hiszpańsku.
+Hablo español.
 
-            Para expresar qué idioma hablas:
+Mówię po polsku.
+Hablo polaco.
 
-            Mówię po hiszpańsku.
-            Hablo español.
+Po polsku y po hiszpańsku indican el idioma utilizado.
 
-            Mówię po polsku.
-            Hablo polaco.
+Observa:
+w Polsce significa en Polonia.
+La W delante de la P se ensordece y se aproxima a una F:
+f POL-she.
 
-            Po polsku y po hiszpańsku son expresiones que indican
-            el idioma utilizado.
-          `,
-          vocabulary: [
-            { id: "a0-country-polska", word: "Polska", meaning: "Polonia", pronunciation: "POL-ska" },
-            { id: "a0-country-kolumbia", word: "Kolumbia", meaning: "Colombia", pronunciation: "ko-LUM-bya" },
-            { id: "a0-country-ukraina", word: "Ukraina", meaning: "Ucrania", pronunciation: "u-kra-Í-na" },
-            { id: "a0-country-hiszpanski", word: "hiszpański", meaning: "español", pronunciation: "hish-PAN-ski" },
-            { id: "a0-country-polski", word: "polski", meaning: "polaco", pronunciation: "POL-ski" }
+La terminación del nombre del país puede cambiar después
+de la preposición z. Aprende estas expresiones completas.`,
+          [
+            A0V("a0-country-polska", "Polska", "Polonia", "POL-ska"),
+            A0V("a0-country-kolumbia", "Kolumbia", "Colombia", "ko-LUM-bya"),
+            A0V("a0-country-ukraina", "Ukraina", "Ucrania", "u-kra-Í-na"),
+            A0V("a0-country-hiszpanski", "hiszpański", "español", "hish-PAN-ski"),
+            A0V("a0-country-polski", "polski", "polaco", "POL-ski"),
+            A0V("a0-u3-l3-mowie", "mówię", "hablo", "MÚ-vye"),
+            A0V("a0-u3-l3-skad", "skąd", "de dónde", "SKONT")
           ],
-          examples: [
-            { polish: "Skąd jesteś?", translation: "¿De dónde eres?", pronunciation: "SKONT YES-tesh" },
-            { polish: "Jestem z Kolumbii.", translation: "Soy de Colombia.", pronunciation: "YES-tem z ko-LUM-byi" },
-            { polish: "Mówię po polsku.", translation: "Hablo polaco.", pronunciation: "MÚ-vye po POL-sku" }
+          [
+            A0E("Skąd jesteś?", "¿De dónde eres?", "SKONT YES-tesh"),
+            A0E("Jestem z Kolumbii.", "Soy de Colombia.", "YES-tem z ko-LUM-byi"),
+            A0E("Mówię po polsku.", "Hablo polaco.", "MÚ-vye po POL-sku"),
+            A0E("Mówię po hiszpańsku.", "Hablo español.", "MÚ-vye po hish-PAN-sku")
           ],
-          questions: [
-            {
-              question: "¿Qué significa Skąd jesteś?",
-              options: ["¿Cómo estás?", "¿De dónde eres?", "¿Cuántos años tienes?"],
-              correct: 1,
-              explanation: "Skąd jesteś? pregunta de dónde eres."
-            },
-            {
-              question: "¿Cómo dices Soy de Colombia?",
-              options: ["Jestem z Kolumbii", "Mam Kolumbia", "Mówię Kolumbia"],
-              correct: 0,
-              explanation: "Jestem z Kolumbii significa Soy de Colombia."
-            },
-            {
-              question: "¿Qué significa Mówię po hiszpańsku?",
-              options: ["Soy español", "Hablo español", "Vivo en España"],
-              correct: 1,
-              explanation: "Mówię po hiszpańsku significa Hablo español."
-            }
+          [
+            A0Q("¿Qué significa Skąd jesteś?", ["¿Cómo estás?", "¿De dónde eres?", "¿Cuántos años tienes?"], 1, "Skąd jesteś? pregunta de dónde eres."),
+            A0Q("¿Cómo dices Soy de Colombia?", ["Jestem z Kolumbii", "Mam Kolumbia", "Mówię Kolumbia"], 0, "Jestem z Kolumbii significa Soy de Colombia."),
+            A0Q("¿Qué significa Mówię po hiszpańsku?", ["Soy español", "Hablo español", "Vivo en España"], 1, "Mówię po hiszpańsku significa Hablo español.")
           ]
-        }
+        )
       ],
-      evaluation: [
-        {
-          question: "¿Qué significa trzy?",
-          options: ["Dos", "Tres", "Cuatro"],
-          correct: 1,
-          explanation: "Trzy significa tres."
-        },
-        {
-          question: "¿Cómo se dice cinco?",
-          options: ["pięć", "sześć", "siedem"],
-          correct: 0,
-          explanation: "Pięć significa cinco."
-        },
-        {
-          question: "¿Cómo preguntas la edad?",
-          options: ["Ile masz lat?", "Jak się masz?", "Skąd jesteś?"],
-          correct: 0,
-          explanation: "Ile masz lat? significa ¿Cuántos años tienes?"
-        },
-        {
-          question: "¿Qué significa Jestem z Kolumbii?",
-          options: ["Hablo colombiano", "Soy de Colombia", "Vivo en Polonia"],
-          correct: 1,
-          explanation: "Jestem z Kolumbii significa Soy de Colombia."
-        },
-        {
-          question: "¿Qué significa Mówię po polsku?",
-          options: ["Hablo polaco", "Soy polaco", "Estudio en Polonia"],
-          correct: 0,
-          explanation: "Mówię po polsku significa Hablo polaco."
-        }
+      [
+        A0Q("¿Qué significa trzy?", ["Dos", "Tres", "Cuatro"], 1, "Trzy significa tres."),
+        A0Q("¿Cómo se dice cinco?", ["pięć", "sześć", "siedem"], 0, "Pięć significa cinco."),
+        A0Q("¿Cómo preguntas la edad?", ["Ile masz lat?", "Jak się masz?", "Skąd jesteś?"], 0, "Ile masz lat? pregunta la edad."),
+        A0Q("¿Qué significa Jestem z Kolumbii?", ["Hablo colombiano", "Soy de Colombia", "Vivo en Polonia"], 1, "Jestem z Kolumbii significa Soy de Colombia."),
+        A0Q("¿Qué significa Mówię po polsku?", ["Hablo polaco", "Soy polaco", "Estudio en Polonia"], 0, "Mówię po polsku significa Hablo polaco.")
       ]
-    },
+    ),
 
 
     // =====================================================
-    // UNIDAD 4
+    // UNIDAD 4 · VIDA COTIDIANA
     // =====================================================
+    A0U(
+      "a0-u4", "04",
+      "La vida cotidiana",
+      "Aprende vocabulario para desenvolverte en casa y al comprar.",
+      "Reconocer objetos, alimentos y expresiones habituales.",
+      [
 
-    {
-      id: "a0-u4",
-      number: "04",
-      title: "La vida cotidiana",
-      description: "Conoce palabras para desenvolverte cada día.",
-      objective: "Reconocer objetos, alimentos y expresiones habituales.",
-      lessons: [
+        A0L(
+          "a0-u4-l1",
+          "Objetos y cosas de casa",
+          "Nombrar objetos habituales y reconocer su género gramatical.",
+          `En polaco, los sustantivos tienen género gramatical:
+masculino, femenino o neutro.
 
-        {
-          id: "a0-u4-l1",
-          title: "Objetos y cosas de casa",
-          objective: "Nombrar objetos habituales.",
-          explanation: `
-            En polaco, los sustantivos tienen género gramatical:
-            masculino, femenino o neutro.
+Por ejemplo:
+dom es masculino.
+książka es femenino.
+okno es neutro.
 
-            Por ejemplo:
+El género no siempre coincide con el español.
 
-            dom es masculino.
-            książka es femenino.
-            okno es neutro.
+En polaco no existe un artículo equivalente directo a
+«el», «la», «un» o «una». Por eso se aprende el sustantivo
+dentro de una frase.
 
-            No siempre coincide con el género de la palabra en español.
-            Por eso conviene aprender cada sustantivo junto con su artículo
-            o una frase de ejemplo cuando sea posible.
+To jest... significa Esto es...
 
-            En polaco no existe un artículo equivalente directo a
-            «el», «la», «un» o «una».
-          `,
-          vocabulary: [
-            { id: "a0-home-dom", word: "dom", meaning: "casa", pronunciation: "DOM" },
-            { id: "a0-home-stol", word: "stół", meaning: "mesa", pronunciation: "STUW" },
-            { id: "a0-home-krzeslo", word: "krzesło", meaning: "silla", pronunciation: "KSHES-wo" },
-            { id: "a0-home-okno", word: "okno", meaning: "ventana", pronunciation: "OK-no" },
-            { id: "a0-home-ksiazka", word: "książka", meaning: "libro", pronunciation: "KSHONSH-ka" }
+To jest dom.
+Esto es una casa.
+
+To jest książka.
+Esto es un libro.
+
+La letra Ł se aproxima a una U breve:
+stół → STÚU.
+krzesło → KSHÉ-suo.
+
+No la pronuncies como una L.`,
+          [
+            A0V("a0-home-dom", "dom", "casa", "DOM"),
+            A0V("a0-home-stol", "stół", "mesa", "STÚU"),
+            A0V("a0-home-krzeslo", "krzesło", "silla", "KSHÉ-suo"),
+            A0V("a0-home-okno", "okno", "ventana", "ÓK-no"),
+            A0V("a0-home-ksiazka", "książka", "libro", "KSHONSH-ka"),
+            A0V("a0-u4-l1-drzwi", "drzwi", "puerta", "DZHVI"),
+            A0V("a0-u4-l1-pokoj", "pokój", "habitación", "PO-kuy")
           ],
-          examples: [
-            { polish: "To jest dom.", translation: "Esto es una casa.", pronunciation: "TO YES DOM" },
-            { polish: "To jest książka.", translation: "Esto es un libro.", pronunciation: "TO YES KSHONSH-ka" },
-            { polish: "To jest okno.", translation: "Esto es una ventana.", pronunciation: "TO YES OK-no" }
+          [
+            A0E("To jest dom.", "Esto es una casa.", "TO YES DOM"),
+            A0E("To jest książka.", "Esto es un libro.", "TO YES KSHONSH-ka"),
+            A0E("To jest okno.", "Esto es una ventana.", "TO YES ÓK-no"),
+            A0E("To jest stół.", "Esto es una mesa.", "TO YES STÚU")
           ],
-          questions: [
-            {
-              question: "¿Qué significa okno?",
-              options: ["Puerta", "Ventana", "Mesa"],
-              correct: 1,
-              explanation: "Okno significa ventana."
-            },
-            {
-              question: "¿Qué significa książka?",
-              options: ["Libro", "Casa", "Silla"],
-              correct: 0,
-              explanation: "Książka significa libro."
-            },
-            {
-              question: "¿Qué significa To jest dom?",
-              options: ["Tengo una casa", "Esto es una casa", "Voy a casa"],
-              correct: 1,
-              explanation: "To jest dom significa Esto es una casa."
-            }
+          [
+            A0Q("¿Qué significa okno?", ["Puerta", "Ventana", "Mesa"], 1, "Okno significa ventana."),
+            A0Q("¿Qué significa książka?", ["Libro", "Casa", "Silla"], 0, "Książka significa libro."),
+            A0Q("¿Qué significa To jest dom?", ["Tengo una casa", "Esto es una casa", "Voy a casa"], 1, "To jest dom significa Esto es una casa.")
           ]
-        },
+        ),
 
-        {
-          id: "a0-u4-l2",
-          title: "Comidas y bebidas",
-          objective: "Reconocer alimentos y bebidas habituales.",
-          explanation: `
-            Aprende el nombre de alimentos y bebidas que encontrarás
-            en supermercados, restaurantes y cafeterías.
+        A0L(
+          "a0-u4-l2",
+          "Comidas y bebidas",
+          "Reconocer alimentos y pedir bebidas y comidas sencillas.",
+          `Aprende palabras que encontrarás en supermercados,
+restaurantes y cafeterías.
 
-            Algunas palabras útiles:
+woda: agua.
+chleb: pan.
+mleko: leche.
+kawa: café.
+herbata: té.
 
-            woda: agua.
-            chleb: pan.
-            mleko: leche.
-            kawa: café.
-            herbata: té.
+Para pedir algo de manera sencilla:
+Poproszę wodę.
+Agua, por favor.
 
-            Para pedir algo de manera sencilla puedes utilizar:
-            Poproszę wodę. Una agua, por favor.
+Poproszę kawę.
+Un café, por favor.
 
-            Poproszę kawę. Un café, por favor.
+Lubię herbatę.
+Me gusta el té.
 
-            Observa que kawę y wodę tienen una terminación diferente
-            a kawa y woda. Es un cambio de caso gramatical que aprenderemos
-            progresivamente. Por ahora, memoriza las expresiones completas.
-          `,
-          vocabulary: [
-            { id: "a0-food-woda", word: "woda", meaning: "agua", pronunciation: "VO-da" },
-            { id: "a0-food-chleb", word: "chleb", meaning: "pan", pronunciation: "HLEP" },
-            { id: "a0-food-mleko", word: "mleko", meaning: "leche", pronunciation: "MLE-ko" },
-            { id: "a0-food-kawa", word: "kawa", meaning: "café", pronunciation: "KA-va" },
-            { id: "a0-food-herbata", word: "herbata", meaning: "té", pronunciation: "her-BA-ta" }
+Observa que kawa cambia a kawę y woda cambia a wodę
+en estas expresiones. Es un cambio de caso gramatical.
+Por ahora aprende las frases completas.
+
+La W suele sonar como una V española.
+En chleb, la B final se ensordece y suena aproximadamente
+como una P.`,
+          [
+            A0V("a0-food-woda", "woda", "agua", "VÓ-da"),
+            A0V("a0-food-chleb", "chleb", "pan", "HLEP"),
+            A0V("a0-food-mleko", "mleko", "leche", "MLÉ-ko"),
+            A0V("a0-food-kawa", "kawa", "café", "KA-va"),
+            A0V("a0-food-herbata", "herbata", "té", "her-BA-ta"),
+            A0V("a0-u4-l2-jablko", "jabłko", "manzana", "YÁP-kwo"),
+            A0V("a0-u4-l2-ser", "ser", "queso", "SER")
           ],
-          examples: [
-            { polish: "Poproszę kawę.", translation: "Un café, por favor.", pronunciation: "po-PRO-she KA-ve" },
-            { polish: "Poproszę wodę.", translation: "Agua, por favor.", pronunciation: "po-PRO-she VO-de" },
-            { polish: "Lubię herbatę.", translation: "Me gusta el té.", pronunciation: "LÚ-bye her-BA-te" }
+          [
+            A0E("Poproszę kawę.", "Un café, por favor.", "po-PRO-she KA-ve"),
+            A0E("Poproszę wodę.", "Agua, por favor.", "po-PRO-she VÓ-de"),
+            A0E("Lubię herbatę.", "Me gusta el té.", "LÚ-bye her-BA-te"),
+            A0E("Poproszę chleb.", "Pan, por favor.", "po-PRO-she HLEP")
           ],
-          questions: [
-            {
-              question: "¿Qué significa chleb?",
-              options: ["Leche", "Pan", "Agua"],
-              correct: 1,
-              explanation: "Chleb significa pan."
-            },
-            {
-              question: "¿Cómo pides un café?",
-              options: ["Poproszę kawę", "Dzień kawę", "Mam kawę?"],
-              correct: 0,
-              explanation: "Poproszę kawę es una forma natural y educada de pedir café."
-            },
-            {
-              question: "¿Qué significa woda?",
-              options: ["Agua", "Té", "Café"],
-              correct: 0,
-              explanation: "Woda significa agua."
-            }
+          [
+            A0Q("¿Qué significa chleb?", ["Leche", "Pan", "Agua"], 1, "Chleb significa pan."),
+            A0Q("¿Cómo pides un café?", ["Poproszę kawę", "Dzień kawę", "Mam kawę?"], 0, "Poproszę kawę es una forma natural y educada de pedir café."),
+            A0Q("¿Qué significa woda?", ["Agua", "Té", "Café"], 0, "Woda significa agua.")
           ]
-        },
+        ),
 
-        {
-          id: "a0-u4-l3",
-          title: "Compras y expresiones útiles",
-          objective: "Preguntar precios y realizar compras sencillas.",
-          explanation: `
-            En una tienda puedes utilizar estas expresiones:
+        A0L(
+          "a0-u4-l3",
+          "Compras y expresiones útiles",
+          "Preguntar precios, pedir productos y terminar una compra.",
+          `En una tienda puedes utilizar estas expresiones:
 
-            Ile to kosztuje?
-            ¿Cuánto cuesta?
+Ile to kosztuje?
+¿Cuánto cuesta?
 
-            Poproszę...
-            Quisiera... / Por favor, deme...
+Poproszę...
+Quisiera... / Por favor, deme...
 
-            Dziękuję.
-            Gracias.
+Proszę.
+Por favor / aquí tiene.
 
-            To wszystko.
-            Eso es todo.
+Dziękuję.
+Gracias.
 
-            Puedes señalar un producto y preguntar por su precio.
-            No necesitas construir frases complejas para empezar a comprar.
-          `,
-          vocabulary: [
-            { id: "a0-shop-ile", word: "ile", meaning: "cuánto", pronunciation: "Í-le" },
-            { id: "a0-shop-kosztuje", word: "kosztuje", meaning: "cuesta", pronunciation: "kosh-TÚ-ye" },
-            { id: "a0-shop-prosze", word: "proszę", meaning: "por favor / aquí tiene", pronunciation: "PRO-she" },
-            { id: "a0-shop-wszystko", word: "wszystko", meaning: "todo", pronunciation: "FSHÍST-ko" }
+To wszystko.
+Eso es todo.
+
+Czy mogę zapłacić kartą?
+¿Puedo pagar con tarjeta?
+
+Puedes señalar un producto y preguntar por su precio.
+No necesitas construir frases complejas para empezar a comprar.
+
+Recuerda que proszę cambia de significado según la situación:
+puede ser «por favor», «aquí tiene» o una invitación a continuar.`,
+          [
+            A0V("a0-shop-ile", "ile", "cuánto", "Í-le"),
+            A0V("a0-shop-kosztuje", "kosztuje", "cuesta", "kosh-TÚ-ye"),
+            A0V("a0-shop-prosze", "proszę", "por favor / aquí tiene", "PRO-she"),
+            A0V("a0-shop-wszystko", "wszystko", "todo", "FSHÍST-ko"),
+            A0V("a0-u4-l3-karta", "karta", "tarjeta", "KAR-ta"),
+            A0V("a0-u4-l3-drogi", "drogi", "caro", "DRO-gui"),
+            A0V("a0-u4-l3-tani", "tani", "barato", "TA-ñi")
           ],
-          examples: [
-            { polish: "Ile to kosztuje?", translation: "¿Cuánto cuesta?", pronunciation: "Í-le to kosh-TÚ-ye" },
-            { polish: "Poproszę chleb.", translation: "Pan, por favor.", pronunciation: "po-PRO-she HLEP" },
-            { polish: "To wszystko, dziękuję.", translation: "Eso es todo, gracias.", pronunciation: "TO FSHÍST-ko, dyen-KÚ-ye" }
+          [
+            A0E("Ile to kosztuje?", "¿Cuánto cuesta?", "Í-le to kosh-TÚ-ye"),
+            A0E("Poproszę chleb.", "Pan, por favor.", "po-PRO-she HLEP"),
+            A0E("To wszystko, dziękuję.", "Eso es todo, gracias.", "TO FSHÍST-ko, dyen-KÚ-ye"),
+            A0E("Czy mogę zapłacić kartą?", "¿Puedo pagar con tarjeta?", "CHI MÓ-ge za-PWA-chich KAR-tom")
           ],
-          questions: [
-            {
-              question: "¿Cómo preguntas cuánto cuesta algo?",
-              options: ["Ile to kosztuje?", "Jak się masz?", "Gdzie mieszkasz?"],
-              correct: 0,
-              explanation: "Ile to kosztuje? significa ¿Cuánto cuesta?"
-            },
-            {
-              question: "¿Qué significa proszę?",
-              options: ["Por favor", "Mañana", "Casa"],
-              correct: 0,
-              explanation: "Proszę puede significar por favor o aquí tiene, según el contexto."
-            },
-            {
-              question: "¿Qué significa To wszystko?",
-              options: ["Eso es todo", "Esto es caro", "Quiero agua"],
-              correct: 0,
-              explanation: "To wszystko significa Eso es todo."
-            }
+          [
+            A0Q("¿Cómo preguntas cuánto cuesta algo?", ["Ile to kosztuje?", "Jak się masz?", "Gdzie mieszkasz?"], 0, "Ile to kosztuje? significa ¿Cuánto cuesta?"),
+            A0Q("¿Qué significa proszę?", ["Por favor", "Mañana", "Casa"], 0, "Proszę puede significar por favor o aquí tiene, según el contexto."),
+            A0Q("¿Qué significa To wszystko?", ["Eso es todo", "Esto es caro", "Quiero agua"], 0, "To wszystko significa Eso es todo.")
           ]
-        }
+        )
       ],
-      evaluation: [
-        {
-          question: "¿Qué significa stół?",
-          options: ["Mesa", "Ventana", "Libro"],
-          correct: 0,
-          explanation: "Stół significa mesa."
-        },
-        {
-          question: "¿Qué significa mleko?",
-          options: ["Pan", "Leche", "Agua"],
-          correct: 1,
-          explanation: "Mleko significa leche."
-        },
-        {
-          question: "¿Cómo pides agua?",
-          options: ["Poproszę wodę", "Dzień wodę", "Mam wodę?"],
-          correct: 0,
-          explanation: "Poproszę wodę significa Agua, por favor."
-        },
-        {
-          question: "¿Qué significa Ile to kosztuje?",
-          options: ["¿Dónde está?", "¿Cuánto cuesta?", "¿Cómo te llamas?"],
-          correct: 1,
-          explanation: "Ile to kosztuje? pregunta el precio."
-        },
-        {
-          question: "¿Qué significa To wszystko?",
-          options: ["Eso es todo", "Muy caro", "Gracias"],
-          correct: 0,
-          explanation: "To wszystko significa Eso es todo."
-        }
+      [
+        A0Q("¿Qué significa stół?", ["Mesa", "Ventana", "Libro"], 0, "Stół significa mesa."),
+        A0Q("¿Qué significa mleko?", ["Pan", "Leche", "Agua"], 1, "Mleko significa leche."),
+        A0Q("¿Cómo pides agua?", ["Poproszę wodę", "Dzień wodę", "Mam wodę?"], 0, "Poproszę wodę significa Agua, por favor."),
+        A0Q("¿Qué significa Ile to kosztuje?", ["¿Dónde está?", "¿Cuánto cuesta?", "¿Cómo te llamas?"], 1, "Ile to kosztuje? pregunta el precio."),
+        A0Q("¿Qué significa To wszystko?", ["Eso es todo", "Muy caro", "Gracias"], 0, "To wszystko significa Eso es todo.")
       ]
-    },
-
+    ),
 
     // =====================================================
-    // UNIDAD 5
+    // UNIDAD 5 · LUGARES Y DIRECCIONES
     // =====================================================
+    A0U(
+      "a0-u5", "05",
+      "Lugares y direcciones",
+      "Aprende a orientarte y utilizar el transporte en Polonia.",
+      "Preguntar por lugares y comprender indicaciones sencillas.",
+      [
 
-    {
-      id: "a0-u5",
-      number: "05",
-      title: "Lugares y direcciones",
-      description: "Aprende a orientarte en una ciudad polaca.",
-      objective: "Preguntar por lugares y comprender indicaciones sencillas.",
-      lessons: [
+        A0L(
+          "a0-u5-l1",
+          "Lugares de la ciudad",
+          "Reconocer lugares importantes y preguntar por ellos.",
+          `En Polonia encontrarás estas palabras en carteles,
+mapas y conversaciones.
 
-        {
-          id: "a0-u5-l1",
-          title: "Lugares de la ciudad",
-          objective: "Reconocer lugares importantes de una ciudad.",
-          explanation: `
-            En Polonia encontrarás estas palabras en carteles,
-            mapas y conversaciones.
+dworzec: estación, normalmente de tren o autobús.
+sklep: tienda.
+apteka: farmacia.
+szpital: hospital.
+restauracja: restaurante.
 
-            dworzec: estación.
-            sklep: tienda.
-            apteka: farmacia.
-            szpital: hospital.
-            restauracja: restaurante.
+Para identificar un lugar puedes utilizar:
+To jest apteka.
+Esto es una farmacia.
 
-            Puedes utilizar To jest para identificar un lugar:
-            To jest apteka. Esto es una farmacia.
-          `,
-          vocabulary: [
-            { id: "a0-city-dworzec", word: "dworzec", meaning: "estación", pronunciation: "DVÓ-zhets" },
-            { id: "a0-city-sklep", word: "sklep", meaning: "tienda", pronunciation: "SKLEP" },
-            { id: "a0-city-apteka", word: "apteka", meaning: "farmacia", pronunciation: "ap-TE-ka" },
-            { id: "a0-city-szpital", word: "szpital", meaning: "hospital", pronunciation: "SHPÍ-tal" },
-            { id: "a0-city-restauracja", word: "restauracja", meaning: "restaurante", pronunciation: "res-tau-RA-tsya" }
+Para preguntar dónde está:
+Gdzie jest apteka?
+¿Dónde está la farmacia?
+
+Dworzec es una palabra general para una estación.
+Para especificar una estación ferroviaria puedes decir
+dworzec kolejowy.`,
+          [
+            A0V("a0-city-dworzec", "dworzec", "estación", "DVÓ-zhets"),
+            A0V("a0-city-sklep", "sklep", "tienda", "SKLEP"),
+            A0V("a0-city-apteka", "apteka", "farmacia", "ap-TE-ka"),
+            A0V("a0-city-szpital", "szpital", "hospital", "SHPÍ-tal"),
+            A0V("a0-city-restauracja", "restauracja", "restaurante", "res-tau-RA-tsya"),
+            A0V("a0-u5-l1-bank", "bank", "banco", "BANK"),
+            A0V("a0-u5-l1-toaleta", "toaleta", "baño", "to-a-LE-ta")
           ],
-          examples: [
-            { polish: "To jest apteka.", translation: "Esto es una farmacia.", pronunciation: "TO YES ap-TE-ka" },
-            { polish: "To jest sklep.", translation: "Esto es una tienda.", pronunciation: "TO YES SKLEP" },
-            { polish: "Gdzie jest szpital?", translation: "¿Dónde está el hospital?", pronunciation: "GDYE YES SHPÍ-tal" }
+          [
+            A0E("To jest apteka.", "Esto es una farmacia.", "TO YES ap-TE-ka"),
+            A0E("To jest sklep.", "Esto es una tienda.", "TO YES SKLEP"),
+            A0E("Gdzie jest szpital?", "¿Dónde está el hospital?", "GDYE YES SHPÍ-tal"),
+            A0E("Gdzie jest dworzec?", "¿Dónde está la estación?", "GDYE YES DVÓ-zhets")
           ],
-          questions: [
-            {
-              question: "¿Qué significa apteka?",
-              options: ["Farmacia", "Hospital", "Estación"],
-              correct: 0,
-              explanation: "Apteka significa farmacia."
-            },
-            {
-              question: "¿Qué significa dworzec?",
-              options: ["Restaurante", "Estación", "Tienda"],
-              correct: 1,
-              explanation: "Dworzec significa estación."
-            },
-            {
-              question: "¿Cómo preguntas dónde está el hospital?",
-              options: ["Gdzie jest szpital?", "Ile kosztuje szpital?", "Jak masz szpital?"],
-              correct: 0,
-              explanation: "Gdzie jest szpital? significa ¿Dónde está el hospital?"
-            }
+          [
+            A0Q("¿Qué significa apteka?", ["Farmacia", "Hospital", "Estación"], 0, "Apteka significa farmacia."),
+            A0Q("¿Qué significa dworzec?", ["Restaurante", "Estación", "Tienda"], 1, "Dworzec significa estación."),
+            A0Q("¿Cómo preguntas dónde está el hospital?", ["Gdzie jest szpital?", "Ile kosztuje szpital?", "Jak masz szpital?"], 0, "Gdzie jest szpital? significa ¿Dónde está el hospital?")
           ]
-        },
+        ),
 
-        {
-          id: "a0-u5-l2",
-          title: "Preguntar dónde está algo",
-          objective: "Preguntar por la ubicación de lugares y objetos.",
-          explanation: `
-            La palabra Gdzie significa dónde.
+        A0L(
+          "a0-u5-l2",
+          "Preguntar dónde está algo",
+          "Preguntar por ubicaciones y comprender respuestas sencillas.",
+          `Gdzie significa dónde.
 
-            Gdzie jest...? significa ¿Dónde está...?
+Gdzie jest...? significa ¿Dónde está...?
 
-            Ejemplos:
+Ejemplos:
+Gdzie jest toaleta?
+¿Dónde está el baño?
 
-            Gdzie jest toaleta?
-            ¿Dónde está el baño?
+Gdzie jest dworzec?
+¿Dónde está la estación?
 
-            Gdzie jest dworzec?
-            ¿Dónde está la estación?
+Puedes responder:
+Tutaj. Aquí.
+Tam. Allí.
+Blisko. Cerca.
+Daleko. Lejos.
 
-            Para responder puedes utilizar:
-            Tutaj. Aquí.
-            Tam. Allí.
-            Blisko. Cerca.
-            Daleko. Lejos.
-          `,
-          vocabulary: [
-            { id: "a0-place-gdzie", word: "gdzie", meaning: "dónde", pronunciation: "GDYE" },
-            { id: "a0-place-tutaj", word: "tutaj", meaning: "aquí", pronunciation: "TÚ-tay" },
-            { id: "a0-place-tam", word: "tam", meaning: "allí", pronunciation: "TAM" },
-            { id: "a0-place-blisko", word: "blisko", meaning: "cerca", pronunciation: "BLÍS-ko" },
-            { id: "a0-place-daleko", word: "daleko", meaning: "lejos", pronunciation: "da-LE-ko" }
+También puedes decir:
+Jest blisko.
+Está cerca.
+
+Jest daleko.
+Está lejos.
+
+La expresión To jest blisko también es posible,
+pero Jest blisko es una respuesta más directa y natural
+cuando indicas que un lugar está cerca.`,
+          [
+            A0V("a0-place-gdzie", "gdzie", "dónde", "GDYE"),
+            A0V("a0-place-tutaj", "tutaj", "aquí", "TÚ-tay"),
+            A0V("a0-place-tam", "tam", "allí", "TAM"),
+            A0V("a0-place-blisko", "blisko", "cerca", "BLÍS-ko"),
+            A0V("a0-place-daleko", "daleko", "lejos", "da-LE-ko"),
+            A0V("a0-u5-l2-jest", "jest", "es / está", "YEST")
           ],
-          examples: [
-            { polish: "Gdzie jest toaleta?", translation: "¿Dónde está el baño?", pronunciation: "GDYE YES to-a-LE-ta" },
-            { polish: "Tutaj.", translation: "Aquí.", pronunciation: "TÚ-tay" },
-            { polish: "To jest blisko.", translation: "Esto está cerca.", pronunciation: "TO YES BLÍS-ko" }
+          [
+            A0E("Gdzie jest toaleta?", "¿Dónde está el baño?", "GDYE YES to-a-LE-ta"),
+            A0E("Tutaj.", "Aquí.", "TÚ-tay"),
+            A0E("Jest blisko.", "Está cerca.", "YEST BLÍS-ko"),
+            A0E("Jest daleko.", "Está lejos.", "YEST da-LE-ko")
           ],
-          questions: [
-            {
-              question: "¿Qué significa gdzie?",
-              options: ["Cuándo", "Dónde", "Cuánto"],
-              correct: 1,
-              explanation: "Gdzie significa dónde."
-            },
-            {
-              question: "¿Qué significa tutaj?",
-              options: ["Aquí", "Allí", "Lejos"],
-              correct: 0,
-              explanation: "Tutaj significa aquí."
-            },
-            {
-              question: "¿Qué significa daleko?",
-              options: ["Cerca", "Lejos", "Derecha"],
-              correct: 1,
-              explanation: "Daleko significa lejos."
-            }
+          [
+            A0Q("¿Qué significa gdzie?", ["Cuándo", "Dónde", "Cuánto"], 1, "Gdzie significa dónde."),
+            A0Q("¿Qué significa tutaj?", ["Aquí", "Allí", "Lejos"], 0, "Tutaj significa aquí."),
+            A0Q("¿Qué significa daleko?", ["Cerca", "Lejos", "Derecha"], 1, "Daleko significa lejos.")
           ]
-        },
+        ),
 
-        {
-          id: "a0-u5-l3",
-          title: "Direcciones y transporte",
-          objective: "Comprender indicaciones básicas y palabras de transporte.",
-          explanation: `
-            Para orientarte necesitas reconocer algunas indicaciones:
+        A0L(
+          "a0-u5-l3",
+          "Direcciones y transporte",
+          "Comprender indicaciones y reconocer medios de transporte.",
+          `Para orientarte necesitas reconocer estas indicaciones:
 
-            prosto: recto.
-            w lewo: a la izquierda.
-            w prawo: a la derecha.
+prosto: recto.
+w lewo: a la izquierda.
+w prawo: a la derecha.
 
-            También conviene conocer:
+La W suele sonar como V, pero delante de una consonante
+sorda como P se ensordece y se aproxima a F.
 
-            autobus: autobús.
-            pociąg: tren.
-            tramwaj: tranvía.
-            przystanek: parada.
+Por eso:
+w lewo → v LE-vo.
+w prawo → f PRA-vo.
 
-            En una situación real puedes preguntar:
-            Gdzie jest przystanek?
-            ¿Dónde está la parada?
-          `,
-          vocabulary: [
-            { id: "a0-direction-prosto", word: "prosto", meaning: "recto", pronunciation: "PRO-sto" },
-            { id: "a0-direction-lewo", word: "w lewo", meaning: "a la izquierda", pronunciation: "v LE-vo" },
-            { id: "a0-direction-prawo", word: "w prawo", meaning: "a la derecha", pronunciation: "v PRA-vo" },
-            { id: "a0-transport-autobus", word: "autobus", meaning: "autobús", pronunciation: "AU-to-bus" },
-            { id: "a0-transport-pociag", word: "pociąg", meaning: "tren", pronunciation: "PO-chong" },
-            { id: "a0-transport-tramwaj", word: "tramwaj", meaning: "tranvía", pronunciation: "TRAM-vay" }
+También conviene conocer:
+autobus: autobús.
+pociąg: tren.
+tramwaj: tranvía.
+przystanek: parada.
+
+En autobus el acento recae en la penúltima sílaba:
+au-TO-bus.
+
+En przystanek también se acentúa la penúltima:
+PSHI-STA-nek.
+
+Puedes preguntar:
+Gdzie jest przystanek?
+¿Dónde está la parada?`,
+          [
+            A0V("a0-direction-prosto", "prosto", "recto", "PRO-sto"),
+            A0V("a0-direction-lewo", "w lewo", "a la izquierda", "v LE-vo"),
+            A0V("a0-direction-prawo", "w prawo", "a la derecha", "f PRA-vo"),
+            A0V("a0-transport-autobus", "autobus", "autobús", "au-TO-bus"),
+            A0V("a0-transport-pociag", "pociąg", "tren", "PÓ-chong"),
+            A0V("a0-transport-tramwaj", "tramwaj", "tranvía", "TRAM-vay"),
+            A0V("a0-u5-l3-przystanek", "przystanek", "parada", "PSHI-STA-nek")
           ],
-          examples: [
-            { polish: "Prosto.", translation: "Recto.", pronunciation: "PRO-sto" },
-            { polish: "W lewo.", translation: "A la izquierda.", pronunciation: "v LE-vo" },
-            { polish: "Gdzie jest przystanek?", translation: "¿Dónde está la parada?", pronunciation: "GDYE YES PSHÍ-sta-nek" }
+          [
+            A0E("Prosto.", "Recto.", "PRO-sto"),
+            A0E("W lewo.", "A la izquierda.", "v LE-vo"),
+            A0E("W prawo.", "A la derecha.", "f PRA-vo"),
+            A0E("Gdzie jest przystanek?", "¿Dónde está la parada?", "GDYE YES PSHI-STA-nek")
           ],
-          questions: [
-            {
-              question: "¿Qué significa w prawo?",
-              options: ["A la izquierda", "A la derecha", "Recto"],
-              correct: 1,
-              explanation: "W prawo significa a la derecha."
-            },
-            {
-              question: "¿Qué significa pociąg?",
-              options: ["Autobús", "Tren", "Tranvía"],
-              correct: 1,
-              explanation: "Pociąg significa tren."
-            },
-            {
-              question: "¿Qué significa przystanek?",
-              options: ["Parada", "Estación de policía", "Restaurante"],
-              correct: 0,
-              explanation: "Przystanek significa parada."
-            }
+          [
+            A0Q("¿Qué significa w prawo?", ["A la izquierda", "A la derecha", "Recto"], 1, "W prawo significa a la derecha."),
+            A0Q("¿Qué significa pociąg?", ["Autobús", "Tren", "Tranvía"], 1, "Pociąg significa tren."),
+            A0Q("¿Qué significa przystanek?", ["Parada", "Estación de policía", "Restaurante"], 0, "Przystanek significa parada.")
           ]
-        }
+        )
       ],
-      evaluation: [
-        {
-          question: "¿Qué significa sklep?",
-          options: ["Tienda", "Hospital", "Farmacia"],
-          correct: 0,
-          explanation: "Sklep significa tienda."
-        },
-        {
-          question: "¿Qué significa gdzie?",
-          options: ["Dónde", "Cuánto", "Quién"],
-          correct: 0,
-          explanation: "Gdzie significa dónde."
-        },
-        {
-          question: "¿Qué significa blisko?",
-          options: ["Lejos", "Cerca", "Recto"],
-          correct: 1,
-          explanation: "Blisko significa cerca."
-        },
-        {
-          question: "¿Qué significa w lewo?",
-          options: ["A la derecha", "A la izquierda", "Recto"],
-          correct: 1,
-          explanation: "W lewo significa a la izquierda."
-        },
-        {
-          question: "¿Qué significa pociąg?",
-          options: ["Tren", "Autobús", "Tranvía"],
-          correct: 0,
-          explanation: "Pociąg significa tren."
-        }
+      [
+        A0Q("¿Qué significa sklep?", ["Tienda", "Hospital", "Farmacia"], 0, "Sklep significa tienda."),
+        A0Q("¿Qué significa gdzie?", ["Dónde", "Cuánto", "Quién"], 0, "Gdzie significa dónde."),
+        A0Q("¿Qué significa blisko?", ["Lejos", "Cerca", "Recto"], 1, "Blisko significa cerca."),
+        A0Q("¿Qué significa w lewo?", ["A la derecha", "A la izquierda", "Recto"], 1, "W lewo significa a la izquierda."),
+        A0Q("¿Qué significa pociąg?", ["Tren", "Autobús", "Tranvía"], 0, "Pociąg significa tren.")
       ]
-    },
-
+    ),
 
     // =====================================================
-    // UNIDAD 6
+    // UNIDAD 6 · TUS PRIMERAS FRASES
     // =====================================================
+    A0U(
+      "a0-u6", "06",
+      "Tus primeras frases",
+      "Combina lo aprendido para comunicarte con frases sencillas.",
+      "Utilizar pronombres, verbos básicos, negación y preguntas.",
+      [
 
-    {
-      id: "a0-u6",
-      number: "06",
-      title: "Tus primeras frases",
-      description: "Combina las palabras y construye frases sencillas.",
-      objective: "Utilizar estructuras básicas para comunicar ideas.",
-      lessons: [
+        A0L(
+          "a0-u6-l1",
+          "Pronombres y el verbo ser o estar",
+          "Reconocer los pronombres personales y las formas de być.",
+          `El verbo być significa ser o estar.
 
-        {
-          id: "a0-u6-l1",
-          title: "Pronombres y el verbo ser o estar",
-          objective: "Reconocer los pronombres y las formas de być.",
-          explanation: `
-            El verbo być significa ser o estar.
+Sus formas principales en presente son:
 
-            Sus formas básicas en presente son:
+ja jestem: yo soy / estoy.
+ty jesteś: tú eres / estás.
+on jest: él es / está.
+ona jest: ella es / está.
+ono jest: ello es / está.
+my jesteśmy: nosotros somos / estamos.
+wy jesteście: vosotros / ustedes sois / están.
+oni są: ellos son / están (grupo masculino personal).
+one są: ellas son / están (grupo femenino o no masculino personal).
 
-            ja jestem: yo soy / estoy.
-            ty jesteś: tú eres / estás.
-            on jest: él es / está.
-            ona jest: ella es / está.
-            ono jest: ello es / está.
-            my jesteśmy: nosotros somos / estamos.
-            wy jesteście: vosotros sois / estáis.
-            oni / one są: ellos / ellas son / están.
+La diferencia entre oni y one depende del género gramatical
+del grupo. Oni se utiliza para grupos de hombres o grupos mixtos
+con al menos un hombre. One se utiliza para grupos femeninos,
+niños o cosas.
 
-            En polaco es frecuente omitir el pronombre porque
-            la forma verbal ya indica quién realiza la acción.
+En polaco se puede omitir el pronombre porque la forma verbal
+ya indica quién realiza la acción.
 
-            Por ejemplo:
-            Jestem z Kolumbii.
-            Soy de Colombia.
-          `,
-          vocabulary: [
-            { id: "a0-pron-ja", word: "ja", meaning: "yo", pronunciation: "YA" },
-            { id: "a0-pron-ty", word: "ty", meaning: "tú", pronunciation: "TI" },
-            { id: "a0-pron-on", word: "on", meaning: "él", pronunciation: "ON" },
-            { id: "a0-pron-ona", word: "ona", meaning: "ella", pronunciation: "O-na" },
-            { id: "a0-pron-my", word: "my", meaning: "nosotros", pronunciation: "MI" },
-            { id: "a0-pron-wy", word: "wy", meaning: "vosotros / ustedes", pronunciation: "VI" }
+Por ejemplo:
+Jestem z Kolumbii.
+Soy de Colombia.
+
+No necesitas decir siempre ja jestem.`,
+          [
+            A0V("a0-pron-ja", "ja", "yo", "YA"),
+            A0V("a0-pron-ty", "ty", "tú", "TI"),
+            A0V("a0-pron-on", "on", "él", "ON"),
+            A0V("a0-pron-ona", "ona", "ella", "Ó-na"),
+            A0V("a0-pron-my", "my", "nosotros", "MI"),
+            A0V("a0-pron-wy", "wy", "vosotros / ustedes", "VI"),
+            A0V("a0-u6-l1-jestem", "jestem", "soy / estoy", "YES-tem"),
+            A0V("a0-u6-l1-sa", "są", "son / están", "SON")
           ],
-          examples: [
-            { polish: "Ja jestem Hever.", translation: "Yo soy Hever.", pronunciation: "YA YES-tem HE-ver" },
-            { polish: "Jesteś w domu.", translation: "Estás en casa.", pronunciation: "YES-tesh v DO-mu" },
-            { polish: "Ona jest tutaj.", translation: "Ella está aquí.", pronunciation: "O-na YES TÚ-tay" }
+          [
+            A0E("Jestem z Kolumbii.", "Soy de Colombia.", "YES-tem z ko-LUM-byi"),
+            A0E("Jesteś w domu.", "Estás en casa.", "YES-tesh v DO-mu"),
+            A0E("Ona jest tutaj.", "Ella está aquí.", "Ó-na YES TÚ-tay"),
+            A0E("Oni są w Polsce.", "Ellos están en Polonia.", "Ó-ñi SON f POL-she")
           ],
-          questions: [
-            {
-              question: "¿Qué significa ja?",
-              options: ["Yo", "Tú", "Él"],
-              correct: 0,
-              explanation: "Ja significa yo."
-            },
-            {
-              question: "¿Qué significa jestem?",
-              options: ["Tengo", "Soy / estoy", "Voy"],
-              correct: 1,
-              explanation: "Jestem es la forma de primera persona del verbo być."
-            },
-            {
-              question: "¿Qué significa ona?",
-              options: ["Él", "Ella", "Nosotros"],
-              correct: 1,
-              explanation: "Ona significa ella."
-            }
+          [
+            A0Q("¿Qué significa ja?", ["Yo", "Tú", "Él"], 0, "Ja significa yo."),
+            A0Q("¿Qué significa jestem?", ["Tengo", "Soy / estoy", "Voy"], 1, "Jestem es la primera persona del verbo być."),
+            A0Q("¿Qué significa ona?", ["Él", "Ella", "Nosotros"], 1, "Ona significa ella.")
           ]
-        },
+        ),
 
-        {
-          id: "a0-u6-l2",
-          title: "El verbo tener y la negación",
-          objective: "Expresar posesión y negar una afirmación.",
-          explanation: `
-            El verbo mieć significa tener.
+        A0L(
+          "a0-u6-l2",
+          "El verbo tener y la negación",
+          "Expresar posesión y negar una afirmación.",
+          `El verbo mieć significa tener.
 
-            Sus formas iniciales más importantes son:
+Sus formas principales son:
+ja mam: yo tengo.
+ty masz: tú tienes.
+on / ona ma: él / ella tiene.
+my mamy: nosotros tenemos.
+wy macie: vosotros / ustedes tenéis.
+oni / one mają: ellos / ellas tienen.
 
-            ja mam: yo tengo.
-            ty masz: tú tienes.
-            on / ona ma: él / ella tiene.
+Para negar una frase se utiliza nie antes del verbo:
 
-            Para negar una frase se utiliza nie antes del verbo:
+Mam czas.
+Tengo tiempo.
 
-            Mam czas. Tengo tiempo.
-            Nie mam czasu. No tengo tiempo.
+Nie mam czasu.
+No tengo tiempo.
 
-            Mam kawę. Tengo café.
-            Nie mam kawy. No tengo café.
+Mam kawę.
+Tengo café.
 
-            Observa que algunas palabras también cambian de terminación
-            después de la negación. No memorices una regla aislada:
-            aprende cada ejemplo y estudiaremos el caso genitivo más adelante.
-          `,
-          vocabulary: [
-            { id: "a0-have-miec", word: "mieć", meaning: "tener", pronunciation: "MYECH" },
-            { id: "a0-have-mam", word: "mam", meaning: "tengo", pronunciation: "MAM" },
-            { id: "a0-have-masz", word: "masz", meaning: "tienes", pronunciation: "MASH" },
-            { id: "a0-have-nie", word: "nie", meaning: "no", pronunciation: "NYE" },
-            { id: "a0-have-czas", word: "czas", meaning: "tiempo", pronunciation: "CHAS" }
+Nie mam kawy.
+No tengo café.
+
+Observa que algunas palabras cambian de terminación
+después de una negación. Es una forma del caso genitivo.
+
+Por ahora aprende las expresiones completas.
+No intentes memorizar todas las reglas de los casos todavía.`,
+          [
+            A0V("a0-have-miec", "mieć", "tener", "MYECH"),
+            A0V("a0-have-mam", "mam", "tengo", "MAM"),
+            A0V("a0-have-masz", "masz", "tienes", "MASH"),
+            A0V("a0-have-nie", "nie", "no", "ÑE"),
+            A0V("a0-have-czas", "czas", "tiempo", "CHAS"),
+            A0V("a0-u6-l2-kawa", "kawa", "café", "KA-va")
           ],
-          examples: [
-            { polish: "Mam czas.", translation: "Tengo tiempo.", pronunciation: "MAM CHAS" },
-            { polish: "Nie mam czasu.", translation: "No tengo tiempo.", pronunciation: "NYE MAM CHA-su" },
-            { polish: "Nie mam kawy.", translation: "No tengo café.", pronunciation: "NYE MAM KA-vi" }
+          [
+            A0E("Mam czas.", "Tengo tiempo.", "MAM CHAS"),
+            A0E("Nie mam czasu.", "No tengo tiempo.", "ÑE MAM CHÁ-su"),
+            A0E("Mam kawę.", "Tengo café.", "MAM KA-ve"),
+            A0E("Nie mam kawy.", "No tengo café.", "ÑE MAM KA-vi")
           ],
-          questions: [
-            {
-              question: "¿Qué significa mam?",
-              options: ["Tengo", "Eres", "Voy"],
-              correct: 0,
-              explanation: "Mam significa tengo."
-            },
-            {
-              question: "¿Qué palabra se utiliza para negar?",
-              options: ["tak", "nie", "jest"],
-              correct: 1,
-              explanation: "Nie significa no."
-            },
-            {
-              question: "¿Qué significa Nie mam czasu?",
-              options: ["Tengo tiempo", "No tengo tiempo", "¿Tienes tiempo?"],
-              correct: 1,
-              explanation: "Nie mam czasu significa No tengo tiempo."
-            }
+          [
+            A0Q("¿Qué significa mam?", ["Tengo", "Eres", "Voy"], 0, "Mam significa tengo."),
+            A0Q("¿Qué palabra se utiliza para negar?", ["tak", "nie", "jest"], 1, "Nie significa no."),
+            A0Q("¿Qué significa Nie mam czasu?", ["Tengo tiempo", "No tengo tiempo", "¿Tienes tiempo?"], 1, "Nie mam czasu significa No tengo tiempo.")
           ]
-        },
+        ),
 
-        {
-          id: "a0-u6-l3",
-          title: "Construir frases y hacer preguntas",
-          objective: "Combinar estructuras sencillas en conversaciones.",
-          explanation: `
-            Ya conoces palabras suficientes para construir frases básicas.
+        A0L(
+          "a0-u6-l3",
+          "Construir frases y hacer preguntas",
+          "Combinar estructuras básicas para comunicar ideas cotidianas.",
+          `Ya conoces palabras suficientes para construir frases básicas.
 
-            En una oración sencilla, el orden habitual puede ser:
-            sujeto + verbo + complemento.
+Un orden habitual es:
+sujeto + verbo + complemento.
 
-            Ja mieszkam w Polsce.
-            Yo vivo en Polonia.
+Ja mieszkam w Polsce.
+Yo vivo en Polonia.
 
-            Mam samochód.
-            Tengo un coche.
+Mam samochód.
+Tengo un coche.
 
-            Lubię kawę.
-            Me gusta el café.
+Lubię kawę.
+Me gusta el café.
 
-            Para formular preguntas puedes utilizar palabras como:
+Para hacer preguntas puedes utilizar:
 
-            Co? ¿Qué?
-            Gdzie? ¿Dónde?
-            Kto? ¿Quién?
-            Jak? ¿Cómo?
-            Ile? ¿Cuánto?
+Co? ¿Qué?
+Gdzie? ¿Dónde?
+Kto? ¿Quién?
+Jak? ¿Cómo?
+Ile? ¿Cuánto?
 
-            El orden de las palabras puede cambiar en polaco.
-            Por ahora practicaremos estructuras frecuentes y claras.
-          `,
-          vocabulary: [
-            { id: "a0-sentence-mieszkac", word: "mieszkać", meaning: "vivir / residir", pronunciation: "MYESH-kach" },
-            { id: "a0-sentence-lubic", word: "lubić", meaning: "gustar", pronunciation: "LÚ-bich" },
-            { id: "a0-sentence-co", word: "co", meaning: "qué", pronunciation: "TSO" },
-            { id: "a0-sentence-kto", word: "kto", meaning: "quién", pronunciation: "KTO" },
-            { id: "a0-sentence-polska", word: "w Polsce", meaning: "en Polonia", pronunciation: "v POL-she" }
+El orden de las palabras puede cambiar en polaco.
+También es frecuente omitir el pronombre personal.
+
+Ejemplos:
+Co to jest? ¿Qué es esto?
+Gdzie mieszkasz? ¿Dónde vives?
+Czy mówisz po polsku? ¿Hablas polaco?
+
+En w Polsce, la W se ensordece delante de P y suena
+aproximadamente como F: f POL-she.
+
+En wy, la Y se aproxima a una I española breve:
+VI.`,
+          [
+            A0V("a0-sentence-mieszkac", "mieszkać", "vivir / residir", "MYÉSH-kach"),
+            A0V("a0-sentence-lubic", "lubić", "gustar", "LÚ-bich"),
+            A0V("a0-sentence-co", "co", "qué", "TSO"),
+            A0V("a0-sentence-kto", "kto", "quién", "KTO"),
+            A0V("a0-sentence-polska", "w Polsce", "en Polonia", "f POL-she"),
+            A0V("a0-u6-l3-samochod", "samochód", "coche", "sa-MÓ-hut"),
+            A0V("a0-u6-l3-czy", "czy", "partícula para preguntas de sí o no", "CHI")
           ],
-          examples: [
-            { polish: "Mieszkam w Polsce.", translation: "Vivo en Polonia.", pronunciation: "MYESH-kam v POL-she" },
-            { polish: "Lubię kawę.", translation: "Me gusta el café.", pronunciation: "LÚ-bye KA-ve" },
-            { polish: "Co to jest?", translation: "¿Qué es esto?", pronunciation: "TSO TO YES" },
-            { polish: "Gdzie mieszkasz?", translation: "¿Dónde vives?", pronunciation: "GDYE MYESH-kash" }
+          [
+            A0E("Mieszkam w Polsce.", "Vivo en Polonia.", "MYÉSH-kam f POL-she"),
+            A0E("Lubię kawę.", "Me gusta el café.", "LÚ-bye KA-ve"),
+            A0E("Co to jest?", "¿Qué es esto?", "TSO TO YES"),
+            A0E("Gdzie mieszkasz?", "¿Dónde vives?", "GDYE MYÉSH-kash"),
+            A0E("Czy mówisz po polsku?", "¿Hablas polaco?", "CHI MÚ-vish po POL-sku")
           ],
-          questions: [
-            {
-              question: "¿Qué significa Mieszkam w Polsce?",
-              options: ["Trabajo en Polonia", "Vivo en Polonia", "Voy a Polonia"],
-              correct: 1,
-              explanation: "Mieszkam w Polsce significa Vivo en Polonia."
-            },
-            {
-              question: "¿Qué significa Co to jest?",
-              options: ["¿Qué es esto?", "¿Dónde está?", "¿Quién eres?"],
-              correct: 0,
-              explanation: "Co to jest? significa ¿Qué es esto?"
-            },
-            {
-              question: "¿Qué significa lubię?",
-              options: ["Tengo", "Me gusta", "Vivo"],
-              correct: 1,
-              explanation: "Lubię significa me gusta."
-            }
+          [
+            A0Q("¿Qué significa Mieszkam w Polsce?", ["Trabajo en Polonia", "Vivo en Polonia", "Voy a Polonia"], 1, "Mieszkam w Polsce significa Vivo en Polonia."),
+            A0Q("¿Qué significa Co to jest?", ["¿Qué es esto?", "¿Dónde está?", "¿Quién eres?"], 0, "Co to jest? significa ¿Qué es esto?"),
+            A0Q("¿Qué significa lubię?", ["Tengo", "Me gusta", "Vivo"], 1, "Lubię significa me gusta.")
           ]
-        }
+        )
       ],
-      evaluation: [
-        {
-          question: "¿Qué significa ja jestem?",
-          options: ["Yo soy / estoy", "Yo tengo", "Yo voy"],
-          correct: 0,
-          explanation: "Ja jestem significa yo soy o estoy."
-        },
-        {
-          question: "¿Qué significa ona?",
-          options: ["Él", "Ella", "Nosotros"],
-          correct: 1,
-          explanation: "Ona significa ella."
-        },
-        {
-          question: "¿Qué significa mam?",
-          options: ["Tengo", "Soy", "Vivo"],
-          correct: 0,
-          explanation: "Mam significa tengo."
-        },
-        {
-          question: "¿Qué significa nie?",
-          options: ["Sí", "No", "Gracias"],
-          correct: 1,
-          explanation: "Nie significa no."
-        },
-        {
-          question: "¿Qué significa Gdzie mieszkasz?",
-          options: ["¿Dónde vives?", "¿Cómo te llamas?", "¿Cuánto cuesta?"],
-          correct: 0,
-          explanation: "Gdzie mieszkasz? significa ¿Dónde vives?"
-        }
+      [
+        A0Q("¿Qué significa ja jestem?", ["Yo soy / estoy", "Yo tengo", "Yo voy"], 0, "Ja jestem significa yo soy o estoy."),
+        A0Q("¿Qué significa ona?", ["Él", "Ella", "Nosotros"], 1, "Ona significa ella."),
+        A0Q("¿Qué significa mam?", ["Tengo", "Soy", "Vivo"], 0, "Mam significa tengo."),
+        A0Q("¿Qué significa nie?", ["Sí", "No", "Gracias"], 1, "Nie significa no."),
+        A0Q("¿Qué significa Gdzie mieszkasz?", ["¿Dónde vives?", "¿Cómo te llamas?", "¿Cuánto cuesta?"], 0, "Gdzie mieszkasz? significa ¿Dónde vives?")
       ]
-    }
+    )
   ];
+
 
 // -------------------------------------------------------
 // 3. ELEMENTOS Y FUNCIONES GENERALES
