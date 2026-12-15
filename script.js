@@ -1,8 +1,7 @@
-
 // ==================================================
 // CZEŚĆ AMIGO
 // MOTOR CENTRAL DE APRENDIZAJE Y PROGRESO
-// VERSIÓN 5
+// VERSIÓN 6
 // ==================================================
 
 
@@ -423,11 +422,6 @@ function loadProgress() {
 
   current.version = 5;
 
-  // Primero se guarda el progreso.
-  // La marca de migración se escribe después.
-  // Si falla la segunda operación, el ID de recompensa
-  // impide volver a conceder los mismos XP.
-
   try {
     localStorage.setItem(
       STORAGE_KEYS.progress,
@@ -502,7 +496,6 @@ function commitProgress(mutator, shouldRender = true) {
     };
   }
 
-  // El estado activo solo cambia después de guardar correctamente.
   progress = next;
 
   if (shouldRender) {
@@ -950,10 +943,6 @@ function completeRewardedActivity({
       target[completedField].push(activityId);
     }
 
-    // Si la actividad ya estaba completada pero no tenía
-    // un ID de recompensa, se marca como consumida sin
-    // conceder XP retroactivos ni duplicados.
-
     if (!target.rewardedActivities.includes(rewardId)) {
       target.rewardedActivities.push(rewardId);
     }
@@ -970,6 +959,8 @@ function completeRewardedActivity({
         historyTitle,
         amount
       );
+
+      registerActiveDayIn(target);
 
       result.awarded = true;
       result.amount = amount;
@@ -1064,7 +1055,6 @@ function completeLesson(
 
 // ==================================================
 // 18. CONVERSACIONES Y ALFABETO
-// Preparado para los módulos futuros.
 // ==================================================
 
 function completeConversation(
@@ -1274,7 +1264,7 @@ function addPassportStamp(stampId, title) {
 
 
 // ==================================================
-// 22. SELECCIÓN DE NIVEL
+// 22. NIVELES Y PANTALLAS DE CURSOS
 // ==================================================
 
 function getSelectedLevel() {
@@ -1295,31 +1285,33 @@ function getSelectedLevel() {
 
 let selectedLevel = getSelectedLevel();
 
-function selectLearningLevel(level) {
-  if (!AVAILABLE_LEVELS.includes(level)) {
-    return false;
+const COURSE_LEVEL_INFO = {
+  A0: {
+    title: "A0 · Primeros pasos",
+    description: "Empieza desde cero y familiarízate con el idioma polaco.",
+    status: "Disponible"
+  },
+  A1: {
+    title: "A1 · Principiante",
+    description: "Aprende a comunicarte en situaciones sencillas y cotidianas.",
+    status: "En preparación"
+  },
+  A2: {
+    title: "A2 · Básico",
+    description: "Amplía tu vocabulario y aprende a desenvolverte con más autonomía.",
+    status: "En preparación"
+  },
+  B1: {
+    title: "B1 · Intermedio",
+    description: "Desarrolla tu capacidad para comunicarte en situaciones habituales.",
+    status: "En preparación"
+  },
+  B2: {
+    title: "B2 · Intermedio avanzado",
+    description: "Trabaja una comunicación más fluida y precisa en polaco.",
+    status: "En preparación"
   }
-
-  if (level === selectedLevel) {
-    renderLevelSelection();
-    return true;
-  }
-
-  // El nivel activo solo cambia después de guardarlo.
-
-  try {
-    localStorage.setItem(STORAGE_KEYS.level, level);
-  } catch (error) {
-    console.error("No se pudo guardar el nivel:", error);
-    return false;
-  }
-
-  selectedLevel = level;
-
-  renderLevelSelection();
-
-  return true;
-}
+};
 
 function renderLevelSelection() {
   document.querySelectorAll(".level-card").forEach((card) => {
@@ -1335,17 +1327,221 @@ function renderLevelSelection() {
   });
 }
 
-document.querySelectorAll(".level-card").forEach((card) => {
-  card.addEventListener("click", () => {
-    const levelName = (
-      card.dataset.level ||
-      card.textContent.trim().match(/A0|A1|A2|B1|B2/)?.[0]
-    );
 
-    if (levelName) {
-      selectLearningLevel(levelName);
-    }
+// Crea una pantalla independiente para cada nivel.
+// No modifica ni elimina el contenido de los otros módulos.
+
+function createCourseLevelScreen(level) {
+  const screenId = `curso-${level.toLowerCase()}`;
+
+  let screen = document.querySelector(
+    `[data-screen="${screenId}"]`
+  );
+
+  if (screen) return screen;
+
+  screen = document.createElement("section");
+  screen.id = screenId;
+  screen.className = "app-screen course-level-screen";
+  screen.dataset.screen = screenId;
+  screen.hidden = true;
+
+  const info = COURSE_LEVEL_INFO[level];
+
+  const introduction = document.createElement("div");
+  introduction.className = "course-introduction";
+
+  const eyebrow = document.createElement("p");
+  eyebrow.className = "eyebrow";
+  eyebrow.textContent = `CURSO DE POLACO · NIVEL ${level}`;
+
+  const heading = document.createElement("h1");
+  heading.textContent = info.title;
+
+  const description = document.createElement("p");
+  description.textContent = info.description;
+
+  introduction.append(
+    eyebrow,
+    heading,
+    description
+  );
+
+  const information = document.createElement("div");
+  information.className = "course-information";
+
+  const status = document.createElement("p");
+  status.textContent = info.status;
+
+  const explanation = document.createElement("p");
+  explanation.textContent =
+    "Este nivel tendrá su propio programa, unidades, lecciones y ejercicios. Su progreso se integrará en el motor central de Cześć Amigo.";
+
+  information.append(
+    status,
+    explanation
+  );
+
+  const backButton = document.createElement("button");
+  backButton.type = "button";
+  backButton.className = "primary-button";
+  backButton.textContent = "← Volver a cursos";
+
+  backButton.addEventListener("click", () => {
+    navigateTo("cursos");
   });
+
+  screen.append(
+    introduction,
+    information,
+    backButton
+  );
+
+  const mainElement = document.querySelector("main");
+
+  if (!mainElement) {
+    console.error("No se encontró el elemento principal de la aplicación.");
+    return null;
+  }
+
+  mainElement.appendChild(screen);
+
+  return screen;
+}
+
+
+// Prepara A0 y los otros niveles.
+// El contenido original de A0 se traslada a su pantalla propia.
+
+function prepareCourseLevelScreens() {
+  const mainElement = document.querySelector("main");
+
+  if (!mainElement) return;
+
+  let a0Screen = document.querySelector(
+    '[data-screen="curso-a0"]'
+  );
+
+  if (!a0Screen) {
+    a0Screen = document.createElement("section");
+    a0Screen.id = "curso-a0";
+    a0Screen.className = "app-screen course-level-screen";
+    a0Screen.dataset.screen = "curso-a0";
+    a0Screen.hidden = true;
+    mainElement.appendChild(a0Screen);
+  }
+
+  const a0Content = document.getElementById(
+    "course-a0-content"
+  );
+
+  const a0Lessons = document.getElementById(
+    "a0-course-lessons"
+  );
+
+  if (a0Content) {
+    if (a0Lessons && a0Lessons.parentElement === a0Screen) {
+      a0Screen.insertBefore(a0Content, a0Lessons);
+    } else {
+      a0Screen.appendChild(a0Content);
+    }
+  }
+
+  // Si el HTML no contiene el contenido de A0,
+  // mostramos un aviso en lugar de dejar una pantalla vacía.
+
+  if (!a0Content) {
+    const fallback = document.createElement("div");
+    fallback.className = "course-information";
+
+    const message = document.createElement("p");
+    message.textContent =
+      "No se ha encontrado el contenido del curso A0 en index.html.";
+
+    fallback.appendChild(message);
+    a0Screen.appendChild(fallback);
+  }
+
+  // Garantiza que A0 tenga un botón de regreso.
+
+  if (!a0Screen.querySelector(
+    '[data-course-back], [data-view="cursos"]'
+  )) {
+    const backButton = document.createElement("button");
+    backButton.type = "button";
+    backButton.className = "primary-button";
+    backButton.dataset.courseBack = "true";
+    backButton.textContent = "← Volver a cursos";
+
+    backButton.addEventListener("click", () => {
+      navigateTo("cursos");
+    });
+
+    a0Screen.appendChild(backButton);
+  }
+
+  // Las pantallas A1, A2, B1 y B2 se crean por separado.
+
+  ["A1", "A2", "B1", "B2"].forEach((level) => {
+    createCourseLevelScreen(level);
+  });
+
+  renderLevelSelection();
+}
+
+
+// Selecciona, guarda y abre el nivel correspondiente.
+
+function selectLearningLevel(level) {
+  if (!AVAILABLE_LEVELS.includes(level)) {
+    return false;
+  }
+
+  const screenName = `curso-${level.toLowerCase()}`;
+
+  if (!findScreen(screenName)) {
+    return false;
+  }
+
+  if (level !== selectedLevel) {
+    try {
+      localStorage.setItem(
+        STORAGE_KEYS.level,
+        level
+      );
+    } catch (error) {
+      console.error("No se pudo guardar el nivel:", error);
+      return false;
+    }
+
+    selectedLevel = level;
+  }
+
+  renderLevelSelection();
+
+  navigateTo(screenName);
+
+  return true;
+}
+
+
+// Un único listener para todas las tarjetas de nivel.
+
+document.addEventListener("click", (event) => {
+  const card = event.target.closest(".level-card");
+
+  if (!card) return;
+
+  const levelName = (
+    card.dataset.level ||
+    card.textContent.trim().match(/A0|A1|A2|B1|B2/)?.[0]
+  );
+
+  if (!levelName) return;
+
+  event.preventDefault();
+
+  selectLearningLevel(levelName);
 });
 
 
@@ -1490,7 +1686,7 @@ function showScreen(screenName) {
 }
 
 function navigateTo(screenName) {
-  if (!findScreen(screenName)) return;
+  if (!findScreen(screenName)) return false;
 
   const newHash = `#${screenName}`;
 
@@ -1499,6 +1695,8 @@ function navigateTo(screenName) {
   } else {
     showScreen(screenName);
   }
+
+  return true;
 }
 
 navigationLinks.forEach((link) => {
@@ -2270,6 +2468,14 @@ if (startCafeButton && cafeMissionPanel) {
 // 41. INICIAR LA APLICACIÓN
 // ==================================================
 
+// IMPORTANTE:
+// Primero se crean las pantallas de los cursos.
+// Después se resuelve la pantalla inicial.
+// Así también funcionan los enlaces directos a #curso-a1,
+// #curso-a2, #curso-b1 y #curso-b2.
+
+prepareCourseLevelScreens();
+
 renderProgress();
 
 const initialScreen = window.location.hash.slice(1);
@@ -2287,5 +2493,5 @@ if (!showScreen(initialScreen)) {
 
 // ==================================================
 // FIN DEL MOTOR CZEŚĆ AMIGO
-// VERSIÓN 5
+// VERSIÓN 6
 // ==================================================
