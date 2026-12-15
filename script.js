@@ -2495,3 +2495,2760 @@ if (!showScreen(initialScreen)) {
 // FIN DEL MOTOR CZEŚĆ AMIGO
 // VERSIÓN 6
 // ==================================================
+/* =========================================================
+   CZEŚĆ AMIGO · CURSO A0
+   MÓDULO COMPLETO DE APRENDIZAJE
+   Compatible con el motor central v6
+   ========================================================= */
+
+(() => {
+  "use strict";
+
+  // -------------------------------------------------------
+  // 1. CONFIGURACIÓN Y ALMACENAMIENTO ACADÉMICO
+  // -------------------------------------------------------
+
+  const A0_STORAGE_KEY = "cze-amigo-a0-learning-v1";
+
+  const A0_XP = {
+    lesson: 20,
+    evaluation: 25
+  };
+
+  function createA0State() {
+    return {
+      version: 1,
+      completedLessons: [],
+      completedEvaluations: [],
+      currentUnit: null
+    };
+  }
+
+  function uniqueA0(values) {
+    return [...new Set(
+      Array.isArray(values)
+        ? values.filter(value => typeof value === "string")
+        : []
+    )];
+  }
+
+  function loadA0State() {
+    try {
+      const raw = localStorage.getItem(A0_STORAGE_KEY);
+
+      if (!raw) return createA0State();
+
+      const saved = JSON.parse(raw);
+
+      if (!saved || typeof saved !== "object") {
+        return createA0State();
+      }
+
+      return {
+        version: 1,
+        completedLessons: uniqueA0(saved.completedLessons),
+        completedEvaluations: uniqueA0(saved.completedEvaluations),
+        currentUnit: typeof saved.currentUnit === "string"
+          ? saved.currentUnit
+          : null
+      };
+    } catch (error) {
+      console.error("Error leyendo el progreso académico A0:", error);
+      return createA0State();
+    }
+  }
+
+  let a0State = loadA0State();
+
+  function saveA0State() {
+    try {
+      localStorage.setItem(
+        A0_STORAGE_KEY,
+        JSON.stringify(a0State)
+      );
+
+      return true;
+    } catch (error) {
+      console.error("No se pudo guardar el progreso A0:", error);
+      return false;
+    }
+  }
+
+  function getCentralProgress() {
+    if (
+      !window.CzeAmigoProgress ||
+      typeof window.CzeAmigoProgress.getSnapshot !== "function"
+    ) {
+      return null;
+    }
+
+    return window.CzeAmigoProgress.getSnapshot();
+  }
+
+  function isLessonCompleted(lessonId) {
+    return a0State.completedLessons.includes(lessonId);
+  }
+
+  function isEvaluationCompleted(evaluationId) {
+    return a0State.completedEvaluations.includes(evaluationId);
+  }
+
+  function getUnitLessons(unit) {
+    return unit.lessons;
+  }
+
+  function getUnitCompletedCount(unit) {
+    return unit.lessons.filter(
+      lesson => isLessonCompleted(lesson.id)
+    ).length;
+  }
+
+  function isUnitCompleted(unit) {
+    return getUnitCompletedCount(unit) === unit.lessons.length;
+  }
+
+  function getTotalA0Lessons() {
+    return A0_UNITS.reduce(
+      (total, unit) => total + unit.lessons.length,
+      0
+    );
+  }
+
+  function getCompletedA0Lessons() {
+    return A0_UNITS.reduce(
+      (total, unit) => total + getUnitCompletedCount(unit),
+      0
+    );
+  }
+
+
+  // -------------------------------------------------------
+  // 2. CONTENIDO DIDÁCTICO DEL CURSO
+  // -------------------------------------------------------
+
+  const A0_UNITS = [
+
+    // =====================================================
+    // UNIDAD 1
+    // =====================================================
+
+    {
+      id: "a0-u1",
+      number: "01",
+      title: "Alfabeto y pronunciación",
+      description: "Descubre cómo se escribe y cómo suena el polaco.",
+      objective: "Reconocer las letras polacas y leer palabras sencillas.",
+      lessons: [
+
+        {
+          id: "a0-u1-l1",
+          title: "El alfabeto polaco",
+          objective: "Reconocer las letras del alfabeto y sus vocales.",
+          explanation: `
+            El alfabeto polaco tiene 32 letras. Algunas son iguales
+            a las españolas, pero otras tienen signos especiales.
+
+            Las vocales polacas son: a, ą, e, ę, i, o, ó, u, y.
+
+            Atención: la letra y no suena exactamente como la i española.
+            Además, ó y u representan el mismo sonido.
+
+            Las letras q, v y x aparecen principalmente en palabras
+            extranjeras y no forman parte del alfabeto polaco tradicional.
+          `,
+          vocabulary: [
+            {
+              id: "a0-word-dom",
+              word: "dom",
+              meaning: "casa",
+              pronunciation: "DOM"
+            },
+            {
+              id: "a0-word-kot",
+              word: "kot",
+              meaning: "gato",
+              pronunciation: "KOT"
+            },
+            {
+              id: "a0-word-mama",
+              word: "mama",
+              meaning: "mamá",
+              pronunciation: "MA-ma"
+            },
+            {
+              id: "a0-word-tata",
+              word: "tata",
+              meaning: "papá",
+              pronunciation: "TA-ta"
+            }
+          ],
+          examples: [
+            {
+              polish: "dom",
+              translation: "casa",
+              pronunciation: "DOM"
+            },
+            {
+              polish: "mama",
+              translation: "mamá",
+              pronunciation: "MA-ma"
+            }
+          ],
+          questions: [
+            {
+              question: "¿Cuántas letras tiene el alfabeto polaco?",
+              options: ["26", "32", "30"],
+              correct: 1,
+              explanation: "El alfabeto polaco tiene 32 letras."
+            },
+            {
+              question: "¿Qué letras representan el mismo sonido?",
+              options: ["ą y ę", "ó y u", "y e i"],
+              correct: 1,
+              explanation: "Ó y u representan el mismo sonido en polaco."
+            },
+            {
+              question: "¿Cuál de estas letras es una vocal polaca?",
+              options: ["ę", "sz", "cz"],
+              correct: 0,
+              explanation: "Ę es una vocal nasal del alfabeto polaco."
+            }
+          ]
+        },
+
+        {
+          id: "a0-u1-l2",
+          title: "Letras especiales y combinaciones",
+          objective: "Distinguir los sonidos que no existen de la misma manera en español.",
+          explanation: `
+            El polaco utiliza letras con signos especiales y combinaciones
+            de dos letras que representan un solo sonido.
+
+            Algunos ejemplos importantes:
+
+            SZ: sonido parecido a una «sh».
+            CZ: parecido a «ch», pero con una articulación más marcada.
+            RZ y Ż: normalmente representan el mismo sonido.
+            CH y H: normalmente representan el mismo sonido.
+            Ś, Ć, Ń y Ź: consonantes suaves.
+
+            También encontrarás combinaciones como SI, CI, NI y ZI.
+            Antes de i, estas combinaciones pueden representar sonidos
+            suaves sin necesidad de escribir el signo especial.
+          `,
+          vocabulary: [
+            {
+              id: "a0-word-szkolа",
+              word: "szkoła",
+              meaning: "escuela",
+              pronunciation: "SHKO-wa"
+            },
+            {
+              id: "a0-word-czesc",
+              word: "cześć",
+              meaning: "hola / adiós informal",
+              pronunciation: "CHESHCH"
+            },
+            {
+              id: "a0-word-zaba",
+              word: "żaba",
+              meaning: "rana",
+              pronunciation: "ZHA-ba"
+            },
+            {
+              id: "a0-word-mis",
+              word: "miś",
+              meaning: "osito",
+              pronunciation: "MISH"
+            }
+          ],
+          examples: [
+            {
+              polish: "szkoła",
+              translation: "escuela",
+              pronunciation: "SHKO-wa"
+            },
+            {
+              polish: "cześć",
+              translation: "hola / adiós",
+              pronunciation: "CHESHCH"
+            },
+            {
+              polish: "żaba",
+              translation: "rana",
+              pronunciation: "ZHA-ba"
+            }
+          ],
+          questions: [
+            {
+              question: "¿Qué sonido representa normalmente SZ?",
+              options: ["Una sh", "Una m", "Una t"],
+              correct: 0,
+              explanation: "SZ se aproxima al sonido «sh»."
+            },
+            {
+              question: "¿Qué letras suelen representar el mismo sonido?",
+              options: ["RZ y Ż", "SZ y CZ", "Ś y S"],
+              correct: 0,
+              explanation: "RZ y Ż representan normalmente el mismo sonido."
+            },
+            {
+              question: "¿Qué combinación aparece en la palabra cześć?",
+              options: ["SZ", "CZ", "CH"],
+              correct: 1,
+              explanation: "Cześć comienza con la combinación CZ."
+            }
+          ]
+        },
+
+        {
+          id: "a0-u1-l3",
+          title: "Acento y lectura de palabras",
+          objective: "Aplicar las reglas iniciales de acentuación y lectura.",
+          explanation: `
+            En polaco, el acento recae normalmente en la penúltima sílaba.
+
+            Por ejemplo:
+
+            KAWA: KA-wa.
+            KOBIETA: ko-BIE-ta.
+            DZIEŃ DOBRY: DYEN DO-bri.
+
+            Existen excepciones, especialmente en algunas formas verbales,
+            numerales y palabras de origen extranjero. Por ahora,
+            aprenderemos la regla general y reconoceremos las excepciones
+            cuando aparezcan.
+
+            La pronunciación escrita en este curso es una aproximación
+            para hispanohablantes, no una transcripción fonética exacta.
+          `,
+          vocabulary: [
+            {
+              id: "a0-word-kawa",
+              word: "kawa",
+              meaning: "café",
+              pronunciation: "KA-va"
+            },
+            {
+              id: "a0-word-kobieta",
+              word: "kobieta",
+              meaning: "mujer",
+              pronunciation: "ko-BIE-ta"
+            },
+            {
+              id: "a0-word-dziekuje",
+              word: "dziękuję",
+              meaning: "gracias",
+              pronunciation: "dyen-KÚ-ye"
+            },
+            {
+              id: "a0-word-dzien",
+              word: "dzień",
+              meaning: "día",
+              pronunciation: "DYEN"
+            }
+          ],
+          examples: [
+            {
+              polish: "kawa",
+              translation: "café",
+              pronunciation: "KA-va"
+            },
+            {
+              polish: "kobieta",
+              translation: "mujer",
+              pronunciation: "ko-BIE-ta"
+            },
+            {
+              polish: "dziękuję",
+              translation: "gracias",
+              pronunciation: "dyen-KÚ-ye"
+            }
+          ],
+          questions: [
+            {
+              question: "¿En qué sílaba suele recaer el acento polaco?",
+              options: ["Primera", "Penúltima", "Última"],
+              correct: 1,
+              explanation: "La regla general es acentuar la penúltima sílaba."
+            },
+            {
+              question: "¿Cómo se divide normalmente kawa?",
+              options: ["KA-wa", "ka-WA", "KAW-a"],
+              correct: 0,
+              explanation: "Kawa tiene dos sílabas y el acento suele ir en la penúltima."
+            },
+            {
+              question: "¿La pronunciación aproximada en español es idéntica a la fonética polaca?",
+              options: ["Sí", "No"],
+              correct: 1,
+              explanation: "Es una ayuda inicial. La pronunciación real requiere escuchar y practicar los sonidos."
+            }
+          ]
+        }
+      ],
+      evaluation: [
+        {
+          question: "¿Cuántas letras tiene el alfabeto polaco?",
+          options: ["26", "32", "30"],
+          correct: 1,
+          explanation: "El alfabeto polaco tiene 32 letras."
+        },
+        {
+          question: "¿Qué letras representan el mismo sonido?",
+          options: ["ó y u", "ą y ę", "y e i"],
+          correct: 0,
+          explanation: "Ó y u representan el mismo sonido."
+        },
+        {
+          question: "¿Qué sonido se aproxima a SZ?",
+          options: ["sh", "m", "t"],
+          correct: 0,
+          explanation: "SZ se aproxima al sonido «sh»."
+        },
+        {
+          question: "¿Qué letras suelen sonar igual?",
+          options: ["RZ y Ż", "S y Ś", "CZ y SZ"],
+          correct: 0,
+          explanation: "RZ y Ż suelen representar el mismo sonido."
+        },
+        {
+          question: "¿Dónde recae normalmente el acento?",
+          options: ["En la última sílaba", "En la penúltima", "En la primera"],
+          correct: 1,
+          explanation: "La regla general es la penúltima sílaba."
+        }
+      ]
+    },
+
+
+    // =====================================================
+    // UNIDAD 2
+    // =====================================================
+
+    {
+      id: "a0-u2",
+      number: "02",
+      title: "Saludos y presentaciones",
+      description: "Aprende a saludar, presentarte y conversar.",
+      objective: "Iniciar y terminar intercambios sencillos.",
+      lessons: [
+
+        {
+          id: "a0-u2-l1",
+          title: "Saludos y despedidas",
+          objective: "Utilizar saludos formales e informales.",
+          explanation: `
+            En polaco hay saludos formales e informales.
+
+            Dzień dobry se utiliza como saludo educado durante el día.
+            Dobry wieczór significa buenas tardes o buenas noches al llegar
+            por la tarde o por la noche.
+
+            Cześć es informal y sirve tanto para saludar como para despedirse.
+            Do widzenia es una despedida más formal.
+
+            Dobranoc se utiliza principalmente cuando alguien se va a dormir
+            o cuando deseas buenas noches antes de dormir.
+          `,
+          vocabulary: [
+            {
+              id: "a0-word-dzien-dobry",
+              word: "Dzień dobry",
+              meaning: "Buenos días / Buenas tardes",
+              pronunciation: "DYEN DO-bri"
+            },
+            {
+              id: "a0-word-dobry-wieczor",
+              word: "Dobry wieczór",
+              meaning: "Buenas tardes / Buenas noches",
+              pronunciation: "DO-bri VIE-chur"
+            },
+            {
+              id: "a0-word-czesc",
+              word: "Cześć",
+              meaning: "Hola / Adiós informal",
+              pronunciation: "CHESHCH"
+            },
+            {
+              id: "a0-word-do-widzenia",
+              word: "Do widzenia",
+              meaning: "Hasta luego / Adiós formal",
+              pronunciation: "do vi-DZE-nia"
+            }
+          ],
+          examples: [
+            {
+              polish: "Dzień dobry!",
+              translation: "¡Buenos días!",
+              pronunciation: "DYEN DO-bri"
+            },
+            {
+              polish: "Cześć!",
+              translation: "¡Hola!",
+              pronunciation: "CHESHCH"
+            },
+            {
+              polish: "Do widzenia!",
+              translation: "¡Hasta luego!",
+              pronunciation: "do vi-DZE-nia"
+            }
+          ],
+          questions: [
+            {
+              question: "¿Qué saludo utilizarías al entrar en una oficina?",
+              options: ["Dzień dobry", "Dobranoc", "Pa"],
+              correct: 0,
+              explanation: "Dzień dobry es un saludo educado y apropiado."
+            },
+            {
+              question: "¿Cuál es una despedida formal?",
+              options: ["Cześć", "Do widzenia", "Dzień dobry"],
+              correct: 1,
+              explanation: "Do widzenia es una despedida formal."
+            },
+            {
+              question: "¿Qué expresión es informal?",
+              options: ["Cześć", "Do widzenia", "Dobry wieczór"],
+              correct: 0,
+              explanation: "Cześć se utiliza entre personas con trato informal."
+            }
+          ]
+        },
+
+        {
+          id: "a0-u2-l2",
+          title: "Decir tu nombre",
+          objective: "Presentarte y preguntar cómo se llama otra persona.",
+          explanation: `
+            Para decir tu nombre puedes utilizar:
+
+            Mam na imię Hever.
+            Me llamo Hever.
+
+            También puedes decir:
+
+            Nazywam się Hever.
+            Me llamo Hever.
+
+            Para preguntar el nombre de alguien:
+
+            Jak masz na imię?
+            ¿Cómo te llamas?
+
+            En situaciones formales puedes utilizar:
+            Jak ma Pan na imię? (a un hombre)
+            Jak ma Pani na imię? (a una mujer)
+
+            Pan y Pani son formas de tratamiento respetuosas.
+          `,
+          vocabulary: [
+            {
+              id: "a0-word-imie",
+              word: "imię",
+              meaning: "nombre",
+              pronunciation: "Í-mye"
+            },
+            {
+              id: "a0-word-jak",
+              word: "jak",
+              meaning: "cómo",
+              pronunciation: "YAK"
+            },
+            {
+              id: "a0-word-mam",
+              word: "mam",
+              meaning: "tengo",
+              pronunciation: "MAM"
+            },
+            {
+              id: "a0-word-nazywam",
+              word: "nazywam się",
+              meaning: "me llamo",
+              pronunciation: "na-ZÍ-vam shye"
+            }
+          ],
+          examples: [
+            {
+              polish: "Jak masz na imię?",
+              translation: "¿Cómo te llamas?",
+              pronunciation: "YAK mash na Í-mye"
+            },
+            {
+              polish: "Mam na imię Anna.",
+              translation: "Me llamo Anna.",
+              pronunciation: "MAM na Í-mye AN-na"
+            },
+            {
+              polish: "Nazywam się Carlos.",
+              translation: "Me llamo Carlos.",
+              pronunciation: "na-ZÍ-vam shye CAR-los"
+            }
+          ],
+          questions: [
+            {
+              question: "¿Cómo preguntas el nombre de una persona informalmente?",
+              options: ["Jak masz na imię?", "Ile masz lat?", "Gdzie jest?"],
+              correct: 0,
+              explanation: "Jak masz na imię? significa ¿Cómo te llamas?"
+            },
+            {
+              question: "¿Qué significa Mam na imię Anna?",
+              options: ["Tengo una hermana", "Me llamo Anna", "Anna está aquí"],
+              correct: 1,
+              explanation: "Mam na imię Anna significa Me llamo Anna."
+            },
+            {
+              question: "¿Qué forma se utiliza para dirigirse respetuosamente a una mujer?",
+              options: ["Pani", "Pan", "Ty"],
+              correct: 0,
+              explanation: "Pani es la forma de tratamiento respetuosa para una mujer."
+            }
+          ]
+        },
+
+        {
+          id: "a0-u2-l3",
+          title: "¿Cómo estás?",
+          objective: "Preguntar y responder cómo se encuentra alguien.",
+          explanation: `
+            Una pregunta muy habitual es:
+
+            Jak się masz?
+            ¿Cómo estás?
+
+            Puedes responder:
+
+            Dobrze. Estoy bien.
+            Bardzo dobrze. Muy bien.
+            Tak sobie. Así así.
+            Źle. Mal.
+
+            Para preguntar de forma más formal:
+            Jak się Pan ma? o Jak się Pani ma?
+
+            Dziękuję significa gracias y puede acompañar la respuesta.
+          `,
+          vocabulary: [
+            {
+              id: "a0-word-dobrze",
+              word: "dobrze",
+              meaning: "bien",
+              pronunciation: "DO-bzhe"
+            },
+            {
+              id: "a0-word-bardzo",
+              word: "bardzo",
+              meaning: "muy",
+              pronunciation: "BAR-dzo"
+            },
+            {
+              id: "a0-word-zle",
+              word: "źle",
+              meaning: "mal",
+              pronunciation: "ZHWE"
+            },
+            {
+              id: "a0-word-tak-sobie",
+              word: "tak sobie",
+              meaning: "así así",
+              pronunciation: "TAK SO-bye"
+            }
+          ],
+          examples: [
+            {
+              polish: "Jak się masz?",
+              translation: "¿Cómo estás?",
+              pronunciation: "YAK shye MASH"
+            },
+            {
+              polish: "Dobrze, dziękuję.",
+              translation: "Bien, gracias.",
+              pronunciation: "DO-bzhe, dyen-KÚ-ye"
+            },
+            {
+              polish: "Bardzo dobrze!",
+              translation: "¡Muy bien!",
+              pronunciation: "BAR-dzo DO-bzhe"
+            }
+          ],
+          questions: [
+            {
+              question: "¿Qué significa dobrze?",
+              options: ["Mal", "Bien", "Adiós"],
+              correct: 1,
+              explanation: "Dobrze significa bien."
+            },
+            {
+              question: "¿Cómo dices muy bien?",
+              options: ["Bardzo dobrze", "Do widzenia", "Tak sobie"],
+              correct: 0,
+              explanation: "Bardzo significa muy y dobrze significa bien."
+            },
+            {
+              question: "¿Qué significa Jak się masz?",
+              options: ["¿Cómo te llamas?", "¿Dónde vives?", "¿Cómo estás?"],
+              correct: 2,
+              explanation: "Jak się masz? significa ¿Cómo estás?"
+            }
+          ]
+        }
+      ],
+      evaluation: [
+        {
+          question: "¿Qué saludo es apropiado en una oficina?",
+          options: ["Dzień dobry", "Cześć", "Dobranoc"],
+          correct: 0,
+          explanation: "Dzień dobry es educado y formal."
+        },
+        {
+          question: "¿Qué significa Do widzenia?",
+          options: ["Hola", "Adiós / Hasta luego", "Gracias"],
+          correct: 1,
+          explanation: "Do widzenia es una despedida formal."
+        },
+        {
+          question: "¿Cómo preguntas el nombre de alguien?",
+          options: ["Jak masz na imię?", "Jak się masz?", "Ile kosztuje?"],
+          correct: 0,
+          explanation: "Jak masz na imię? pregunta el nombre."
+        },
+        {
+          question: "¿Qué significa dobrze?",
+          options: ["Bien", "Mal", "Nombre"],
+          correct: 0,
+          explanation: "Dobrze significa bien."
+        },
+        {
+          question: "¿Qué significa Dziękuję?",
+          options: ["Por favor", "Gracias", "Buenos días"],
+          correct: 1,
+          explanation: "Dziękuję significa gracias."
+        }
+      ]
+    },
+
+
+    // =====================================================
+    // UNIDAD 3
+    // =====================================================
+
+    {
+      id: "a0-u3",
+      number: "03",
+      title: "Números y datos personales",
+      description: "Aprende números, edad, nacionalidad e idiomas.",
+      objective: "Compartir información personal sencilla.",
+      lessons: [
+
+        {
+          id: "a0-u3-l1",
+          title: "Los números del 0 al 20",
+          objective: "Reconocer y utilizar los primeros números.",
+          explanation: `
+            Los números aparecen constantemente en la vida cotidiana:
+            precios, teléfonos, direcciones y edades.
+
+            Aprende primero del cero al veinte.
+            Después podrás formar números mayores combinando decenas
+            y unidades.
+
+            Presta especial atención a los números que se parecen
+            entre sí por su pronunciación.
+          `,
+          vocabulary: [
+            { id: "a0-num-0", word: "zero", meaning: "cero", pronunciation: "ZE-ro" },
+            { id: "a0-num-1", word: "jeden", meaning: "uno", pronunciation: "YE-den" },
+            { id: "a0-num-2", word: "dwa", meaning: "dos", pronunciation: "DVA" },
+            { id: "a0-num-3", word: "trzy", meaning: "tres", pronunciation: "TZHI" },
+            { id: "a0-num-4", word: "cztery", meaning: "cuatro", pronunciation: "CHTE-ri" },
+            { id: "a0-num-5", word: "pięć", meaning: "cinco", pronunciation: "PYENCH" },
+            { id: "a0-num-6", word: "sześć", meaning: "seis", pronunciation: "SHESHCH" },
+            { id: "a0-num-7", word: "siedem", meaning: "siete", pronunciation: "SHYE-dem" },
+            { id: "a0-num-8", word: "osiem", meaning: "ocho", pronunciation: "O-shyem" },
+            { id: "a0-num-9", word: "dziewięć", meaning: "nueve", pronunciation: "DZHYE-vyench" },
+            { id: "a0-num-10", word: "dziesięć", meaning: "diez", pronunciation: "DZYE-shyench" }
+          ],
+          examples: [
+            { polish: "jeden", translation: "uno", pronunciation: "YE-den" },
+            { polish: "pięć", translation: "cinco", pronunciation: "PYENCH" },
+            { polish: "dziesięć", translation: "diez", pronunciation: "DZYE-shyench" }
+          ],
+          questions: [
+            {
+              question: "¿Cómo se dice dos?",
+              options: ["dwa", "trzy", "jeden"],
+              correct: 0,
+              explanation: "Dwa significa dos."
+            },
+            {
+              question: "¿Qué significa pięć?",
+              options: ["Cuatro", "Cinco", "Seis"],
+              correct: 1,
+              explanation: "Pięć significa cinco."
+            },
+            {
+              question: "¿Cómo se dice diez?",
+              options: ["siedem", "osiem", "dziesięć"],
+              correct: 2,
+              explanation: "Dziesięć significa diez."
+            }
+          ]
+        },
+
+        {
+          id: "a0-u3-l2",
+          title: "Decir tu edad",
+          objective: "Preguntar y expresar la edad correctamente.",
+          explanation: `
+            En polaco, la edad se expresa con el verbo mieć (tener).
+
+            Mam 20 lat.
+            Tengo 20 años.
+
+            Para preguntar:
+
+            Ile masz lat?
+            ¿Cuántos años tienes?
+
+            Observa que en polaco se dice literalmente
+            «tengo años», no «soy de años».
+
+            La palabra que acompaña al número cambia según la cantidad:
+            rok, lata o lat. Aprenderemos estas formas progresivamente.
+          `,
+          vocabulary: [
+            { id: "a0-age-ile", word: "ile", meaning: "cuánto / cuántos", pronunciation: "Í-le" },
+            { id: "a0-age-lat", word: "lat", meaning: "años", pronunciation: "LAT" },
+            { id: "a0-age-mam", word: "mam", meaning: "tengo", pronunciation: "MAM" },
+            { id: "a0-age-masz", word: "masz", meaning: "tienes", pronunciation: "MASH" }
+          ],
+          examples: [
+            { polish: "Ile masz lat?", translation: "¿Cuántos años tienes?", pronunciation: "Í-le MASH LAT" },
+            { polish: "Mam 30 lat.", translation: "Tengo 30 años.", pronunciation: "MAM TZHI-DZYESH-chi LAT" },
+            { polish: "Mam 25 lat.", translation: "Tengo 25 años.", pronunciation: "MAM DVA-DZYESH-chi PYENCH LAT" }
+          ],
+          questions: [
+            {
+              question: "¿Cómo preguntas cuántos años tiene alguien?",
+              options: ["Ile masz lat?", "Jak masz na imię?", "Gdzie jest?"],
+              correct: 0,
+              explanation: "Ile masz lat? significa ¿Cuántos años tienes?"
+            },
+            {
+              question: "¿Qué significa Mam 20 lat?",
+              options: ["Tengo 20 años", "Tengo 20 casas", "Soy de Polonia"],
+              correct: 0,
+              explanation: "Mam 20 lat significa Tengo 20 años."
+            },
+            {
+              question: "¿Qué verbo se utiliza para expresar la edad?",
+              options: ["być", "mieć", "iść"],
+              correct: 1,
+              explanation: "La edad se expresa con mieć, que significa tener."
+            }
+          ]
+        },
+
+        {
+          id: "a0-u3-l3",
+          title: "Países, nacionalidades e idiomas",
+          objective: "Decir de dónde eres y qué idioma hablas.",
+          explanation: `
+            Para decir de dónde eres puedes utilizar:
+
+            Jestem z Kolumbii.
+            Soy de Colombia.
+
+            Jestem z Ukrainy.
+            Soy de Ucrania.
+
+            Para preguntar:
+
+            Skąd jesteś?
+            ¿De dónde eres?
+
+            Para expresar qué idioma hablas:
+
+            Mówię po hiszpańsku.
+            Hablo español.
+
+            Mówię po polsku.
+            Hablo polaco.
+
+            Po polsku y po hiszpańsku son expresiones que indican
+            el idioma utilizado.
+          `,
+          vocabulary: [
+            { id: "a0-country-polska", word: "Polska", meaning: "Polonia", pronunciation: "POL-ska" },
+            { id: "a0-country-kolumbia", word: "Kolumbia", meaning: "Colombia", pronunciation: "ko-LUM-bya" },
+            { id: "a0-country-ukraina", word: "Ukraina", meaning: "Ucrania", pronunciation: "u-kra-Í-na" },
+            { id: "a0-country-hiszpanski", word: "hiszpański", meaning: "español", pronunciation: "hish-PAN-ski" },
+            { id: "a0-country-polski", word: "polski", meaning: "polaco", pronunciation: "POL-ski" }
+          ],
+          examples: [
+            { polish: "Skąd jesteś?", translation: "¿De dónde eres?", pronunciation: "SKONT YES-tesh" },
+            { polish: "Jestem z Kolumbii.", translation: "Soy de Colombia.", pronunciation: "YES-tem z ko-LUM-byi" },
+            { polish: "Mówię po polsku.", translation: "Hablo polaco.", pronunciation: "MÚ-vye po POL-sku" }
+          ],
+          questions: [
+            {
+              question: "¿Qué significa Skąd jesteś?",
+              options: ["¿Cómo estás?", "¿De dónde eres?", "¿Cuántos años tienes?"],
+              correct: 1,
+              explanation: "Skąd jesteś? pregunta de dónde eres."
+            },
+            {
+              question: "¿Cómo dices Soy de Colombia?",
+              options: ["Jestem z Kolumbii", "Mam Kolumbia", "Mówię Kolumbia"],
+              correct: 0,
+              explanation: "Jestem z Kolumbii significa Soy de Colombia."
+            },
+            {
+              question: "¿Qué significa Mówię po hiszpańsku?",
+              options: ["Soy español", "Hablo español", "Vivo en España"],
+              correct: 1,
+              explanation: "Mówię po hiszpańsku significa Hablo español."
+            }
+          ]
+        }
+      ],
+      evaluation: [
+        {
+          question: "¿Qué significa trzy?",
+          options: ["Dos", "Tres", "Cuatro"],
+          correct: 1,
+          explanation: "Trzy significa tres."
+        },
+        {
+          question: "¿Cómo se dice cinco?",
+          options: ["pięć", "sześć", "siedem"],
+          correct: 0,
+          explanation: "Pięć significa cinco."
+        },
+        {
+          question: "¿Cómo preguntas la edad?",
+          options: ["Ile masz lat?", "Jak się masz?", "Skąd jesteś?"],
+          correct: 0,
+          explanation: "Ile masz lat? significa ¿Cuántos años tienes?"
+        },
+        {
+          question: "¿Qué significa Jestem z Kolumbii?",
+          options: ["Hablo colombiano", "Soy de Colombia", "Vivo en Polonia"],
+          correct: 1,
+          explanation: "Jestem z Kolumbii significa Soy de Colombia."
+        },
+        {
+          question: "¿Qué significa Mówię po polsku?",
+          options: ["Hablo polaco", "Soy polaco", "Estudio en Polonia"],
+          correct: 0,
+          explanation: "Mówię po polsku significa Hablo polaco."
+        }
+      ]
+    },
+
+
+    // =====================================================
+    // UNIDAD 4
+    // =====================================================
+
+    {
+      id: "a0-u4",
+      number: "04",
+      title: "La vida cotidiana",
+      description: "Conoce palabras para desenvolverte cada día.",
+      objective: "Reconocer objetos, alimentos y expresiones habituales.",
+      lessons: [
+
+        {
+          id: "a0-u4-l1",
+          title: "Objetos y cosas de casa",
+          objective: "Nombrar objetos habituales.",
+          explanation: `
+            En polaco, los sustantivos tienen género gramatical:
+            masculino, femenino o neutro.
+
+            Por ejemplo:
+
+            dom es masculino.
+            książka es femenino.
+            okno es neutro.
+
+            No siempre coincide con el género de la palabra en español.
+            Por eso conviene aprender cada sustantivo junto con su artículo
+            o una frase de ejemplo cuando sea posible.
+
+            En polaco no existe un artículo equivalente directo a
+            «el», «la», «un» o «una».
+          `,
+          vocabulary: [
+            { id: "a0-home-dom", word: "dom", meaning: "casa", pronunciation: "DOM" },
+            { id: "a0-home-stol", word: "stół", meaning: "mesa", pronunciation: "STUW" },
+            { id: "a0-home-krzeslo", word: "krzesło", meaning: "silla", pronunciation: "KSHES-wo" },
+            { id: "a0-home-okno", word: "okno", meaning: "ventana", pronunciation: "OK-no" },
+            { id: "a0-home-ksiazka", word: "książka", meaning: "libro", pronunciation: "KSHONSH-ka" }
+          ],
+          examples: [
+            { polish: "To jest dom.", translation: "Esto es una casa.", pronunciation: "TO YES DOM" },
+            { polish: "To jest książka.", translation: "Esto es un libro.", pronunciation: "TO YES KSHONSH-ka" },
+            { polish: "To jest okno.", translation: "Esto es una ventana.", pronunciation: "TO YES OK-no" }
+          ],
+          questions: [
+            {
+              question: "¿Qué significa okno?",
+              options: ["Puerta", "Ventana", "Mesa"],
+              correct: 1,
+              explanation: "Okno significa ventana."
+            },
+            {
+              question: "¿Qué significa książka?",
+              options: ["Libro", "Casa", "Silla"],
+              correct: 0,
+              explanation: "Książka significa libro."
+            },
+            {
+              question: "¿Qué significa To jest dom?",
+              options: ["Tengo una casa", "Esto es una casa", "Voy a casa"],
+              correct: 1,
+              explanation: "To jest dom significa Esto es una casa."
+            }
+          ]
+        },
+
+        {
+          id: "a0-u4-l2",
+          title: "Comidas y bebidas",
+          objective: "Reconocer alimentos y bebidas habituales.",
+          explanation: `
+            Aprende el nombre de alimentos y bebidas que encontrarás
+            en supermercados, restaurantes y cafeterías.
+
+            Algunas palabras útiles:
+
+            woda: agua.
+            chleb: pan.
+            mleko: leche.
+            kawa: café.
+            herbata: té.
+
+            Para pedir algo de manera sencilla puedes utilizar:
+            Poproszę wodę. Una agua, por favor.
+
+            Poproszę kawę. Un café, por favor.
+
+            Observa que kawę y wodę tienen una terminación diferente
+            a kawa y woda. Es un cambio de caso gramatical que aprenderemos
+            progresivamente. Por ahora, memoriza las expresiones completas.
+          `,
+          vocabulary: [
+            { id: "a0-food-woda", word: "woda", meaning: "agua", pronunciation: "VO-da" },
+            { id: "a0-food-chleb", word: "chleb", meaning: "pan", pronunciation: "HLEP" },
+            { id: "a0-food-mleko", word: "mleko", meaning: "leche", pronunciation: "MLE-ko" },
+            { id: "a0-food-kawa", word: "kawa", meaning: "café", pronunciation: "KA-va" },
+            { id: "a0-food-herbata", word: "herbata", meaning: "té", pronunciation: "her-BA-ta" }
+          ],
+          examples: [
+            { polish: "Poproszę kawę.", translation: "Un café, por favor.", pronunciation: "po-PRO-she KA-ve" },
+            { polish: "Poproszę wodę.", translation: "Agua, por favor.", pronunciation: "po-PRO-she VO-de" },
+            { polish: "Lubię herbatę.", translation: "Me gusta el té.", pronunciation: "LÚ-bye her-BA-te" }
+          ],
+          questions: [
+            {
+              question: "¿Qué significa chleb?",
+              options: ["Leche", "Pan", "Agua"],
+              correct: 1,
+              explanation: "Chleb significa pan."
+            },
+            {
+              question: "¿Cómo pides un café?",
+              options: ["Poproszę kawę", "Dzień kawę", "Mam kawę?"],
+              correct: 0,
+              explanation: "Poproszę kawę es una forma natural y educada de pedir café."
+            },
+            {
+              question: "¿Qué significa woda?",
+              options: ["Agua", "Té", "Café"],
+              correct: 0,
+              explanation: "Woda significa agua."
+            }
+          ]
+        },
+
+        {
+          id: "a0-u4-l3",
+          title: "Compras y expresiones útiles",
+          objective: "Preguntar precios y realizar compras sencillas.",
+          explanation: `
+            En una tienda puedes utilizar estas expresiones:
+
+            Ile to kosztuje?
+            ¿Cuánto cuesta?
+
+            Poproszę...
+            Quisiera... / Por favor, deme...
+
+            Dziękuję.
+            Gracias.
+
+            To wszystko.
+            Eso es todo.
+
+            Puedes señalar un producto y preguntar por su precio.
+            No necesitas construir frases complejas para empezar a comprar.
+          `,
+          vocabulary: [
+            { id: "a0-shop-ile", word: "ile", meaning: "cuánto", pronunciation: "Í-le" },
+            { id: "a0-shop-kosztuje", word: "kosztuje", meaning: "cuesta", pronunciation: "kosh-TÚ-ye" },
+            { id: "a0-shop-prosze", word: "proszę", meaning: "por favor / aquí tiene", pronunciation: "PRO-she" },
+            { id: "a0-shop-wszystko", word: "wszystko", meaning: "todo", pronunciation: "FSHÍST-ko" }
+          ],
+          examples: [
+            { polish: "Ile to kosztuje?", translation: "¿Cuánto cuesta?", pronunciation: "Í-le to kosh-TÚ-ye" },
+            { polish: "Poproszę chleb.", translation: "Pan, por favor.", pronunciation: "po-PRO-she HLEP" },
+            { polish: "To wszystko, dziękuję.", translation: "Eso es todo, gracias.", pronunciation: "TO FSHÍST-ko, dyen-KÚ-ye" }
+          ],
+          questions: [
+            {
+              question: "¿Cómo preguntas cuánto cuesta algo?",
+              options: ["Ile to kosztuje?", "Jak się masz?", "Gdzie mieszkasz?"],
+              correct: 0,
+              explanation: "Ile to kosztuje? significa ¿Cuánto cuesta?"
+            },
+            {
+              question: "¿Qué significa proszę?",
+              options: ["Por favor", "Mañana", "Casa"],
+              correct: 0,
+              explanation: "Proszę puede significar por favor o aquí tiene, según el contexto."
+            },
+            {
+              question: "¿Qué significa To wszystko?",
+              options: ["Eso es todo", "Esto es caro", "Quiero agua"],
+              correct: 0,
+              explanation: "To wszystko significa Eso es todo."
+            }
+          ]
+        }
+      ],
+      evaluation: [
+        {
+          question: "¿Qué significa stół?",
+          options: ["Mesa", "Ventana", "Libro"],
+          correct: 0,
+          explanation: "Stół significa mesa."
+        },
+        {
+          question: "¿Qué significa mleko?",
+          options: ["Pan", "Leche", "Agua"],
+          correct: 1,
+          explanation: "Mleko significa leche."
+        },
+        {
+          question: "¿Cómo pides agua?",
+          options: ["Poproszę wodę", "Dzień wodę", "Mam wodę?"],
+          correct: 0,
+          explanation: "Poproszę wodę significa Agua, por favor."
+        },
+        {
+          question: "¿Qué significa Ile to kosztuje?",
+          options: ["¿Dónde está?", "¿Cuánto cuesta?", "¿Cómo te llamas?"],
+          correct: 1,
+          explanation: "Ile to kosztuje? pregunta el precio."
+        },
+        {
+          question: "¿Qué significa To wszystko?",
+          options: ["Eso es todo", "Muy caro", "Gracias"],
+          correct: 0,
+          explanation: "To wszystko significa Eso es todo."
+        }
+      ]
+    },
+
+
+    // =====================================================
+    // UNIDAD 5
+    // =====================================================
+
+    {
+      id: "a0-u5",
+      number: "05",
+      title: "Lugares y direcciones",
+      description: "Aprende a orientarte en una ciudad polaca.",
+      objective: "Preguntar por lugares y comprender indicaciones sencillas.",
+      lessons: [
+
+        {
+          id: "a0-u5-l1",
+          title: "Lugares de la ciudad",
+          objective: "Reconocer lugares importantes de una ciudad.",
+          explanation: `
+            En Polonia encontrarás estas palabras en carteles,
+            mapas y conversaciones.
+
+            dworzec: estación.
+            sklep: tienda.
+            apteka: farmacia.
+            szpital: hospital.
+            restauracja: restaurante.
+
+            Puedes utilizar To jest para identificar un lugar:
+            To jest apteka. Esto es una farmacia.
+          `,
+          vocabulary: [
+            { id: "a0-city-dworzec", word: "dworzec", meaning: "estación", pronunciation: "DVÓ-zhets" },
+            { id: "a0-city-sklep", word: "sklep", meaning: "tienda", pronunciation: "SKLEP" },
+            { id: "a0-city-apteka", word: "apteka", meaning: "farmacia", pronunciation: "ap-TE-ka" },
+            { id: "a0-city-szpital", word: "szpital", meaning: "hospital", pronunciation: "SHPÍ-tal" },
+            { id: "a0-city-restauracja", word: "restauracja", meaning: "restaurante", pronunciation: "res-tau-RA-tsya" }
+          ],
+          examples: [
+            { polish: "To jest apteka.", translation: "Esto es una farmacia.", pronunciation: "TO YES ap-TE-ka" },
+            { polish: "To jest sklep.", translation: "Esto es una tienda.", pronunciation: "TO YES SKLEP" },
+            { polish: "Gdzie jest szpital?", translation: "¿Dónde está el hospital?", pronunciation: "GDYE YES SHPÍ-tal" }
+          ],
+          questions: [
+            {
+              question: "¿Qué significa apteka?",
+              options: ["Farmacia", "Hospital", "Estación"],
+              correct: 0,
+              explanation: "Apteka significa farmacia."
+            },
+            {
+              question: "¿Qué significa dworzec?",
+              options: ["Restaurante", "Estación", "Tienda"],
+              correct: 1,
+              explanation: "Dworzec significa estación."
+            },
+            {
+              question: "¿Cómo preguntas dónde está el hospital?",
+              options: ["Gdzie jest szpital?", "Ile kosztuje szpital?", "Jak masz szpital?"],
+              correct: 0,
+              explanation: "Gdzie jest szpital? significa ¿Dónde está el hospital?"
+            }
+          ]
+        },
+
+        {
+          id: "a0-u5-l2",
+          title: "Preguntar dónde está algo",
+          objective: "Preguntar por la ubicación de lugares y objetos.",
+          explanation: `
+            La palabra Gdzie significa dónde.
+
+            Gdzie jest...? significa ¿Dónde está...?
+
+            Ejemplos:
+
+            Gdzie jest toaleta?
+            ¿Dónde está el baño?
+
+            Gdzie jest dworzec?
+            ¿Dónde está la estación?
+
+            Para responder puedes utilizar:
+            Tutaj. Aquí.
+            Tam. Allí.
+            Blisko. Cerca.
+            Daleko. Lejos.
+          `,
+          vocabulary: [
+            { id: "a0-place-gdzie", word: "gdzie", meaning: "dónde", pronunciation: "GDYE" },
+            { id: "a0-place-tutaj", word: "tutaj", meaning: "aquí", pronunciation: "TÚ-tay" },
+            { id: "a0-place-tam", word: "tam", meaning: "allí", pronunciation: "TAM" },
+            { id: "a0-place-blisko", word: "blisko", meaning: "cerca", pronunciation: "BLÍS-ko" },
+            { id: "a0-place-daleko", word: "daleko", meaning: "lejos", pronunciation: "da-LE-ko" }
+          ],
+          examples: [
+            { polish: "Gdzie jest toaleta?", translation: "¿Dónde está el baño?", pronunciation: "GDYE YES to-a-LE-ta" },
+            { polish: "Tutaj.", translation: "Aquí.", pronunciation: "TÚ-tay" },
+            { polish: "To jest blisko.", translation: "Esto está cerca.", pronunciation: "TO YES BLÍS-ko" }
+          ],
+          questions: [
+            {
+              question: "¿Qué significa gdzie?",
+              options: ["Cuándo", "Dónde", "Cuánto"],
+              correct: 1,
+              explanation: "Gdzie significa dónde."
+            },
+            {
+              question: "¿Qué significa tutaj?",
+              options: ["Aquí", "Allí", "Lejos"],
+              correct: 0,
+              explanation: "Tutaj significa aquí."
+            },
+            {
+              question: "¿Qué significa daleko?",
+              options: ["Cerca", "Lejos", "Derecha"],
+              correct: 1,
+              explanation: "Daleko significa lejos."
+            }
+          ]
+        },
+
+        {
+          id: "a0-u5-l3",
+          title: "Direcciones y transporte",
+          objective: "Comprender indicaciones básicas y palabras de transporte.",
+          explanation: `
+            Para orientarte necesitas reconocer algunas indicaciones:
+
+            prosto: recto.
+            w lewo: a la izquierda.
+            w prawo: a la derecha.
+
+            También conviene conocer:
+
+            autobus: autobús.
+            pociąg: tren.
+            tramwaj: tranvía.
+            przystanek: parada.
+
+            En una situación real puedes preguntar:
+            Gdzie jest przystanek?
+            ¿Dónde está la parada?
+          `,
+          vocabulary: [
+            { id: "a0-direction-prosto", word: "prosto", meaning: "recto", pronunciation: "PRO-sto" },
+            { id: "a0-direction-lewo", word: "w lewo", meaning: "a la izquierda", pronunciation: "v LE-vo" },
+            { id: "a0-direction-prawo", word: "w prawo", meaning: "a la derecha", pronunciation: "v PRA-vo" },
+            { id: "a0-transport-autobus", word: "autobus", meaning: "autobús", pronunciation: "AU-to-bus" },
+            { id: "a0-transport-pociag", word: "pociąg", meaning: "tren", pronunciation: "PO-chong" },
+            { id: "a0-transport-tramwaj", word: "tramwaj", meaning: "tranvía", pronunciation: "TRAM-vay" }
+          ],
+          examples: [
+            { polish: "Prosto.", translation: "Recto.", pronunciation: "PRO-sto" },
+            { polish: "W lewo.", translation: "A la izquierda.", pronunciation: "v LE-vo" },
+            { polish: "Gdzie jest przystanek?", translation: "¿Dónde está la parada?", pronunciation: "GDYE YES PSHÍ-sta-nek" }
+          ],
+          questions: [
+            {
+              question: "¿Qué significa w prawo?",
+              options: ["A la izquierda", "A la derecha", "Recto"],
+              correct: 1,
+              explanation: "W prawo significa a la derecha."
+            },
+            {
+              question: "¿Qué significa pociąg?",
+              options: ["Autobús", "Tren", "Tranvía"],
+              correct: 1,
+              explanation: "Pociąg significa tren."
+            },
+            {
+              question: "¿Qué significa przystanek?",
+              options: ["Parada", "Estación de policía", "Restaurante"],
+              correct: 0,
+              explanation: "Przystanek significa parada."
+            }
+          ]
+        }
+      ],
+      evaluation: [
+        {
+          question: "¿Qué significa sklep?",
+          options: ["Tienda", "Hospital", "Farmacia"],
+          correct: 0,
+          explanation: "Sklep significa tienda."
+        },
+        {
+          question: "¿Qué significa gdzie?",
+          options: ["Dónde", "Cuánto", "Quién"],
+          correct: 0,
+          explanation: "Gdzie significa dónde."
+        },
+        {
+          question: "¿Qué significa blisko?",
+          options: ["Lejos", "Cerca", "Recto"],
+          correct: 1,
+          explanation: "Blisko significa cerca."
+        },
+        {
+          question: "¿Qué significa w lewo?",
+          options: ["A la derecha", "A la izquierda", "Recto"],
+          correct: 1,
+          explanation: "W lewo significa a la izquierda."
+        },
+        {
+          question: "¿Qué significa pociąg?",
+          options: ["Tren", "Autobús", "Tranvía"],
+          correct: 0,
+          explanation: "Pociąg significa tren."
+        }
+      ]
+    },
+
+
+    // =====================================================
+    // UNIDAD 6
+    // =====================================================
+
+    {
+      id: "a0-u6",
+      number: "06",
+      title: "Tus primeras frases",
+      description: "Combina las palabras y construye frases sencillas.",
+      objective: "Utilizar estructuras básicas para comunicar ideas.",
+      lessons: [
+
+        {
+          id: "a0-u6-l1",
+          title: "Pronombres y el verbo ser o estar",
+          objective: "Reconocer los pronombres y las formas de być.",
+          explanation: `
+            El verbo być significa ser o estar.
+
+            Sus formas básicas en presente son:
+
+            ja jestem: yo soy / estoy.
+            ty jesteś: tú eres / estás.
+            on jest: él es / está.
+            ona jest: ella es / está.
+            ono jest: ello es / está.
+            my jesteśmy: nosotros somos / estamos.
+            wy jesteście: vosotros sois / estáis.
+            oni / one są: ellos / ellas son / están.
+
+            En polaco es frecuente omitir el pronombre porque
+            la forma verbal ya indica quién realiza la acción.
+
+            Por ejemplo:
+            Jestem z Kolumbii.
+            Soy de Colombia.
+          `,
+          vocabulary: [
+            { id: "a0-pron-ja", word: "ja", meaning: "yo", pronunciation: "YA" },
+            { id: "a0-pron-ty", word: "ty", meaning: "tú", pronunciation: "TI" },
+            { id: "a0-pron-on", word: "on", meaning: "él", pronunciation: "ON" },
+            { id: "a0-pron-ona", word: "ona", meaning: "ella", pronunciation: "O-na" },
+            { id: "a0-pron-my", word: "my", meaning: "nosotros", pronunciation: "MI" },
+            { id: "a0-pron-wy", word: "wy", meaning: "vosotros / ustedes", pronunciation: "VI" }
+          ],
+          examples: [
+            { polish: "Ja jestem Hever.", translation: "Yo soy Hever.", pronunciation: "YA YES-tem HE-ver" },
+            { polish: "Jesteś w domu.", translation: "Estás en casa.", pronunciation: "YES-tesh v DO-mu" },
+            { polish: "Ona jest tutaj.", translation: "Ella está aquí.", pronunciation: "O-na YES TÚ-tay" }
+          ],
+          questions: [
+            {
+              question: "¿Qué significa ja?",
+              options: ["Yo", "Tú", "Él"],
+              correct: 0,
+              explanation: "Ja significa yo."
+            },
+            {
+              question: "¿Qué significa jestem?",
+              options: ["Tengo", "Soy / estoy", "Voy"],
+              correct: 1,
+              explanation: "Jestem es la forma de primera persona del verbo być."
+            },
+            {
+              question: "¿Qué significa ona?",
+              options: ["Él", "Ella", "Nosotros"],
+              correct: 1,
+              explanation: "Ona significa ella."
+            }
+          ]
+        },
+
+        {
+          id: "a0-u6-l2",
+          title: "El verbo tener y la negación",
+          objective: "Expresar posesión y negar una afirmación.",
+          explanation: `
+            El verbo mieć significa tener.
+
+            Sus formas iniciales más importantes son:
+
+            ja mam: yo tengo.
+            ty masz: tú tienes.
+            on / ona ma: él / ella tiene.
+
+            Para negar una frase se utiliza nie antes del verbo:
+
+            Mam czas. Tengo tiempo.
+            Nie mam czasu. No tengo tiempo.
+
+            Mam kawę. Tengo café.
+            Nie mam kawy. No tengo café.
+
+            Observa que algunas palabras también cambian de terminación
+            después de la negación. No memorices una regla aislada:
+            aprende cada ejemplo y estudiaremos el caso genitivo más adelante.
+          `,
+          vocabulary: [
+            { id: "a0-have-miec", word: "mieć", meaning: "tener", pronunciation: "MYECH" },
+            { id: "a0-have-mam", word: "mam", meaning: "tengo", pronunciation: "MAM" },
+            { id: "a0-have-masz", word: "masz", meaning: "tienes", pronunciation: "MASH" },
+            { id: "a0-have-nie", word: "nie", meaning: "no", pronunciation: "NYE" },
+            { id: "a0-have-czas", word: "czas", meaning: "tiempo", pronunciation: "CHAS" }
+          ],
+          examples: [
+            { polish: "Mam czas.", translation: "Tengo tiempo.", pronunciation: "MAM CHAS" },
+            { polish: "Nie mam czasu.", translation: "No tengo tiempo.", pronunciation: "NYE MAM CHA-su" },
+            { polish: "Nie mam kawy.", translation: "No tengo café.", pronunciation: "NYE MAM KA-vi" }
+          ],
+          questions: [
+            {
+              question: "¿Qué significa mam?",
+              options: ["Tengo", "Eres", "Voy"],
+              correct: 0,
+              explanation: "Mam significa tengo."
+            },
+            {
+              question: "¿Qué palabra se utiliza para negar?",
+              options: ["tak", "nie", "jest"],
+              correct: 1,
+              explanation: "Nie significa no."
+            },
+            {
+              question: "¿Qué significa Nie mam czasu?",
+              options: ["Tengo tiempo", "No tengo tiempo", "¿Tienes tiempo?"],
+              correct: 1,
+              explanation: "Nie mam czasu significa No tengo tiempo."
+            }
+          ]
+        },
+
+        {
+          id: "a0-u6-l3",
+          title: "Construir frases y hacer preguntas",
+          objective: "Combinar estructuras sencillas en conversaciones.",
+          explanation: `
+            Ya conoces palabras suficientes para construir frases básicas.
+
+            En una oración sencilla, el orden habitual puede ser:
+            sujeto + verbo + complemento.
+
+            Ja mieszkam w Polsce.
+            Yo vivo en Polonia.
+
+            Mam samochód.
+            Tengo un coche.
+
+            Lubię kawę.
+            Me gusta el café.
+
+            Para formular preguntas puedes utilizar palabras como:
+
+            Co? ¿Qué?
+            Gdzie? ¿Dónde?
+            Kto? ¿Quién?
+            Jak? ¿Cómo?
+            Ile? ¿Cuánto?
+
+            El orden de las palabras puede cambiar en polaco.
+            Por ahora practicaremos estructuras frecuentes y claras.
+          `,
+          vocabulary: [
+            { id: "a0-sentence-mieszkac", word: "mieszkać", meaning: "vivir / residir", pronunciation: "MYESH-kach" },
+            { id: "a0-sentence-lubic", word: "lubić", meaning: "gustar", pronunciation: "LÚ-bich" },
+            { id: "a0-sentence-co", word: "co", meaning: "qué", pronunciation: "TSO" },
+            { id: "a0-sentence-kto", word: "kto", meaning: "quién", pronunciation: "KTO" },
+            { id: "a0-sentence-polska", word: "w Polsce", meaning: "en Polonia", pronunciation: "v POL-she" }
+          ],
+          examples: [
+            { polish: "Mieszkam w Polsce.", translation: "Vivo en Polonia.", pronunciation: "MYESH-kam v POL-she" },
+            { polish: "Lubię kawę.", translation: "Me gusta el café.", pronunciation: "LÚ-bye KA-ve" },
+            { polish: "Co to jest?", translation: "¿Qué es esto?", pronunciation: "TSO TO YES" },
+            { polish: "Gdzie mieszkasz?", translation: "¿Dónde vives?", pronunciation: "GDYE MYESH-kash" }
+          ],
+          questions: [
+            {
+              question: "¿Qué significa Mieszkam w Polsce?",
+              options: ["Trabajo en Polonia", "Vivo en Polonia", "Voy a Polonia"],
+              correct: 1,
+              explanation: "Mieszkam w Polsce significa Vivo en Polonia."
+            },
+            {
+              question: "¿Qué significa Co to jest?",
+              options: ["¿Qué es esto?", "¿Dónde está?", "¿Quién eres?"],
+              correct: 0,
+              explanation: "Co to jest? significa ¿Qué es esto?"
+            },
+            {
+              question: "¿Qué significa lubię?",
+              options: ["Tengo", "Me gusta", "Vivo"],
+              correct: 1,
+              explanation: "Lubię significa me gusta."
+            }
+          ]
+        }
+      ],
+      evaluation: [
+        {
+          question: "¿Qué significa ja jestem?",
+          options: ["Yo soy / estoy", "Yo tengo", "Yo voy"],
+          correct: 0,
+          explanation: "Ja jestem significa yo soy o estoy."
+        },
+        {
+          question: "¿Qué significa ona?",
+          options: ["Él", "Ella", "Nosotros"],
+          correct: 1,
+          explanation: "Ona significa ella."
+        },
+        {
+          question: "¿Qué significa mam?",
+          options: ["Tengo", "Soy", "Vivo"],
+          correct: 0,
+          explanation: "Mam significa tengo."
+        },
+        {
+          question: "¿Qué significa nie?",
+          options: ["Sí", "No", "Gracias"],
+          correct: 1,
+          explanation: "Nie significa no."
+        },
+        {
+          question: "¿Qué significa Gdzie mieszkasz?",
+          options: ["¿Dónde vives?", "¿Cómo te llamas?", "¿Cuánto cuesta?"],
+          correct: 0,
+          explanation: "Gdzie mieszkasz? significa ¿Dónde vives?"
+        }
+      ]
+    }
+  ];
+
+
+  // -------------------------------------------------------
+  // 3. ELEMENTOS Y FUNCIONES GENERALES DE INTERFAZ
+  // -------------------------------------------------------
+
+  const a0Container = document.getElementById("a0-course-lessons");
+
+  if (!a0Container) {
+    console.error("No se encontró #a0-course-lessons. El curso A0 no puede iniciarse.");
+    return;
+  }
+
+  const a0Introduction = document.getElementById("course-a0-content");
+
+  if (a0Introduction) {
+    a0Introduction.hidden = true;
+  }
+
+  function escapeA0(value) {
+    return String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+
+  function findUnit(unitId) {
+    return A0_UNITS.find(unit => unit.id === unitId) || null;
+  }
+
+  function findLesson(lessonId) {
+    for (const unit of A0_UNITS) {
+      const lesson = unit.lessons.find(
+        item => item.id === lessonId
+      );
+
+      if (lesson) {
+        return {
+          unit,
+          lesson
+        };
+      }
+    }
+
+    return null;
+  }
+
+  function getLearnedWordIds() {
+    const snapshot = getCentralProgress();
+
+    if (!snapshot || !Array.isArray(snapshot.learnedWords)) {
+      return [];
+    }
+
+    return snapshot.learnedWords.map(item => item.id);
+  }
+
+  function renderA0Header(title, subtitle = "") {
+    return `
+      <div class="section-block">
+        <button
+          type="button"
+          class="back-button"
+          data-a0-action="dashboard"
+        >
+          ← Volver al curso A0
+        </button>
+
+        <span class="eyebrow">CZEŚĆ AMIGO · NIVEL A0</span>
+        <h2>${escapeA0(title)}</h2>
+
+        ${subtitle
+          ? `<p>${escapeA0(subtitle)}</p>`
+          : ""
+        }
+      </div>
+    `;
+  }
+
+  function renderA0Dashboard() {
+    const total = getTotalA0Lessons();
+    const completed = getCompletedA0Lessons();
+    const percentage = total > 0
+      ? Math.round((completed / total) * 100)
+      : 0;
+
+    let html = `
+      <section class="section-block">
+        <span class="eyebrow">TU PROGRESO ACADÉMICO</span>
+        <h2>Tu recorrido A0</h2>
+
+        <div class="progress">
+          <div class="progress-info">
+            <strong>${completed} de ${total} lecciones</strong>
+            <strong>${percentage}%</strong>
+          </div>
+
+          <div class="progress-bar"
+               role="progressbar"
+               aria-valuemin="0"
+               aria-valuemax="100"
+               aria-valuenow="${percentage}"
+               aria-label="Progreso del curso A0">
+            <div class="progress-fill"
+                 style="width:${percentage}%"></div>
+          </div>
+
+          <p>
+            ${completed === total
+              ? "Has completado todas las lecciones de A0. ¡Excelente trabajo!"
+              : "Avanza a tu ritmo. Puedes repetir las lecciones para practicar."
+            }
+          </p>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <h2>Unidades del curso</h2>
+          <p>Completa las lecciones y después supera la evaluación de cada unidad.</p>
+        </div>
+
+        <div class="course-units">
+    `;
+
+    A0_UNITS.forEach(unit => {
+      const completedCount = getUnitCompletedCount(unit);
+      const totalLessons = unit.lessons.length;
+      const complete = completedCount === totalLessons;
+      const evaluationDone = isEvaluationCompleted(`${unit.id}-evaluation`);
+
+      html += `
+        <article class="unit-card">
+          <div class="unit-number">${unit.number}</div>
+
+          <div class="unit-content">
+            <span class="level-label">UNIDAD ${unit.number}</span>
+            <h3>${escapeA0(unit.title)}</h3>
+            <p>${escapeA0(unit.description)}</p>
+
+            <div class="progress-info">
+              <span>${completedCount}/${totalLessons} lecciones</span>
+              <span>${complete ? "Unidad preparada" : "En aprendizaje"}</span>
+            </div>
+
+            <div class="progress-bar">
+              <div class="progress-fill"
+                   style="width:${Math.round(completedCount / totalLessons * 100)}%">
+              </div>
+            </div>
+
+            <span class="unit-status">
+              ${evaluationDone
+                ? "✓ Evaluación superada"
+                : complete
+                  ? "Lecciones completadas · Evaluación disponible"
+                  : completedCount > 0
+                    ? "En progreso"
+                    : "Disponible"
+              }
+            </span>
+
+            <button
+              type="button"
+              class="primary-button"
+              data-a0-action="open-unit"
+              data-unit="${unit.id}"
+            >
+              ${complete ? "Revisar unidad →" : "Entrar en la unidad →"}
+            </button>
+          </div>
+        </article>
+      `;
+    });
+
+    html += `
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="course-information">
+          <h3>Cómo funciona tu progreso</h3>
+          <p>Completar una lección por primera vez concede 20 XP.</p>
+          <p>Superar una evaluación de unidad concede 25 XP.</p>
+          <p>Los errores no restan puntos. Repetir una actividad permite practicar, pero no duplica la recompensa.</p>
+        </div>
+      </section>
+    `;
+
+    a0Container.innerHTML = html;
+  }
+
+
+  // -------------------------------------------------------
+  // 4. VISTA DE UNIDAD
+  // -------------------------------------------------------
+
+  function renderA0Unit(unitId) {
+    const unit = findUnit(unitId);
+
+    if (!unit) {
+      renderA0Dashboard();
+      return;
+    }
+
+    a0State.currentUnit = unitId;
+    saveA0State();
+
+    const completedCount = getUnitCompletedCount(unit);
+    const evaluationId = `${unit.id}-evaluation`;
+    const evaluationDone = isEvaluationCompleted(evaluationId);
+
+    let html = renderA0Header(
+      `Unidad ${unit.number}: ${unit.title}`,
+      unit.objective
+    );
+
+    html += `
+      <section class="section-block">
+        <div class="progress">
+          <strong>${completedCount} de ${unit.lessons.length} lecciones completadas</strong>
+          <div class="progress-bar">
+            <div class="progress-fill"
+                 style="width:${Math.round(completedCount / unit.lessons.length * 100)}%">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <h2>Lecciones</h2>
+        </div>
+
+        <div class="course-lessons">
+    `;
+
+    unit.lessons.forEach((lesson, index) => {
+      const completed = isLessonCompleted(lesson.id);
+
+      html += `
+        <article class="lesson-card">
+          <div class="unit-number">${String(index + 1).padStart(2, "0")}</div>
+
+          <div class="unit-content">
+            <h3>${escapeA0(lesson.title)}</h3>
+            <p>${escapeA0(lesson.objective)}</p>
+
+            <span class="unit-status">
+              ${completed ? "✓ Completada" : "Pendiente"}
+            </span>
+
+            <button
+              type="button"
+              class="primary-button"
+              data-a0-action="open-lesson"
+              data-lesson="${lesson.id}"
+            >
+              ${completed ? "Repasar lección →" : "Comenzar lección →"}
+            </button>
+          </div>
+        </article>
+      `;
+    });
+
+    html += `
+        </div>
+      </section>
+    `;
+
+    if (completedCount === unit.lessons.length) {
+      html += `
+        <section class="section-block">
+          <div class="feature-card">
+            <div class="feature-icon">🏅</div>
+            <div class="feature-content">
+              <h3>Evaluación de la unidad</h3>
+              <p>
+                Has completado las tres lecciones.
+                Ahora comprueba cuánto has aprendido.
+              </p>
+
+              <span class="unit-status">
+                ${evaluationDone ? "Evaluación superada" : "5 preguntas · Se necesitan 4 respuestas correctas"}
+              </span>
+
+              <button
+                type="button"
+                class="primary-button"
+                data-a0-action="start-evaluation"
+                data-unit="${unit.id}"
+              >
+                ${evaluationDone ? "Repetir evaluación →" : "Comenzar evaluación →"}
+              </button>
+            </div>
+          </div>
+        </section>
+      `;
+    } else {
+      html += `
+        <section class="section-block">
+          <div class="course-information">
+            <p>Completa las tres lecciones para desbloquear la evaluación de esta unidad.</p>
+          </div>
+        </section>
+      `;
+    }
+
+    a0Container.innerHTML = html;
+  }
+
+
+  // -------------------------------------------------------
+  // 5. VISTA DE LECCIÓN
+  // -------------------------------------------------------
+
+  function renderA0Lesson(lessonId) {
+    const result = findLesson(lessonId);
+
+    if (!result) {
+      renderA0Dashboard();
+      return;
+    }
+
+    const { unit, lesson } = result;
+    const learnedIds = getLearnedWordIds();
+    const completed = isLessonCompleted(lesson.id);
+
+    let html = renderA0Header(
+      lesson.title,
+      lesson.objective
+    );
+
+    html += `
+      <section class="section-block">
+        <div class="course-information">
+          <span class="level-label">UNIDAD ${unit.number}</span>
+          <h3>Explicación</h3>
+          <p>${escapeA0(lesson.explanation).replace(/\n/g, "<br>")}</p>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <h2>Vocabulario</h2>
+          <p>Marca las palabras que ya has estudiado.</p>
+        </div>
+
+        <div class="course-lessons">
+    `;
+
+    lesson.vocabulary.forEach(word => {
+      const learned = learnedIds.includes(word.id);
+
+      html += `
+        <article class="lesson-card">
+          <div class="unit-content">
+            <h3>${escapeA0(word.word)}</h3>
+            <p>${escapeA0(word.meaning)}</p>
+
+            <p class="pronunciation">
+              Pronunciación: ${escapeA0(word.pronunciation)}
+            </p>
+
+            <button
+              type="button"
+              class="text-button"
+              data-a0-action="register-word"
+              data-word-id="${word.id}"
+              data-word="${escapeA0(word.word)}"
+              ${learned ? "disabled" : ""}
+            >
+              ${learned ? "✓ Aprendida" : "Marcar como aprendida"}
+            </button>
+          </div>
+        </article>
+      `;
+    });
+
+    html += `
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <h2>Ejemplos</h2>
+        </div>
+
+        <div class="course-lessons">
+    `;
+
+    lesson.examples.forEach(example => {
+      html += `
+        <article class="feature-card">
+          <div class="feature-content">
+            <h3>${escapeA0(example.polish)}</h3>
+            <p>${escapeA0(example.translation)}</p>
+            <p class="pronunciation">
+              Pronunciación: ${escapeA0(example.pronunciation)}
+            </p>
+          </div>
+        </article>
+      `;
+    });
+
+    html += `
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="course-information">
+          <h3>Comprueba lo aprendido</h3>
+          <p>
+            Responde tres preguntas. Necesitas acertar al menos dos
+            en tu primer intento para completar la lección.
+          </p>
+
+          <p>
+            ${completed
+              ? "Esta lección ya está completada. Puedes repetirla para practicar."
+              : "Recompensa por primera finalización: 20 XP."
+            }
+          </p>
+
+          <button
+            type="button"
+            class="primary-button"
+            data-a0-action="start-lesson"
+            data-lesson="${lesson.id}"
+          >
+            ${completed ? "Repetir ejercicios →" : "Comenzar ejercicios →"}
+          </button>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <button
+          type="button"
+          class="back-button"
+          data-a0-action="open-unit"
+          data-unit="${unit.id}"
+        >
+          ← Volver a la unidad
+        </button>
+      </section>
+    `;
+
+    a0Container.innerHTML = html;
+  }
+
+
+  // -------------------------------------------------------
+  // 6. MOTOR DE EJERCICIOS Y EVALUACIONES
+  // -------------------------------------------------------
+
+  let a0Session = null;
+
+  function startA0Lesson(lessonId) {
+    const result = findLesson(lessonId);
+
+    if (!result) return;
+
+    a0Session = {
+      type: "lesson",
+      targetId: lessonId,
+      title: result.lesson.title,
+      questions: result.lesson.questions,
+      index: 0,
+      firstTryCorrect: 0,
+      answered: false
+    };
+
+    renderA0Question();
+  }
+
+  function startA0Evaluation(unitId) {
+    const unit = findUnit(unitId);
+
+    if (!unit || !isUnitCompleted(unit)) return;
+
+    a0Session = {
+      type: "evaluation",
+      targetId: `${unit.id}-evaluation`,
+      unitId: unit.id,
+      title: `Evaluación: ${unit.title}`,
+      questions: unit.evaluation,
+      index: 0,
+      firstTryCorrect: 0,
+      answered: false
+    };
+
+    renderA0Question();
+  }
+
+  function renderA0Question() {
+    if (!a0Session) return;
+
+    const question = a0Session.questions[a0Session.index];
+
+    if (!question) {
+      finishA0Session();
+      return;
+    }
+
+    const total = a0Session.questions.length;
+    const current = a0Session.index + 1;
+
+    let html = renderA0Header(
+      a0Session.title,
+      a0Session.type === "lesson"
+        ? "Ejercicios de la lección"
+        : "Evaluación de unidad"
+    );
+
+    html += `
+      <section class="section-block">
+        <div class="progress">
+          <div class="progress-info">
+            <strong>Pregunta ${current} de ${total}</strong>
+            <span>${Math.round((current - 1) / total * 100)}%</span>
+          </div>
+
+          <div class="progress-bar">
+            <div class="progress-fill"
+                 style="width:${Math.round((current - 1) / total * 100)}%">
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-content">
+            <span class="level-label">
+              ${a0Session.type === "lesson" ? "PRACTICAR" : "EVALUACIÓN"}
+            </span>
+
+            <h2>${escapeA0(question.question)}</h2>
+
+            <div id="a0-question-options">
+              ${question.options.map((option, index) => `
+                <button
+                  type="button"
+                  class="feature-card"
+                  style="width:100%;margin-top:10px;text-align:left"
+                  data-a0-action="answer"
+                  data-answer="${index}"
+                >
+                  ${escapeA0(option)}
+                </button>
+              `).join("")}
+            </div>
+
+            <div id="a0-question-feedback" aria-live="polite"></div>
+
+            <button
+              type="button"
+              class="primary-button"
+              id="a0-question-next"
+              data-a0-action="next-question"
+              hidden
+            >
+              Continuar →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <button
+          type="button"
+          class="back-button"
+          data-a0-action="cancel-session"
+        >
+          Salir de los ejercicios
+        </button>
+      </section>
+    `;
+
+    a0Container.innerHTML = html;
+    a0Session.answered = false;
+  }
+
+  function answerA0Question(selectedIndex) {
+    if (!a0Session || a0Session.answered) return;
+
+    const question = a0Session.questions[a0Session.index];
+
+    if (!question) return;
+
+    a0Session.answered = true;
+
+    const correct = selectedIndex === question.correct;
+
+    if (correct) {
+      a0Session.firstTryCorrect++;
+    }
+
+    const buttons = a0Container.querySelectorAll(
+      '[data-a0-action="answer"]'
+    );
+
+    buttons.forEach(button => {
+      button.disabled = true;
+
+      if (Number(button.dataset.answer) === question.correct) {
+        button.classList.add("selected");
+      }
+    });
+
+    const feedback = document.getElementById(
+      "a0-question-feedback"
+    );
+
+    const nextButton = document.getElementById(
+      "a0-question-next"
+    );
+
+    if (feedback) {
+      feedback.innerHTML = correct
+        ? `
+          <div class="progress">
+            <h3>¡Correcto! ✓</h3>
+            <p>${escapeA0(question.explanation)}</p>
+          </div>
+        `
+        : `
+          <div class="content-sections">
+            <h3>Vamos a corregirlo</h3>
+            <p>La respuesta correcta es:</p>
+            <h3>${escapeA0(question.options[question.correct])}</h3>
+            <p>${escapeA0(question.explanation)}</p>
+          </div>
+        `;
+    }
+
+    if (nextButton) {
+      nextButton.hidden = false;
+    }
+  }
+
+  function nextA0Question() {
+    if (!a0Session || !a0Session.answered) return;
+
+    a0Session.index++;
+
+    if (a0Session.index >= a0Session.questions.length) {
+      finishA0Session();
+    } else {
+      renderA0Question();
+    }
+  }
+
+
+  // -------------------------------------------------------
+  // 7. FINALIZACIÓN Y RECOMPENSAS
+  // -------------------------------------------------------
+
+  function finishA0Session() {
+    if (!a0Session) return;
+
+    const session = a0Session;
+    a0Session = null;
+
+    const total = session.questions.length;
+
+    const minimum = session.type === "lesson"
+      ? 2
+      : 4;
+
+    const passed = session.firstTryCorrect >= minimum;
+
+    if (!passed) {
+      renderA0Result({
+        passed: false,
+        session,
+        total,
+        minimum
+      });
+
+      return;
+    }
+
+    if (session.type === "lesson") {
+      finishA0Lesson(session);
+      return;
+    }
+
+    finishA0Evaluation(session);
+  }
+
+  function finishA0Lesson(session) {
+    const alreadyCompleted = isLessonCompleted(session.targetId);
+
+    let rewardResult = {
+      saved: true,
+      awarded: false,
+      amount: 0
+    };
+
+    if (!alreadyCompleted) {
+      if (
+        !window.CzeAmigoProgress ||
+        typeof window.CzeAmigoProgress.completeLesson !== "function"
+      ) {
+        renderA0SaveError(session);
+        return;
+      }
+
+      rewardResult = window.CzeAmigoProgress.completeLesson(
+        session.targetId,
+        session.title,
+        A0_XP.lesson
+      );
+
+      if (!rewardResult.saved) {
+        renderA0SaveError(session);
+        return;
+      }
+
+      a0State.completedLessons.push(session.targetId);
+
+      if (!saveA0State()) {
+        // El motor central ya guardó la recompensa.
+        // Si falla el guardado académico, la operación podrá
+        // recuperarse sin duplicar XP gracias al ID único.
+        renderA0SaveError(session);
+        return;
+      }
+    } else {
+      // Una repetición permite practicar, pero no vuelve
+      // a conceder XP.
+      saveA0State();
+    }
+
+    if (typeof renderProgress === "function") {
+      renderProgress();
+    }
+
+    renderA0Result({
+      passed: true,
+      session,
+      total: session.questions.length,
+      score: session.firstTryCorrect,
+      reward: rewardResult.awarded ? rewardResult.amount : 0,
+      alreadyCompleted
+    });
+  }
+
+  function finishA0Evaluation(session) {
+    const alreadyCompleted = isEvaluationCompleted(session.targetId);
+
+    let rewardResult = {
+      saved: true,
+      awarded: false,
+      amount: 0
+    };
+
+    if (!alreadyCompleted) {
+      if (
+        !window.CzeAmigoProgress ||
+        typeof window.CzeAmigoProgress.completeSpecialEvaluation !== "function"
+      ) {
+        renderA0SaveError(session);
+        return;
+      }
+
+      rewardResult = window.CzeAmigoProgress.completeSpecialEvaluation(
+        session.targetId,
+        session.title,
+        A0_XP.evaluation
+      );
+
+      if (!rewardResult.saved) {
+        renderA0SaveError(session);
+        return;
+      }
+
+      a0State.completedEvaluations.push(session.targetId);
+
+      if (!saveA0State()) {
+        renderA0SaveError(session);
+        return;
+      }
+
+      // La insignia del alfabeto solo se entrega al superar
+      // la evaluación de la primera unidad.
+      if (
+        session.unitId === "a0-u1" &&
+        window.CzeAmigoProgress.unlockBadge
+      ) {
+        window.CzeAmigoProgress.unlockBadge("alphabet-friend");
+      }
+    }
+
+    if (typeof renderProgress === "function") {
+      renderProgress();
+    }
+
+    renderA0Result({
+      passed: true,
+      session,
+      total: session.questions.length,
+      score: session.firstTryCorrect,
+      reward: rewardResult.awarded ? rewardResult.amount : 0,
+      alreadyCompleted
+    });
+  }
+
+
+  // -------------------------------------------------------
+  // 8. PANTALLA DE RESULTADOS
+  // -------------------------------------------------------
+
+  function renderA0Result(data) {
+    const session = data.session;
+
+    if (!data.passed) {
+      a0Container.innerHTML = `
+        ${renderA0Header("Sigue practicando", "Cada intento te ayuda a aprender.")}
+
+        <section class="section-block">
+          <div class="feature-card">
+            <div class="feature-icon">📚</div>
+            <div class="feature-content">
+              <h2>¡Puedes conseguirlo!</h2>
+
+              <p>
+                Has acertado ${session.firstTryCorrect} de ${data.total}
+                preguntas en el primer intento.
+              </p>
+
+              <p>
+                Necesitas al menos ${data.minimum} respuestas correctas
+                para superar esta actividad.
+              </p>
+
+              <p>
+                No has perdido XP. Repasa el contenido y vuelve a intentarlo.
+              </p>
+
+              <button
+                type="button"
+                class="primary-button"
+                data-a0-action="retry-session"
+                data-type="${session.type}"
+                data-target="${session.targetId}"
+                data-unit="${session.unitId || ""}"
+              >
+                Volver a intentarlo →
+              </button>
+
+              <button
+                type="button"
+                class="back-button"
+                data-a0-action="dashboard"
+              >
+                Volver al curso
+              </button>
+            </div>
+          </div>
+        </section>
+      `;
+
+      return;
+    }
+
+    const rewardText = data.reward > 0
+      ? `<h2>🏅 +${data.reward} XP</h2>`
+      : data.alreadyCompleted
+        ? `<p>La recompensa de esta actividad ya estaba conseguida.</p>`
+        : `<p>Actividad completada.</p>`;
+
+    let nextAction = "";
+
+    if (session.type === "lesson") {
+      const result = findLesson(session.targetId);
+
+      nextAction = `
+        <button
+          type="button"
+          class="primary-button"
+          data-a0-action="open-unit"
+          data-unit="${result.unit.id}"
+        >
+          Volver a la unidad →
+        </button>
+      `;
+    } else {
+      nextAction = `
+        <button
+          type="button"
+          class="primary-button"
+          data-a0-action="open-unit"
+          data-unit="${session.unitId}"
+        >
+          Continuar con la unidad →
+        </button>
+      `;
+    }
+
+    a0Container.innerHTML = `
+      ${renderA0Header("¡Actividad superada!", "Has demostrado lo que has aprendido.")}
+
+      <section class="section-block">
+        <div class="welcome">
+          <div class="mascot">
+            <span>🦅</span>
+          </div>
+
+          <h2>¡Gratulacje!</h2>
+
+          <p>
+            Has acertado ${data.score} de ${data.total} preguntas.
+          </p>
+
+          ${rewardText}
+
+          <p>
+            ${session.type === "lesson"
+              ? "La lección forma parte de tu progreso académico A0."
+              : "Has superado la evaluación de esta unidad."
+            }
+          </p>
+
+          ${nextAction}
+
+          <button
+            type="button"
+            class="text-button"
+            data-a0-action="dashboard"
+          >
+            Volver al recorrido A0
+          </button>
+        </div>
+      </section>
+    `;
+  }
+
+
+  // -------------------------------------------------------
+  // 9. RECUPERACIÓN SI FALLA EL GUARDADO
+  // -------------------------------------------------------
+
+  function renderA0SaveError(session) {
+    a0Container.innerHTML = `
+      ${renderA0Header("No se pudo guardar el progreso")}
+
+      <section class="section-block">
+        <div class="course-information">
+          <h3>Tu resultado está listo, pero falta guardarlo.</h3>
+
+          <p>
+            No mostraremos la actividad como completada hasta confirmar
+            que el progreso se ha guardado correctamente.
+          </p>
+
+          <p>
+            Puedes volver a intentarlo. El identificador único de la
+            actividad evita que se dupliquen las recompensas.
+          </p>
+
+          <button
+            type="button"
+            class="primary-button"
+            data-a0-action="retry-save"
+            data-type="${session.type}"
+            data-target="${session.targetId}"
+            data-unit="${session.unitId || ""}"
+          >
+            Intentar guardar de nuevo
+          </button>
+
+          <button
+            type="button"
+            class="back-button"
+            data-a0-action="dashboard"
+          >
+            Volver al curso
+          </button>
+        </div>
+      </section>
+    `;
+
+    window.a0PendingSession = session;
+  }
+
+  function retryA0Save() {
+    const session = window.a0PendingSession;
+
+    if (!session) {
+      renderA0Dashboard();
+      return;
+    }
+
+    window.a0PendingSession = null;
+
+    if (session.type === "lesson") {
+      finishA0Lesson(session);
+    } else {
+      finishA0Evaluation(session);
+    }
+  }
+
+
+  // -------------------------------------------------------
+  // 10. REGISTRO DE VOCABULARIO
+  // -------------------------------------------------------
+
+  function registerA0Word(button) {
+    const wordId = button.dataset.wordId;
+    const word = button.dataset.word;
+
+    if (!wordId || !word) return;
+
+    if (
+      !window.CzeAmigoProgress ||
+      typeof window.CzeAmigoProgress.registerWord !== "function"
+    ) {
+      return;
+    }
+
+    const registered = window.CzeAmigoProgress.registerWord(
+      wordId,
+      word
+    );
+
+    const snapshot = getCentralProgress();
+
+    const exists = snapshot &&
+      snapshot.learnedWords.some(item => item.id === wordId);
+
+    if (registered || exists) {
+      button.textContent = "✓ Aprendida";
+      button.disabled = true;
+    }
+  }
+
+
+  // -------------------------------------------------------
+  // 11. NAVEGACIÓN INTERNA DEL CURSO A0
+  // -------------------------------------------------------
+
+  a0Container.addEventListener("click", event => {
+    const button = event.target.closest("[data-a0-action]");
+
+    if (!button) return;
+
+    const action = button.dataset.a0Action;
+
+    switch (action) {
+
+      case "dashboard":
+        a0Session = null;
+        renderA0Dashboard();
+        break;
+
+      case "open-unit":
+        a0Session = null;
+        renderA0Unit(button.dataset.unit);
+        break;
+
+      case "open-lesson":
+        a0Session = null;
+        renderA0Lesson(button.dataset.lesson);
+        break;
+
+      case "start-lesson":
+        startA0Lesson(button.dataset.lesson);
+        break;
+
+      case "start-evaluation":
+        startA0Evaluation(button.dataset.unit);
+        break;
+
+      case "answer":
+        answerA0Question(Number(button.dataset.answer));
+        break;
+
+      case "next-question":
+        nextA0Question();
+        break;
+
+      case "cancel-session":
+        a0Session = null;
+
+        if (a0State.currentUnit) {
+          renderA0Unit(a0State.currentUnit);
+        } else {
+          renderA0Dashboard();
+        }
+        break;
+
+      case "retry-session":
+        if (button.dataset.type === "lesson") {
+          startA0Lesson(button.dataset.target);
+        } else {
+          startA0Evaluation(button.dataset.unit);
+        }
+        break;
+
+      case "retry-save":
+        retryA0Save();
+        break;
+
+      case "register-word":
+        registerA0Word(button);
+        break;
+    }
+  });
+
+
+  // -------------------------------------------------------
+  // 12. INICIALIZACIÓN
+  // -------------------------------------------------------
+
+  // Sincroniza las lecciones ya registradas en el motor central.
+  // Esto permite recuperar progreso si se guardaron los XP antes
+  // de que el almacenamiento académico terminara de actualizarse.
+
+  const centralSnapshot = getCentralProgress();
+
+  if (
+    centralSnapshot &&
+    Array.isArray(centralSnapshot.completedLessons)
+  ) {
+    centralSnapshot.completedLessons
+      .filter(id => id.startsWith("a0-"))
+      .forEach(id => {
+        if (!a0State.completedLessons.includes(id)) {
+          a0State.completedLessons.push(id);
+        }
+      });
+
+    saveA0State();
+  }
+
+  renderA0Dashboard();
+
+  console.log(
+    "Cześć Amigo A0 iniciado:",
+    getTotalA0Lessons(),
+    "lecciones disponibles."
+  );
+
+})();
