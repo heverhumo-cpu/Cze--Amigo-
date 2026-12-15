@@ -78,7 +78,10 @@ button {
 }
 
 button:focus-visible,
-a:focus-visible {
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
   outline: 3px solid var(--orange);
   outline-offset: 3px;
 }
@@ -93,6 +96,17 @@ a {
 
 [hidden] {
   display: none !important;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  transform: none;
 }
 
 /* =====================================================
@@ -362,7 +376,7 @@ p {
   margin-top: 20px;
   border: 1px solid rgba(33, 131, 74, 0.16);
   border-radius: var(--radius-large);
-  background: #FFFFFF;
+  background: var(--white);
   box-shadow: var(--shadow);
 }
 
@@ -772,7 +786,7 @@ p {
 }
 
 /* =====================================================
-   CURSO A0
+   CURSO A0 · PRESENTACIÓN
 ===================================================== */
 
 .course-introduction {
@@ -803,6 +817,72 @@ p {
   font-weight: 700;
 }
 
+/* =====================================================
+   CURSO · AVANCE GENERAL
+===================================================== */
+
+.course-progress,
+.learning-progress {
+  padding: 20px;
+  margin: 18px 0 25px;
+  background: var(--white);
+  border: 1px solid rgba(33, 131, 74, 0.16);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.course-progress-header,
+.learning-progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.course-progress-header strong,
+.learning-progress-header strong {
+  color: var(--blue);
+  font-size: 15px;
+}
+
+.course-progress-header span,
+.learning-progress-header span {
+  color: var(--green-dark);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.course-progress-bar,
+.learning-progress-bar {
+  width: 100%;
+  height: 12px;
+  overflow: hidden;
+  background: var(--green-soft);
+  border-radius: 20px;
+}
+
+.course-progress-fill,
+.learning-progress-fill {
+  width: 0;
+  height: 100%;
+  background: var(--green);
+  border-radius: inherit;
+  transition: width 0.4s ease;
+}
+
+.course-progress p,
+.learning-progress p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 9px;
+}
+
+/* =====================================================
+   CURSO · UNIDADES
+===================================================== */
+
 .course-units {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -813,6 +893,7 @@ p {
   display: flex;
   align-items: flex-start;
   gap: 16px;
+  min-width: 0;
   padding: 21px;
   background: var(--white);
   border: 1px solid var(--border);
@@ -824,6 +905,14 @@ p {
 .unit-card:hover {
   transform: translateY(-3px);
   box-shadow: var(--shadow-hover);
+}
+
+button.unit-card {
+  width: 100%;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
 .unit-number {
@@ -878,8 +967,25 @@ p {
   font-weight: 800;
 }
 
+.unit-card.completed .unit-number {
+  background: var(--green);
+}
+
+.unit-card.current {
+  border: 2px solid var(--orange);
+}
+
+.unit-card.locked {
+  background: #FAF7F1;
+  opacity: 0.75;
+}
+
+.unit-card.locked .unit-number {
+  background: #9B8B7B;
+}
+
 /* =====================================================
-   PANTALLA DE LECCIONES
+   CURSO · LISTA DE LECCIONES
 ===================================================== */
 
 .course-lessons {
@@ -888,11 +994,20 @@ p {
 }
 
 .lesson-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
   padding: 20px;
   background: var(--white);
   border: 1px solid var(--border);
   border-radius: 18px;
   box-shadow: var(--shadow);
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.lesson-card:hover {
+  border-color: var(--blue-light);
+  transform: translateY(-2px);
 }
 
 .lesson-card h3 {
@@ -903,6 +1018,466 @@ p {
 .lesson-card p {
   color: var(--muted);
   font-size: 14px;
+}
+
+.lesson-card.completed {
+  border-color: rgba(33, 131, 74, 0.35);
+}
+
+.lesson-card.current {
+  border-color: var(--orange);
+}
+
+.lesson-card.locked {
+  opacity: 0.7;
+  background: #FAF7F1;
+}
+
+.lesson-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  width: 45px;
+  height: 45px;
+  border-radius: 13px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  font-size: 22px;
+}
+
+.lesson-card.completed .lesson-icon {
+  background: var(--green-soft);
+  color: var(--green-dark);
+}
+
+.lesson-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.lesson-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-top: 9px;
+}
+
+.lesson-status {
+  display: inline-block;
+  padding: 4px 9px;
+  background: var(--blue-soft);
+  color: var(--blue);
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.lesson-card.completed .lesson-status {
+  background: var(--green-soft);
+  color: var(--green-dark);
+}
+
+.lesson-card.locked .lesson-status {
+  background: #F0EAE1;
+  color: var(--muted);
+}
+
+.lesson-reward {
+  color: var(--green-dark);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* =====================================================
+   CONTENIDO DE LECCIONES
+===================================================== */
+
+.lesson-container {
+  display: grid;
+  gap: 20px;
+}
+
+.lesson-header {
+  padding: 25px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+
+.lesson-header h1 {
+  color: var(--blue);
+  margin: 6px 0 10px;
+}
+
+.lesson-header p {
+  color: var(--muted);
+}
+
+.lesson-body {
+  display: grid;
+  gap: 18px;
+}
+
+.lesson-section {
+  padding: 23px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 19px;
+  box-shadow: var(--shadow);
+}
+
+.lesson-section h2 {
+  color: var(--blue);
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+.lesson-section h3 {
+  color: var(--blue);
+  font-size: 17px;
+  margin: 15px 0 8px;
+}
+
+.lesson-section p {
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.lesson-objective {
+  padding: 17px;
+  background: var(--blue-soft);
+  border-left: 4px solid var(--blue);
+  border-radius: 12px;
+}
+
+.lesson-objective strong {
+  display: block;
+  color: var(--blue);
+  margin-bottom: 4px;
+}
+
+.lesson-objective p {
+  margin: 0;
+}
+
+/* =====================================================
+   VOCABULARIO
+===================================================== */
+
+.vocabulary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.vocabulary-card,
+.word-card {
+  min-width: 0;
+  padding: 17px;
+  background: var(--blue-soft);
+  border: 1px solid rgba(0, 71, 171, 0.10);
+  border-radius: 15px;
+}
+
+.vocabulary-card strong,
+.word-card strong {
+  display: block;
+  color: var(--blue);
+  font-size: 19px;
+  margin-bottom: 3px;
+}
+
+.vocabulary-card p,
+.word-card p {
+  color: var(--brown);
+  font-size: 14px;
+  margin: 0;
+}
+
+.vocabulary-card small,
+.word-card small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.word-pronunciation {
+  color: var(--green-dark);
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 5px;
+}
+
+.word-translation {
+  color: var(--brown);
+  font-size: 14px;
+}
+
+/* =====================================================
+   EJEMPLOS Y DIÁLOGOS
+===================================================== */
+
+.example-card,
+.dialogue-card {
+  padding: 19px;
+  background: var(--orange-soft);
+  border: 1px solid rgba(233, 120, 39, 0.18);
+  border-radius: 16px;
+  margin-top: 12px;
+}
+
+.example-card strong,
+.dialogue-card strong {
+  color: var(--blue);
+}
+
+.example-card p,
+.dialogue-card p {
+  color: var(--brown);
+  margin: 5px 0;
+}
+
+.example-translation {
+  color: var(--muted) !important;
+  font-size: 13px;
+}
+
+.dialogue-line {
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(73, 48, 31, 0.10);
+}
+
+.dialogue-line:last-child {
+  border-bottom: none;
+}
+
+.dialogue-speaker {
+  color: var(--blue);
+  font-weight: 800;
+}
+
+/* =====================================================
+   PRONUNCIACIÓN Y GRAMÁTICA
+===================================================== */
+
+.pronunciation-guide {
+  padding: 18px;
+  background: var(--green-soft);
+  border: 1px solid rgba(33, 131, 74, 0.16);
+  border-radius: 15px;
+}
+
+.pronunciation-guide h3 {
+  color: var(--green-dark);
+  margin-bottom: 7px;
+}
+
+.pronunciation-guide p {
+  color: var(--brown);
+  margin-bottom: 5px;
+}
+
+.pronunciation-guide strong {
+  color: var(--green-dark);
+}
+
+.grammar-note {
+  padding: 18px;
+  background: var(--blue-soft);
+  border-radius: 15px;
+  border-left: 4px solid var(--blue);
+}
+
+.grammar-note strong {
+  color: var(--blue);
+}
+
+.grammar-note p {
+  margin: 6px 0 0;
+}
+
+/* =====================================================
+   EJERCICIOS Y EVALUACIONES
+===================================================== */
+
+.exercise-card,
+.evaluation-card {
+  padding: 23px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 19px;
+  box-shadow: var(--shadow);
+}
+
+.exercise-card h2,
+.evaluation-card h2 {
+  color: var(--blue);
+  font-size: 21px;
+  margin-bottom: 10px;
+}
+
+.exercise-question {
+  color: var(--brown);
+  font-weight: 700;
+  margin: 12px 0;
+}
+
+.exercise-options {
+  display: grid;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.exercise-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 13px 15px;
+  background: var(--white);
+  color: var(--brown);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-align: left;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.exercise-option:hover {
+  background: var(--blue-soft);
+  border-color: var(--blue);
+}
+
+.exercise-option.selected {
+  background: var(--blue-soft);
+  border: 2px solid var(--blue);
+}
+
+.exercise-option.correct {
+  background: var(--green-soft);
+  border: 2px solid var(--green);
+  color: var(--green-dark);
+}
+
+.exercise-option.incorrect {
+  background: var(--orange-soft);
+  border: 2px solid var(--orange);
+}
+
+.exercise-feedback,
+.feedback {
+  display: none;
+  padding: 14px 16px;
+  margin-top: 15px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.exercise-feedback.visible,
+.feedback.visible {
+  display: block;
+}
+
+.exercise-feedback.correct,
+.feedback.correct {
+  background: var(--green-soft);
+  color: var(--green-dark);
+  border: 1px solid rgba(33, 131, 74, 0.2);
+}
+
+.exercise-feedback.incorrect,
+.feedback.incorrect {
+  background: var(--orange-soft);
+  color: var(--orange-dark);
+  border: 1px solid rgba(233, 120, 39, 0.2);
+}
+
+.exercise-feedback strong,
+.feedback strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.exercise-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.exercise-result,
+.evaluation-result {
+  padding: 22px;
+  background: var(--green-soft);
+  border: 1px solid rgba(33, 131, 74, 0.2);
+  border-radius: 17px;
+  text-align: center;
+}
+
+.exercise-result strong,
+.evaluation-result strong {
+  display: block;
+  color: var(--green-dark);
+  font-size: 22px;
+}
+
+.exercise-result p,
+.evaluation-result p {
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+/* =====================================================
+   NAVEGACIÓN ENTRE LECCIONES
+===================================================== */
+
+.course-navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 18px 0;
+}
+
+.course-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.course-breadcrumb a {
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.course-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.course-complete {
+  padding: 25px;
+  background: var(--green-soft);
+  border: 1px solid rgba(33, 131, 74, 0.2);
+  border-radius: 20px;
+  text-align: center;
+}
+
+.course-complete h2 {
+  color: var(--green-dark);
+  margin-bottom: 8px;
+}
+
+.course-complete p {
+  color: var(--muted);
 }
 
 /* =====================================================
@@ -1206,6 +1781,9 @@ footer {
     grid-template-columns: 1fr;
   }
 
+  .badges-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* =====================================================
@@ -1354,7 +1932,7 @@ footer {
     font-size: 12px;
   }
 
-  /* NIVELES: DESPLAZAMIENTO HORIZONTAL */
+  /* NIVELES */
 
   .level-grid {
     display: flex;
@@ -1482,6 +2060,57 @@ footer {
     font-size: 13px;
   }
 
+  .course-progress,
+  .learning-progress {
+    padding: 17px;
+  }
+
+  .lesson-card {
+    padding: 16px 13px;
+    gap: 11px;
+  }
+
+  .lesson-icon {
+    width: 39px;
+    height: 39px;
+    font-size: 19px;
+  }
+
+  .lesson-section,
+  .lesson-header,
+  .exercise-card,
+  .evaluation-card {
+    padding: 19px 15px;
+  }
+
+  .lesson-section h2,
+  .exercise-card h2,
+  .evaluation-card h2 {
+    font-size: 19px;
+  }
+
+  .vocabulary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vocabulary-card,
+  .word-card {
+    padding: 14px;
+  }
+
+  .exercise-option {
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .course-navigation {
+    align-items: stretch;
+  }
+
+  .course-navigation .primary-button {
+    flex: 1 1 100%;
+  }
+
   /* PASAPORTE */
 
   .passport-overview {
@@ -1569,6 +2198,14 @@ footer {
   .unit-card {
     gap: 9px;
     padding: 15px 11px;
+  }
+
+  .course-information {
+    font-size: 12px;
+  }
+
+  .lesson-card {
+    gap: 9px;
   }
 
 }
