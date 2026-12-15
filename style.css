@@ -2250,3 +2250,395 @@ footer {
   }
 
 }
+/* =========================================================
+   CZEŚĆ AMIGO · RENOVACIÓN VISUAL DEL CURSO A0
+   Tarjetas, unidades, vocabulario, ejemplos y evaluaciones
+   ========================================================= */
+
+#curso-a0 {
+  --a0-accent: var(--course-blue);
+  --a0-soft: #EDF2FF;
+}
+
+#curso-a0 .page-heading {
+  padding: 25px;
+  background: var(--white);
+  border-radius: 24px;
+  border-left: 6px solid var(--course-blue);
+  box-shadow: var(--shadow);
+}
+
+#curso-a0 .page-heading h1 {
+  color: var(--course-blue);
+}
+
+#curso-a0 .page-heading .eyebrow {
+  color: var(--course-blue);
+}
+
+/* INTRODUCCIÓN */
+
+#curso-a0 .course-introduction {
+  position: relative;
+  overflow: hidden;
+  padding: 28px;
+  border: 1px solid rgba(36, 87, 214, 0.13);
+  border-left: 6px solid var(--course-blue);
+  border-radius: 22px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+#curso-a0 .course-introduction::after {
+  content: "A0";
+  position: absolute;
+  right: 20px;
+  top: 8px;
+  font-size: 76px;
+  line-height: 1;
+  font-weight: 900;
+  color: rgba(36, 87, 214, 0.07);
+  pointer-events: none;
+}
+
+#curso-a0 .course-introduction h2 {
+  position: relative;
+  z-index: 1;
+  color: var(--course-blue);
+}
+
+#curso-a0 .course-introduction p,
+#curso-a0 .course-introduction .course-information {
+  position: relative;
+  z-index: 1;
+}
+
+#curso-a0 .course-introduction .course-information {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+#curso-a0 .course-introduction .course-information span {
+  padding: 7px 11px;
+  border-radius: 10px;
+  background: var(--a0-soft);
+  color: var(--course-blue);
+  font-size: 12px;
+}
+
+/* PROGRESO GENERAL */
+
+#curso-a0 .progress {
+  padding: 22px;
+  border: 1px solid rgba(36, 87, 214, 0.13);
+  border-radius: 20px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+#curso-a0 .progress-info {
+  align-items: center;
+  gap: 10px;
+}
+
+#curso-a0 .progress-info strong {
+  color: var(--course-blue);
+}
+
+#curso-a0 .progress-bar {
+  height: 12px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #E8E8E8;
+}
+
+#curso-a0 .progress-fill {
+  border-radius: inherit;
+  background: var(--green);
+  transition: width 0.4s ease;
+}
+
+#curso-a0 .progress > p {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* UNIDADES */
+
+#curso-a0 .course-units {
+  gap: 18px;
+}
+
+#curso-a0 .unit-card {
+  position: relative;
+  overflow: hidden;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--course-blue);
+  border-radius: 21px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+#curso-a0 .unit-card:nth-child(6n + 2) {
+  border-top-color: var(--orange);
+}
+
+#curso-a0 .unit-card:nth-child(6n + 3) {
+  border-top-color: var(--passport-teal);
+}
+
+#curso-a0 .unit-card:nth-child(6n + 4) {
+  border-top-color: var(--culture-purple);
+}
+
+#curso-a0 .unit-card:nth-child(6n + 5) {
+  border-top-color: var(--conversation-coral);
+}
+
+#curso-a0 .unit-card:nth-child(6n + 6) {
+  border-top-color: var(--vocabulary-pink);
+}
+
+#curso-a0 .unit-number {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--course-blue);
+  font-size: 19px;
+  box-shadow: 0 4px 10px rgba(36, 87, 214, 0.16);
+}
+
+#curso-a0 .unit-card:nth-child(6n + 2) .unit-number {
+  background: var(--orange);
+}
+
+#curso-a0 .unit-card:nth-child(6n + 3) .unit-number {
+  background: var(--passport-teal);
+}
+
+#curso-a0 .unit-card:nth-child(6n + 4) .unit-number {
+  background: var(--culture-purple);
+}
+
+#curso-a0 .unit-card:nth-child(6n + 5) .unit-number {
+  background: var(--conversation-coral);
+}
+
+#curso-a0 .unit-card:nth-child(6n + 6) .unit-number {
+  background: var(--vocabulary-pink);
+}
+
+#curso-a0 .unit-content h3 {
+  color: var(--course-blue);
+  font-size: 18px;
+}
+
+#curso-a0 .unit-content p {
+  line-height: 1.55;
+}
+
+#curso-a0 .unit-status {
+  margin: 5px 0 12px;
+  background: var(--green-soft);
+  color: var(--green-dark);
+}
+
+#curso-a0 .unit-content .primary-button {
+  margin-top: 12px;
+}
+
+/* VISTA DE UNIDAD Y LECCIONES */
+
+#curso-a0 #a0-course-lessons .section-heading h2 {
+  color: var(--course-blue);
+}
+
+#curso-a0 #a0-course-lessons .lesson-card {
+  padding: 19px;
+  border: 1px solid rgba(36, 87, 214, 0.12);
+  border-radius: 19px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+#curso-a0 #a0-course-lessons .lesson-card .unit-number {
+  background: var(--course-blue);
+}
+
+#curso-a0 #a0-course-lessons .lesson-card h3 {
+  color: var(--course-blue);
+}
+
+#curso-a0 #a0-course-lessons .lesson-card .unit-status {
+  margin-top: 5px;
+}
+
+/* EXPLICACIONES */
+
+#curso-a0 #a0-course-lessons .course-information {
+  display: block;
+  padding: 22px;
+  border: 1px solid rgba(36, 87, 214, 0.15);
+  border-left: 5px solid var(--course-blue);
+  border-radius: 18px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+  color: var(--brown);
+  line-height: 1.7;
+}
+
+#curso-a0 #a0-course-lessons .course-information h3 {
+  margin-bottom: 10px;
+  color: var(--course-blue);
+  font-size: 19px;
+}
+
+#curso-a0 #a0-course-lessons .course-information p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* VOCABULARIO */
+
+#curso-a0 #a0-course-lessons .lesson-card .pronunciation,
+#curso-a0 #a0-course-lessons .feature-card .pronunciation {
+  display: block;
+  margin: 12px 0;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: #FFF0E3;
+  color: #A84708;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+#curso-a0 #a0-course-lessons .lesson-card h3 {
+  font-size: 22px;
+}
+
+/* EJEMPLOS */
+
+#curso-a0 #a0-course-lessons .feature-card {
+  padding: 19px;
+  border: 1px solid rgba(0, 156, 149, 0.16);
+  border-left: 5px solid var(--passport-teal);
+  border-radius: 18px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+#curso-a0 #a0-course-lessons .feature-card h3 {
+  color: var(--passport-teal);
+  font-size: 20px;
+}
+
+#curso-a0 #a0-course-lessons .feature-card p {
+  color: var(--muted);
+}
+
+/* EVALUACIONES Y EJERCICIOS */
+
+#curso-a0 #a0-course-lessons #a0-question-options {
+  display: grid;
+  gap: 11px;
+  margin-top: 18px;
+}
+
+#curso-a0 #a0-course-lessons #a0-question-options > button {
+  display: block;
+  width: 100%;
+  min-height: 55px;
+  padding: 14px 16px;
+  border: 2px solid rgba(36, 87, 214, 0.15);
+  border-radius: 14px;
+  background: var(--white);
+  color: var(--brown);
+  font-weight: 700;
+  text-align: left;
+  box-shadow: none;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+#curso-a0 #a0-course-lessons #a0-question-options > button:hover {
+  border-color: var(--course-blue);
+  background: var(--a0-soft);
+}
+
+#curso-a0 #a0-course-lessons #a0-question-options > button.selected {
+  border-color: var(--green);
+  background: var(--green-soft);
+  color: var(--green-dark);
+}
+
+#curso-a0 #a0-course-lessons #a0-question-feedback .progress,
+#curso-a0 #a0-course-lessons #a0-question-feedback .content-sections {
+  margin-top: 18px;
+  padding: 18px;
+  border-radius: 16px;
+}
+
+#curso-a0 #a0-course-lessons #a0-question-feedback h3 {
+  color: var(--green-dark);
+}
+
+#curso-a0 #a0-course-lessons .primary-button {
+  margin-top: 15px;
+}
+
+/* NAVEGACIÓN INTERNA */
+
+#curso-a0 #a0-course-lessons .back-button {
+  color: var(--course-blue);
+  font-weight: 800;
+}
+
+/* MÓVIL */
+
+@media (max-width: 700px) {
+  #curso-a0 .page-heading {
+    padding: 21px 17px;
+  }
+
+  #curso-a0 .course-introduction {
+    padding: 23px 18px;
+  }
+
+  #curso-a0 .course-introduction::after {
+    right: 12px;
+    top: 12px;
+    font-size: 55px;
+  }
+
+  #curso-a0 .progress {
+    padding: 17px;
+  }
+
+  #curso-a0 .unit-card {
+    padding: 18px 15px;
+  }
+
+  #curso-a0 .unit-number {
+    width: 43px;
+    height: 43px;
+    font-size: 16px;
+  }
+
+  #curso-a0 #a0-course-lessons .lesson-card {
+    padding: 16px 13px;
+  }
+
+  #curso-a0 #a0-course-lessons .course-information {
+    padding: 18px 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #curso-a0 .progress-fill {
+    transition: none;
+  }
+}
