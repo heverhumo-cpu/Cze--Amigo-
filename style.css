@@ -5,6 +5,7 @@
    COLORES METÁLICOS SÓLIDOS · SIN DEGRADADOS
 ===================================================== */
 
+
 :root {
   /* BASE */
   --cream: #FFF0D5;
@@ -12,23 +13,32 @@
   --brown: #49301F;
   --muted: #806D5B;
 
-  /* NARANJA METÁLICO */
-  --orange: #E97827;
-  --orange-dark: #A84708;
-  --orange-light: #FFAD42;
+  /* IDENTIDAD · VERDE OLIVA */
+  --blue: #71833B;
+  --blue-dark: #53632A;
+  --blue-light: #879B4A;
+  --blue-soft: #F0F3E4;
+
+  /* ACCIONES · NARANJA */
+  --orange: #F07818;
+  --orange-dark: #B94F0A;
+  --orange-light: #FF9B38;
   --orange-soft: #FFF0E3;
 
-  /* AZUL REY METÁLICO */
-  --blue: #0047AB;
-  --blue-dark: #002F73;
-  --blue-light: #2874C9;
-  --blue-soft: #EAF1FA;
-
-  /* VERDE METÁLICO */
-  --green: #21834A;
-  --green-dark: #12452C;
-  --green-light: #42A66B;
+  /* PROGRESO · VERDE ESMERALDA */
+  --green: #16834A;
+  --green-dark: #105D35;
+  --green-light: #36A66B;
   --green-soft: #E5F4E9;
+
+  /* COLORES FUNCIONALES */
+  --course-blue: #2457D6;
+  --mission-red: #C62845;
+  --passport-teal: #009C95;
+  --culture-purple: #783DB5;
+  --achievement-gold: #E5B323;
+  --conversation-coral: #E65D43;
+  --vocabulary-pink: #D12C91;
 
   /* OTROS */
   --gold: #B88B25;
@@ -39,7 +49,6 @@
   --radius-small: 12px;
   --radius-medium: 18px;
   --radius-large: 24px;
-
   --transition: 0.2s ease;
 }
 
