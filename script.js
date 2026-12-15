@@ -1084,8 +1084,7 @@ function completeAlphabetLesson(
     amount,
     type: "lesson",
     completedField: "completedLessons",
-    historyTitle: `Lección del alfabeto completada: ${title}`,
-    badgeId: "alphabet-friend"
+    historyTitle: `Lección del alfabeto completada: ${title}`
   });
 }
 
