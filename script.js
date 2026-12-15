@@ -3186,7 +3186,7 @@ de la preposición z. Aprende estas expresiones completas.`,
           ],
           [
             A0E("Skąd jesteś?", "¿De dónde eres?", "SKONT YES-tesh"),
-            A0E("Jestem z Kolumbii.", "Soy de Colombia.", "YES-tem z ko-LUM-byi"),
+            A0E("Jestem z Kolumbii.", "Soy de Colombia.", "YES-tem s ko-LUM-byi"),
             A0E("Mówię po polsku.", "Hablo polaco.", "MÚ-vye po POL-sku"),
             A0E("Mówię po hiszpańsku.", "Hablo español.", "MÚ-vye po hish-PAN-sku")
           ],
@@ -3605,7 +3605,8 @@ No necesitas decir siempre ja jestem.`,
             A0V("a0-u6-l1-sa", "są", "son / están", "SON")
           ],
           [
-            A0E("Jestem z Kolumbii.", "Soy de Colombia.", "YES-tem z ko-LUM-byi"),
+            
+            A0E("Jestem z Kolumbii.", "Soy de Colombia.", "YES-tem s ko-LUM-byi"),
             A0E("Jesteś w domu.", "Estás en casa.", "YES-tesh v DO-mu"),
             A0E("Ona jest tutaj.", "Ella está aquí.", "Ó-na YES TÚ-tay"),
             A0E("Oni są w Polsce.", "Ellos están en Polonia.", "Ó-ñi SON f POL-she")
