@@ -4107,1148 +4107,1337 @@ if (!showScreen(initialScreen)) {
     }
   ];
 
+// -------------------------------------------------------
+// 3. ELEMENTOS Y FUNCIONES GENERALES
+// -------------------------------------------------------
 
-  // -------------------------------------------------------
-  // 3. ELEMENTOS Y FUNCIONES GENERALES DE INTERFAZ
-  // -------------------------------------------------------
+const a0Container = document.getElementById("a0-course-lessons");
 
-  const a0Container = document.getElementById("a0-course-lessons");
+if (!a0Container) {
+  console.error("No se encontró #a0-course-lessons. A0 no puede iniciarse.");
+  return;
+}
 
-  if (!a0Container) {
-    console.error("No se encontró #a0-course-lessons. El curso A0 no puede iniciarse.");
-    return;
-  }
+const a0Introduction = document.getElementById("course-a0-content");
 
-  const a0Introduction = document.getElementById("course-a0-content");
+if (a0Introduction) {
+  a0Introduction.hidden = true;
+}
 
-  if (a0Introduction) {
-    a0Introduction.hidden = true;
-  }
+let a0Session = null;
+let a0PendingSession = null;
 
-  function escapeA0(value) {
-    return String(value)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#039;");
-  }
+function escapeA0(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
 
-  function findUnit(unitId) {
-    return A0_UNITS.find(unit => unit.id === unitId) || null;
-  }
+function findUnit(unitId) {
+  return A0_UNITS.find(unit => unit.id === unitId) || null;
+}
 
-  function findLesson(lessonId) {
-    for (const unit of A0_UNITS) {
-      const lesson = unit.lessons.find(
-        item => item.id === lessonId
-      );
+function findLesson(lessonId) {
+  for (const unit of A0_UNITS) {
+    const lesson = unit.lessons.find(item => item.id === lessonId);
 
-      if (lesson) {
-        return {
-          unit,
-          lesson
-        };
-      }
+    if (lesson) {
+      return { unit, lesson };
     }
+  }
 
+  return null;
+}
+
+function getCentralProgress() {
+  const api = window.CzeAmigoProgress;
+
+  if (!api || typeof api.getSnapshot !== "function") {
     return null;
   }
 
-  function getLearnedWordIds() {
-    const snapshot = getCentralProgress();
+  try {
+    return api.getSnapshot();
+  } catch (error) {
+    console.error("No se pudo consultar el progreso central:", error);
+    return null;
+  }
+}
 
-    if (!snapshot || !Array.isArray(snapshot.learnedWords)) {
-      return [];
-    }
+function getLearnedWordIds() {
+  const snapshot = getCentralProgress();
 
-    return snapshot.learnedWords.map(item => item.id);
+  if (!snapshot || !Array.isArray(snapshot.learnedWords)) {
+    return [];
   }
 
-  function renderA0Header(title, subtitle = "") {
-    return `
-      <div class="section-block">
-        <button
-          type="button"
-          class="back-button"
-          data-a0-action="dashboard"
+  return snapshot.learnedWords
+    .filter(item => item && typeof item.id === "string")
+    .map(item => item.id);
+}
+
+function isLessonCompleted(lessonId) {
+  return a0State.completedLessons.includes(lessonId);
+}
+
+function isEvaluationCompleted(evaluationId) {
+  return a0State.completedEvaluations.includes(evaluationId);
+}
+
+function getUnitCompletedCount(unit) {
+  return unit.lessons.filter(
+    lesson => isLessonCompleted(lesson.id)
+  ).length;
+}
+
+function isUnitCompleted(unit) {
+  return getUnitCompletedCount(unit) === unit.lessons.length;
+}
+
+function getTotalA0Lessons() {
+  return A0_UNITS.reduce(
+    (total, unit) => total + unit.lessons.length,
+    0
+  );
+}
+
+function getCompletedA0Lessons() {
+  return A0_UNITS.reduce(
+    (total, unit) => total + getUnitCompletedCount(unit),
+    0
+  );
+}
+
+function saveA0State() {
+  try {
+    localStorage.setItem(
+      A0_STORAGE_KEY,
+      JSON.stringify(a0State)
+    );
+
+    return true;
+  } catch (error) {
+    console.error("No se pudo guardar el progreso académico A0:", error);
+    return false;
+  }
+}
+
+function renderA0Header(title, subtitle = "") {
+  return `
+    <div class="section-block">
+      <button
+        type="button"
+        class="back-button"
+        data-a0-action="dashboard"
+      >
+        ← Volver al curso A0
+      </button>
+
+      <span class="eyebrow">CZEŚĆ AMIGO · NIVEL A0</span>
+      <h2>${escapeA0(title)}</h2>
+
+      ${subtitle
+        ? `<p>${escapeA0(subtitle)}</p>`
+        : ""
+      }
+    </div>
+  `;
+}
+
+// -------------------------------------------------------
+// 4. PANEL PRINCIPAL A0
+// -------------------------------------------------------
+
+function renderA0Dashboard() {
+  const total = getTotalA0Lessons();
+  const completed = getCompletedA0Lessons();
+
+  const percentage = total > 0
+    ? Math.round((completed / total) * 100)
+    : 0;
+
+  const completedEvaluations = A0_UNITS.filter(unit =>
+    isEvaluationCompleted(`${unit.id}-evaluation`)
+  ).length;
+
+  let html = `
+    <section class="section-block">
+      <span class="eyebrow">TU PROGRESO ACADÉMICO</span>
+      <h2>Tu recorrido A0</h2>
+
+      <div class="progress">
+        <div class="progress-info">
+          <strong>${completed} de ${total} lecciones</strong>
+          <strong>${percentage}%</strong>
+        </div>
+
+        <div
+          class="progress-bar"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="${percentage}"
+          aria-label="Progreso del curso A0"
         >
-          ← Volver al curso A0
-        </button>
+          <div
+            class="progress-fill"
+            style="width:${percentage}%"
+          ></div>
+        </div>
 
-        <span class="eyebrow">CZEŚĆ AMIGO · NIVEL A0</span>
-        <h2>${escapeA0(title)}</h2>
+        <p>
+          ${completed === total
+            ? "Has completado todas las lecciones de A0."
+            : "Avanza a tu ritmo. Puedes repetir las lecciones para practicar."
+          }
+        </p>
 
-        ${subtitle
-          ? `<p>${escapeA0(subtitle)}</p>`
-          : ""
-        }
+        <p>
+          Evaluaciones superadas:
+          ${completedEvaluations} de ${A0_UNITS.length}
+        </p>
       </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-heading">
+        <h2>Unidades del curso</h2>
+        <p>
+          Completa las lecciones y después supera la evaluación
+          de cada unidad.
+        </p>
+      </div>
+
+      <div class="course-units">
+  `;
+
+  A0_UNITS.forEach(unit => {
+    const completedCount = getUnitCompletedCount(unit);
+    const totalLessons = unit.lessons.length;
+    const complete = completedCount === totalLessons;
+    const evaluationDone = isEvaluationCompleted(
+      `${unit.id}-evaluation`
+    );
+
+    const unitPercentage = Math.round(
+      (completedCount / totalLessons) * 100
+    );
+
+    html += `
+      <article class="unit-card">
+        <div class="unit-number">${unit.number}</div>
+
+        <div class="unit-content">
+          <span class="level-label">UNIDAD ${unit.number}</span>
+          <h3>${escapeA0(unit.title)}</h3>
+          <p>${escapeA0(unit.description)}</p>
+
+          <div class="progress-info">
+            <span>${completedCount}/${totalLessons} lecciones</span>
+            <span>${unitPercentage}%</span>
+          </div>
+
+          <div class="progress-bar">
+            <div
+              class="progress-fill"
+              style="width:${unitPercentage}%"
+            ></div>
+          </div>
+
+          <span class="unit-status">
+            ${evaluationDone
+              ? "✓ Evaluación superada"
+              : complete
+                ? "Evaluación disponible"
+                : completedCount > 0
+                  ? "En progreso"
+                  : "Disponible"
+            }
+          </span>
+
+          <button
+            type="button"
+            class="primary-button"
+            data-a0-action="open-unit"
+            data-unit="${escapeA0(unit.id)}"
+          >
+            ${complete ? "Revisar unidad →" : "Entrar en la unidad →"}
+          </button>
+        </div>
+      </article>
     `;
+  });
+
+  html += `
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="course-information">
+        <h3>Cómo funciona tu progreso</h3>
+        <p>Primera finalización de una lección: 20 XP.</p>
+        <p>Primera evaluación superada: 25 XP.</p>
+        <p>
+          Los errores no restan puntos. Repetir una actividad
+          permite practicar sin duplicar recompensas.
+        </p>
+      </div>
+    </section>
+  `;
+
+  a0Container.innerHTML = html;
+}
+
+// -------------------------------------------------------
+// 5. VISTA DE UNIDAD
+// -------------------------------------------------------
+
+function renderA0Unit(unitId) {
+  const unit = findUnit(unitId);
+
+  if (!unit) {
+    renderA0Dashboard();
+    return;
   }
 
-  function renderA0Dashboard() {
-    const total = getTotalA0Lessons();
-    const completed = getCompletedA0Lessons();
-    const percentage = total > 0
-      ? Math.round((completed / total) * 100)
-      : 0;
+  a0State.currentUnit = unitId;
+  saveA0State();
 
-    let html = `
-      <section class="section-block">
-        <span class="eyebrow">TU PROGRESO ACADÉMICO</span>
-        <h2>Tu recorrido A0</h2>
+  const completedCount = getUnitCompletedCount(unit);
+  const evaluationId = `${unit.id}-evaluation`;
+  const evaluationDone = isEvaluationCompleted(evaluationId);
 
-        <div class="progress">
-          <div class="progress-info">
-            <strong>${completed} de ${total} lecciones</strong>
-            <strong>${percentage}%</strong>
-          </div>
+  const percentage = Math.round(
+    (completedCount / unit.lessons.length) * 100
+  );
 
-          <div class="progress-bar"
-               role="progressbar"
-               aria-valuemin="0"
-               aria-valuemax="100"
-               aria-valuenow="${percentage}"
-               aria-label="Progreso del curso A0">
-            <div class="progress-fill"
-                 style="width:${percentage}%"></div>
-          </div>
+  let html = renderA0Header(
+    `Unidad ${unit.number}: ${unit.title}`,
+    unit.objective
+  );
 
-          <p>
-            ${completed === total
-              ? "Has completado todas las lecciones de A0. ¡Excelente trabajo!"
-              : "Avanza a tu ritmo. Puedes repetir las lecciones para practicar."
-            }
-          </p>
+  html += `
+    <section class="section-block">
+      <div class="progress">
+        <strong>
+          ${completedCount} de ${unit.lessons.length}
+          lecciones completadas
+        </strong>
+
+        <div class="progress-bar">
+          <div
+            class="progress-fill"
+            style="width:${percentage}%"
+          ></div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="section-block">
-        <div class="section-heading">
-          <h2>Unidades del curso</h2>
-          <p>Completa las lecciones y después supera la evaluación de cada unidad.</p>
+    <section class="section-block">
+      <div class="section-heading">
+        <h2>Lecciones</h2>
+      </div>
+
+      <div class="course-lessons">
+  `;
+
+  unit.lessons.forEach((lesson, index) => {
+    const completed = isLessonCompleted(lesson.id);
+
+    html += `
+      <article class="lesson-card">
+        <div class="unit-number">
+          ${String(index + 1).padStart(2, "0")}
         </div>
 
-        <div class="course-units">
+        <div class="unit-content">
+          <h3>${escapeA0(lesson.title)}</h3>
+          <p>${escapeA0(lesson.objective)}</p>
+
+          <span class="unit-status">
+            ${completed ? "✓ Completada" : "Pendiente"}
+          </span>
+
+          <button
+            type="button"
+            class="primary-button"
+            data-a0-action="open-lesson"
+            data-lesson="${escapeA0(lesson.id)}"
+          >
+            ${completed ? "Repasar lección →" : "Comenzar lección →"}
+          </button>
+        </div>
+      </article>
     `;
+  });
 
-    A0_UNITS.forEach(unit => {
-      const completedCount = getUnitCompletedCount(unit);
-      const totalLessons = unit.lessons.length;
-      const complete = completedCount === totalLessons;
-      const evaluationDone = isEvaluationCompleted(`${unit.id}-evaluation`);
+  html += `
+      </div>
+    </section>
+  `;
 
-      html += `
-        <article class="unit-card">
-          <div class="unit-number">${unit.number}</div>
+  if (isUnitCompleted(unit)) {
+    html += `
+      <section class="section-block">
+        <div class="feature-card">
+          <div class="feature-icon">🏅</div>
 
-          <div class="unit-content">
-            <span class="level-label">UNIDAD ${unit.number}</span>
-            <h3>${escapeA0(unit.title)}</h3>
-            <p>${escapeA0(unit.description)}</p>
+          <div class="feature-content">
+            <h3>Evaluación de la unidad</h3>
 
-            <div class="progress-info">
-              <span>${completedCount}/${totalLessons} lecciones</span>
-              <span>${complete ? "Unidad preparada" : "En aprendizaje"}</span>
-            </div>
-
-            <div class="progress-bar">
-              <div class="progress-fill"
-                   style="width:${Math.round(completedCount / totalLessons * 100)}%">
-              </div>
-            </div>
+            <p>
+              Has completado las lecciones.
+              Ahora comprueba cuánto has aprendido.
+            </p>
 
             <span class="unit-status">
               ${evaluationDone
-                ? "✓ Evaluación superada"
-                : complete
-                  ? "Lecciones completadas · Evaluación disponible"
-                  : completedCount > 0
-                    ? "En progreso"
-                    : "Disponible"
+                ? "Evaluación superada"
+                : "5 preguntas · Necesitas 4 respuestas correctas"
               }
             </span>
 
             <button
               type="button"
               class="primary-button"
-              data-a0-action="open-unit"
-              data-unit="${unit.id}"
+              data-a0-action="start-evaluation"
+              data-unit="${escapeA0(unit.id)}"
             >
-              ${complete ? "Revisar unidad →" : "Entrar en la unidad →"}
+              ${evaluationDone
+                ? "Repetir evaluación →"
+                : "Comenzar evaluación →"
+              }
             </button>
           </div>
-        </article>
-      `;
-    });
-
-    html += `
-        </div>
-      </section>
-
-      <section class="section-block">
-        <div class="course-information">
-          <h3>Cómo funciona tu progreso</h3>
-          <p>Completar una lección por primera vez concede 20 XP.</p>
-          <p>Superar una evaluación de unidad concede 25 XP.</p>
-          <p>Los errores no restan puntos. Repetir una actividad permite practicar, pero no duplica la recompensa.</p>
         </div>
       </section>
     `;
-
-    a0Container.innerHTML = html;
-  }
-
-
-  // -------------------------------------------------------
-  // 4. VISTA DE UNIDAD
-  // -------------------------------------------------------
-
-  function renderA0Unit(unitId) {
-    const unit = findUnit(unitId);
-
-    if (!unit) {
-      renderA0Dashboard();
-      return;
-    }
-
-    a0State.currentUnit = unitId;
-    saveA0State();
-
-    const completedCount = getUnitCompletedCount(unit);
-    const evaluationId = `${unit.id}-evaluation`;
-    const evaluationDone = isEvaluationCompleted(evaluationId);
-
-    let html = renderA0Header(
-      `Unidad ${unit.number}: ${unit.title}`,
-      unit.objective
-    );
-
-    html += `
-      <section class="section-block">
-        <div class="progress">
-          <strong>${completedCount} de ${unit.lessons.length} lecciones completadas</strong>
-          <div class="progress-bar">
-            <div class="progress-fill"
-                 style="width:${Math.round(completedCount / unit.lessons.length * 100)}%">
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section-block">
-        <div class="section-heading">
-          <h2>Lecciones</h2>
-        </div>
-
-        <div class="course-lessons">
-    `;
-
-    unit.lessons.forEach((lesson, index) => {
-      const completed = isLessonCompleted(lesson.id);
-
-      html += `
-        <article class="lesson-card">
-          <div class="unit-number">${String(index + 1).padStart(2, "0")}</div>
-
-          <div class="unit-content">
-            <h3>${escapeA0(lesson.title)}</h3>
-            <p>${escapeA0(lesson.objective)}</p>
-
-            <span class="unit-status">
-              ${completed ? "✓ Completada" : "Pendiente"}
-            </span>
-
-            <button
-              type="button"
-              class="primary-button"
-              data-a0-action="open-lesson"
-              data-lesson="${lesson.id}"
-            >
-              ${completed ? "Repasar lección →" : "Comenzar lección →"}
-            </button>
-          </div>
-        </article>
-      `;
-    });
-
-    html += `
-        </div>
-      </section>
-    `;
-
-    if (completedCount === unit.lessons.length) {
-      html += `
-        <section class="section-block">
-          <div class="feature-card">
-            <div class="feature-icon">🏅</div>
-            <div class="feature-content">
-              <h3>Evaluación de la unidad</h3>
-              <p>
-                Has completado las tres lecciones.
-                Ahora comprueba cuánto has aprendido.
-              </p>
-
-              <span class="unit-status">
-                ${evaluationDone ? "Evaluación superada" : "5 preguntas · Se necesitan 4 respuestas correctas"}
-              </span>
-
-              <button
-                type="button"
-                class="primary-button"
-                data-a0-action="start-evaluation"
-                data-unit="${unit.id}"
-              >
-                ${evaluationDone ? "Repetir evaluación →" : "Comenzar evaluación →"}
-              </button>
-            </div>
-          </div>
-        </section>
-      `;
-    } else {
-      html += `
-        <section class="section-block">
-          <div class="course-information">
-            <p>Completa las tres lecciones para desbloquear la evaluación de esta unidad.</p>
-          </div>
-        </section>
-      `;
-    }
-
-    a0Container.innerHTML = html;
-  }
-
-
-  // -------------------------------------------------------
-  // 5. VISTA DE LECCIÓN
-  // -------------------------------------------------------
-
-  function renderA0Lesson(lessonId) {
-    const result = findLesson(lessonId);
-
-    if (!result) {
-      renderA0Dashboard();
-      return;
-    }
-
-    const { unit, lesson } = result;
-    const learnedIds = getLearnedWordIds();
-    const completed = isLessonCompleted(lesson.id);
-
-    let html = renderA0Header(
-      lesson.title,
-      lesson.objective
-    );
-
+  } else {
     html += `
       <section class="section-block">
         <div class="course-information">
-          <span class="level-label">UNIDAD ${unit.number}</span>
-          <h3>Explicación</h3>
-          <p>${escapeA0(lesson.explanation).replace(/\n/g, "<br>")}</p>
-        </div>
-      </section>
-
-      <section class="section-block">
-        <div class="section-heading">
-          <h2>Vocabulario</h2>
-          <p>Marca las palabras que ya has estudiado.</p>
-        </div>
-
-        <div class="course-lessons">
-    `;
-
-    lesson.vocabulary.forEach(word => {
-      const learned = learnedIds.includes(word.id);
-
-      html += `
-        <article class="lesson-card">
-          <div class="unit-content">
-            <h3>${escapeA0(word.word)}</h3>
-            <p>${escapeA0(word.meaning)}</p>
-
-            <p class="pronunciation">
-              Pronunciación: ${escapeA0(word.pronunciation)}
-            </p>
-
-            <button
-              type="button"
-              class="text-button"
-              data-a0-action="register-word"
-              data-word-id="${word.id}"
-              data-word="${escapeA0(word.word)}"
-              ${learned ? "disabled" : ""}
-            >
-              ${learned ? "✓ Aprendida" : "Marcar como aprendida"}
-            </button>
-          </div>
-        </article>
-      `;
-    });
-
-    html += `
-        </div>
-      </section>
-
-      <section class="section-block">
-        <div class="section-heading">
-          <h2>Ejemplos</h2>
-        </div>
-
-        <div class="course-lessons">
-    `;
-
-    lesson.examples.forEach(example => {
-      html += `
-        <article class="feature-card">
-          <div class="feature-content">
-            <h3>${escapeA0(example.polish)}</h3>
-            <p>${escapeA0(example.translation)}</p>
-            <p class="pronunciation">
-              Pronunciación: ${escapeA0(example.pronunciation)}
-            </p>
-          </div>
-        </article>
-      `;
-    });
-
-    html += `
-        </div>
-      </section>
-
-      <section class="section-block">
-        <div class="course-information">
-          <h3>Comprueba lo aprendido</h3>
           <p>
-            Responde tres preguntas. Necesitas acertar al menos dos
-            en tu primer intento para completar la lección.
+            Completa las ${unit.lessons.length} lecciones
+            para desbloquear la evaluación.
           </p>
+        </div>
+      </section>
+    `;
+  }
 
-          <p>
-            ${completed
-              ? "Esta lección ya está completada. Puedes repetirla para practicar."
-              : "Recompensa por primera finalización: 20 XP."
-            }
+  a0Container.innerHTML = html;
+}
+
+// -------------------------------------------------------
+// 6. VISTA DE LECCIÓN
+// -------------------------------------------------------
+
+function renderA0Lesson(lessonId) {
+  const result = findLesson(lessonId);
+
+  if (!result) {
+    renderA0Dashboard();
+    return;
+  }
+
+  const { unit, lesson } = result;
+  const learnedIds = getLearnedWordIds();
+  const completed = isLessonCompleted(lesson.id);
+
+  let html = renderA0Header(
+    lesson.title,
+    lesson.objective
+  );
+
+  html += `
+    <section class="section-block">
+      <div class="course-information">
+        <span class="level-label">UNIDAD ${unit.number}</span>
+        <h3>Explicación</h3>
+        <p>${escapeA0(lesson.explanation).replace(/\n/g, "<br>")}</p>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-heading">
+        <h2>Vocabulario</h2>
+        <p>
+          Estudia cada palabra y su pronunciación aproximada.
+        </p>
+      </div>
+
+      <div class="course-lessons">
+  `;
+
+  lesson.vocabulary.forEach(word => {
+    const learned = learnedIds.includes(word.id);
+
+    html += `
+      <article class="lesson-card">
+        <div class="unit-content">
+          <h3>${escapeA0(word.word)}</h3>
+          <p>${escapeA0(word.meaning)}</p>
+
+          <p class="pronunciation">
+            Pronunciación: ${escapeA0(word.pronunciation)}
           </p>
 
           <button
             type="button"
-            class="primary-button"
-            data-a0-action="start-lesson"
-            data-lesson="${lesson.id}"
+            class="text-button"
+            data-a0-action="register-word"
+            data-word-id="${escapeA0(word.id)}"
+            data-word="${escapeA0(word.word)}"
+            ${learned ? "disabled" : ""}
           >
-            ${completed ? "Repetir ejercicios →" : "Comenzar ejercicios →"}
+            ${learned ? "✓ Aprendida" : "Marcar como aprendida"}
           </button>
         </div>
-      </section>
-
-      <section class="section-block">
-        <button
-          type="button"
-          class="back-button"
-          data-a0-action="open-unit"
-          data-unit="${unit.id}"
-        >
-          ← Volver a la unidad
-        </button>
-      </section>
+      </article>
     `;
+  });
 
-    a0Container.innerHTML = html;
-  }
+  html += `
+      </div>
+    </section>
 
+    <section class="section-block">
+      <div class="section-heading">
+        <h2>Ejemplos</h2>
+      </div>
 
-  // -------------------------------------------------------
-  // 6. MOTOR DE EJERCICIOS Y EVALUACIONES
-  // -------------------------------------------------------
+      <div class="course-lessons">
+  `;
 
-  let a0Session = null;
-
-  function startA0Lesson(lessonId) {
-    const result = findLesson(lessonId);
-
-    if (!result) return;
-
-    a0Session = {
-      type: "lesson",
-      targetId: lessonId,
-      title: result.lesson.title,
-      questions: result.lesson.questions,
-      index: 0,
-      firstTryCorrect: 0,
-      answered: false
-    };
-
-    renderA0Question();
-  }
-
-  function startA0Evaluation(unitId) {
-    const unit = findUnit(unitId);
-
-    if (!unit || !isUnitCompleted(unit)) return;
-
-    a0Session = {
-      type: "evaluation",
-      targetId: `${unit.id}-evaluation`,
-      unitId: unit.id,
-      title: `Evaluación: ${unit.title}`,
-      questions: unit.evaluation,
-      index: 0,
-      firstTryCorrect: 0,
-      answered: false
-    };
-
-    renderA0Question();
-  }
-
-  function renderA0Question() {
-    if (!a0Session) return;
-
-    const question = a0Session.questions[a0Session.index];
-
-    if (!question) {
-      finishA0Session();
-      return;
-    }
-
-    const total = a0Session.questions.length;
-    const current = a0Session.index + 1;
-
-    let html = renderA0Header(
-      a0Session.title,
-      a0Session.type === "lesson"
-        ? "Ejercicios de la lección"
-        : "Evaluación de unidad"
-    );
-
+  lesson.examples.forEach(example => {
     html += `
-      <section class="section-block">
-        <div class="progress">
-          <div class="progress-info">
-            <strong>Pregunta ${current} de ${total}</strong>
-            <span>${Math.round((current - 1) / total * 100)}%</span>
-          </div>
+      <article class="feature-card">
+        <div class="feature-content">
+          <h3>${escapeA0(example.polish)}</h3>
+          <p>${escapeA0(example.translation)}</p>
 
-          <div class="progress-bar">
-            <div class="progress-fill"
-                 style="width:${Math.round((current - 1) / total * 100)}%">
-            </div>
-          </div>
+          <p class="pronunciation">
+            Pronunciación: ${escapeA0(example.pronunciation)}
+          </p>
         </div>
+      </article>
+    `;
+  });
 
-        <div class="feature-card">
-          <div class="feature-content">
-            <span class="level-label">
-              ${a0Session.type === "lesson" ? "PRACTICAR" : "EVALUACIÓN"}
-            </span>
+  html += `
+      </div>
+    </section>
 
-            <h2>${escapeA0(question.question)}</h2>
+    <section class="section-block">
+      <div class="course-information">
+        <h3>Comprueba lo aprendido</h3>
 
-            <div id="a0-question-options">
-              ${question.options.map((option, index) => `
-                <button
-                  type="button"
-                  class="feature-card"
-                  style="width:100%;margin-top:10px;text-align:left"
-                  data-a0-action="answer"
-                  data-answer="${index}"
-                >
-                  ${escapeA0(option)}
-                </button>
-              `).join("")}
-            </div>
+        <p>
+          Responde tres preguntas. Necesitas acertar al menos
+          dos en el primer intento para completar la lección.
+        </p>
 
-            <div id="a0-question-feedback" aria-live="polite"></div>
+        <p>
+          ${completed
+            ? "Esta lección ya está completada. Puedes repetirla para practicar."
+            : "Recompensa por primera finalización: 20 XP."
+          }
+        </p>
 
-            <button
-              type="button"
-              class="primary-button"
-              id="a0-question-next"
-              data-a0-action="next-question"
-              hidden
-            >
-              Continuar →
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <section class="section-block">
         <button
           type="button"
-          class="back-button"
-          data-a0-action="cancel-session"
+          class="primary-button"
+          data-a0-action="start-lesson"
+          data-lesson="${escapeA0(lesson.id)}"
         >
-          Salir de los ejercicios
+          ${completed ? "Repetir ejercicios →" : "Comenzar ejercicios →"}
         </button>
-      </section>
-    `;
+      </div>
+    </section>
 
-    a0Container.innerHTML = html;
-    a0Session.answered = false;
+    <section class="section-block">
+      <button
+        type="button"
+        class="back-button"
+        data-a0-action="open-unit"
+        data-unit="${escapeA0(unit.id)}"
+      >
+        ← Volver a la unidad
+      </button>
+    </section>
+  `;
+
+  a0Container.innerHTML = html;
+}
+
+// -------------------------------------------------------
+// 7. MOTOR DE EJERCICIOS Y EVALUACIONES
+// -------------------------------------------------------
+
+function startA0Lesson(lessonId) {
+  const result = findLesson(lessonId);
+
+  if (!result) return;
+
+  a0Session = {
+    type: "lesson",
+    targetId: lessonId,
+    unitId: result.unit.id,
+    title: result.lesson.title,
+    questions: result.lesson.questions,
+    index: 0,
+    firstTryCorrect: 0,
+    answered: false
+  };
+
+  renderA0Question();
+}
+
+function startA0Evaluation(unitId) {
+  const unit = findUnit(unitId);
+
+  if (!unit || !isUnitCompleted(unit)) return;
+
+  a0Session = {
+    type: "evaluation",
+    targetId: `${unit.id}-evaluation`,
+    unitId: unit.id,
+    title: `Evaluación: ${unit.title}`,
+    questions: unit.evaluation,
+    index: 0,
+    firstTryCorrect: 0,
+    answered: false
+  };
+
+  renderA0Question();
+}
+
+function renderA0Question() {
+  if (!a0Session) return;
+
+  const question = a0Session.questions[a0Session.index];
+
+  if (!question) {
+    finishA0Session();
+    return;
   }
 
-  function answerA0Question(selectedIndex) {
-    if (!a0Session || a0Session.answered) return;
+  const total = a0Session.questions.length;
+  const current = a0Session.index + 1;
+  const percentage = Math.round(((current - 1) / total) * 100);
 
-    const question = a0Session.questions[a0Session.index];
+  let html = renderA0Header(
+    a0Session.title,
+    a0Session.type === "lesson"
+      ? "Ejercicios de la lección"
+      : "Evaluación de unidad"
+  );
 
-    if (!question) return;
+  html += `
+    <section class="section-block">
+      <div class="progress">
+        <div class="progress-info">
+          <strong>Pregunta ${current} de ${total}</strong>
+          <span>${percentage}%</span>
+        </div>
 
-    a0Session.answered = true;
+        <div class="progress-bar">
+          <div
+            class="progress-fill"
+            style="width:${percentage}%"
+          ></div>
+        </div>
+      </div>
 
-    const correct = selectedIndex === question.correct;
+      <div class="feature-card">
+        <div class="feature-content">
+          <span class="level-label">
+            ${a0Session.type === "lesson" ? "PRACTICAR" : "EVALUACIÓN"}
+          </span>
 
-    if (correct) {
-      a0Session.firstTryCorrect++;
+          <h2>${escapeA0(question.question)}</h2>
+
+          <div id="a0-question-options">
+            ${question.options.map((option, index) => `
+              <button
+                type="button"
+                class="feature-card"
+                style="width:100%;margin-top:10px;text-align:left"
+                data-a0-action="answer"
+                data-answer="${index}"
+              >
+                ${escapeA0(option)}
+              </button>
+            `).join("")}
+          </div>
+
+          <div
+            id="a0-question-feedback"
+            aria-live="polite"
+          ></div>
+
+          <button
+            type="button"
+            class="primary-button"
+            id="a0-question-next"
+            data-a0-action="next-question"
+            hidden
+          >
+            Continuar →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <button
+        type="button"
+        class="back-button"
+        data-a0-action="cancel-session"
+      >
+        Salir de los ejercicios
+      </button>
+    </section>
+  `;
+
+  a0Container.innerHTML = html;
+  a0Session.answered = false;
+}
+
+function answerA0Question(selectedIndex) {
+  if (!a0Session || a0Session.answered) return;
+
+  const question = a0Session.questions[a0Session.index];
+
+  if (
+    !question ||
+    !Number.isInteger(selectedIndex) ||
+    selectedIndex < 0 ||
+    selectedIndex >= question.options.length
+  ) {
+    return;
+  }
+
+  a0Session.answered = true;
+
+  const correct = selectedIndex === question.correct;
+
+  if (correct) {
+    a0Session.firstTryCorrect++;
+  }
+
+  const buttons = a0Container.querySelectorAll(
+    '[data-a0-action="answer"]'
+  );
+
+  buttons.forEach(button => {
+    button.disabled = true;
+
+    if (Number(button.dataset.answer) === question.correct) {
+      button.classList.add("selected");
     }
+  });
 
-    const buttons = a0Container.querySelectorAll(
-      '[data-a0-action="answer"]'
-    );
+  const feedback = document.getElementById(
+    "a0-question-feedback"
+  );
 
-    buttons.forEach(button => {
-      button.disabled = true;
+  const nextButton = document.getElementById(
+    "a0-question-next"
+  );
 
-      if (Number(button.dataset.answer) === question.correct) {
-        button.classList.add("selected");
-      }
+  if (feedback) {
+    feedback.innerHTML = correct
+      ? `
+        <div class="progress">
+          <h3>¡Correcto! ✓</h3>
+          <p>${escapeA0(question.explanation)}</p>
+        </div>
+      `
+      : `
+        <div class="content-sections">
+          <h3>Vamos a corregirlo</h3>
+          <p>La respuesta correcta es:</p>
+          <h3>${escapeA0(question.options[question.correct])}</h3>
+          <p>${escapeA0(question.explanation)}</p>
+        </div>
+      `;
+  }
+
+  if (nextButton) {
+    nextButton.hidden = false;
+  }
+}
+
+function nextA0Question() {
+  if (!a0Session || !a0Session.answered) return;
+
+  a0Session.index++;
+
+  if (a0Session.index >= a0Session.questions.length) {
+    finishA0Session();
+  } else {
+    renderA0Question();
+  }
+}
+
+// FIN DE LA PARTE 1
+ // -------------------------------------------------------
+// 8. FINALIZACIÓN DE ACTIVIDADES
+// -------------------------------------------------------
+
+function finishA0Session() {
+  if (!a0Session) return;
+
+  const session = a0Session;
+  a0Session = null;
+
+  const total = session.questions.length;
+
+  const minimum = session.type === "lesson" ? 2 : 4;
+  const passed = session.firstTryCorrect >= minimum;
+
+  if (!passed) {
+    renderA0Result({
+      passed: false,
+      session,
+      total,
+      minimum
     });
 
-    const feedback = document.getElementById(
-      "a0-question-feedback"
-    );
-
-    const nextButton = document.getElementById(
-      "a0-question-next"
-    );
-
-    if (feedback) {
-      feedback.innerHTML = correct
-        ? `
-          <div class="progress">
-            <h3>¡Correcto! ✓</h3>
-            <p>${escapeA0(question.explanation)}</p>
-          </div>
-        `
-        : `
-          <div class="content-sections">
-            <h3>Vamos a corregirlo</h3>
-            <p>La respuesta correcta es:</p>
-            <h3>${escapeA0(question.options[question.correct])}</h3>
-            <p>${escapeA0(question.explanation)}</p>
-          </div>
-        `;
-    }
-
-    if (nextButton) {
-      nextButton.hidden = false;
-    }
+    return;
   }
 
-  function nextA0Question() {
-    if (!a0Session || !a0Session.answered) return;
-
-    a0Session.index++;
-
-    if (a0Session.index >= a0Session.questions.length) {
-      finishA0Session();
-    } else {
-      renderA0Question();
-    }
-  }
-
-
-  // -------------------------------------------------------
-  // 7. FINALIZACIÓN Y RECOMPENSAS
-  // -------------------------------------------------------
-
-  function finishA0Session() {
-    if (!a0Session) return;
-
-    const session = a0Session;
-    a0Session = null;
-
-    const total = session.questions.length;
-
-    const minimum = session.type === "lesson"
-      ? 2
-      : 4;
-
-    const passed = session.firstTryCorrect >= minimum;
-
-    if (!passed) {
-      renderA0Result({
-        passed: false,
-        session,
-        total,
-        minimum
-      });
-
-      return;
-    }
-
-    if (session.type === "lesson") {
-      finishA0Lesson(session);
-      return;
-    }
-
+  if (session.type === "lesson") {
+    finishA0Lesson(session);
+  } else {
     finishA0Evaluation(session);
   }
+}
 
-  function finishA0Lesson(session) {
-    const alreadyCompleted = isLessonCompleted(session.targetId);
+// -------------------------------------------------------
+// 9. COMPLETAR UNA LECCIÓN
+// -------------------------------------------------------
 
-    let rewardResult = {
-      saved: true,
-      awarded: false,
-      amount: 0
-    };
+function finishA0Lesson(session) {
+  const alreadyCompleted = isLessonCompleted(session.targetId);
 
-    if (!alreadyCompleted) {
-      if (
-        !window.CzeAmigoProgress ||
-        typeof window.CzeAmigoProgress.completeLesson !== "function"
-      ) {
-        renderA0SaveError(session);
-        return;
-      }
+  let rewardResult = {
+    saved: true,
+    awarded: false,
+    amount: 0
+  };
 
-      rewardResult = window.CzeAmigoProgress.completeLesson(
+  if (!alreadyCompleted) {
+    const api = window.CzeAmigoProgress;
+
+    if (!api || typeof api.completeLesson !== "function") {
+      renderA0SaveError(session);
+      return;
+    }
+
+    try {
+      rewardResult = api.completeLesson(
         session.targetId,
         session.title,
         A0_XP.lesson
       );
 
-      if (!rewardResult.saved) {
+      if (!rewardResult || rewardResult.saved !== true) {
         renderA0SaveError(session);
         return;
       }
 
-      a0State.completedLessons.push(session.targetId);
+      if (!a0State.completedLessons.includes(session.targetId)) {
+        a0State.completedLessons.push(session.targetId);
+      }
 
       if (!saveA0State()) {
-        // El motor central ya guardó la recompensa.
-        // Si falla el guardado académico, la operación podrá
-        // recuperarse sin duplicar XP gracias al ID único.
         renderA0SaveError(session);
         return;
       }
-    } else {
-      // Una repetición permite practicar, pero no vuelve
-      // a conceder XP.
-      saveA0State();
+    } catch (error) {
+      console.error("Error al completar la lección A0:", error);
+      renderA0SaveError(session);
+      return;
     }
-
-    if (typeof renderProgress === "function") {
-      renderProgress();
-    }
-
-    renderA0Result({
-      passed: true,
-      session,
-      total: session.questions.length,
-      score: session.firstTryCorrect,
-      reward: rewardResult.awarded ? rewardResult.amount : 0,
-      alreadyCompleted
-    });
   }
 
-  function finishA0Evaluation(session) {
-    const alreadyCompleted = isEvaluationCompleted(session.targetId);
+  refreshA0Progress();
 
-    let rewardResult = {
-      saved: true,
-      awarded: false,
-      amount: 0
-    };
+  renderA0Result({
+    passed: true,
+    session,
+    total: session.questions.length,
+    score: session.firstTryCorrect,
+    reward: rewardResult.awarded ? rewardResult.amount : 0,
+    alreadyCompleted
+  });
+}
 
-    if (!alreadyCompleted) {
-      if (
-        !window.CzeAmigoProgress ||
-        typeof window.CzeAmigoProgress.completeSpecialEvaluation !== "function"
-      ) {
-        renderA0SaveError(session);
-        return;
-      }
+// -------------------------------------------------------
+// 10. COMPLETAR UNA EVALUACIÓN
+// -------------------------------------------------------
 
-      rewardResult = window.CzeAmigoProgress.completeSpecialEvaluation(
+function finishA0Evaluation(session) {
+  const alreadyCompleted = isEvaluationCompleted(session.targetId);
+
+  let rewardResult = {
+    saved: true,
+    awarded: false,
+    amount: 0
+  };
+
+  if (!alreadyCompleted) {
+    const api = window.CzeAmigoProgress;
+
+    if (
+      !api ||
+      typeof api.completeSpecialEvaluation !== "function"
+    ) {
+      renderA0SaveError(session);
+      return;
+    }
+
+    try {
+      rewardResult = api.completeSpecialEvaluation(
         session.targetId,
         session.title,
         A0_XP.evaluation
       );
 
-      if (!rewardResult.saved) {
+      if (!rewardResult || rewardResult.saved !== true) {
         renderA0SaveError(session);
         return;
       }
 
-      a0State.completedEvaluations.push(session.targetId);
+      if (!a0State.completedEvaluations.includes(session.targetId)) {
+        a0State.completedEvaluations.push(session.targetId);
+      }
 
       if (!saveA0State()) {
         renderA0SaveError(session);
         return;
       }
-
-      // La insignia del alfabeto solo se entrega al superar
-      // la evaluación de la primera unidad.
-      if (
-        session.unitId === "a0-u1" &&
-        window.CzeAmigoProgress.unlockBadge
-      ) {
-        window.CzeAmigoProgress.unlockBadge("alphabet-friend");
-      }
-    }
-
-    if (typeof renderProgress === "function") {
-      renderProgress();
-    }
-
-    renderA0Result({
-      passed: true,
-      session,
-      total: session.questions.length,
-      score: session.firstTryCorrect,
-      reward: rewardResult.awarded ? rewardResult.amount : 0,
-      alreadyCompleted
-    });
-  }
-
-
-  // -------------------------------------------------------
-  // 8. PANTALLA DE RESULTADOS
-  // -------------------------------------------------------
-
-  function renderA0Result(data) {
-    const session = data.session;
-
-    if (!data.passed) {
-      a0Container.innerHTML = `
-        ${renderA0Header("Sigue practicando", "Cada intento te ayuda a aprender.")}
-
-        <section class="section-block">
-          <div class="feature-card">
-            <div class="feature-icon">📚</div>
-            <div class="feature-content">
-              <h2>¡Puedes conseguirlo!</h2>
-
-              <p>
-                Has acertado ${session.firstTryCorrect} de ${data.total}
-                preguntas en el primer intento.
-              </p>
-
-              <p>
-                Necesitas al menos ${data.minimum} respuestas correctas
-                para superar esta actividad.
-              </p>
-
-              <p>
-                No has perdido XP. Repasa el contenido y vuelve a intentarlo.
-              </p>
-
-              <button
-                type="button"
-                class="primary-button"
-                data-a0-action="retry-session"
-                data-type="${session.type}"
-                data-target="${session.targetId}"
-                data-unit="${session.unitId || ""}"
-              >
-                Volver a intentarlo →
-              </button>
-
-              <button
-                type="button"
-                class="back-button"
-                data-a0-action="dashboard"
-              >
-                Volver al curso
-              </button>
-            </div>
-          </div>
-        </section>
-      `;
-
+    } catch (error) {
+      console.error("Error al completar la evaluación A0:", error);
+      renderA0SaveError(session);
       return;
     }
+  }
 
-    const rewardText = data.reward > 0
-      ? `<h2>🏅 +${data.reward} XP</h2>`
-      : data.alreadyCompleted
-        ? `<p>La recompensa de esta actividad ya estaba conseguida.</p>`
-        : `<p>Actividad completada.</p>`;
+  // El desbloqueo se comprueba también al repetir una evaluación.
+  // Así se recupera la insignia si falló en un intento anterior.
+  if (session.unitId === "a0-u1") {
+    const api = window.CzeAmigoProgress;
 
-    let nextAction = "";
+    if (api && typeof api.unlockBadge === "function") {
+      try {
+        api.unlockBadge("alphabet-friend");
+      } catch (error) {
+        console.error("No se pudo desbloquear la insignia:", error);
+      }
+    }
+  }
 
-    if (session.type === "lesson") {
-      const result = findLesson(session.targetId);
+  refreshA0Progress();
 
+  renderA0Result({
+    passed: true,
+    session,
+    total: session.questions.length,
+    score: session.firstTryCorrect,
+    reward: rewardResult.awarded ? rewardResult.amount : 0,
+    alreadyCompleted
+  });
+}
+
+// -------------------------------------------------------
+// 11. ACTUALIZACIÓN DEL PROGRESO CENTRAL
+// -------------------------------------------------------
+
+function refreshA0Progress() {
+  // El motor central conserva la autoridad sobre XP,
+  // rangos, insignias, estadísticas e historial.
+  // A0 únicamente actualiza su progreso académico.
+
+  if (typeof window.renderProgress === "function") {
+    try {
+      window.renderProgress();
+    } catch (error) {
+      console.warn("No se pudo actualizar la interfaz central:", error);
+    }
+  }
+}
+
+// -------------------------------------------------------
+// 12. PANTALLA DE RESULTADOS
+// -------------------------------------------------------
+
+function renderA0Result(data) {
+  const session = data.session;
+
+  if (!data.passed) {
+    a0Container.innerHTML = `
+      ${renderA0Header(
+        "Sigue practicando",
+        "Cada intento te ayuda a aprender."
+      )}
+
+      <section class="section-block">
+        <div class="feature-card">
+          <div class="feature-icon">📚</div>
+
+          <div class="feature-content">
+            <h2>¡Puedes conseguirlo!</h2>
+
+            <p>
+              Has acertado ${session.firstTryCorrect}
+              de ${data.total} preguntas en el primer intento.
+            </p>
+
+            <p>
+              Necesitas al menos ${data.minimum}
+              respuestas correctas para superar esta actividad.
+            </p>
+
+            <p>
+              No has perdido XP. Repasa el contenido
+              y vuelve a intentarlo.
+            </p>
+
+            <button
+              type="button"
+              class="primary-button"
+              data-a0-action="retry-session"
+              data-type="${escapeA0(session.type)}"
+              data-target="${escapeA0(session.targetId)}"
+              data-unit="${escapeA0(session.unitId || "")}"
+            >
+              Volver a intentarlo →
+            </button>
+
+            <button
+              type="button"
+              class="back-button"
+              data-a0-action="dashboard"
+            >
+              Volver al curso
+            </button>
+          </div>
+        </div>
+      </section>
+    `;
+
+    return;
+  }
+
+  const rewardText = data.reward > 0
+    ? `<h2>🏅 +${data.reward} XP</h2>`
+    : data.alreadyCompleted
+      ? `<p>La recompensa de esta actividad ya estaba conseguida.</p>`
+      : `<p>Actividad completada.</p>`;
+
+  let nextAction = "";
+
+  if (session.type === "lesson") {
+    const result = findLesson(session.targetId);
+
+    if (result) {
       nextAction = `
         <button
           type="button"
           class="primary-button"
           data-a0-action="open-unit"
-          data-unit="${result.unit.id}"
+          data-unit="${escapeA0(result.unit.id)}"
         >
           Volver a la unidad →
         </button>
       `;
-    } else {
-      nextAction = `
+    }
+  } else {
+    nextAction = `
+      <button
+        type="button"
+        class="primary-button"
+        data-a0-action="open-unit"
+        data-unit="${escapeA0(session.unitId)}"
+      >
+        Continuar con la unidad →
+      </button>
+    `;
+  }
+
+  a0Container.innerHTML = `
+    ${renderA0Header(
+      "¡Actividad superada!",
+      "Has demostrado lo que has aprendido."
+    )}
+
+    <section class="section-block">
+      <div class="welcome">
+        <div class="mascot">
+          <span>🦅</span>
+        </div>
+
+        <h2>¡Gratulacje!</h2>
+
+        <p>
+          Has acertado ${data.score} de ${data.total} preguntas.
+        </p>
+
+        ${rewardText}
+
+        <p>
+          ${session.type === "lesson"
+            ? "La lección forma parte de tu progreso académico A0."
+            : "Has superado la evaluación de esta unidad."
+          }
+        </p>
+
+        ${nextAction}
+
+        <button
+          type="button"
+          class="text-button"
+          data-a0-action="dashboard"
+        >
+          Volver al recorrido A0
+        </button>
+      </div>
+    </section>
+  `;
+}
+
+// -------------------------------------------------------
+// 13. RECUPERACIÓN DE ERRORES DE GUARDADO
+// -------------------------------------------------------
+
+function renderA0SaveError(session) {
+  a0PendingSession = session;
+
+  a0Container.innerHTML = `
+    ${renderA0Header("No se pudo guardar el progreso")}
+
+    <section class="section-block">
+      <div class="course-information">
+        <h3>Tu resultado está listo, pero falta guardarlo.</h3>
+
+        <p>
+          No mostraremos la actividad como completada
+          hasta confirmar que el progreso se ha guardado.
+        </p>
+
+        <p>
+          Puedes volver a intentarlo. El identificador único
+          de la actividad evita duplicar las recompensas.
+        </p>
+
         <button
           type="button"
           class="primary-button"
-          data-a0-action="open-unit"
-          data-unit="${session.unitId}"
+          data-a0-action="retry-save"
         >
-          Continuar con la unidad →
+          Intentar guardar de nuevo
         </button>
-      `;
-    }
 
-    a0Container.innerHTML = `
-      ${renderA0Header("¡Actividad superada!", "Has demostrado lo que has aprendido.")}
+        <button
+          type="button"
+          class="back-button"
+          data-a0-action="dashboard"
+        >
+          Volver al curso
+        </button>
+      </div>
+    </section>
+  `;
+}
 
-      <section class="section-block">
-        <div class="welcome">
-          <div class="mascot">
-            <span>🦅</span>
-          </div>
+function retryA0Save() {
+  const session = a0PendingSession;
 
-          <h2>¡Gratulacje!</h2>
-
-          <p>
-            Has acertado ${data.score} de ${data.total} preguntas.
-          </p>
-
-          ${rewardText}
-
-          <p>
-            ${session.type === "lesson"
-              ? "La lección forma parte de tu progreso académico A0."
-              : "Has superado la evaluación de esta unidad."
-            }
-          </p>
-
-          ${nextAction}
-
-          <button
-            type="button"
-            class="text-button"
-            data-a0-action="dashboard"
-          >
-            Volver al recorrido A0
-          </button>
-        </div>
-      </section>
-    `;
+  if (!session) {
+    renderA0Dashboard();
+    return;
   }
 
+  a0PendingSession = null;
 
-  // -------------------------------------------------------
-  // 9. RECUPERACIÓN SI FALLA EL GUARDADO
-  // -------------------------------------------------------
+  if (session.type === "lesson") {
+    finishA0Lesson(session);
+  } else {
+    finishA0Evaluation(session);
+  }
+}
 
-  function renderA0SaveError(session) {
-    a0Container.innerHTML = `
-      ${renderA0Header("No se pudo guardar el progreso")}
+// -------------------------------------------------------
+// 14. REGISTRO DE VOCABULARIO
+// -------------------------------------------------------
 
-      <section class="section-block">
-        <div class="course-information">
-          <h3>Tu resultado está listo, pero falta guardarlo.</h3>
+function registerA0Word(button) {
+  const wordId = button.dataset.wordId;
+  const word = button.dataset.word;
 
-          <p>
-            No mostraremos la actividad como completada hasta confirmar
-            que el progreso se ha guardado correctamente.
-          </p>
+  if (!wordId || !word) return;
 
-          <p>
-            Puedes volver a intentarlo. El identificador único de la
-            actividad evita que se dupliquen las recompensas.
-          </p>
+  const api = window.CzeAmigoProgress;
 
-          <button
-            type="button"
-            class="primary-button"
-            data-a0-action="retry-save"
-            data-type="${session.type}"
-            data-target="${session.targetId}"
-            data-unit="${session.unitId || ""}"
-          >
-            Intentar guardar de nuevo
-          </button>
-
-          <button
-            type="button"
-            class="back-button"
-            data-a0-action="dashboard"
-          >
-            Volver al curso
-          </button>
-        </div>
-      </section>
-    `;
-
-    window.a0PendingSession = session;
+  if (!api || typeof api.registerWord !== "function") {
+    console.error("No está disponible el registro central de vocabulario.");
+    return;
   }
 
-  function retryA0Save() {
-    const session = window.a0PendingSession;
-
-    if (!session) {
-      renderA0Dashboard();
-      return;
-    }
-
-    window.a0PendingSession = null;
-
-    if (session.type === "lesson") {
-      finishA0Lesson(session);
-    } else {
-      finishA0Evaluation(session);
-    }
-  }
-
-
-  // -------------------------------------------------------
-  // 10. REGISTRO DE VOCABULARIO
-  // -------------------------------------------------------
-
-  function registerA0Word(button) {
-    const wordId = button.dataset.wordId;
-    const word = button.dataset.word;
-
-    if (!wordId || !word) return;
-
-    if (
-      !window.CzeAmigoProgress ||
-      typeof window.CzeAmigoProgress.registerWord !== "function"
-    ) {
-      return;
-    }
-
-    const registered = window.CzeAmigoProgress.registerWord(
-      wordId,
-      word
-    );
-
+  try {
+    const registered = api.registerWord(wordId, word);
     const snapshot = getCentralProgress();
 
-    const exists = snapshot &&
-      snapshot.learnedWords.some(item => item.id === wordId);
+    const exists = Boolean(
+      snapshot &&
+      Array.isArray(snapshot.learnedWords) &&
+      snapshot.learnedWords.some(item => item && item.id === wordId)
+    );
 
     if (registered || exists) {
       button.textContent = "✓ Aprendida";
       button.disabled = true;
     }
+  } catch (error) {
+    console.error("No se pudo registrar la palabra:", error);
+  }
+}
+
+// -------------------------------------------------------
+// 15. NAVEGACIÓN INTERNA DEL CURSO
+// -------------------------------------------------------
+
+a0Container.addEventListener("click", event => {
+  const target = event.target;
+
+  if (!(target instanceof Element)) return;
+
+  const button = target.closest("[data-a0-action]");
+
+  if (!button || !a0Container.contains(button)) return;
+
+  const action = button.dataset.a0Action;
+
+  switch (action) {
+
+    case "dashboard":
+      a0Session = null;
+      a0PendingSession = null;
+      renderA0Dashboard();
+      break;
+
+    case "open-unit":
+      a0Session = null;
+      a0PendingSession = null;
+      renderA0Unit(button.dataset.unit);
+      break;
+
+    case "open-lesson":
+      a0Session = null;
+      a0PendingSession = null;
+      renderA0Lesson(button.dataset.lesson);
+      break;
+
+    case "start-lesson":
+      a0PendingSession = null;
+      startA0Lesson(button.dataset.lesson);
+      break;
+
+    case "start-evaluation":
+      a0PendingSession = null;
+      startA0Evaluation(button.dataset.unit);
+      break;
+
+    case "answer":
+      answerA0Question(Number(button.dataset.answer));
+      break;
+
+    case "next-question":
+      nextA0Question();
+      break;
+
+    case "cancel-session":
+      a0Session = null;
+
+      if (a0State.currentUnit) {
+        renderA0Unit(a0State.currentUnit);
+      } else {
+        renderA0Dashboard();
+      }
+      break;
+
+    case "retry-session":
+      a0PendingSession = null;
+
+      if (button.dataset.type === "lesson") {
+        startA0Lesson(button.dataset.target);
+      } else if (button.dataset.type === "evaluation") {
+        startA0Evaluation(button.dataset.unit);
+      }
+      break;
+
+    case "retry-save":
+      retryA0Save();
+      break;
+
+    case "register-word":
+      registerA0Word(button);
+      break;
+  }
+});
+
+// -------------------------------------------------------
+// 16. SINCRONIZACIÓN CON EL MOTOR CENTRAL
+// -------------------------------------------------------
+
+function synchronizeA0Progress() {
+  const snapshot = getCentralProgress();
+
+  if (
+    !snapshot ||
+    !Array.isArray(snapshot.completedLessons)
+  ) {
+    return;
   }
 
+  let changed = false;
 
-  // -------------------------------------------------------
-  // 11. NAVEGACIÓN INTERNA DEL CURSO A0
-  // -------------------------------------------------------
-
-  a0Container.addEventListener("click", event => {
-    const button = event.target.closest("[data-a0-action]");
-
-    if (!button) return;
-
-    const action = button.dataset.a0Action;
-
-    switch (action) {
-
-      case "dashboard":
-        a0Session = null;
-        renderA0Dashboard();
-        break;
-
-      case "open-unit":
-        a0Session = null;
-        renderA0Unit(button.dataset.unit);
-        break;
-
-      case "open-lesson":
-        a0Session = null;
-        renderA0Lesson(button.dataset.lesson);
-        break;
-
-      case "start-lesson":
-        startA0Lesson(button.dataset.lesson);
-        break;
-
-      case "start-evaluation":
-        startA0Evaluation(button.dataset.unit);
-        break;
-
-      case "answer":
-        answerA0Question(Number(button.dataset.answer));
-        break;
-
-      case "next-question":
-        nextA0Question();
-        break;
-
-      case "cancel-session":
-        a0Session = null;
-
-        if (a0State.currentUnit) {
-          renderA0Unit(a0State.currentUnit);
-        } else {
-          renderA0Dashboard();
-        }
-        break;
-
-      case "retry-session":
-        if (button.dataset.type === "lesson") {
-          startA0Lesson(button.dataset.target);
-        } else {
-          startA0Evaluation(button.dataset.unit);
-        }
-        break;
-
-      case "retry-save":
-        retryA0Save();
-        break;
-
-      case "register-word":
-        registerA0Word(button);
-        break;
+  snapshot.completedLessons.forEach(id => {
+    // Solo importar identificadores que pertenecen
+    // realmente a una de las lecciones de A0.
+    if (
+      typeof id === "string" &&
+      findLesson(id) &&
+      !a0State.completedLessons.includes(id)
+    ) {
+      a0State.completedLessons.push(id);
+      changed = true;
     }
   });
 
-
-  // -------------------------------------------------------
-  // 12. INICIALIZACIÓN
-  // -------------------------------------------------------
-
-  // Sincroniza las lecciones ya registradas en el motor central.
-  // Esto permite recuperar progreso si se guardaron los XP antes
-  // de que el almacenamiento académico terminara de actualizarse.
-
-  const centralSnapshot = getCentralProgress();
-
-  if (
-    centralSnapshot &&
-    Array.isArray(centralSnapshot.completedLessons)
-  ) {
-    centralSnapshot.completedLessons
-      .filter(id => id.startsWith("a0-"))
-      .forEach(id => {
-        if (!a0State.completedLessons.includes(id)) {
-          a0State.completedLessons.push(id);
-        }
-      });
-
+  if (changed) {
     saveA0State();
   }
+}
 
-  renderA0Dashboard();
+// -------------------------------------------------------
+// 17. INICIALIZACIÓN
+// -------------------------------------------------------
 
-  console.log(
-    "Cześć Amigo A0 iniciado:",
-    getTotalA0Lessons(),
-    "lecciones disponibles."
-  );
+synchronizeA0Progress();
+
+renderA0Dashboard();
+
+console.log(
+  "Cześć Amigo A0 iniciado:",
+  getTotalA0Lessons(),
+  "lecciones disponibles."
+);
 
 })();
