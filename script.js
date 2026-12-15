@@ -3577,14 +3577,17 @@ on jest: él es / está.
 ona jest: ella es / está.
 ono jest: ello es / está.
 my jesteśmy: nosotros somos / estamos.
-wy jesteście: vosotros / ustedes sois / están.
+wy jesteście: vosotros sois / estáis; ustedes son / están.
+wy macie: vosotros tenéis; ustedes tienen.
 oni są: ellos son / están (grupo masculino personal).
-one są: ellas son / están (grupo femenino o no masculino personal).
+one są: son / están (grupos femeninos o no masculinos personales).
 
 La diferencia entre oni y one depende del género gramatical
 del grupo. Oni se utiliza para grupos de hombres o grupos mixtos
-con al menos un hombre. One se utiliza para grupos femeninos,
-niños o cosas.
+con al menos un hombre. One se utiliza para grupos femeninos
+y grupos no masculinos personales. Por ejemplo, el sustantivo
+dzieci (niños o niñas como grupo) utiliza one.
+
 
 En polaco se puede omitir el pronombre porque la forma verbal
 ya indica quién realiza la acción.
