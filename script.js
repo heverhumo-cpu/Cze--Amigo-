@@ -2277,6 +2277,7 @@ let activePolishAudioButton = null;
 let activePolishSpeechButton = null;
 
 let pendingPolishVoiceTimer = null;
+let waitingForPolishVoice = false;
 
 function findInstalledPolishVoice() {
   if (!("speechSynthesis" in window)) return null;
@@ -2286,8 +2287,9 @@ function findInstalledPolishVoice() {
 if ("speechSynthesis" in window && typeof window.speechSynthesis.addEventListener === "function") {
   window.speechSynthesis.addEventListener("voiceschanged", () => {
     const button = activePolishSpeechButton;
-    if (!button || !findInstalledPolishVoice()) return;
+    if (!waitingForPolishVoice || !button || !findInstalledPolishVoice()) return;
 
+    waitingForPolishVoice = false;
     if (pendingPolishVoiceTimer !== null) {
       window.clearTimeout(pendingPolishVoiceTimer);
       pendingPolishVoiceTimer = null;
@@ -2306,6 +2308,7 @@ function playPolishAudio(text, button) {
     window.clearTimeout(pendingPolishVoiceTimer);
     pendingPolishVoiceTimer = null;
   }
+  waitingForPolishVoice = false;
 
   if (activePolishAudio) {
     activePolishAudio.pause();
@@ -2369,6 +2372,7 @@ function playPolishAudio(text, button) {
   if (!polishVoice) {
     if (voices.length === 0 && typeof window.speechSynthesis.addEventListener === "function") {
       activePolishSpeechButton = button;
+      waitingForPolishVoice = true;
       button.setAttribute("aria-live", "polite");
       button.disabled = true;
       button.textContent = "Cargando voz polaca…";
@@ -2378,6 +2382,7 @@ function playPolishAudio(text, button) {
         if (activePolishSpeechButton !== button) return;
         activePolishSpeechButton = null;
         pendingPolishVoiceTimer = null;
+        waitingForPolishVoice = false;
         button.disabled = false;
         button.textContent = "Voz polaca no disponible";
         button.title = "No se encontró una voz polaca en este dispositivo. No se utilizará una voz de otro idioma.";
