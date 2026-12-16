@@ -3921,3 +3921,108 @@ textarea:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* =====================================================
+   AJUSTE DE LEGIBILIDAD · PISTACHO COMO ACENTO
+   Evita que el color de identidad domine los textos
+   y suaviza las tarjetas de unidades.
+===================================================== */
+
+/* El pistacho se reserva para detalles y estados activos.
+   Los textos principales vuelven a tonos neutros legibles. */
+.app-screen .feature-content strong,
+.app-screen .feature-card h3,
+.app-screen .feature-link,
+.app-screen .unit-content h3,
+.app-screen .page-heading h1,
+.app-screen .section-heading h2,
+.app-screen .eyebrow,
+.app-screen .level-label {
+  color: var(--brown);
+}
+
+/* Enlaces y controles conservan un color de acento,
+   pero con un tono más oscuro para mejorar la lectura. */
+.app-screen .text-button,
+.app-screen .back-button {
+  color: var(--blue-dark);
+}
+
+.app-screen .text-button:hover,
+.app-screen .back-button:hover {
+  color: var(--brown);
+}
+
+/* Navegación: texto oscuro sobre blanco; pistacho solo
+   en el elemento activo y con texto suficientemente oscuro. */
+.main-navigation button {
+  color: #687B25;
+}
+
+.main-navigation button:hover {
+  color: #52631D;
+  background: #F2F6DD;
+}
+
+.main-navigation button.active,
+.main-navigation button.active:hover {
+  background: var(--brand-pistachio);
+  color: #30391A;
+  border-color: var(--brand-pistachio);
+}
+
+/* Tarjetas de unidades: superficies limpias y uniformes.
+   Los colores de cada módulo pasan a ser detalles discretos. */
+.app-screen .unit-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(96, 75, 61, 0.12);
+  border-top: 3px solid #DCE7A5;
+  box-shadow: 0 5px 16px rgba(73, 48, 31, 0.055);
+}
+
+.app-screen .unit-card:hover {
+  border-color: #C7D88A;
+  border-top-color: #B5C94A;
+}
+
+/* Números: fondo pastel y cifra oscura.
+   Evita números blancos sobre naranja, morado o turquesa intensos. */
+.app-screen .unit-card .unit-number,
+.app-screen .unit-number {
+  background: #F2F6DD;
+  color: #46551B;
+  border: 1px solid #DCE7A5;
+  font-weight: 800;
+}
+
+/* El encabezado del curso mantiene su azul funcional,
+   pero con un fondo claro y una cifra oscura. */
+#cursos .unit-number,
+#curso-a0 .unit-number {
+  background: #EDF2FF;
+  color: #193D91;
+  border-color: #C5D4FA;
+}
+
+/* Los colores de categorías aparecen en bordes e iconos,
+   no como fondos saturados de las tarjetas. */
+#misiones .unit-card { border-top-color: #E8AAB6; }
+#pasaporte .unit-card { border-top-color: #9ADBD6; }
+#vocabulario .unit-card { border-top-color: #E9B2D5; }
+#gramatica .unit-card { border-top-color: #CBB4E4; }
+#conversaciones .unit-card { border-top-color: #F1B5A9; }
+
+/* El texto de apoyo permanece neutro y legible. */
+.app-screen .unit-content p,
+.app-screen .feature-content p,
+.app-screen .feature-card p {
+  color: var(--muted);
+}
+
+/* El pistacho no debe usarse como texto sobre blanco:
+   se oscurece únicamente en enlaces y elementos pequeños. */
+#inicio .feature-link,
+#inicio .eyebrow,
+#perfil .feature-link {
+  color: #687B25;
+}
