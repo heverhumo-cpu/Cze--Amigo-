@@ -14,7 +14,7 @@
 @keyframes eagle-think{0%,100%{transform:rotate(0)}35%{transform:rotate(4deg) translateY(-3px)}70%{transform:rotate(-3deg)}}
 @keyframes eagle-proud{0%,100%{transform:scale(1)}50%{transform:scale(1.09) rotate(2deg)}}
 .experience-screen{padding-bottom:36px}
-.experience-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(150px,.7fr);align-items:center;gap:18px;padding:clamp(18px,4vw,30px);border:1px solid rgba(96,75,61,.1);border-radius:24px;background:linear-gradient(125deg,#FFF8E9,#F2F6DD)}
+.experience-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(150px,.7fr);align-items:center;gap:18px;padding:clamp(18px,4vw,30px);border:1px solid rgba(96,75,61,.1);border-radius:24px;background:#F2F6DD}
 .experience-hero h1{margin:5px 0 9px;color:#604B3D;font-size:clamp(1.55rem,4vw,2.2rem)}
 .experience-hero p{color:#604B3D;line-height:1.55}
 .experience-hero .eagle-mascot img{width:min(100%,185px)}
@@ -76,3 +76,5 @@
 .experience-nav-card small{display:block;margin-top:3px;color:#806D5B;line-height:1.35}
 @media(max-width:600px){.experience-hero{grid-template-columns:minmax(0,1fr) 108px;gap:8px}.experience-hero .eagle-mascot img{width:110px}.experience-hero h1{font-size:1.45rem}.experience-scenario{grid-template-columns:52px 1fr;padding:12px}.experience-scenario-icon{width:48px;height:48px;font-size:25px}}
 @media(prefers-reduced-motion:reduce){.eagle-mascot img{animation:none!important;transition:none!important}.experience-option,.experience-action{transition:none!important}}
+
+.passport-mascot{display:block;width:94px;height:94px;object-fit:contain;margin:0 auto}
