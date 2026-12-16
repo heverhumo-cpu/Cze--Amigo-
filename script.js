@@ -2231,7 +2231,8 @@ const POLISH_AUDIO_RECORDINGS = {
   "tak": { file: "Pl-tak.ogg", author: "Odder", license: "CC BY-SA 2.5" },
   "bigos": { file: "Pl-bigos.ogg", author: "Equadus", license: "CC BY-SA 3.0" },
   "barszcz": { file: "Pl-barszcz.ogg", author: "Equadus", license: "CC BY-SA 3.0" },
-  "oscypek": { file: "Pl-oscypek.ogg", author: "Equadus", license: "CC BY-SA 3.0" }
+  "oscypek": { file: "Pl-oscypek.ogg", author: "Equadus", license: "CC BY-SA 3.0" },
+  "kraków": { file: "LL-Q809 (pol)-DrPZ-Kraków.wav", author: "DrPZ · Lingua Libre", license: "CC BY 4.0" }
 };
 
 function normalizePolishAudioText(value) {
@@ -2466,6 +2467,7 @@ function renderPassportDestination(snapshot, id) {
     passportElement("span", "passport-detail-icon", city.icon),
     passportElement("p", "eyebrow", city.region),
     passportElement("h2", "", city.name + " · " + city.spanish),
+    polishAudioButton(city.name),
     passportElement("p", "passport-detail-description", city.description),
     passportElement("h3", "", "Lugar emblemático"),
     passportElement("p", "", city.landmark),
