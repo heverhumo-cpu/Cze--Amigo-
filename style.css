@@ -4216,3 +4216,12 @@ textarea:focus-visible {
   .passport-food-grid { grid-template-columns: 1fr; }
   #pasaporte .passport-map-pin { width: 32px; height: 32px; }
 }
+
+.media-attribution {
+  max-width: 900px;
+  margin: 14px auto 0;
+  color: #77685B;
+  font-size: 10px;
+  line-height: 1.55;
+}
+.media-attribution a { color: #006E68; text-decoration: underline; }
