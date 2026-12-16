@@ -2576,9 +2576,8 @@ const PASSPORT_CITY_EXTRAS = {
     taste: ["Wuzetka", "Pastel de chocolate y crema asociado a Varsovia."],
     tip: "Para combinar varios puntos, consulta el transporte público: la ciudad es extensa y tiene metro, tranvías y autobuses.",
     phrases: [
-      ["Poproszę bilet do muzeum.", "Quisiera una entrada para el museo."],
-      ["Gdzie jest metro?", "¿Dónde está el metro?"],
-      ["Jak dojdę do Starego Miasta?", "¿Cómo llego al casco antiguo?"]
+      ["Poproszę bilet do muzeum.", "Quisiera una entrada para el museo.", "po-PRÓ-she BÍ-let do mu-ZÉ-um"],
+      ["Gdzie jest metro?", "¿Dónde está el metro?", "GDYE yest MÉ-tro"]
     ]
   },
   krakow: {
@@ -2591,9 +2590,8 @@ const PASSPORT_CITY_EXTRAS = {
     taste: ["Obwarzanek krakowski", "Rosquilla tradicional de Cracovia, protegida como especialidad regional."],
     tip: "El centro histórico se recorre bien a pie; reserva tiempo para pasear también por Kazimierz.",
     phrases: [
-      ["Gdzie jest Wawel?", "¿Dónde está Wawel?"],
-      ["Poproszę obwarzanek.", "Un obwarzanek, por favor."],
-      ["Czy można wejść?", "¿Se puede entrar?"]
+      ["Gdzie jest Wawel?", "¿Dónde está Wawel?", "GDYE yest VÁ-vel"],
+      ["Poproszę obwarzanek.", "Un obwarzanek, por favor.", "po-PRÓ-she ob-va-ZÁ-nek"]
     ]
   },
   gdansk: {
@@ -2603,12 +2601,11 @@ const PASSPORT_CITY_EXTRAS = {
       ["Żuraw", "La histórica grúa portuaria junto al río Motława."],
       ["Westerplatte", "Un lugar clave para comprender el inicio de la Segunda Guerra Mundial en Europa."]
     ],
-    taste: ["Goldwasser", "Licor tradicional asociado a Gdańsk; también puedes descubrir dulces y productos con ámbar."],
+    taste: ["Śledź po kaszubsku", "Arenque preparado al estilo casubio, una especialidad de la región de Pomerania."],
     tip: "Si tienes más tiempo, Sopot y Gdynia son excursiones sencillas desde Gdańsk.",
     phrases: [
-      ["Gdzie jest Długi Targ?", "¿Dónde está Długi Targ?"],
-      ["Czy to jest bursztyn?", "¿Esto es ámbar?"],
-      ["Poproszę bilet na tramwaj wodny.", "Un billete para el tranvía acuático, por favor."]
+      ["Gdzie jest Długi Targ?", "¿Dónde está Długi Targ?", "GDYE yest DÚ-gui TARK"],
+      ["Czy to jest bursztyn?", "¿Esto es ámbar?", "CHI to yest BÚR-shtin"]
     ]
   },
   wroclaw: {
@@ -2621,9 +2618,8 @@ const PASSPORT_CITY_EXTRAS = {
     taste: ["Kluski śląskie", "Bolas de patata tradicionales de la región de Silesia."],
     tip: "Al recorrer el centro, fíjate en el suelo y las fachadas: puedes convertir la búsqueda de gnomos en un pequeño juego.",
     phrases: [
-      ["Gdzie są krasnale?", "¿Dónde están los gnomos?"],
-      ["Gdzie jest Ostrów Tumski?", "¿Dónde está Ostrów Tumski?"],
-      ["Poproszę bilet jednodniowy.", "Un billete de un día, por favor."]
+      ["Gdzie są krasnale?", "¿Dónde están los gnomos?", "GDYE son kras-NÁ-le"],
+      ["Gdzie jest Ostrów Tumski?", "¿Dónde está Ostrów Tumski?", "GDYE yest ÓS-truf TÚM-ski"]
     ]
   },
   poznan: {
@@ -2636,9 +2632,8 @@ const PASSPORT_CITY_EXTRAS = {
     taste: ["Rogal świętomarciński", "Dulce tradicional de San Martín, especialmente asociado a Poznań."],
     tip: "Si visitas el centro al mediodía, mira la torre del ayuntamiento: los cabritos mecánicos son una tradición local.",
     phrases: [
-      ["Gdzie są koziołki?", "¿Dónde están los cabritos?"],
-      ["Poproszę rogala świętomarcińskiego.", "Un rogal de San Martín, por favor."],
-      ["O której godzinie?", "¿A qué hora?"]
+      ["Gdzie są koziołki?", "¿Dónde están los cabritos?", "GDYE son ko-ZHÓW-ki"],
+      ["Poproszę rogala świętomarcińskiego.", "Un rogal de San Martín, por favor.", "po-PRÓ-she ro-GÁ-la shfye-to-mar-chin-SKYE-go"]
     ]
   },
   torun: {
@@ -2651,9 +2646,8 @@ const PASSPORT_CITY_EXTRAS = {
     taste: ["Piernik toruński", "Pan de jengibre tradicional, uno de los símbolos gastronómicos de Toruń."],
     tip: "El centro histórico es compacto: puedes descubrirlo a pie y hacer una pausa para probar piernik.",
     phrases: [
-      ["Poproszę piernik.", "Un pan de jengibre, por favor."],
-      ["Gdzie jest dom Kopernika?", "¿Dónde está la casa de Copérnico?"],
-      ["Czy muzeum jest otwarte?", "¿Está abierto el museo?"]
+      ["Poproszę piernik.", "Un pan de jengibre, por favor.", "po-PRÓ-she PYÉR-nik"],
+      ["Gdzie jest dom Kopernika?", "¿Dónde está la casa de Copérnico?", "GDYE yest dom ko-per-NÍ-ka"]
     ]
   },
   lodz: {
@@ -2666,9 +2660,8 @@ const PASSPORT_CITY_EXTRAS = {
     taste: ["Zalewajka", "Sopa regional de Łódź preparada tradicionalmente con patata y una base ácida."],
     tip: "Mira hacia arriba en Piotrkowska: patios y fachadas cuentan parte de la historia industrial de la ciudad.",
     phrases: [
-      ["Gdzie jest ulica Piotrkowska?", "¿Dónde está la calle Piotrkowska?"],
-      ["Gdzie jest Manufaktura?", "¿Dónde está Manufaktura?"],
-      ["Poproszę bilet tramwajowy.", "Un billete de tranvía, por favor."]
+      ["Gdzie jest ulica Piotrkowska?", "¿Dónde está la calle Piotrkowska?", "GDYE yest u-LÍ-tsa pyotr-KÓF-ska"],
+      ["Gdzie jest Manufaktura?", "¿Dónde está Manufaktura?", "GDYE yest ma-nu-fak-TÚ-ra"]
     ]
   },
   lublin: {
@@ -2681,9 +2674,8 @@ const PASSPORT_CITY_EXTRAS = {
     taste: ["Cebularz lubelski", "Pan plano tradicional con cebolla y semillas de amapola, especialidad regional protegida."],
     tip: "Recorre el casco antiguo sin prisa: varias calles y patios esconden detalles que pasan desapercibidos desde la plaza principal.",
     phrases: [
-      ["Gdzie jest Brama Krakowska?", "¿Dónde está la Puerta de Cracovia?"],
-      ["Poproszę cebularz.", "Un cebularz, por favor."],
-      ["Czy to daleko?", "¿Está lejos?"]
+      ["Gdzie jest Brama Krakowska?", "¿Dónde está la Puerta de Cracovia?", "GDYE yest BRÁ-ma kra-KÓF-ska"],
+      ["Poproszę cebularz.", "Un cebularz, por favor.", "po-PRÓ-she tse-BÚ-lash"]
     ]
   },
   szczecin: {
@@ -2696,9 +2688,8 @@ const PASSPORT_CITY_EXTRAS = {
     taste: ["Pasztecik szczeciński", "Masa frita rellena, especialidad muy asociada a Szczecin."],
     tip: "Combina el paseo por Wały Chrobrego con la zona del río para entender la relación de la ciudad con el agua.",
     phrases: [
-      ["Gdzie są Wały Chrobrego?", "¿Dónde están las terrazas de Wały Chrobrego?"],
-      ["Gdzie jest port?", "¿Dónde está el puerto?"],
-      ["Poproszę bilet tramwajowy.", "Un billete de tranvía, por favor."]
+      ["Gdzie są Wały Chrobrego?", "¿Dónde están las terrazas de Wały Chrobrego?", "GDYE son VÁ-wi hro-BRÉ-go"],
+      ["Gdzie jest port?", "¿Dónde está el puerto?", "GDYE yest port"]
     ]
   },
   zakopane: {
@@ -2711,9 +2702,8 @@ const PASSPORT_CITY_EXTRAS = {
     taste: ["Oscypek", "Queso ahumado tradicional de leche de oveja de Podhale."],
     tip: "Antes de salir a caminar por la montaña, consulta las condiciones y avisos oficiales del Parque Nacional de los Tatras.",
     phrases: [
-      ["Gdzie jest Krupówki?", "¿Dónde está Krupówki?"],
-      ["Poproszę oscypek.", "Un oscypek, por favor."],
-      ["Czy szlak jest otwarty?", "¿Está abierto el sendero?"]
+      ["Gdzie jest Krupówki?", "¿Dónde está Krupówki?", "GDYE yest kru-PÚF-ki"],
+      ["Poproszę oscypek.", "Un oscypek, por favor.", "po-PRÓ-she os-TSÍ-pek"]
     ]
   },
   malbork: {
@@ -2726,9 +2716,8 @@ const PASSPORT_CITY_EXTRAS = {
     taste: ["Kuchnia żuławska", "La cocina de Żuławy combina influencias regionales; busca productos locales de temporada."],
     tip: "Comprueba horarios, entradas y recorridos del castillo antes de viajar: la visita requiere tiempo.",
     phrases: [
-      ["Gdzie jest wejście do zamku?", "¿Dónde está la entrada al castillo?"],
-      ["Poproszę bilet do zamku.", "Una entrada para el castillo, por favor."],
-      ["O której jest ostatnie wejście?", "¿A qué hora es la última entrada?"]
+      ["Gdzie jest wejście do zamku?", "¿Dónde está la entrada al castillo?", "GDYE yest VÉYSH-che do ZÁM-ku"],
+      ["Poproszę bilet do zamku.", "Una entrada para el castillo, por favor.", "po-PRÓ-she BÍ-let do ZÁM-ku"]
     ]
   },
   bialystok: {
@@ -2741,9 +2730,8 @@ const PASSPORT_CITY_EXTRAS = {
     taste: ["Kartacze", "Grandes bolas de patata rellenas, populares en la cocina del noreste."],
     tip: "Białystok puede ser un buen punto de partida para explorar otros paisajes y localidades de Podlasie.",
     phrases: [
-      ["Gdzie jest Pałac Branickich?", "¿Dónde está el Palacio Branicki?"],
-      ["Poproszę kartacze.", "Kartacze, por favor."],
-      ["Gdzie jest park?", "¿Dónde está el parque?"]
+      ["Gdzie jest Pałac Branickich?", "¿Dónde está el Palacio Branicki?", "GDYE yest PÁ-wats bra-NÍT-skih"],
+      ["Poproszę kartacze.", "Kartacze, por favor.", "po-PRÓ-she kar-TÁ-che"]
     ]
   },
   olsztyn: {
@@ -2756,9 +2744,8 @@ const PASSPORT_CITY_EXTRAS = {
     taste: ["Dzyndzałki warmińskie", "Pequeñas empanadillas tradicionales de Warmia."],
     tip: "En temporada cálida, consulta las opciones locales de transporte y actividades junto al lago Ukiel.",
     phrases: [
-      ["Gdzie jest jezioro?", "¿Dónde está el lago?"],
-      ["Czy można wypożyczyć kajak?", "¿Se puede alquilar un kayak?"],
-      ["Poproszę bilet autobusowy.", "Un billete de autobús, por favor."]
+      ["Gdzie jest jezioro?", "¿Dónde está el lago?", "GDYE yest ye-ZHÓ-ro"],
+      ["Poproszę bilet autobusowy.", "Un billete de autobús, por favor.", "po-PRÓ-she BÍ-let au-to-bu-SÓ-vi"]
     ]
   }
 };
@@ -2832,7 +2819,8 @@ function renderPassportDestination(snapshot, id) {
     phraseCard.append(
       passportElement("strong", "passport-polish-phrase", item[0]),
       polishAudioButton(item[0]),
-      passportElement("p", "", item[1])
+      passportElement("p", "", item[1]),
+      passportElement("small", "passport-pronunciation", "Pronunciación: " + item[2])
     );
     phraseGrid.appendChild(phraseCard);
   });
@@ -2848,6 +2836,21 @@ function renderPassportDestination(snapshot, id) {
     passportElement("small", "passport-pronunciation", "Pronunciación: " + city.pronunciation)
   );
   detail.appendChild(featuredPhrase);
+
+  const sources = passportElement("div", "passport-city-sources");
+  const travelSource = passportElement("a", "", "Poland Travel · Ciudades");
+  travelSource.href = "https://www.poland.travel/en/cities/";
+  travelSource.target = "_blank";
+  travelSource.rel = "noopener noreferrer";
+  const heritageSource = passportElement("a", "", "UNESCO · Patrimonio en Polonia");
+  heritageSource.href = "https://whc.unesco.org/en/statesparties/pl/";
+  heritageSource.target = "_blank";
+  heritageSource.rel = "noopener noreferrer";
+  sources.append(travelSource, heritageSource);
+  detail.appendChild(sources);
+
+  const sourceNote = passportElement("small", "passport-note", "Información cultural de orientación. Comprueba horarios, entradas y avisos en las páginas oficiales antes de viajar.");
+  detail.appendChild(sourceNote);
 
   const challenge = passportElement("div", "passport-challenge passport-city-challenge");
   challenge.append(
