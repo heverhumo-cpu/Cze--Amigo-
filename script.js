@@ -3907,7 +3907,7 @@ function renderVocabularyMatchGame(vocabulary, gameId) {
   const pairs = vocabulary.slice(0, Math.min(4, vocabulary.length));
   const key = escapeVisualWord(gameId);
   const left = pairs.map((word,index) =>
-    '<button type="button" class="match-choice match-polish" data-match-side="polish" data-match-index="' + index + '" data-match-game="' + key + '">' +
+    '<button type="button" class="match-choice match-polish" data-match-side="polish" data-match-index="' + index + '" data-match-game="' + key + '" data-polish-audio="' + escapeVisualWord(word.word) + '">' +
     '<span>' + (index + 1) + '</span><strong>' + escapeVisualWord(word.word) + '</strong><span class="match-audio" aria-hidden="true">🔊</span></button>'
   ).join("");
   const right = pairs.map((word,index) => ({word,index})).reverse().map(({word,index}) =>
@@ -3956,19 +3956,20 @@ document.addEventListener("click", event => {
   if (state[side] === index) {
     state[side] = null;
     choice.classList.remove("selected");
+    choice.setAttribute("aria-pressed","false");
     return;
   }
   const container = choice.closest("[data-match-container]");
   if (!container) return;
   if (state[side] !== null) {
     const previous = container.querySelector('[data-match-side="' + side + '"][data-match-index="' + state[side] + '"]');
-    if (previous) previous.classList.remove("selected");
+    if (previous) { previous.classList.remove("selected"); previous.setAttribute("aria-pressed","false"); }
   }
   state[side] = index;
   choice.classList.add("selected");
+  choice.setAttribute("aria-pressed","true");
   if (side === "polish") {
     const word = choice.querySelector("strong")?.textContent;
-    if (word && typeof speakPolish === "function") speakPolish(word);
   }
   if (state.polish === null || state.meaning === null) return;
   const first = container.querySelector('[data-match-side="polish"][data-match-index="' + state.polish + '"]');
@@ -3979,6 +3980,7 @@ document.addEventListener("click", event => {
     [first,second].forEach(button => {
       if (!button) return;
       button.classList.remove("selected");
+      button.setAttribute("aria-pressed","false");
       button.classList.add("matched");
       button.disabled = true;
     });
@@ -3987,6 +3989,7 @@ document.addEventListener("click", event => {
     [first,second].forEach(button => {
       if (!button) return;
       button.classList.remove("selected");
+      button.setAttribute("aria-pressed","false");
       button.classList.add("wrong");
     });
     if (feedback) feedback.textContent = "No coinciden. Prueba otra combinación.";
