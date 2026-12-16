@@ -1288,32 +1288,46 @@ function getSelectedLevel() {
 let selectedLevel = getSelectedLevel();
 
 const COURSE_LEVEL_INFO = {
-  A0: {
-    title: "A0 · Primeros pasos",
-    description: "Empieza desde cero y familiarízate con el idioma polaco.",
-    status: "Disponible"
-  },
-  A1: {
-    title: "A1 · Principiante",
-    description: "Construye conversaciones sencillas sobre ti, tu familia y tu vida cotidiana.",
-    status: "Primera unidad disponible"
-  },
-  A2: {
-    title: "A2 · Básico",
-    description: "Amplía tu vocabulario y aprende a desenvolverte con más autonomía.",
-    status: "En preparación"
-  },
-  B1: {
-    title: "B1 · Intermedio",
-    description: "Desarrolla tu capacidad para comunicarte en situaciones habituales.",
-    status: "En preparación"
-  },
-  B2: {
-    title: "B2 · Intermedio avanzado",
-    description: "Trabaja una comunicación más fluida y precisa en polaco.",
-    status: "En preparación"
-  }
+  A0: { title: "A0 · Primeros pasos (Pre-A1)", description: "Empieza desde cero y familiarízate con los sonidos, las palabras y las primeras interacciones en polaco.", status: "6 unidades · 18 lecciones disponibles" },
+  A1: { title: "A1 · Principiante", description: "Construye conversaciones sencillas sobre ti, tu familia y tu vida cotidiana.", status: "1 de 6 unidades disponible" },
+  A2: { title: "A2 · Básico", description: "Desenvuélvete en intercambios habituales y comunica necesidades, experiencias y planes.", status: "Programa diseñado · lecciones en desarrollo" },
+  B1: { title: "B1 · Intermedio", description: "Comunícate con independencia sobre temas conocidos, experiencias y opiniones.", status: "Programa diseñado · lecciones en desarrollo" },
+  B2: { title: "B2 · Intermedio avanzado", description: "Comprende textos complejos y participa con fluidez en conversaciones y debates.", status: "Programa diseñado · lecciones en desarrollo" }
 };
+
+const COURSE_CURRICULA = {
+  A2: [
+    { title: "La vida diaria y el bienestar", objective: "Contar rutinas, hábitos, necesidades y estados de salud.", contents: ["Rutinas y frecuencia", "Pasado y futuro en situaciones habituales", "Verbos reflexivos y aspecto verbal introductorio", "Citas, síntomas y consejos sencillos"] },
+    { title: "La vivienda y el entorno", objective: "Describir dónde vives, comparar lugares y explicar cómo llegar.", contents: ["Habitaciones, muebles y servicios", "Locativo y preposiciones frecuentes", "Adjetivos y comparativos", "Indicaciones y ubicación"] },
+    { title: "Compras, comida y servicios", objective: "Resolver compras y gestiones cotidianas con más autonomía.", contents: ["Cantidades, precios y envases", "Acusativo y genitivo en usos frecuentes", "Peticiones corteses y reclamaciones sencillas", "Menús, tiendas y servicios"] },
+    { title: "Viajes y desplazamientos", objective: "Organizar desplazamientos y explicar experiencias de viaje.", contents: ["Transporte, horarios y billetes", "Direcciones y movimiento", "Pasado y futuro en narraciones breves", "Problemas habituales durante un viaje"] },
+    { title: "Experiencias, planes y relaciones", objective: "Hablar de lo que ocurrió, de lo que te gustaría hacer y de tus relaciones.", contents: ["Aspecto verbal en contextos frecuentes", "Planes, invitaciones y acuerdos", "Condicional en fórmulas habituales", "Conectores para ordenar una narración"] },
+    { title: "Trabajo y vida en sociedad", objective: "Participar en intercambios previsibles del trabajo y de la vida pública.", contents: ["Tareas, horarios y responsabilidades", "Instrucciones y peticiones", "Formularios y mensajes breves", "Proyecto integrador: resolver una semana de situaciones reales"] }
+  ],
+  B1: [
+    { title: "Historias y experiencias personales", objective: "Narrar acontecimientos y explicar cómo se desarrollaron.", contents: ["Contraste de aspecto y tiempos verbales", "Secuencia temporal y conectores", "Relatos de experiencias y cambios", "Comprensión de relatos orales naturales y adaptados"] },
+    { title: "Trabajo, estudios y comunicación formal", objective: "Desenvolverte en contextos laborales y educativos con registro adecuado.", contents: ["Correos y solicitudes", "Reuniones, entrevistas y tareas", "Condicional y estructuras de cortesía", "Explicar procesos y responsabilidades"] },
+    { title: "Opiniones, acuerdos y desacuerdos", objective: "Expresar y justificar opiniones, negociar y responder a argumentos.", contents: ["Conectores de causa, consecuencia y contraste", "Dar razones y ejemplos", "Matizar afirmaciones y mostrar acuerdo", "Debates guiados sobre temas conocidos"] },
+    { title: "Sociedad, cultura y medios", objective: "Comprender las ideas principales de textos y conversaciones sobre asuntos actuales.", contents: ["Noticias y textos divulgativos", "Resumir información y distinguir hechos de opiniones", "Vocabulario social y cultural", "Estilo indirecto en contextos frecuentes"] },
+    { title: "Problemas y soluciones", objective: "Explicar dificultades, proponer soluciones y gestionar situaciones imprevistas.", contents: ["Reclamaciones y trámites", "Hipótesis y consecuencias", "Explicar ventajas y desventajas", "Conversaciones de resolución de problemas"] },
+    { title: "Comunicación independiente", objective: "Integrar las destrezas para actuar con autonomía en situaciones conocidas.", contents: ["Presentaciones orales estructuradas", "Textos narrativos y argumentativos", "Comprensión de audio de extensión media", "Proyecto final con interacción y mediación"] }
+  ],
+  B2: [
+    { title: "Precisión, matices y registros", objective: "Elegir expresiones y registros adecuados a la intención y al interlocutor.", contents: ["Aspecto verbal y prefijación con mayor precisión", "Colocaciones y fraseología frecuente", "Registro formal, neutro y coloquial", "Reformulación y corrección de ambigüedades"] },
+    { title: "Argumentación y debate", objective: "Defender una postura, evaluar argumentos y responder con espontaneidad.", contents: ["Estructuras complejas y subordinación", "Concesión, condición y contraste", "Argumentos, contraargumentos y ejemplos", "Debates con turnos e interrupciones naturales"] },
+    { title: "Medios, análisis y pensamiento crítico", objective: "Comprender textos extensos y reconocer perspectivas e implicaciones.", contents: ["Artículos, entrevistas y reportajes", "Inferencias, tono e intención", "Síntesis de fuentes y paráfrasis", "Vocabulario abstracto y polisemia contextual"] },
+    { title: "Comunicación profesional y académica", objective: "Producir textos claros, cohesionados y adecuados a objetivos complejos.", contents: ["Informes, propuestas y correspondencia formal", "Exposiciones y preguntas de seguimiento", "Cohesión, coherencia y precisión léxica", "Revisión y edición de textos propios"] },
+    { title: "Cultura, sociedad y discurso", objective: "Participar en conversaciones sobre temas abstractos y culturales.", contents: ["Expresiones idiomáticas en contexto", "Metáforas y referencias culturales", "Registro y pragmática", "Interpretar y comentar textos de opinión"] },
+    { title: "Proyecto de dominio B2", objective: "Demostrar un uso independiente, fluido y flexible del polaco en tareas integradas.", contents: ["Comprensión de audio y textos complejos", "Presentación y defensa de una propuesta", "Interacción espontánea y negociación", "Texto argumentativo y tarea final integrada"] }
+  ]
+};
+
+const COURSE_COMPETENCIES = [
+  { title: "Comprensión auditiva", description: "Entender instrucciones, conversaciones, anuncios y materiales orales adecuados al nivel.", icon: "🎧" },
+  { title: "Comprensión lectora", description: "Localizar información, comprender ideas y reconocer intención y estructura en textos.", icon: "📖" },
+  { title: "Expresión e interacción oral", description: "Hablar, responder, mantener turnos, pedir aclaraciones y resolver situaciones.", icon: "🗣️" },
+  { title: "Expresión e interacción escrita", description: "Escribir mensajes y textos adecuados al propósito, con vocabulario y gramática del nivel.", icon: "✍️" }
+];
 
 function renderLevelSelection() {
   document.querySelectorAll(".level-card").forEach((card) => {
@@ -1377,12 +1391,87 @@ function createCourseLevelScreen(level) {
 
   const explanation = document.createElement("p");
   explanation.textContent =
-    "Este nivel tendrá su propio programa, unidades, lecciones y ejercicios. Su progreso se integrará en el motor central de Cześć Amigo.";
+    "Este es el itinerario académico del nivel. Las unidades muestran los objetivos y contenidos previstos; las lecciones y evaluaciones se habilitarán cuando estén desarrolladas y revisadas.";
 
-  information.append(
-    status,
-    explanation
-  );
+  information.append(status, explanation);
+
+  const curriculum = COURSE_CURRICULA[level];
+  if (curriculum) {
+    const roadmap = document.createElement("section");
+    roadmap.className = "section-block course-curriculum";
+    const roadmapHeading = document.createElement("div");
+    roadmapHeading.className = "section-heading";
+    const roadmapTitle = document.createElement("h2");
+    roadmapTitle.textContent = "Itinerario de aprendizaje";
+    const roadmapIntro = document.createElement("p");
+    roadmapIntro.textContent = "Seis unidades progresivas con objetivos comunicativos, gramática en contexto y práctica de situaciones reales.";
+    roadmapHeading.append(roadmapTitle, roadmapIntro);
+    roadmap.appendChild(roadmapHeading);
+
+    const unitGrid = document.createElement("div");
+    unitGrid.className = "course-units course-roadmap-grid";
+    curriculum.forEach((unit, index) => {
+      const article = document.createElement("article");
+      article.className = "unit-card course-roadmap-card";
+      const number = document.createElement("div");
+      number.className = "unit-number";
+      number.textContent = String(index + 1).padStart(2, "0");
+      const content = document.createElement("div");
+      content.className = "unit-content";
+      const label = document.createElement("span");
+      label.className = "level-label";
+      label.textContent = "UNIDAD " + String(index + 1).padStart(2, "0");
+      const title = document.createElement("h3");
+      title.textContent = unit.title;
+      const objective = document.createElement("p");
+      objective.textContent = unit.objective;
+      const list = document.createElement("ul");
+      unit.contents.forEach((item) => {
+        const listItem = document.createElement("li");
+        listItem.textContent = item;
+        list.appendChild(listItem);
+      });
+      const unitStatus = document.createElement("span");
+      unitStatus.className = "unit-status";
+      unitStatus.textContent = "Contenido en desarrollo";
+      content.append(label, title, objective, list, unitStatus);
+      article.append(number, content);
+      unitGrid.appendChild(article);
+    });
+    roadmap.appendChild(unitGrid);
+
+    const competencyHeading = document.createElement("div");
+    competencyHeading.className = "section-heading";
+    const competencyTitle = document.createElement("h2");
+    competencyTitle.textContent = "Qué aprenderás a hacer";
+    const competencyIntro = document.createElement("p");
+    competencyIntro.textContent = "El dominio del nivel se comprobará con tareas de recepción, producción e interacción.";
+    competencyHeading.append(competencyTitle, competencyIntro);
+    roadmap.appendChild(competencyHeading);
+
+    const competencyGrid = document.createElement("div");
+    competencyGrid.className = "course-competency-grid";
+    COURSE_COMPETENCIES.forEach((competency) => {
+      const card = document.createElement("article");
+      card.className = "course-competency-card";
+      const icon = document.createElement("span");
+      icon.className = "course-competency-icon";
+      icon.textContent = competency.icon;
+      const title = document.createElement("h3");
+      title.textContent = competency.title;
+      const description = document.createElement("p");
+      description.textContent = competency.description;
+      card.append(icon, title, description);
+      competencyGrid.appendChild(card);
+    });
+    roadmap.appendChild(competencyGrid);
+
+    const assessmentNote = document.createElement("p");
+    assessmentNote.className = "course-assessment-note";
+    assessmentNote.textContent = "La acreditación interna del nivel exigirá completar el programa y superar una evaluación final integrada. Esta acreditación de Cześć Amigo no sustituye el certificado oficial de lengua polaca.";
+    roadmap.appendChild(assessmentNote);
+    screen.appendChild(roadmap);
+  }
 
   const backButton = document.createElement("button");
   backButton.type = "button";
@@ -1393,11 +1482,8 @@ function createCourseLevelScreen(level) {
     navigateTo("cursos");
   });
 
-  screen.append(
-    introduction,
-    information,
-    backButton
-  );
+  screen.prepend(introduction, information);
+  screen.appendChild(backButton);
 
   const mainElement = document.querySelector("main");
 
@@ -3587,6 +3673,7 @@ function renderCafeStep() {
       type="button"
       class="primary-button"
       id="cafe-next"
+      data-cafe-action="next"
       hidden
     >
       Continuar →
@@ -3596,6 +3683,7 @@ function renderCafeStep() {
       type="button"
       class="primary-button"
       id="cafe-retry"
+      data-cafe-action="retry"
       hidden
     >
       Intentar de nuevo
@@ -3605,6 +3693,7 @@ function renderCafeStep() {
       type="button"
       class="primary-button"
       id="cafe-exit"
+      data-cafe-action="exit"
     >
       Volver a misiones
     </button>
@@ -3625,14 +3714,6 @@ function renderCafeStep() {
     optionsContainer.appendChild(button);
   });
 
-  document.getElementById("cafe-next")
-    .addEventListener("click", nextCafeStep);
-
-  document.getElementById("cafe-retry")
-    .addEventListener("click", renderCafeStep);
-
-  document.getElementById("cafe-exit")
-    .addEventListener("click", exitCafeMission);
 }
 
 
@@ -3642,8 +3723,21 @@ function renderCafeStep() {
 
 if (cafeMissionPanel) {
   cafeMissionPanel.addEventListener("click", (event) => {
-    const answerButton = event.target.closest("[data-answer]");
+    const actionButton = event.target.closest("[data-cafe-action]");
+    if (actionButton && cafeMissionPanel.contains(actionButton)) {
+      switch (actionButton.dataset.cafeAction) {
+        case "next": nextCafeStep(); break;
+        case "retry": renderCafeStep(); break;
+        case "exit":
+        case "finish": exitCafeMission(); break;
+        case "replay": beginCafeMission(); break;
+        case "save": completeCafeMission(); break;
+        default: break;
+      }
+      return;
+    }
 
+    const answerButton = event.target.closest("[data-answer]");
     if (!answerButton || cafeAnswered) return;
 
     const selectedAnswer = Number(answerButton.dataset.answer);
@@ -3731,6 +3825,7 @@ function completeCafeMission() {
           type="button"
           class="primary-button"
           id="cafe-save-retry"
+          data-cafe-action="save"
         >
           Intentar guardar de nuevo
         </button>
@@ -3739,17 +3834,12 @@ function completeCafeMission() {
           type="button"
           class="primary-button"
           id="cafe-exit"
+          data-cafe-action="exit"
         >
           Volver a misiones
         </button>
       </div>
     `;
-
-    document.getElementById("cafe-save-retry")
-      .addEventListener("click", completeCafeMission);
-
-    document.getElementById("cafe-exit")
-      .addEventListener("click", exitCafeMission);
 
     return;
   }
@@ -3798,20 +3888,15 @@ function completeCafeMission() {
 
       ${rewardMessage}
 
-      <button type="button" class="primary-button" id="cafe-replay">
+      <button type="button" class="primary-button" id="cafe-replay" data-cafe-action="replay">
         Practicar la misión otra vez →
       </button>
-      <button type="button" class="text-button" id="cafe-finish">
+      <button type="button" class="text-button" id="cafe-finish" data-cafe-action="finish">
         Volver a misiones
       </button>
     </div>
   `;
 
-  document.getElementById("cafe-replay")
-    .addEventListener("click", beginCafeMission);
-
-  document.getElementById("cafe-finish")
-    .addEventListener("click", exitCafeMission);
 }
 
 
@@ -3831,8 +3916,9 @@ function exitCafeMission() {
 
 function beginCafeMission() {
   cafeStep = 0;
+  cafeAnswered = false;
   renderCafeStep();
-  navigateTo("cafe-mission");
+  if (!navigateTo("cafe-mission")) showScreen("cafe-mission");
 }
 document.addEventListener("click", event => {
   const trigger = event.target.closest("#start-cafe-mission");
