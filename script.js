@@ -2965,17 +2965,38 @@ function renderPassportDestination(snapshot, id) {
   const highlights = passportElement("section", "passport-city-section");
   highlights.appendChild(passportElement("h3", "", "Lugares para descubrir"));
   const highlightGrid = passportElement("div", "passport-city-highlights");
+  const routePanel = passportElement("section", "passport-city-route-builder");
+  routePanel.append(
+    passportElement("h3", "", "Diseña tu pequeña ruta"),
+    passportElement("p", "", "Elige los lugares que te gustaría visitar. Puedes marcar uno, dos o los tres.")
+  );
+  const routeChoices = passportElement("div", "passport-city-route-choices");
   extra.highlights.forEach((item, index) => {
     const card = passportElement("article", "passport-city-highlight");
+    const placeButton = passportElement("button", "passport-city-place-toggle", "＋ Añadir a mi ruta");
+    placeButton.type = "button";
+    placeButton.dataset.passportAction = "city-stop";
+    placeButton.dataset.place = item[0];
+    placeButton.setAttribute("aria-pressed", "false");
+    const heading = passportElement("strong", "", item[0]);
+    const description = passportElement("p", "", item[1]);
     card.append(
       passportElement("span", "passport-city-highlight-number", String(index + 1).padStart(2, "0")),
-      passportElement("strong", "", item[0]),
-      passportElement("p", "", item[1])
+      heading,
+      description,
+      placeButton
     );
     highlightGrid.appendChild(card);
+    const choice = passportElement("span", "passport-city-route-name", item[0]);
+    choice.hidden = true;
+    choice.dataset.routeName = item[0];
+    routeChoices.appendChild(choice);
   });
+  const routeStatus = passportElement("p", "passport-city-route-status", "Todavía no has elegido paradas.");
+  routeStatus.id = "passport-city-route-status";
+  routePanel.append(routeChoices, routeStatus);
   highlights.appendChild(highlightGrid);
-  detail.appendChild(highlights);
+  detail.append(highlights, routePanel);
 
   const localCulture = passportElement("section", "passport-city-section passport-city-local");
   localCulture.append(
@@ -3095,6 +3116,14 @@ const PASSPORT_CULTURE_DETAILS = {
       { heading: "Pan, dulces y productos regionales", body: "Piernik es un pan de especias tradicional, especialmente asociado a Toruń. Sernik es una tarta de queso. Oscypek es un queso ahumado de leche de oveja protegido como producto regional de Podhale. No todos estos platos se comen a diario: muchos aparecen en celebraciones o reuniones familiares." },
       { heading: "En la mesa", body: "En una comida familiar es habitual empezar con sopa y continuar con un plato principal. Para pedir con cortesía puedes decir «Poproszę…» (Quisiera…), y para dar las gracias «Dziękuję»." }
     ],
+    gallery: [
+      { name:"Pierogi", note:"Masa rellena; puede llevar patata y queso, carne, col, setas o fruta.", file:"Just made pierogi.jpg", author:"Jakub T. Jankiewicz", license:"CC BY-SA 4.0" },
+      { name:"Żurek", note:"Sopa de centeno fermentado, a menudo con huevo y salchicha blanca.", file:"Żurek soup.jpg", author:"Maksym Kozlenko", license:"CC BY-SA 4.0" },
+      { name:"Bigos", note:"Guiso de col fresca y fermentada con distintas carnes.", file:"Bigos - 2024.03.01.jpg", author:"Aw58", license:"CC BY-SA 4.0" },
+      { name:"Barszcz", note:"Sopa de remolacha, servida clara o con uszka.", file:"Barszcz.jpg", author:"Ludek", license:"CC BY-SA 4.0 / GFDL" },
+      { name:"Oscypek", note:"Queso ahumado de oveja tradicional de Podhale.", file:"Oscypki.jpg", author:"Pawel Swiegoda", license:"CC BY-SA 2.5" },
+      { name:"Sernik", note:"Tarta polaca de queso fresco.", file:"2023 Sernik polski (1).jpg", author:"Jacek Halicki", license:"CC BY-SA 4.0" }
+    ],
     words: [["Pierogi","Empanadillas rellenas","pye-RÓ-gui"],["Żurek","Sopa de centeno fermentado","ZHÚ-rek"],["Bigos","Guiso de col y carne","BÍ-gos"],["Barszcz","Sopa de remolacha","BÁR-shch"],["Smacznego!","¡Buen provecho!","smach-NÉ-go"]]
   },
   festivals: {
@@ -3104,6 +3133,10 @@ const PASSPORT_CULTURE_DETAILS = {
       { heading: "Boże Narodzenie · Navidad", body: "La cena de Wigilia se celebra tradicionalmente el 24 de diciembre. En muchas familias se comparte una cena especial, se deja un lugar libre en la mesa y se intercambia el opłatek, una oblea fina. La tradición de doce platos es conocida, pero no todas las casas siguen exactamente el mismo menú." },
       { heading: "Wielkanoc · Pascua", body: "La Semana Santa y la Pascua tienen gran importancia cultural. El Sábado Santo muchas familias llevan a bendecir una cesta de alimentos llamada święconka. El lunes de Pascua se conoce como Śmigus-Dyngus y está asociado a la costumbre festiva de salpicarse con agua." },
       { heading: "Días de memoria y celebraciones nacionales", body: "El 1 de noviembre, Wszystkich Świętych (Todos los Santos), muchas personas visitan los cementerios y encienden velas. El 11 de noviembre se celebra el Día de la Independencia de Polonia. El 3 de mayo se conmemora la Constitución de 1791." }
+    ],
+    gallery: [
+      { name:"La mesa de Wigilia", note:"Una mesa preparada para la cena tradicional de Nochebuena.", file:"Wigilia potrawy 554.jpg", author:"Przykuta", license:"CC BY-SA 3.0" },
+      { name:"Śmigus-Dyngus", note:"El lunes de Pascua, conocido popularmente como el lunes de agua.", file:"Zz07 smigus dyngus sanok 2010.JPG", author:"Silar", license:"CC BY-SA 3.0" }
     ],
     words: [["Wigilia","Cena de Nochebuena","vi-GUI-lia"],["Wielkanoc","Pascua","vye-LKÁ-nots"],["Święconka","Cesta de alimentos bendecidos","shfyen-TSON-ka"],["Wszystkich Świętych","Todos los Santos","FSHÍS-tkih shfYÉN-tih"],["Wesołych Świąt!","¡Felices fiestas!","ve-SÓ-uij shfyont"]]
   },
@@ -3115,15 +3148,84 @@ const PASSPORT_CULTURE_DETAILS = {
       { heading: "Wawel · La residencia real de Cracovia", body: "La colina de Wawel reúne el castillo real y la catedral, vinculados durante siglos a la monarquía y a la historia del Estado polaco. Es uno de los lugares históricos más reconocibles del país." },
       { heading: "Książ y otras fortalezas", body: "El castillo de Książ, cerca de Wałbrzych, destaca por su tamaño y su ubicación sobre un promontorio. En distintas regiones también se conservan ruinas de castillos, fortalezas urbanas y residencias aristocráticas. Conviene comprobar horarios y acceso antes de viajar." }
     ],
+    gallery: [
+      { name:"Castillo de Malbork", note:"Gran fortaleza de ladrillo de la antigua Orden Teutónica.", file:"Malbork Castle.jpg", author:"KyokoMai", license:"CC BY-SA 4.0" },
+      { name:"Castillo de Wawel", note:"Antigua residencia real en la colina de Wawel, Cracovia.", file:"Wawel Castle Krakow.jpg", author:"Lotse8", license:"CC BY-SA 4.0" }
+    ],
     words: [["Zamek","Castillo","ZÁ-mek"],["Zamek w Malborku","Castillo de Malbork","ZÁ-mek f mal-BÓR-ku"],["Wawel","Wawel, conjunto histórico de Cracovia","VÁ-vel"],["Zwiedzanie","Visita turística","zvye-DZÁ-nye"],["Bilet wstępu","Entrada","BÍ-let FSTÉM-pu"]]
+  },
+  music: {
+    title: "Música y folclore",
+    intro: "La música polaca abarca desde las polonesas y mazurcas asociadas a la tradición clásica hasta músicas regionales interpretadas con violines, acordeones, gaitas y tambores. Los estilos cambian mucho de una región a otra.",
+    sections: [
+      { heading:"Chopin y la música clásica", body:"Fryderyk Chopin es uno de los compositores polacos más conocidos. Sus polonesas y mazurcas incorporan ritmos y referencias de las danzas de Polonia." },
+      { heading:"Música tradicional", body:"En Podhale, la música de las montañas suele incluir violines y conjuntos de cuerda. En otras regiones existen repertorios, instrumentos y bailes propios. No hay un único traje ni un único sonido que represente a todo el país." },
+      { heading:"Escucha con atención", body:"Fíjate en el ritmo, los instrumentos y la forma de bailar: son pistas para reconocer distintas tradiciones regionales." }
+    ],
+    gallery: [
+      { name:"Músicos y bailarines", note:"Actuación de músicos y bailarines folclóricos polacos en Katowice.", file:"Polish folk dancers and musicians at Wikimania 2024 Katowice Poland Aug 2024.jpg", author:"Heidi Meudt", license:"CC BY 4.0" },
+    ],
+    words: [["Muzyka","Música","MÚ-zi-ka"],["Taniec","Baile","TÁ-nyets"],["Skrzypce","Violín","SKSHIP-tse"],["Śpiewać","Cantar","SHPIE-vach"],["Koncert","Concierto","KÓN-tsert"]]
+  },
+  customs: {
+    title: "Costumbres y vida cotidiana",
+    intro: "Las costumbres polacas no son iguales en todas las familias ni regiones. Algunas se viven en fechas especiales; otras forman parte de la convivencia, la hospitalidad y las celebraciones locales.",
+    sections: [
+      { heading:"La hospitalidad y las visitas", body:"En una visita a casa puede ser habitual quitarse los zapatos al entrar. Si no sabes qué hacer, observa a tus anfitriones o pregunta «Czy mam zdjąć buty?» (¿Debo quitarme los zapatos?)." },
+      { heading:"Celebraciones compartidas", body:"En Navidad muchas familias se reúnen para Wigilia. En Pascua algunas preparan una cesta święconka y el lunes celebran Śmigus-Dyngus. Las prácticas concretas varían según la familia." },
+      { heading:"Tradiciones regionales", body:"Los trajes, bordados, bailes y artesanías tradicionales muestran la diversidad cultural del país. El traje de Łowicz es conocido por sus franjas y colores vivos." }
+    ],
+    gallery: [
+      { name:"Traje tradicional de Łowicz", note:"Un ejemplo de indumentaria regional, con franjas y colores característicos.", file:"Strój łowicki.jpg", author:"Brouilloute", license:"CC BY-SA 4.0" },
+      { name:"La mesa familiar de Wigilia", note:"Una imagen de la preparación de la cena de Nochebuena.", file:"Wigilia potrawy 554.jpg", author:"Przykuta", license:"CC BY-SA 3.0" }
+    ],
+    words: [["Dzień dobry","Buenos días","DYEN DO-bri"],["Proszę","Por favor / adelante","PRÓ-she"],["Dziękuję","Gracias","djen-KÚ-ye"],["Gość","Invitado","GÓSHCH"],["Zwyczaj","Costumbre","ZVÍ-chai"]]
+  },
+  symbols: {
+    title: "Símbolos de Polonia",
+    intro: "Los símbolos nacionales ayudan a reconocer la identidad del país. La bandera y el escudo tienen un significado oficial y se utilizan en edificios públicos, ceremonias y celebraciones nacionales.",
+    sections: [
+      { heading:"La bandera · flaga", body:"La bandera nacional está formada por dos franjas horizontales: blanca arriba y roja abajo. Esos colores aparecen también en muchas celebraciones y actos públicos." },
+      { heading:"El águila blanca · Orzeł Biały", body:"El escudo de Polonia muestra un águila blanca coronada sobre un escudo rojo. Es uno de los símbolos históricos más reconocibles del Estado polaco." },
+      { heading:"El himno nacional", body:"Mazurek Dąbrowskiego es el himno nacional de Polonia. Su primera línea, «Jeszcze Polska nie zginęła», expresa que Polonia aún no ha desaparecido." }
+    ],
+    gallery: [
+      { name:"Bandera de Polonia", note:"Bandera blanca y roja con el escudo nacional en esta variante oficial.", file:"Polish flag with coat of arms.jpg", author:"Olek Remesz (Orem)", license:"CC BY-SA 3.0" },
+      { name:"Escudo nacional", note:"El águila blanca coronada sobre fondo rojo.", file:"National Coat of arms of the Poland.svg", author:"Gobierno de Polonia", license:"CC BY-SA 4.0" }
+    ],
+    words: [["Flaga","Bandera","FLÁ-ga"],["Godło","Escudo / emblema","GÓD-wo"],["Orzeł Biały","Águila Blanca","Ó-zhew BYÁ-wi"],["Hymn","Himno","HIMN"],["Polska","Polonia","PÓL-ska"]]
   }
 };
+
+function renderPassportGallery(items, heading) {
+  if (!Array.isArray(items) || !items.length) return null;
+  const gallery = passportElement("div", "passport-photo-gallery");
+  items.forEach(item => {
+    const card = passportElement("article", "passport-gallery-card");
+    card.appendChild(passportPhoto(item.file, item.name));
+    card.append(
+      passportElement("h3", "", item.name),
+      passportElement("p", "", item.note)
+    );
+    const credit = passportElement("a", "passport-photo-credit", item.author + " · " + item.license + " · Wikimedia Commons");
+    credit.href = commonsFilePage(item.file);
+    credit.target = "_blank";
+    credit.rel = "noopener noreferrer";
+    card.appendChild(credit);
+    gallery.appendChild(card);
+  });
+  const section = passportElement("section", "passport-gallery-section");
+  section.append(
+    passportElement("h3", "passport-culture-section-title", heading),
+    gallery
+  );
+  return section;
+}
 
 function renderPassportCultureDetail() {
   const content = document.getElementById("passport-content");
   const data = PASSPORT_CULTURE_DETAILS[passportSelectedCulture];
   if (!content || !data) return;
-
   const detail = passportElement("article", "passport-culture-detail");
   const back = passportElement("button", "back-button", "← Volver a Cultura");
   back.type = "button";
@@ -3134,45 +3236,14 @@ function renderPassportCultureDetail() {
     passportElement("h2", "", data.title),
     passportElement("p", "passport-culture-intro", data.intro)
   );
-
   data.sections.forEach(section => {
     detail.append(
       passportElement("h3", "passport-culture-section-title", section.heading),
       passportElement("p", "passport-culture-section-body", section.body)
     );
   });
-
-  if (passportSelectedCulture === "gastronomy") {
-    const foods = [
-      { name: "Pierogi", note: "Masa rellena; puede llevar patata y queso, carne, col, setas o fruta.", file: "Just made pierogi.jpg", author: "Jakub T. Jankiewicz", license: "CC BY-SA 4.0" },
-      { name: "Żurek", note: "Sopa de centeno fermentado, a menudo con huevo y salchicha blanca.", file: "Żurek soup.jpg", author: "Maksym Kozlenko", license: "CC BY-SA 4.0" },
-      { name: "Bigos", note: "Guiso de col fresca y fermentada con distintas carnes.", file: "Bigos - 2024.03.01.jpg", author: "Aw58", license: "CC BY-SA 4.0" },
-      { name: "Barszcz", note: "Sopa de remolacha, servida clara o con uszka.", file: "Barszcz.jpg", author: "Ludek", license: "CC BY-SA 4.0 / GFDL" },
-      { name: "Oscypek", note: "Queso ahumado de oveja tradicional de Podhale.", file: "Oscypki.jpg", author: "Pawel Swiegoda", license: "CC BY-SA 2.5" },
-      { name: "Sernik", note: "Tarta polaca de queso fresco.", file: "2023 Sernik polski (1).jpg", author: "Jacek Halicki", license: "CC BY-SA 4.0" }
-    ];
-    const gallery = passportElement("div", "passport-food-grid");
-    foods.forEach(food => {
-      const foodCard = passportElement("article", "passport-food-card");
-      foodCard.appendChild(passportPhoto(food.file, "Plato polaco: " + food.name));
-      foodCard.append(
-        passportElement("h3", "", food.name),
-        passportElement("p", "", food.note),
-        polishAudioButton(food.name)
-      );
-      const credit = passportElement("a", "passport-photo-credit", food.author + " · " + food.license + " · Wikimedia Commons");
-      credit.href = commonsFilePage(food.file);
-      credit.target = "_blank";
-      credit.rel = "noopener noreferrer";
-      foodCard.appendChild(credit);
-      gallery.appendChild(foodCard);
-    });
-    detail.append(
-      passportElement("h3", "passport-culture-section-title", "Platos polacos en fotografías"),
-      gallery
-    );
-  }
-
+  const gallery = renderPassportGallery(data.gallery, "Descubre con fotografías");
+  if (gallery) detail.appendChild(gallery);
   detail.appendChild(passportElement("h3", "passport-culture-section-title", "Palabras en polaco"));
   const words = passportElement("div", "passport-culture-words");
   data.words.forEach(word => {
@@ -3192,34 +3263,34 @@ function renderPassportCultureDetail() {
 function renderPassportCulture() {
   const content = document.getElementById("passport-content");
   const items = [
-    ["🥟", "Gastronomía", "Platos, ingredientes y costumbres de la mesa polaca.", "gastronomy"],
-    ["🎄", "Fiestas", "Navidad, Pascua y fechas importantes del calendario.", "festivals"],
-    ["🏰", "Castillos", "Fortalezas medievales y antiguas residencias reales.", "castles"],
-    ["🎶", "Música y folclore", "Tradiciones musicales de distintas regiones."],
-    ["🏡", "Costumbres", "Hábitos cotidianos y tradiciones familiares."],
-    ["🦅", "Símbolos", "La bandera y otros símbolos nacionales de Polonia."]
+    ["🥟","Gastronomía","Platos, ingredientes y costumbres de la mesa polaca.","gastronomy"],
+    ["🎄","Fiestas","Navidad, Pascua y fechas importantes del calendario.","festivals"],
+    ["🏰","Castillos","Fortalezas medievales y antiguas residencias reales.","castles"],
+    ["🎶","Música y folclore","Instrumentos, danzas y tradiciones musicales regionales.","music"],
+    ["🏡","Costumbres","Hospitalidad, celebraciones y vida cotidiana.","customs"],
+    ["🦅","Símbolos","La bandera, el águila blanca y el himno nacional.","symbols"]
   ];
-
   const grid = passportElement("div", "passport-culture-grid");
   items.forEach(item => {
+    const data = PASSPORT_CULTURE_DETAILS[item[3]];
     const card = passportElement("article", "passport-culture-card");
+    const cover = data && data.gallery && data.gallery[0];
+    if (cover) card.appendChild(passportPhoto(cover.file, "Imagen de " + item[1], "passport-culture-cover"));
     card.append(
       passportElement("span", "passport-culture-icon", item[0]),
       passportElement("h3", "", item[1]),
       passportElement("p", "", item[2])
     );
-    if (item[3]) {
-      const button = passportElement("button", "passport-small-button", "Explorar tema →");
-      button.type = "button";
-      button.dataset.passportAction = "culture-open";
-      button.dataset.culture = item[3];
-      card.appendChild(button);
-    }
+    const button = passportElement("button", "passport-small-button", "Explorar tema →");
+    button.type = "button";
+    button.dataset.passportAction = "culture-open";
+    button.dataset.culture = item[3];
+    card.appendChild(button);
     grid.appendChild(card);
   });
   content.replaceChildren(
     passportElement("h2", "", "Conoce la cultura polaca"),
-    passportElement("p", "passport-note", "Explora temas de gastronomía, fiestas y patrimonio histórico. Cada apartado incluye explicaciones y vocabulario con pronunciación."),
+    passportElement("p", "passport-note", "Seis temas para descubrir el patrimonio, las celebraciones y la vida cotidiana de Polonia. Cada uno incluye fotografías reales, contexto cultural y vocabulario con pronunciación."),
     grid
   );
 }
@@ -3388,6 +3459,20 @@ if (passportApp) {
     if (action === "practice") {
       passportPracticeDestination = destinationId;
       updatePassport();
+      return;
+    }
+
+    if (action === "city-stop") {
+      const selected = actionButton.getAttribute("aria-pressed") === "true";
+      actionButton.setAttribute("aria-pressed", String(!selected));
+      actionButton.classList.toggle("is-selected", !selected);
+      actionButton.textContent = selected ? "＋ Añadir a mi ruta" : "✓ Añadido a mi ruta";
+      const place = actionButton.dataset.place;
+      const name = Array.from(passportApp.querySelectorAll("[data-route-name]")).find(node => node.dataset.routeName === place);
+      if (name) name.hidden = selected;
+      const chosen = Array.from(passportApp.querySelectorAll('[data-route-name]:not([hidden])')).map(node => node.textContent);
+      const status = document.getElementById("passport-city-route-status");
+      if (status) status.textContent = chosen.length ? "Tu ruta: " + chosen.join(" → ") : "Todavía no has elegido paradas.";
       return;
     }
 

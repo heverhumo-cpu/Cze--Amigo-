@@ -5508,3 +5508,28 @@ textarea:focus-visible {
 .a1-level-earned,.a1-level-pending { margin-top:12px!important; padding:12px; border-radius:11px; background:#E5F4E9; color:#245A3A!important; font-weight:750; }
 .a1-level-pending { background:#FFF4D5; color:#604B3D!important; }
 @media(max-width:520px){.academic-levels-grid{grid-template-columns:1fr}}
+
+
+/* PASAPORTE · CULTURA FOTOGRÁFICA Y EXPLORACIÓN INTERACTIVA */
+.passport-culture-grid { align-items:stretch; }
+.passport-culture-card { display:flex; flex-direction:column; gap:9px; overflow:hidden; }
+.passport-culture-cover { display:block; width:calc(100% + 38px); max-width:none; height:148px; margin:-19px -19px 4px; object-fit:cover; background:#F4EBD8; }
+.passport-culture-card .passport-small-button { align-self:flex-start; margin-top:auto; }
+.passport-photo-gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:14px; }
+.passport-gallery-card { min-width:0; overflow:hidden; padding:12px; border:1px solid var(--border); border-radius:16px; background:#FFFFFF; box-shadow:var(--shadow); }
+.passport-gallery-card img { display:block; width:100%; height:170px; object-fit:cover; border-radius:11px; background:#F4EBD8; }
+.passport-gallery-card h3 { margin:11px 0 5px; color:var(--culture-purple); font-size:16px; }
+.passport-gallery-card p { color:var(--muted); font-size:13px; line-height:1.5; }
+.passport-gallery-section { margin-top:18px; }
+.passport-photo-credit { display:block; margin-top:9px; color:var(--muted); font-size:10px; line-height:1.45; overflow-wrap:anywhere; }
+.passport-city-route-builder { margin-top:18px; padding:17px; border:1px solid rgba(0,156,149,.2); border-radius:17px; background:#E7F5F3; }
+.passport-city-route-builder h3 { margin:0 0 5px; color:#00736E; }
+.passport-city-route-builder > p { color:#604B3D; font-size:13px; }
+.passport-city-route-choices { display:flex; flex-wrap:wrap; gap:7px; margin-top:10px; }
+.passport-city-route-name { padding:6px 10px; border-radius:999px; background:#FFFFFF; color:#604B3D; font-size:11px; font-weight:800; }
+.passport-city-route-status { margin-top:10px; color:#604B3D; font-size:12px; font-weight:800; }
+.passport-city-place-toggle { margin-top:10px; padding:8px 11px; border:1px solid rgba(0,156,149,.3); border-radius:10px; background:#FFFFFF; color:#00736E; font-size:11px; font-weight:800; }
+.passport-city-place-toggle.is-selected { border-color:#009C95; background:#009C95; color:#FFFFFF; }
+.passport-city-highlight { display:flex; flex-direction:column; align-items:flex-start; }
+.passport-city-highlight > p { flex:1; }
+@media(max-width:520px){.passport-culture-cover{height:125px}.passport-gallery-card img{height:150px}.passport-city-route-builder{padding:14px}}
