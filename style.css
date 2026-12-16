@@ -4113,9 +4113,3 @@ textarea:focus-visible {
   border: 1px solid #E8DCC8;
   font-weight: 800;
 }
-#cursos .unit-card .unit-number,
-#curso-a0 .unit-card .unit-number {
-  background: #EDF2FF;
-  color: #193D91;
-  border-color: #C5D4FA;
-}
