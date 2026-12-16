@@ -3101,3 +3101,472 @@ footer {
     transition: none;
   }
 }
+/* =====================================================
+   CZEŚĆ AMIGO · PASAPORTE INTERACTIVO
+===================================================== */
+
+.passport-heading {
+  padding: 22px;
+  background: var(--white);
+  border-left: 6px solid var(--passport-teal);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.passport-heading h1 {
+  color: var(--passport-teal);
+}
+
+.passport-visual {
+  background: var(--blue);
+  border: 2px solid var(--blue-dark);
+  min-height: 190px;
+}
+
+.passport-visual small {
+  margin-top: 12px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+.passport-app {
+  margin-top: 28px;
+}
+
+.passport-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.passport-tabs button {
+  min-width: 0;
+  padding: 12px 5px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--white);
+  color: var(--blue);
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.passport-tabs button.active {
+  background: var(--passport-teal);
+  color: var(--white);
+  border-color: var(--passport-teal);
+}
+
+.passport-content {
+  display: grid;
+  gap: 17px;
+}
+
+.passport-note {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.passport-map-section > h2,
+.passport-content > h2 {
+  color: var(--passport-teal);
+  margin-bottom: 4px;
+}
+
+.passport-map-surface {
+  position: relative;
+  min-height: 390px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 156, 149, .2);
+  border-radius: 22px;
+  background-color: #E8F3E9;
+  background-image:
+    linear-gradient(rgba(0, 156, 149, .07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 156, 149, .07) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.passport-map-surface::before {
+  content: "POLSKA";
+  position: absolute;
+  inset: 20% 20%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: rgba(22, 131, 74, .13);
+  font-size: clamp(35px, 9vw, 75px);
+  font-weight: 900;
+  letter-spacing: 7px;
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+
+.passport-map-pin {
+  position: absolute;
+  z-index: 2;
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border: 2px solid var(--white);
+  border-radius: 50%;
+  background: var(--orange);
+  color: var(--white);
+  font-size: 17px;
+  box-shadow: 0 3px 9px rgba(0,0,0,.18);
+}
+
+.passport-map-pin.discovered {
+  background: var(--green);
+}
+
+.passport-map-pin:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.passport-map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.passport-city-grid,
+.passport-culture-grid,
+.passport-achievements {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.passport-city-card,
+.passport-culture-card,
+.passport-milestone,
+.passport-phrase-card {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.passport-city-card.is-discovered {
+  border-color: rgba(22, 131, 74, .35);
+}
+
+.passport-city-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+}
+
+.passport-city-icon {
+  font-size: 25px;
+}
+
+.passport-city-status {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.passport-city-card h3 {
+  margin-top: 10px;
+  color: var(--blue);
+}
+
+.passport-city-spanish {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.passport-city-card small {
+  display: block;
+  margin-top: 7px;
+  color: var(--passport-teal);
+}
+
+.passport-small-button {
+  margin-top: 12px;
+  padding: 8px 11px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--orange);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.passport-destination-detail {
+  padding: 23px;
+  border: 1px solid var(--border);
+  border-radius: 21px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.passport-detail-icon {
+  display: block;
+  margin: 15px 0 5px;
+  font-size: 45px;
+}
+
+.passport-destination-detail h2 {
+  color: var(--passport-teal);
+  margin-bottom: 12px;
+}
+
+.passport-destination-detail h3 {
+  margin-top: 20px;
+  margin-bottom: 5px;
+  color: var(--blue);
+}
+
+.passport-detail-description {
+  color: var(--muted);
+}
+
+.passport-polish-phrase {
+  display: block;
+  margin-top: 8px;
+  color: var(--blue);
+  font-size: 19px;
+  font-weight: 900;
+}
+
+.passport-pronunciation {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.passport-challenge {
+  margin-top: 22px;
+  padding: 20px;
+  border-radius: 17px;
+  background: var(--blue-soft);
+}
+
+.passport-challenge h3 {
+  margin: 8px 0 15px;
+}
+
+.passport-answer {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--brown);
+  text-align: left;
+  font-weight: 700;
+}
+
+.passport-answer:hover {
+  border-color: var(--passport-teal);
+  background: #E7F5F3;
+}
+
+.passport-answer.incorrect {
+  border-color: var(--mission-red);
+  color: var(--mission-red);
+}
+
+.passport-success {
+  color: var(--green-dark);
+  font-weight: 800;
+}
+
+.passport-stamp-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.passport-stamp {
+  display: flex;
+  min-height: 135px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 7px;
+  border: 2px dashed #C9C1B5;
+  border-radius: 17px;
+  background: #F7F4EE;
+  text-align: center;
+}
+
+.passport-stamp.unlocked {
+  border: 2px solid var(--passport-teal);
+  background: #E7F5F3;
+}
+
+.passport-stamp-icon {
+  font-size: 31px;
+}
+
+.passport-stamp strong {
+  font-size: 12px;
+  color: var(--blue);
+}
+
+.passport-stamp small {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.passport-culture-card {
+  padding: 19px;
+}
+
+.passport-culture-icon {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 30px;
+}
+
+.passport-culture-card h3 {
+  margin-bottom: 7px;
+  color: var(--culture-purple);
+}
+
+.passport-culture-card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.passport-phrase-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.passport-phrase-card {
+  display: grid;
+  gap: 5px;
+}
+
+.passport-phrase-card > span {
+  font-size: 13px;
+}
+
+.passport-journey {
+  display: grid;
+  gap: 10px;
+}
+
+.passport-journey-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px;
+  border-radius: 15px;
+  background: var(--white);
+  border: 1px solid var(--border);
+}
+
+.passport-journey-number {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: var(--passport-teal);
+  color: var(--white);
+  font-weight: 900;
+}
+
+.passport-journey-item small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.passport-subheading {
+  margin-top: 15px;
+}
+
+.passport-milestone {
+  display: grid;
+  gap: 6px;
+}
+
+.passport-milestone > span {
+  font-size: 25px;
+}
+
+.passport-milestone strong {
+  color: var(--blue);
+  font-size: 13px;
+}
+
+.passport-milestone small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.passport-milestone.unlocked {
+  border-color: var(--achievement-gold);
+  background: #FFF9E8;
+}
+
+@media (max-width: 700px) {
+  .passport-tabs {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .passport-tabs button {
+    padding: 10px 2px;
+    font-size: 10px;
+  }
+
+  .passport-city-grid,
+  .passport-culture-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .passport-stamp-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .passport-map-surface {
+    min-height: 320px;
+  }
+
+  .passport-map-pin {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+
+  .passport-phrase-list {
+    grid-template-columns: 1fr;
+  }
+
+  .passport-achievements {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 360px) {
+  .passport-city-grid,
+  .passport-culture-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .passport-stamp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
