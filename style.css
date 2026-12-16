@@ -5555,3 +5555,8 @@ textarea:focus-visible {
 .passport-city-detail>.passport-photo-frame,.passport-destination-detail>.passport-photo-frame{margin-bottom:14px}
 .passport-photo-frame:has(.passport-city-hero){height:clamp(210px,42vw,390px)}
 @media(max-width:520px){.passport-inline-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.passport-inline-photo-card{padding:7px}.passport-inline-photo-card .passport-photo-frame{height:118px}.passport-city-highlight .passport-photo-frame{height:130px}}
+
+/* Los créditos se despliegan sobre la foto, sin quedar recortados por la tarjeta */
+.passport-photo-frame{overflow:visible}
+.passport-photo-frame>.passport-photo{border-radius:12px}
+.passport-inline-photo-card,.passport-gallery-card,.passport-city-card{overflow:visible}
