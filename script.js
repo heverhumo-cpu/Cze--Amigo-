@@ -2232,7 +2232,14 @@ const POLISH_AUDIO_RECORDINGS = {
   "bigos": { file: "Pl-bigos.ogg", author: "Equadus", license: "CC BY-SA 3.0" },
   "barszcz": { file: "Pl-barszcz.ogg", author: "Equadus", license: "CC BY-SA 3.0" },
   "oscypek": { file: "Pl-oscypek.ogg", author: "Equadus", license: "CC BY-SA 3.0" },
-  "kraków": { file: "LL-Q809 (pol)-DrPZ-Kraków.wav", author: "DrPZ · Lingua Libre", license: "CC BY 4.0" }
+  "kraków": { file: "LL-Q809 (pol)-DrPZ-Kraków.wav", author: "DrPZ · Lingua Libre", license: "CC BY 4.0" },
+  "cześć": { file: "Pl-cześć-2.ogg", author: "SirPL0", license: "Dominio público; grabación descrita como voz nativa polaca" },
+  "dom": { file: "Pl-dom.ogg", author: "Tsca", license: "Dominio público; grabación descrita como voz nativa polaca" },
+  "kot": { file: "Pl-kot.ogg", author: "Halibutt", license: "CC BY-SA 3.0 / GFDL" },
+  "woda": { file: "Pl-woda.ogg", author: "Frizabela", license: "CC BY 2.5 / CC BY-SA 3.0" },
+  "dobranoc": { file: "Pl-dobranoc.ogg", author: "Odder", license: "CC BY-SA 2.5" },
+  "bardzo": { file: "Pl-bardzo.ogg", author: "Derbeth", license: "CC BY 2.5 / GFDL" },
+  "źle": { file: "Pl-źle.ogg", author: "Derbeth", license: "CC BY 2.5" }
 };
 
 function normalizePolishAudioText(value) {
