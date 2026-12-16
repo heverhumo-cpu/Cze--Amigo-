@@ -7318,7 +7318,7 @@ function renderA1Roadmap(unlocked) {
         (isA1EvaluationCompleted(unit) ? "Evaluación superada" : "Evaluación pendiente") + '</p>' +
         '<button type="button" class="primary-button" data-a1-action="open-unit" data-unit="' + unit.id + '">Entrar en la unidad →</button></article>';
     } else {
-      const state = index === 0 && !unlocked ? "Se abre al completar A0" : item.status;
+      const state = item.status;
       html += '<article class="a1-roadmap-card locked"><span class="a1-roadmap-number">' +
         String(index + 1).padStart(2, "0") + '</span><span class="a1-roadmap-status">' +
         escapeA1(state.toUpperCase()) + '</span><h3>' + escapeA1(item.title) + '</h3>' +
