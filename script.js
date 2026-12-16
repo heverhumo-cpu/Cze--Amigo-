@@ -3989,6 +3989,37 @@ document.addEventListener("click", event => {
   if (hint) hint.textContent = expanded ? "Toca para descubrir" : "Toca para ocultar";
 });
 
+function escapeLessonCardText(value) {
+ return String(value==null?"":value).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");
+}
+function splitLessonExplanationIntoThreeCards(explanation) {
+ const text=String(explanation||"").trim();if(!text)return ["Idea principal","Observa los ejemplos","Ponlo en práctica"];
+ let sentences=text.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚĄĆĘŁŃÓŚŹŻ•0-9])/u).filter(Boolean);
+ if(sentences.length<3){const words=text.split(/\s+/),chunks=[[],[],[]];words.forEach((word,index)=>chunks[Math.min(2,Math.floor(index*3/words.length))].push(word));sentences=chunks.map(x=>x.join(" ")).filter(Boolean);}
+ const target=sentences.reduce((n,x)=>n+x.length,0)/3,cards=[];let current=[],length=0;
+ sentences.forEach((sentence,index)=>{const remaining=sentences.length-index,needed=3-cards.length;if(cards.length<2&&current.length&&length>=target&&remaining>=needed){cards.push(current.join(" "));current=[];length=0;}current.push(sentence);length+=sentence.length;});
+ if(current.length)cards.push(current.join(" "));
+ while(cards.length<3){const idx=cards.reduce((best,item,i)=>item.length>cards[best].length?i:best,0),parts=cards[idx].split(/(?<=[,;:])\s+/u);if(parts.length<2)break;const mid=Math.ceil(parts.length/2);cards.splice(idx,1,parts.slice(0,mid).join(" "),parts.slice(mid).join(" "));}
+ if(cards.length>3)cards.splice(2,cards.length-2,cards.slice(2).join(" "));
+ while(cards.length<3)cards.push("Vuelve a leer la idea principal y observa los ejemplos de la lección.");
+ return cards.slice(0,3);
+}
+function renderLessonExplanationCards(explanation,level){
+ const cards=splitLessonExplanationIntoThreeCards(explanation),labels=["Comprende la idea","Fíjate en los detalles","Qué debes recordar"];
+ return '<section class="lesson-explanation-carousel" data-explanation-carousel data-level="'+level+'" aria-label="Explicación en tres pasos"><div class="lesson-explanation-top"><span class="eyebrow">APRENDE PASO A PASO</span><span class="explanation-counter" data-explanation-counter aria-live="polite">1 / 3</span></div><div class="lesson-explanation-track">'+cards.map((card,index)=>'<article class="lesson-explanation-card" data-explanation-panel'+(index?' hidden':'')+'><span class="explanation-step">PASO '+(index+1)+' DE 3</span><h3>'+labels[index]+'</h3><p>'+escapeLessonCardText(card).replace(/\n/g,"<br>")+'</p></article>').join("")+'</div><div class="lesson-explanation-controls"><button type="button" class="explanation-nav-button secondary" data-explanation-prev disabled>← Anterior</button><div class="explanation-dots" aria-hidden="true"><span class="active"></span><span></span><span></span></div><button type="button" class="explanation-nav-button" data-explanation-next>Siguiente →</button></div></section>';
+}
+document.addEventListener("click",event=>{
+ const button=event.target.closest("[data-explanation-prev], [data-explanation-next]");if(!button)return;
+ const carousel=button.closest("[data-explanation-carousel]");if(!carousel)return;
+ const panels=Array.from(carousel.querySelectorAll("[data-explanation-panel]"));if(panels.length!==3)return;
+ let index=Number(carousel.dataset.currentStep||0);index=button.hasAttribute("data-explanation-next")?(index+1)%3:Math.max(0,index-1);
+ carousel.dataset.currentStep=String(index);panels.forEach((panel,i)=>{panel.hidden=i!==index;});
+ const counter=carousel.querySelector("[data-explanation-counter]");if(counter)counter.textContent=(index+1)+" / 3";
+ const prev=carousel.querySelector("[data-explanation-prev]"),next=carousel.querySelector("[data-explanation-next]");
+ if(prev)prev.disabled=index===0;if(next)next.textContent=index===2?"Volver al inicio ↺":"Siguiente →";
+ carousel.querySelectorAll(".explanation-dots span").forEach((dot,i)=>dot.classList.toggle("active",i===index));
+});
+
 /* =========================================================
    CZEŚĆ AMIGO · CURSO A0
    MÓDULO COMPLETO DE APRENDIZAJE
@@ -5670,34 +5701,6 @@ function renderA0Unit(unitId) {
 // -------------------------------------------------------
 // 6. VISTA DE LECCIÓN
 // -------------------------------------------------------
-
-function splitLessonExplanationIntoThreeCards(explanation) {
- const text=String(explanation||"").trim();if(!text)return ["Idea principal","Observa los ejemplos","Ponlo en práctica"];
- let sentences=text.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚĄĆĘŁŃÓŚŹŻ•0-9])/u).filter(Boolean);
- if(sentences.length<3){const words=text.split(/\s+/),chunks=[[],[],[]];words.forEach((word,index)=>chunks[Math.min(2,Math.floor(index*3/words.length))].push(word));sentences=chunks.map(x=>x.join(" ")).filter(Boolean);}
- const target=sentences.reduce((n,x)=>n+x.length,0)/3,cards=[];let current=[],length=0;
- sentences.forEach((sentence,index)=>{const remaining=sentences.length-index,needed=3-cards.length;if(cards.length<2&&current.length&&length>=target&&remaining>=needed){cards.push(current.join(" "));current=[];length=0;}current.push(sentence);length+=sentence.length;});
- if(current.length)cards.push(current.join(" "));
- while(cards.length<3){const idx=cards.reduce((best,item,i)=>item.length>cards[best].length?i:best,0),parts=cards[idx].split(/(?<=[,;:])\s+/u);if(parts.length<2)break;const mid=Math.ceil(parts.length/2);cards.splice(idx,1,parts.slice(0,mid).join(" "),parts.slice(mid).join(" "));}
- if(cards.length>3)cards.splice(2,cards.length-2,cards.slice(2).join(" "));
- while(cards.length<3)cards.push("Vuelve a leer la idea principal y observa los ejemplos de la lección.");
- return cards.slice(0,3);
-}
-function renderLessonExplanationCards(explanation,level){
- const cards=splitLessonExplanationIntoThreeCards(explanation),labels=["Comprende la idea","Fíjate en los detalles","Qué debes recordar"];
- return '<section class="lesson-explanation-carousel" data-explanation-carousel data-level="'+level+'" aria-label="Explicación en tres pasos"><div class="lesson-explanation-top"><span class="eyebrow">APRENDE PASO A PASO</span><span class="explanation-counter" data-explanation-counter aria-live="polite">1 / 3</span></div><div class="lesson-explanation-track">'+cards.map((card,index)=>'<article class="lesson-explanation-card" data-explanation-panel'+(index?' hidden':'')+'><span class="explanation-step">PASO '+(index+1)+' DE 3</span><h3>'+labels[index]+'</h3><p>'+escapeA0(card).replace(/\n/g,"<br>")+'</p></article>').join("")+'</div><div class="lesson-explanation-controls"><button type="button" class="explanation-nav-button secondary" data-explanation-prev disabled>← Anterior</button><div class="explanation-dots" aria-hidden="true"><span class="active"></span><span></span><span></span></div><button type="button" class="explanation-nav-button" data-explanation-next>Siguiente →</button></div></section>';
-}
-document.addEventListener("click",event=>{
- const button=event.target.closest("[data-explanation-prev], [data-explanation-next]");if(!button)return;
- const carousel=button.closest("[data-explanation-carousel]");if(!carousel)return;
- const panels=Array.from(carousel.querySelectorAll("[data-explanation-panel]"));if(panels.length!==3)return;
- let index=Number(carousel.dataset.currentStep||0);index=button.hasAttribute("data-explanation-next")?(index+1)%3:Math.max(0,index-1);
- carousel.dataset.currentStep=String(index);panels.forEach((panel,i)=>{panel.hidden=i!==index;});
- const counter=carousel.querySelector("[data-explanation-counter]");if(counter)counter.textContent=(index+1)+" / 3";
- const prev=carousel.querySelector("[data-explanation-prev]"),next=carousel.querySelector("[data-explanation-next]");
- if(prev)prev.disabled=index===0;if(next)next.textContent=index===2?"Volver al inicio ↺":"Siguiente →";
- carousel.querySelectorAll(".explanation-dots span").forEach((dot,i)=>dot.classList.toggle("active",i===index));
-});
 
 function renderA0Lesson(lessonId) {
   const result = findLesson(lessonId);
