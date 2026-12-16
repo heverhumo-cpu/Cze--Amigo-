@@ -41,7 +41,7 @@
       const available=Number(snapshot.availableUnits)||0,earned=snapshot.isComplete===true;
       return{
         available:available>0,completed,total,percent:Math.round(completed/total*100),earned,
-        status:earned?"Nivel completado":"En desarrollo",
+        status:earned?"Nivel completado":(available===total?"En curso":"En desarrollo"),
         detail:available+" de "+total+" unidades tienen lecciones disponibles. "+completed+" unidades completadas."
       };
     }
@@ -64,7 +64,7 @@
         '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+state.percent+'"><span style="width:'+state.percent+'%"></span></div>'+
         '<p>'+state.completed+' de '+state.total+' unidades completadas</p>'+
         (state.earned?'<p><strong>Reconocimiento interno Cześć Amigo ✓</strong></p>':'')+
-        '<button type="button" class="text-button" data-academic-open="'+level.id+'">'+actionLabel+'</button></article>';
+        (state.available?'<button type="button" class="text-button" data-academic-open="'+level.id+'">'+actionLabel+'</button>':'<button type="button" class="text-button" disabled>En preparación</button>')+'</article>';
     }).join("");
   }
 
