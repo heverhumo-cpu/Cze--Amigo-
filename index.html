@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="style.css?v=20261217-05">
   <link rel="stylesheet" href="experience.css?v=20261216-25">
   <link rel="stylesheet" href="learning-expansion.css?v=20261217-02">
+  <link rel="stylesheet" href="poland-world.css?v=20261217-01">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="eagle-mascot.svg" type="image/svg+xml">
   <style>
@@ -21,6 +22,7 @@
   <script src="experience.js?v=20261216-25" defer></script>
   <script src="academic-levels.js?v=20261217-02" defer></script>
   <script src="learning-expansion.js?v=20261217-02" defer></script>
+  <script src="poland-world.js?v=20261217-01" defer></script>
 </head>
 
 <body>
@@ -39,6 +41,7 @@
       <button class="nav-link active" data-view="inicio">Inicio</button>
       <button class="nav-link" data-view="misiones">Misiones</button>
       <button class="nav-link" data-view="cursos">Cursos</button>
+      <button class="nav-link" data-view="polonia">Explora</button>
       <button class="nav-link" data-view="pasaporte">Pasaporte</button>
       <button class="nav-link" data-view="perfil">Mi perfil</button>
     </nav>
@@ -209,6 +212,9 @@
           </button>
           <button class="feature-card" data-view="laboratorio">
             <span class="feature-icon">🧠</span><span class="feature-content"><strong>Centro de práctica</strong><span>Escucha, habla, juega y repasa.</span></span>
+          </button>
+          <button class="feature-card" data-view="polonia">
+            <span class="feature-icon">🗺️</span><span class="feature-content"><strong>Explora Polonia</strong><span>Entra en lugares y practica situaciones reales.</span></span>
           </button>
         </div>
       </section>
@@ -396,6 +402,11 @@
             </span>
           </button>
 
+          <button class="feature-card" data-view="polonia">
+            <span class="feature-icon">🗺️</span>
+            <span class="feature-content"><strong>Explora Polonia</strong><span>Aprende en diez experiencias conectadas.</span></span>
+          </button>
+
           <button class="feature-card" data-view="ejercicios">
             <span class="feature-icon">✍️</span>
             <span class="feature-content">
@@ -417,6 +428,10 @@
 <section id="laboratorio" class="app-screen experience-screen" data-screen="laboratorio" hidden>
       <section id="learning-experience"></section>
     </section>
+
+<section id="polonia" class="app-screen experience-screen" data-screen="polonia" hidden>
+  <section id="poland-world"></section>
+</section>
 
 <section id="pasaporte" class="app-screen" data-screen="pasaporte" hidden>
   <section class="page-heading passport-heading">
