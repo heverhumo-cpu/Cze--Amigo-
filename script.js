@@ -1976,18 +1976,552 @@ function renderHistory() {
 // 30. PASAPORTE
 // ==================================================
 
-function updatePassport() {
-  updateText(
-    "passport-destinations",
-    progress.discoveredDestinations.length
+const PASSPORT_DESTINATIONS = [
+  {
+    id: "warszawa", name: "Warszawa", spanish: "Varsovia",
+    region: "Mazowieckie", x: 65, y: 48, icon: "🏙️",
+    description: "La capital de Polonia, reconstruida después de la Segunda Guerra Mundial.",
+    landmark: "Stare Miasto y el Castillo Real",
+    culture: "La ciudad combina su casco histórico reconstruido con una vida urbana moderna.",
+    phrase: "Gdzie jest centrum?",
+    translation: "¿Dónde está el centro?",
+    pronunciation: "GDYE yest TSÉN-trum",
+    question: "¿Qué ciudad es la capital de Polonia?",
+    options: ["Kraków", "Warszawa", "Gdańsk"],
+    correct: 1
+  },
+  {
+    id: "krakow", name: "Kraków", spanish: "Cracovia",
+    region: "Małopolskie", x: 57, y: 79, icon: "🏰",
+    description: "Una de las ciudades históricas más conocidas de Polonia.",
+    landmark: "Wawel y Rynek Główny",
+    culture: "Su plaza medieval y el castillo de Wawel forman parte de su identidad.",
+    phrase: "Gdzie jest rynek?",
+    translation: "¿Dónde está la plaza?",
+    pronunciation: "GDYE yest RÍ-nek",
+    question: "¿Qué castillo histórico se encuentra en Cracovia?",
+    options: ["Wawel", "Malbork", "Książ"],
+    correct: 0
+  },
+  {
+    id: "gdansk", name: "Gdańsk", spanish: "Gdansk",
+    region: "Pomorskie", x: 43, y: 12, icon: "⚓",
+    description: "Ciudad portuaria junto al mar Báltico, con una larga historia comercial.",
+    landmark: "Długi Targ y la grúa medieval Żuraw",
+    culture: "Es conocida por su relación con el comercio marítimo y el ámbar.",
+    phrase: "Gdzie jest morze?",
+    translation: "¿Dónde está el mar?",
+    pronunciation: "GDYE yest MÓ-zhe",
+    question: "¿Junto a qué mar se encuentra Gdańsk?",
+    options: ["Mar Negro", "Mar Báltico", "Mar Mediterráneo"],
+    correct: 1
+  },
+  {
+    id: "wroclaw", name: "Wrocław", spanish: "Breslavia",
+    region: "Dolnośląskie", x: 30, y: 67, icon: "🌉",
+    description: "Ciudad atravesada por el río Óder y conocida por sus numerosos puentes.",
+    landmark: "Rynek y Ostrów Tumski",
+    culture: "Sus pequeñas figuras de gnomos se han convertido en un símbolo urbano.",
+    phrase: "Ile kosztuje bilet?",
+    translation: "¿Cuánto cuesta el billete?",
+    pronunciation: "Í-le kosh-TÚ-ye BÍ-let",
+    question: "¿Qué pequeñas figuras son famosas en Wrocław?",
+    options: ["Gnomos", "Dragones marinos", "Águilas"],
+    correct: 0
+  },
+  {
+    id: "poznan", name: "Poznań", spanish: "Poznan",
+    region: "Wielkopolskie", x: 39, y: 48, icon: "🐐",
+    description: "Una ciudad importante en la historia temprana del Estado polaco.",
+    landmark: "Stary Rynek y el Ayuntamiento",
+    culture: "Dos cabritos mecánicos aparecen al mediodía en la torre del Ayuntamiento.",
+    phrase: "Poproszę kawę.",
+    translation: "Un café, por favor.",
+    pronunciation: "po-PRÓ-she KÁ-ve",
+    question: "¿Qué animales aparecen en el reloj del Ayuntamiento?",
+    options: ["Cabritos", "Caballos", "Cisnes"],
+    correct: 0
+  },
+  {
+    id: "torun", name: "Toruń", spanish: "Toruń",
+    region: "Kujawsko-Pomorskie", x: 49, y: 35, icon: "🍪",
+    description: "Ciudad medieval famosa por su arquitectura y sus tradicionales galletas de jengibre.",
+    landmark: "Casco antiguo y Casa de Copérnico",
+    culture: "El piernik es uno de sus productos tradicionales más conocidos.",
+    phrase: "Czy to jest daleko?",
+    translation: "¿Está lejos?",
+    pronunciation: "CHI to yest da-LE-ko",
+    question: "¿Por qué dulce tradicional es conocida Toruń?",
+    options: ["Pierogi", "Piernik", "Sernik"],
+    correct: 1
+  },
+  {
+    id: "lodz", name: "Łódź", spanish: "Lodz",
+    region: "Łódzkie", x: 49, y: 56, icon: "🎬",
+    description: "Ciudad marcada por su pasado industrial y su tradición cinematográfica.",
+    landmark: "Ulica Piotrkowska y Manufaktura",
+    culture: "Sus antiguas fábricas textiles se han transformado en espacios culturales y comerciales.",
+    phrase: "Gdzie jest ulica?",
+    translation: "¿Dónde está la calle?",
+    pronunciation: "GDYE yest u-LÍ-tsa",
+    question: "¿Qué actividad industrial marcó la historia de Łódź?",
+    options: ["Pesca", "Industria textil", "Minería de sal"],
+    correct: 1
+  },
+  {
+    id: "lublin", name: "Lublin", spanish: "Lublin",
+    region: "Lubelskie", x: 77, y: 68, icon: "🏛️",
+    description: "Ciudad histórica del este de Polonia, con una importante tradición universitaria.",
+    landmark: "Castillo de Lublin y casco antiguo",
+    culture: "Su historia refleja la convivencia de distintas culturas y tradiciones.",
+    phrase: "Szukam dworca.",
+    translation: "Busco la estación.",
+    pronunciation: "SHÚ-kam DVÓR-tsa",
+    question: "¿En qué parte de Polonia se encuentra Lublin?",
+    options: ["Este", "Oeste", "Norte"],
+    correct: 0
+  },
+  {
+    id: "szczecin", name: "Szczecin", spanish: "Szczecin",
+    region: "Zachodniopomorskie", x: 14, y: 34, icon: "⛵",
+    description: "Ciudad portuaria del noroeste de Polonia, cerca de la frontera alemana.",
+    landmark: "Wały Chrobrego y el castillo de los duques de Pomerania",
+    culture: "Su historia está estrechamente ligada al río Óder y a la navegación.",
+    phrase: "Gdzie jest przystanek?",
+    translation: "¿Dónde está la parada?",
+    pronunciation: "GDYE yest pshi-STA-nek",
+    question: "¿Qué río está estrechamente relacionado con Szczecin?",
+    options: ["Vístula", "Óder", "Dniéper"],
+    correct: 1
+  },
+  {
+    id: "zakopane", name: "Zakopane", spanish: "Zakopane",
+    region: "Małopolskie", x: 58, y: 91, icon: "🏔️",
+    description: "Localidad de montaña situada al pie de los montes Tatras.",
+    landmark: "Krupówki y Gubałówka",
+    culture: "Es conocida por la arquitectura de estilo Zakopane y la cultura montañesa.",
+    phrase: "Lubię góry.",
+    translation: "Me gustan las montañas.",
+    pronunciation: "LÚ-bye GÚ-ri",
+    question: "¿En qué cordillera se encuentra Zakopane?",
+    options: ["Tatras", "Sudetes", "Cárpatos occidentales"],
+    correct: 0
+  },
+  {
+    id: "malbork", name: "Malbork", spanish: "Malbork",
+    region: "Pomorskie", x: 49, y: 19, icon: "🏰",
+    description: "Localidad famosa por su enorme castillo medieval de ladrillo.",
+    landmark: "Castillo de la Orden Teutónica",
+    culture: "El castillo es Patrimonio Mundial de la UNESCO.",
+    phrase: "Chcę zwiedzić zamek.",
+    translation: "Quiero visitar el castillo.",
+    pronunciation: "JTSÉ ZVYE-dzhich ZÁ-mek",
+    question: "¿De qué material destaca el castillo de Malbork?",
+    options: ["Madera", "Ladrillo", "Mármol"],
+    correct: 1
+  },
+  {
+    id: "bialystok", name: "Białystok", spanish: "Bialystok",
+    region: "Podlaskie", x: 85, y: 34, icon: "🌳",
+    description: "Ciudad del noreste de Polonia, rodeada de paisajes naturales.",
+    landmark: "Palacio Branicki",
+    culture: "La región de Podlasie es conocida por su diversidad cultural y natural.",
+    phrase: "Gdzie jest park?",
+    translation: "¿Dónde está el parque?",
+    pronunciation: "GDYE yest park",
+    question: "¿En qué región se encuentra Białystok?",
+    options: ["Podlaskie", "Śląskie", "Lubuskie"],
+    correct: 0
+  },
+  {
+    id: "olsztyn", name: "Olsztyn", spanish: "Olsztyn",
+    region: "Warmińsko-Mazurskie", x: 66, y: 24, icon: "🌊",
+    description: "Ciudad rodeada de lagos, en la región de Warmia y Masuria.",
+    landmark: "Castillo capitular de Warmia",
+    culture: "La zona es conocida por sus lagos, bosques y actividades al aire libre.",
+    phrase: "Czy jest jezioro?",
+    translation: "¿Hay un lago?",
+    pronunciation: "CHI yest ye-ZHÓ-ro",
+    question: "¿Por qué paisaje es conocida Masuria?",
+    options: ["Desiertos", "Lagos", "Volcanes"],
+    correct: 1
+  }
+];
+
+const PASSPORT_PHRASES = [
+  ["Dzień dobry", "Buenos días", "DYEN DO-bri"],
+  ["Poproszę bilet.", "Un billete, por favor.", "po-PRÓ-she BÍ-let"],
+  ["Gdzie jest dworzec?", "¿Dónde está la estación?", "GDYE yest DVÓ-zhets"],
+  ["Ile to kosztuje?", "¿Cuánto cuesta?", "Í-le to kosh-TÚ-ye"],
+  ["Poproszę wodę.", "Agua, por favor.", "po-PRÓ-she VÓ-de"],
+  ["Mam rezerwację.", "Tengo una reserva.", "mam re-zer-VÁ-tsye"],
+  ["Nie rozumiem.", "No entiendo.", "nye ro-ZÚ-myem"],
+  ["Dziękuję.", "Gracias.", "dyen-KÚ-ye"]
+];
+
+let passportSelectedDestination = null;
+
+function passportSnapshot() {
+  const api = window.CzeAmigoProgress;
+  if (!api || typeof api.getSnapshot !== "function") return null;
+  try {
+    return api.getSnapshot();
+  } catch (error) {
+    console.error("No se pudo consultar el pasaporte:", error);
+    return null;
+  }
+}
+
+function passportElement(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
+  return element;
+}
+
+function renderPassportMap(snapshot) {
+  const discovered = snapshot.discoveredDestinations || [];
+  const content = document.getElementById("passport-content");
+  const mapSection = passportElement("section", "passport-map-section");
+  mapSection.append(
+    passportElement("h2", "", "Explora el mapa de Polonia"),
+    passportElement("p", "passport-note", "Mapa esquemático: las posiciones de las ciudades son aproximadas. Selecciona un destino para conocerlo.")
   );
 
-  updateText(
-    "passport-stamps",
-    progress.passportStamps.length
+  const map = passportElement("div", "passport-map-surface");
+  map.setAttribute("aria-label", "Mapa esquemático interactivo de Polonia");
+
+  PASSPORT_DESTINATIONS.forEach(city => {
+    const pin = passportElement(
+      "button",
+      "passport-map-pin" + (discovered.includes(city.id) ? " discovered" : ""),
+      city.icon
+    );
+    pin.type = "button";
+    pin.style.left = city.x + "%";
+    pin.style.top = city.y + "%";
+    pin.dataset.passportAction = "open";
+    pin.dataset.destination = city.id;
+    pin.title = city.name + " · " + city.spanish;
+    pin.setAttribute("aria-label", "Ver " + city.name);
+    map.appendChild(pin);
+  });
+
+  mapSection.appendChild(map);
+
+  const legend = passportElement("div", "passport-map-legend");
+  legend.append(
+    passportElement("span", "", "📍 Pendiente"),
+    passportElement("span", "", "🟢 Descubierto")
+  );
+  mapSection.appendChild(legend);
+
+  const list = passportElement("div", "passport-city-grid");
+  PASSPORT_DESTINATIONS.forEach(city => {
+    const isDiscovered = discovered.includes(city.id);
+    const card = passportElement("article", "passport-city-card" + (isDiscovered ? " is-discovered" : ""));
+    const top = passportElement("div", "passport-city-top");
+    top.append(
+      passportElement("span", "passport-city-icon", city.icon),
+      passportElement("span", "passport-city-status", isDiscovered ? "Descubierto" : "Por descubrir")
+    );
+    card.append(
+      top,
+      passportElement("h3", "", city.name),
+      passportElement("p", "passport-city-spanish", city.spanish),
+      passportElement("small", "", city.region)
+    );
+    const button = passportElement("button", "passport-small-button", "Ver destino →");
+    button.type = "button";
+    button.dataset.passportAction = "open";
+    button.dataset.destination = city.id;
+    card.appendChild(button);
+    list.appendChild(card);
+  });
+
+  mapSection.appendChild(list);
+  content.replaceChildren(mapSection);
+
+  if (passportSelectedDestination) {
+    renderPassportDestination(snapshot, passportSelectedDestination);
+  }
+}
+
+function renderPassportDestination(snapshot, id) {
+  const city = PASSPORT_DESTINATIONS.find(item => item.id === id);
+  const content = document.getElementById("passport-content");
+  if (!city || !content) return;
+
+  const discovered = snapshot.discoveredDestinations.includes(id);
+  const detail = passportElement("article", "passport-destination-detail");
+  const back = passportElement("button", "back-button", "← Volver al mapa");
+  back.type = "button";
+  back.dataset.passportAction = "back";
+  detail.append(
+    back,
+    passportElement("span", "passport-detail-icon", city.icon),
+    passportElement("p", "eyebrow", city.region),
+    passportElement("h2", "", city.name + " · " + city.spanish),
+    passportElement("p", "passport-detail-description", city.description),
+    passportElement("h3", "", "Lugar emblemático"),
+    passportElement("p", "", city.landmark),
+    passportElement("h3", "", "Un poco de cultura"),
+    passportElement("p", "", city.culture),
+    passportElement("h3", "", "Una frase para tu viaje"),
+    passportElement("p", "passport-polish-phrase", city.phrase),
+    passportElement("p", "", city.translation),
+    passportElement("small", "passport-pronunciation", "Pronunciación: " + city.pronunciation)
+  );
+
+  const challenge = passportElement("div", "passport-challenge");
+  challenge.append(
+    passportElement("span", "eyebrow", "RETO DEL DESTINO"),
+    passportElement("h3", "", city.question)
+  );
+
+  if (discovered) {
+    challenge.append(
+      passportElement("p", "passport-success", "✓ Ya has descubierto este destino y tienes su sello.")
+    );
+  } else {
+    city.options.forEach((option, index) => {
+      const answer = passportElement("button", "passport-answer", option);
+      answer.type = "button";
+      answer.dataset.passportAction = "answer";
+      answer.dataset.destination = city.id;
+      answer.dataset.answer = String(index);
+      challenge.appendChild(answer);
+    });
+  }
+
+  detail.appendChild(challenge);
+  content.replaceChildren(detail);
+}
+
+function renderPassportStamps(snapshot) {
+  const content = document.getElementById("passport-content");
+  const stamps = snapshot.passportStamps || [];
+  const grid = passportElement("div", "passport-stamp-grid");
+
+  PASSPORT_DESTINATIONS.forEach(city => {
+    const unlocked = stamps.includes("passport-" + city.id);
+    const stamp = passportElement("article", "passport-stamp" + (unlocked ? " unlocked" : " locked"));
+    stamp.append(
+      passportElement("span", "passport-stamp-icon", unlocked ? city.icon : "🔒"),
+      passportElement("strong", "", unlocked ? city.name : "Destino pendiente"),
+      passportElement("small", "", unlocked ? city.region : "Sello por conseguir")
+    );
+    grid.appendChild(stamp);
+  });
+
+  content.replaceChildren(
+    passportElement("h2", "", "Mi colección de sellos"),
+    passportElement("p", "passport-note", "Cada desafío superado te permite conseguir el sello de ese destino."),
+    grid
   );
 }
 
+function renderPassportCulture() {
+  const content = document.getElementById("passport-content");
+  const items = [
+    ["🥟", "Gastronomía", "Pierogi, żurek, bigos, barszcz y piernik forman parte de la cocina tradicional polaca."],
+    ["🎄", "Festividades", "La Navidad, Wielkanoc (Pascua) y las celebraciones familiares tienen un lugar importante en el calendario."],
+    ["🎶", "Música y folclore", "Mazurca, polonesa y polca son nombres asociados a distintas tradiciones musicales."],
+    ["🏡", "Costumbres", "La hospitalidad, las visitas familiares y las tradiciones regionales forman parte de la vida cultural."],
+    ["🏰", "Arquitectura", "Castillos, iglesias, plazas medievales y edificios de distintas épocas muestran la historia del país."],
+    ["🦅", "Símbolos", "La bandera blanca y roja y el águila blanca coronada son símbolos nacionales de Polonia."]
+  ];
+
+  const grid = passportElement("div", "passport-culture-grid");
+  items.forEach(item => {
+    const card = passportElement("article", "passport-culture-card");
+    card.append(
+      passportElement("span", "passport-culture-icon", item[0]),
+      passportElement("h3", "", item[1]),
+      passportElement("p", "", item[2])
+    );
+    grid.appendChild(card);
+  });
+  content.replaceChildren(
+    passportElement("h2", "", "Conoce la cultura polaca"),
+    passportElement("p", "passport-note", "Pequeñas ventanas a las tradiciones, la historia y la vida cotidiana de Polonia."),
+    grid
+  );
+}
+
+function renderPassportLearning() {
+  const content = document.getElementById("passport-content");
+  const list = passportElement("div", "passport-phrase-list");
+
+  PASSPORT_PHRASES.forEach(phrase => {
+    const card = passportElement("article", "passport-phrase-card");
+    card.append(
+      passportElement("strong", "passport-polish-phrase", phrase[0]),
+      passportElement("span", "", phrase[1]),
+      passportElement("small", "passport-pronunciation", "Pronunciación: " + phrase[2])
+    );
+    list.appendChild(card);
+  });
+
+  content.replaceChildren(
+    passportElement("h2", "", "Polaco para viajar"),
+    passportElement("p", "passport-note", "Expresiones útiles para moverte por ciudades, estaciones, tiendas y alojamientos."),
+    list
+  );
+}
+
+function renderPassportJourney(snapshot) {
+  const content = document.getElementById("passport-content");
+  const discovered = PASSPORT_DESTINATIONS.filter(city =>
+    snapshot.discoveredDestinations.includes(city.id)
+  );
+
+  const journey = passportElement("div", "passport-journey");
+  if (!discovered.length) {
+    journey.append(
+      passportElement("div", "empty-state", ""),
+      passportElement("h3", "", "Tu recorrido comienza aquí"),
+      passportElement("p", "", "Supera el primer desafío de una ciudad para iniciar tu colección.")
+    );
+  } else {
+    discovered.forEach((city, index) => {
+      const item = passportElement("article", "passport-journey-item");
+      item.append(
+        passportElement("span", "passport-journey-number", String(index + 1)),
+        passportElement("div", "", ""),
+        passportElement("strong", "", city.name + " · " + city.spanish),
+        passportElement("small", "", city.region)
+      );
+      journey.appendChild(item);
+    });
+  }
+
+  const achievements = passportElement("div", "passport-achievements");
+  const milestones = [
+    ["🧭", "Primer destino", 1],
+    ["🗺️", "Explorador", 3],
+    ["🎟️", "Coleccionista", 5],
+    ["🏅", "Gran viajero", 10],
+    ["🦅", "Conoce Polonia", PASSPORT_DESTINATIONS.length]
+  ];
+
+  milestones.forEach(item => {
+    const unlocked = discovered.length >= item[2];
+    const card = passportElement("div", "passport-milestone" + (unlocked ? " unlocked" : ""));
+    card.append(
+      passportElement("span", "", item[0]),
+      passportElement("strong", "", item[1]),
+      passportElement("small", "", unlocked ? "Conseguido" : discovered.length + "/" + item[2] + " destinos")
+    );
+    achievements.appendChild(card);
+  });
+
+  content.replaceChildren(
+    passportElement("h2", "", "Mi recorrido por Polonia"),
+    passportElement("p", "passport-note", "Aquí se reúnen los destinos que has descubierto."),
+    journey,
+    passportElement("h2", "passport-subheading", "Tus hitos de exploración"),
+    achievements
+  );
+}
+
+function updatePassport() {
+  const snapshot = passportSnapshot();
+  const app = document.getElementById("passport-app");
+  const content = document.getElementById("passport-content");
+
+  if (!snapshot || !app || !content) return;
+
+  const discovered = snapshot.discoveredDestinations || [];
+  const stamps = snapshot.passportStamps || [];
+  const regions = new Set(
+    PASSPORT_DESTINATIONS
+      .filter(city => discovered.includes(city.id))
+      .map(city => city.region)
+  );
+
+  updateText("passport-destinations", discovered.length);
+  updateText("passport-stamps", stamps.length);
+  updateText("passport-regions", regions.size);
+  updateText(
+    "passport-percentage",
+    Math.round(discovered.length / PASSPORT_DESTINATIONS.length * 100) + "%"
+  );
+
+  const tab = app.dataset.activeTab || "map";
+  app.querySelectorAll("[data-passport-tab]").forEach(button => {
+    const active = button.dataset.passportTab === tab;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+
+  if (tab === "map") renderPassportMap(snapshot);
+  if (tab === "stamps") renderPassportStamps(snapshot);
+  if (tab === "culture") renderPassportCulture();
+  if (tab === "learn") renderPassportLearning();
+  if (tab === "journey") renderPassportJourney(snapshot);
+}
+
+const passportApp = document.getElementById("passport-app");
+
+if (passportApp) {
+  passportApp.addEventListener("click", event => {
+    const tabButton = event.target.closest("[data-passport-tab]");
+    if (tabButton) {
+      passportSelectedDestination = null;
+      passportApp.dataset.activeTab = tabButton.dataset.passportTab;
+      updatePassport();
+      return;
+    }
+
+    const actionButton = event.target.closest("[data-passport-action]");
+    if (!actionButton) return;
+
+    const action = actionButton.dataset.passportAction;
+    const destinationId = actionButton.dataset.destination;
+
+    if (action === "back") {
+      passportSelectedDestination = null;
+      updatePassport();
+      return;
+    }
+
+    if (action === "open") {
+      passportSelectedDestination = destinationId;
+      updatePassport();
+      return;
+    }
+
+    if (action === "answer") {
+      const city = PASSPORT_DESTINATIONS.find(item => item.id === destinationId);
+      if (!city) return;
+
+      const selectedAnswer = Number(actionButton.dataset.answer);
+      if (selectedAnswer !== city.correct) {
+        actionButton.textContent = "No es correcto. Inténtalo otra vez.";
+        actionButton.classList.add("incorrect");
+        return;
+      }
+
+      const api = window.CzeAmigoProgress;
+      if (!api) return;
+
+      const alreadyDiscovered = api.getSnapshot()
+        .discoveredDestinations.includes(city.id);
+
+      if (!alreadyDiscovered) {
+        api.discoverDestination(city.id, city.name);
+        api.addPassportStamp("passport-" + city.id, city.name);
+      }
+
+      passportSelectedDestination = city.id;
+      updatePassport();
+      if (typeof window.renderProgress === "function") {
+        window.renderProgress();
+      }
+    }
+  });
+}
 
 // ==================================================
 // 31. ESTADO DE LA MISIÓN DEL CAFÉ
