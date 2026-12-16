@@ -4119,7 +4119,10 @@ textarea:focus-visible {
    PASAPORTE · MAPA REAL, FOTOGRAFÍAS Y AUDIO POLACO
 ===================================================== */
 #pasaporte .passport-map-surface {
-  min-height: 470px;
+  width: min(100%, 700px);
+  aspect-ratio: 1 / 1;
+  min-height: 0;
+  margin-inline: auto;
   position: relative;
   display: grid;
   place-items: center;
@@ -4129,10 +4132,10 @@ textarea:focus-visible {
 }
 #pasaporte .passport-poland-shape {
   position: absolute;
-  width: 84%;
-  height: 92%;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
-  inset: 4% 8%;
+  inset: 0;
   opacity: .98;
   filter: drop-shadow(0 7px 8px rgba(0, 80, 70, .10));
 }
@@ -4212,7 +4215,6 @@ textarea:focus-visible {
 .polish-audio-button:disabled { opacity: .7; cursor: wait; }
 .passport-phrase-card .polish-audio-button { margin: 2px 0; }
 @media (max-width: 700px) {
-  #pasaporte .passport-map-surface { min-height: 360px; }
   .passport-food-grid { grid-template-columns: 1fr; }
   #pasaporte .passport-map-pin { width: 32px; height: 32px; }
 }
