@@ -1482,11 +1482,8 @@ function createCourseLevelScreen(level) {
     navigateTo("cursos");
   });
 
-  screen.append(
-    introduction,
-    information,
-    backButton
-  );
+  screen.prepend(introduction, information);
+  screen.appendChild(backButton);
 
   const mainElement = document.querySelector("main");
 
