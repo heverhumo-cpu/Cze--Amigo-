@@ -3755,3 +3755,62 @@ footer {
 .evaluation-card {
   background-color: #FFFFFF;
 }
+/* =====================================================
+   CORRECCIÓN VISUAL · NAVEGACIÓN, BOTONES Y FONDO
+===================================================== */
+
+/* FONDO GENERAL: CREMA MÁS VISIBLE */
+html,
+body {
+  background-color: #F8EBCF !important;
+}
+
+/* NAVEGACIÓN: BOTONES SIEMPRE VISIBLES */
+.main-navigation button {
+  background-color: #F1F6D8 !important;
+  color: #53621B !important;
+  border: 1px solid #DCE8A8 !important;
+  font-weight: 800;
+  opacity: 1;
+}
+
+.main-navigation button:hover {
+  background-color: #E5EDBD !important;
+  color: #465719 !important;
+}
+
+.main-navigation button.active {
+  background-color: #B5C94A !important;
+  color: #354012 !important;
+  border-color: #9BAD36 !important;
+  box-shadow: 0 3px 9px rgba(83, 98, 27, 0.18);
+}
+
+/* BOTÓN PRINCIPAL DE INICIO */
+#inicio .primary-button,
+#inicio a.primary-button,
+#inicio button.primary-button {
+  background-color: #F07818 !important;
+  color: #FFFFFF !important;
+  border: 2px solid #B94F0A !important;
+  font-weight: 800;
+  opacity: 1;
+  box-shadow: 0 4px 10px rgba(190, 83, 0, 0.18);
+}
+
+#inicio .primary-button:hover {
+  background-color: #B94F0A !important;
+  color: #FFFFFF !important;
+}
+
+/* CONSERVAR TARJETAS BLANCAS */
+.feature-card,
+.progress,
+.welcome,
+.unit-card,
+.mission-card,
+.course-introduction,
+.lesson-card,
+.evaluation-card {
+  background-color: #FFFFFF;
+}
