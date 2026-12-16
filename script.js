@@ -3163,11 +3163,11 @@ if (passportApp) {
   passportApp.addEventListener("input", event => {
     const search = event.target.closest("[data-passport-search='cities']");
     if (!search) return;
-    const query = search.value.trim().toLocaleLowerCase("es").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "");
+    const query = search.value.trim().toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     const items = passportApp.querySelectorAll("[data-city-search]");
     let visible = 0;
     items.forEach(item => {
-      const value = (item.dataset.citySearch || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "");
+      const value = (item.dataset.citySearch || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
       const matches = value.includes(query);
       item.hidden = !matches;
       if (item.classList.contains("passport-city-card") && matches) visible += 1;
