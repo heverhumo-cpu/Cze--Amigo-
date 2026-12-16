@@ -3347,8 +3347,7 @@ if (passportApp) {
   passportApp.addEventListener("input", event => {
     const search = event.target.closest("[data-passport-search='cities']");
     if (!search) return;
-    const query = search.value.trim().toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    .replace(/ł/g, "l");
+    const query = search.value.trim().toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ł/g, "l");
     const items = passportApp.querySelectorAll("[data-city-search]");
     let visible = 0;
     items.forEach(item => {
@@ -3647,7 +3646,8 @@ function getVisualWordIcon(word) {
   const text = (String(word.meaning || "") + " " + String(word.word || ""))
     .toLocaleLowerCase("es")
     .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/ł/g, "l");
 
   const illustrations = [
     { pattern: /\bsilla\b|\bkrzeslo\b/, svg: '<svg viewBox="0 0 96 96" role="img" aria-label="Ilustración de una silla"><path d="M29 15h38v39H29z" fill="#D9B58D" stroke="#604B3D" stroke-width="4"/><path d="M25 49h46v13H25z" fill="#C96B38" stroke="#604B3D" stroke-width="4"/><path d="M31 62 27 88M65 62l4 26M38 62l-2 26M58 62l4 26" stroke="#806044" stroke-width="6" stroke-linecap="round"/></svg>' },
