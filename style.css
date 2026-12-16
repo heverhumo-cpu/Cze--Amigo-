@@ -5533,3 +5533,30 @@ textarea:focus-visible {
 .passport-city-highlight { display:flex; flex-direction:column; align-items:flex-start; }
 .passport-city-highlight > p { flex:1; }
 @media(max-width:520px){.passport-culture-cover{height:125px}.passport-gallery-card img{height:150px}.passport-city-route-builder{padding:14px}}
+
+
+/* FOTOGRAFÍAS EN CONTEXTO Y CRÉDITOS DISCRETOS */
+.passport-photo-frame{position:relative;display:block;width:100%;overflow:hidden;border-radius:12px;background:#F4EBD8}
+.passport-photo-frame>.passport-photo{display:block;width:100%;height:100%;min-height:145px;object-fit:cover}
+.passport-photo-info{position:absolute;right:8px;top:8px;z-index:2}
+.passport-photo-info>summary{display:grid;width:29px;height:29px;place-items:center;border:1px solid rgba(255,255,255,.9);border-radius:50%;background:rgba(38,35,31,.72);color:#FFFFFF;font-size:17px;font-weight:800;line-height:1;cursor:pointer;list-style:none;backdrop-filter:blur(4px)}
+.passport-photo-info>summary::-webkit-details-marker{display:none}
+.passport-photo-info-panel{position:absolute;top:36px;right:0;width:min(250px,calc(100vw - 56px));display:grid;gap:6px;padding:11px 12px;border:1px solid rgba(96,75,61,.16);border-radius:11px;background:#FFFFFF;color:#604B3D;box-shadow:0 8px 24px rgba(40,30,20,.2);font-size:11px;line-height:1.45}
+.passport-photo-info-panel a{color:#2457D6;font-weight:800;text-decoration:underline}
+.passport-inline-photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin:14px 0 4px}
+.passport-inline-photo-card{min-width:0;overflow:hidden;padding:9px;border:1px solid var(--border);border-radius:14px;background:#FFFFFF;box-shadow:var(--shadow)}
+.passport-inline-photo-card .passport-photo-frame{height:150px}
+.passport-inline-photo-card>strong{display:block;margin:9px 2px 3px;color:var(--culture-purple);font-size:14px}
+.passport-inline-photo-card>p{margin:0 2px 3px;color:var(--muted);font-size:12px;line-height:1.45}
+.passport-culture-topic{margin-top:20px}
+.passport-culture-topic .passport-culture-section-title{margin-bottom:7px}
+.passport-city-highlight .passport-photo-frame{margin:9px 0;height:150px}
+.passport-city-card>.passport-photo-frame{height:145px;margin-bottom:10px}
+.passport-city-detail>.passport-photo-frame,.passport-destination-detail>.passport-photo-frame{margin-bottom:14px}
+.passport-photo-frame:has(.passport-city-hero){height:clamp(210px,42vw,390px)}
+@media(max-width:520px){.passport-inline-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.passport-inline-photo-card{padding:7px}.passport-inline-photo-card .passport-photo-frame{height:118px}.passport-city-highlight .passport-photo-frame{height:130px}}
+
+/* Los créditos se despliegan sobre la foto, sin quedar recortados por la tarjeta */
+.passport-photo-frame{overflow:visible}
+.passport-photo-frame>.passport-photo{border-radius:12px}
+.passport-inline-photo-card,.passport-gallery-card,.passport-city-card{overflow:visible}
