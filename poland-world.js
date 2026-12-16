@@ -2,7 +2,7 @@
 (() => {
   "use strict";
   const KEY="cze-amigo-poland-world-v1";
-  const HERO="https://commons.wikimedia.org/wiki/Special:FilePath/View_of_Gda%C5%84sk,_towards_Old_Town.jpg?width=1280";
+  const HERO="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/View_of_Gda%C5%84sk%2C_towards_Old_Town.jpg/1280px-View_of_Gda%C5%84sk%2C_towards_Old_Town.jpg";
   const $=(s,r=document)=>r.querySelector(s);
   const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const read=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{visited:[],done:[],answers:0,correct:0,daily:{}};}catch{return{visited:[],done:[],answers:0,correct:0,daily:{}};}};
