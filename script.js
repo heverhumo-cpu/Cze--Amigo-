@@ -3926,22 +3926,21 @@ document.addEventListener("click", event => {
   const reset = event.target.closest("[data-match-reset]");
   if (reset) {
     const key = reset.dataset.matchReset;
-    delete vocabularyMatchSessions[key];
+    vocabularyMatchSessions[key] = {polish:null,meaning:null,matched:new Set(),locked:false};
     const container = document.querySelector('[data-match-container="' + key + '"]');
     if (container) {
-      const lessonWords = Array.from(container.querySelectorAll(".match-polish")).map(button => ({
-        word: button.querySelector("strong")?.textContent || "",
-        meaning: ""
-      }));
-      const meanings = Array.from(container.querySelectorAll(".match-meaning"));
+      const count = container.querySelectorAll(".match-polish").length;
       container.querySelectorAll(".match-choice").forEach(button => {
         button.classList.remove("selected","matched","wrong");
         button.disabled = false;
       });
       const feedback = container.querySelector("[data-match-feedback]");
       const progress = container.querySelector("[data-match-progress]");
-      if (feedback) feedback.textContent = "Encuentra las " + meanings.length + " parejas.";
-      if (progress) progress.textContent = "0 / " + meanings.length + " parejas";
+      if (feedback) {
+        feedback.textContent = "Encuentra las " + count + " parejas.";
+        feedback.classList.remove("complete");
+      }
+      if (progress) progress.textContent = "0 / " + count + " parejas";
     }
     return;
   }
