@@ -7622,4 +7622,7 @@ window.CzeAmigoA1 = {
 
 synchronizeA1Progress();
 window.renderA1Module = renderA1Module;
+if (typeof window.renderVocabularyModule === "function") {
+  window.renderVocabularyModule();
+}
 renderA1Module();
