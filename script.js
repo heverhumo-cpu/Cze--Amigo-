@@ -2239,7 +2239,9 @@ const POLISH_AUDIO_RECORDINGS = {
   "woda": { file: "Pl-woda.ogg", author: "Frizabela", license: "CC BY 2.5 / CC BY-SA 3.0" },
   "dobranoc": { file: "Pl-dobranoc.ogg", author: "Odder", license: "CC BY-SA 2.5" },
   "bardzo": { file: "Pl-bardzo.ogg", author: "Derbeth", license: "CC BY 2.5 / GFDL" },
-  "źle": { file: "Pl-źle.ogg", author: "Derbeth", license: "CC BY 2.5" }
+  "źle": { file: "Pl-źle.ogg", author: "Derbeth", license: "CC BY 2.5" },
+  "imię": { file: "Pl-imię.ogg", author: "Derbeth", license: "CC BY 2.5 / CC BY-SA 3.0" },
+  "jak masz na imię?": { file: "Pl-jak masz na imię-3.oga", author: "Borys Kozielski", license: "CC BY 4.0" }
 };
 
 function normalizePolishAudioText(value) {
