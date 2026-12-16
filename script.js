@@ -2276,8 +2276,37 @@ let activePolishAudio = null;
 let activePolishAudioButton = null;
 let activePolishSpeechButton = null;
 
+let pendingPolishVoiceTimer = null;
+
+function findInstalledPolishVoice() {
+  if (!("speechSynthesis" in window)) return null;
+  return window.speechSynthesis.getVoices().find(voice => /^pl([_-]|$)/i.test(voice.lang)) || null;
+}
+
+if ("speechSynthesis" in window && typeof window.speechSynthesis.addEventListener === "function") {
+  window.speechSynthesis.addEventListener("voiceschanged", () => {
+    const button = activePolishSpeechButton;
+    if (!button || !findInstalledPolishVoice()) return;
+
+    if (pendingPolishVoiceTimer !== null) {
+      window.clearTimeout(pendingPolishVoiceTimer);
+      pendingPolishVoiceTimer = null;
+    }
+
+    activePolishSpeechButton = null;
+    button.disabled = false;
+    playPolishAudio(button.dataset.polishAudio || "", button);
+  });
+}
+
 function playPolishAudio(text, button) {
   const recording = POLISH_AUDIO_RECORDINGS[normalizePolishAudioText(text)];
+
+  if (pendingPolishVoiceTimer !== null) {
+    window.clearTimeout(pendingPolishVoiceTimer);
+    pendingPolishVoiceTimer = null;
+  }
+
   if (activePolishAudio) {
     activePolishAudio.pause();
     if (activePolishAudioButton) {
@@ -2287,31 +2316,38 @@ function playPolishAudio(text, button) {
     activePolishAudio = null;
     activePolishAudioButton = null;
   }
+
   if (activePolishSpeechButton) {
     activePolishSpeechButton.disabled = false;
     activePolishSpeechButton.textContent = polishAudioIdleLabel(activePolishSpeechButton.dataset.polishAudio);
     activePolishSpeechButton = null;
   }
+
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+
   if (recording) {
     const audioUrl = "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(recording.file);
     const audio = new Audio(audioUrl);
     activePolishAudio = audio;
     activePolishAudioButton = button;
+    button.setAttribute("aria-live", "polite");
     button.disabled = true;
     button.textContent = "▶ Reproduciendo";
+
     audio.addEventListener("ended", () => {
       button.disabled = false;
       button.textContent = polishAudioIdleLabel(text);
       activePolishAudio = null;
       activePolishAudioButton = null;
     }, { once: true });
+
     audio.addEventListener("error", () => {
       button.disabled = false;
       button.textContent = "Audio no disponible";
       activePolishAudio = null;
       activePolishAudioButton = null;
     }, { once: true });
+
     audio.play().catch(() => {
       button.disabled = false;
       button.textContent = "Toca para volver a intentar";
@@ -2322,19 +2358,41 @@ function playPolishAudio(text, button) {
   }
 
   if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
+    button.disabled = false;
     button.textContent = "Audio no disponible";
     return;
   }
+
   const voices = window.speechSynthesis.getVoices();
   const polishVoice = voices.find(voice => /^pl([_-]|$)/i.test(voice.lang));
+
   if (!polishVoice) {
+    if (voices.length === 0 && typeof window.speechSynthesis.addEventListener === "function") {
+      activePolishSpeechButton = button;
+      button.setAttribute("aria-live", "polite");
+      button.disabled = true;
+      button.textContent = "Cargando voz polaca…";
+      button.title = "El navegador está cargando las voces disponibles.";
+
+      pendingPolishVoiceTimer = window.setTimeout(() => {
+        if (activePolishSpeechButton !== button) return;
+        activePolishSpeechButton = null;
+        pendingPolishVoiceTimer = null;
+        button.disabled = false;
+        button.textContent = "Voz polaca no disponible";
+        button.title = "No se encontró una voz polaca en este dispositivo. No se utilizará una voz de otro idioma.";
+      }, 2500);
+      return;
+    }
+
+    button.disabled = false;
     button.textContent = "Voz polaca no instalada";
     button.title = "Este dispositivo no ofrece una voz polaca. No se sustituirá por una voz de otro idioma.";
     return;
   }
-  window.speechSynthesis.cancel();
+
   const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = polishVoice.lang;
+  utterance.lang = "pl-PL";
   utterance.voice = polishVoice;
   utterance.rate = 0.88;
   utterance.onend = () => {
@@ -2347,7 +2405,9 @@ function playPolishAudio(text, button) {
     button.textContent = "No se pudo reproducir";
     if (activePolishSpeechButton === button) activePolishSpeechButton = null;
   };
+
   activePolishSpeechButton = button;
+  button.setAttribute("aria-live", "polite");
   button.disabled = true;
   button.textContent = "▶ Reproduciendo";
   window.speechSynthesis.speak(utterance);
