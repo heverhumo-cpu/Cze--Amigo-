@@ -4254,3 +4254,103 @@ textarea:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* =====================================================
+   INFORMACIÓN Y CRÉDITOS
+===================================================== */
+
+.footer-credits-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 15px;
+  padding: 8px 13px;
+  border: 1px solid rgba(96, 75, 61, 0.22);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.footer-credits-link:hover,
+.footer-credits-link:focus-visible {
+  background: rgba(181, 201, 74, 0.16);
+  border-color: var(--pistachio, #B5C94A);
+  outline: none;
+}
+
+.credits-screen {
+  max-width: 100%;
+}
+
+.credits-section {
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.credits-intro {
+  color: var(--muted);
+  line-height: 1.65;
+  margin: 0 0 14px;
+}
+
+.credits-audio-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(96, 75, 61, 0.12);
+}
+
+.credits-audio-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding: 11px 2px;
+  border-bottom: 1px solid rgba(96, 75, 61, 0.12);
+}
+
+.credits-audio-list a,
+.credits-source-link {
+  color: var(--text, #604B3D);
+  font-weight: 700;
+  text-decoration-color: rgba(96, 75, 61, 0.4);
+  text-underline-offset: 3px;
+}
+
+.credits-audio-list a:hover,
+.credits-source-link:hover {
+  color: var(--orange, #F07818);
+}
+
+.credits-audio-list span {
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: right;
+}
+
+.credits-source-link {
+  display: inline-block;
+  margin: 0 0 14px;
+}
+
+@media (max-width: 600px) {
+  .credits-audio-list {
+    grid-template-columns: 1fr;
+  }
+
+  .credits-audio-list li {
+    padding: 10px 2px;
+  }
+}
