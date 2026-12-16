@@ -1979,7 +1979,7 @@ function renderHistory() {
 const PASSPORT_DESTINATIONS = [
   {
     id: "warszawa", name: "Warszawa", spanish: "Varsovia",
-    region: "Mazowieckie", x: 65, y: 48, icon: "🏙️",
+    region: "Mazowieckie", x: 67, y: 44, icon: "🏙️",
     description: "La capital de Polonia, reconstruida después de la Segunda Guerra Mundial.",
     landmark: "Stare Miasto y el Castillo Real",
     culture: "La ciudad combina su casco histórico reconstruido con una vida urbana moderna.",
@@ -1995,7 +1995,7 @@ const PASSPORT_DESTINATIONS = [
   },
   {
     id: "krakow", name: "Kraków", spanish: "Cracovia",
-    region: "Małopolskie", x: 57, y: 79, icon: "🏰",
+    region: "Małopolskie", x: 58, y: 82, icon: "🏰",
     description: "Una de las ciudades históricas más conocidas de Polonia.",
     landmark: "Wawel y Rynek Główny",
     culture: "Su plaza medieval y el castillo de Wawel forman parte de su identidad.",
@@ -2023,7 +2023,7 @@ const PASSPORT_DESTINATIONS = [
     correct: 1,
     imageFile: "Gdansk stare miasto.jpg",
     imageAuthor: "Winchester1899",
-    imageLicense: "licencia indicada en Commons"
+    imageLicense: "CC BY-SA 4.0"
   },
   {
     id: "wroclaw", name: "Wrocław", spanish: "Breslavia",
@@ -2039,11 +2039,11 @@ const PASSPORT_DESTINATIONS = [
     correct: 0,
     imageFile: "Wrocław Old Town.jpg",
     imageAuthor: "Radek Kucharski",
-    imageLicense: "licencia indicada en Commons"
+    imageLicense: "CC BY 4.0"
   },
   {
     id: "poznan", name: "Poznań", spanish: "Poznan",
-    region: "Wielkopolskie", x: 39, y: 48, icon: "🐐",
+    region: "Wielkopolskie", x: 29, y: 41, icon: "🐐",
     description: "Una ciudad importante en la historia temprana del Estado polaco.",
     landmark: "Stary Rynek y el Ayuntamiento",
     culture: "Dos cabritos mecánicos aparecen al mediodía en la torre del Ayuntamiento.",
@@ -2059,7 +2059,7 @@ const PASSPORT_DESTINATIONS = [
   },
   {
     id: "torun", name: "Toruń", spanish: "Toruń",
-    region: "Kujawsko-Pomorskie", x: 49, y: 35, icon: "🍪",
+    region: "Kujawsko-Pomorskie", x: 45, y: 31, icon: "🍪",
     description: "Ciudad medieval famosa por su arquitectura y sus tradicionales galletas de jengibre.",
     landmark: "Casco antiguo y Casa de Copérnico",
     culture: "El piernik es uno de sus productos tradicionales más conocidos.",
@@ -2071,11 +2071,11 @@ const PASSPORT_DESTINATIONS = [
     correct: 1,
     imageFile: "Toruń,Stare Miasto ,Panorama.jpg",
     imageAuthor: "Justyna129",
-    imageLicense: "licencia indicada en Commons"
+    imageLicense: "CC BY-SA 4.0"
   },
   {
     id: "lodz", name: "Łódź", spanish: "Lodz",
-    region: "Łódzkie", x: 49, y: 56, icon: "🎬",
+    region: "Łódzkie", x: 53, y: 52, icon: "🎬",
     description: "Ciudad marcada por su pasado industrial y su tradición cinematográfica.",
     landmark: "Ulica Piotrkowska y Manufaktura",
     culture: "Sus antiguas fábricas textiles se han transformado en espacios culturales y comerciales.",
@@ -2087,11 +2087,11 @@ const PASSPORT_DESTINATIONS = [
     correct: 1,
     imageFile: "Piotrkowska Street, Łódź.jpg",
     imageAuthor: "Luxtaythe2nd",
-    imageLicense: "licencia indicada en Commons"
+    imageLicense: "CC BY-SA 4.0"
   },
   {
     id: "lublin", name: "Lublin", spanish: "Lublin",
-    region: "Lubelskie", x: 77, y: 68, icon: "🏛️",
+    region: "Lubelskie", x: 84, y: 61, icon: "🏛️",
     description: "Ciudad histórica del este de Polonia, con una importante tradición universitaria.",
     landmark: "Castillo de Lublin y casco antiguo",
     culture: "Su historia refleja la convivencia de distintas culturas y tradiciones.",
@@ -2107,7 +2107,7 @@ const PASSPORT_DESTINATIONS = [
   },
   {
     id: "szczecin", name: "Szczecin", spanish: "Szczecin",
-    region: "Zachodniopomorskie", x: 14, y: 34, icon: "⛵",
+    region: "Zachodniopomorskie", x: 8, y: 24, icon: "⛵",
     description: "Ciudad portuaria del noroeste de Polonia, cerca de la frontera alemana.",
     landmark: "Wały Chrobrego y el castillo de los duques de Pomerania",
     culture: "Su historia está estrechamente ligada al río Óder y a la navegación.",
@@ -2151,11 +2151,11 @@ const PASSPORT_DESTINATIONS = [
     correct: 1,
     imageFile: "Malbork Castle.jpg",
     imageAuthor: "KyokoMai",
-    imageLicense: "licencia indicada en Commons"
+    imageLicense: "CC BY-SA 4.0"
   },
   {
     id: "bialystok", name: "Białystok", spanish: "Bialystok",
-    region: "Podlaskie", x: 85, y: 34, icon: "🌳",
+    region: "Podlaskie", x: 90, y: 29, icon: "🌳",
     description: "Ciudad del noreste de Polonia, rodeada de paisajes naturales.",
     landmark: "Palacio Branicki",
     culture: "La región de Podlasie es conocida por su diversidad cultural y natural.",
@@ -2167,11 +2167,11 @@ const PASSPORT_DESTINATIONS = [
     correct: 0,
     imageFile: "Bialystok Palac Branickich.jpg",
     imageAuthor: "Marek and Ewa Wojciechowscy",
-    imageLicense: "licencia indicada en Commons"
+    imageLicense: "CC BY-SA 3.0"
   },
   {
     id: "olsztyn", name: "Olsztyn", spanish: "Olsztyn",
-    region: "Warmińsko-Mazurskie", x: 66, y: 24, icon: "🌊",
+    region: "Warmińsko-Mazurskie", x: 63, y: 18, icon: "🌊",
     description: "Ciudad rodeada de lagos, en la región de Warmia y Masuria.",
     landmark: "Castillo capitular de Warmia",
     culture: "La zona es conocida por sus lagos, bosques y actividades al aire libre.",
@@ -2183,7 +2183,7 @@ const PASSPORT_DESTINATIONS = [
     correct: 1,
     imageFile: "Olsztyn – castle.jpg",
     imageAuthor: "Julian Nyča",
-    imageLicense: "licencia indicada en Commons"
+    imageLicense: "CC BY-SA 3.0"
   }
 ];
 
