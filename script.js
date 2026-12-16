@@ -1979,7 +1979,7 @@ function renderHistory() {
 const PASSPORT_DESTINATIONS = [
   {
     id: "warszawa", name: "Warszawa", spanish: "Varsovia",
-    region: "Mazowieckie", x: 65, y: 48, icon: "🏙️",
+    region: "Mazowieckie", x: 67, y: 44, icon: "🏙️",
     description: "La capital de Polonia, reconstruida después de la Segunda Guerra Mundial.",
     landmark: "Stare Miasto y el Castillo Real",
     culture: "La ciudad combina su casco histórico reconstruido con una vida urbana moderna.",
@@ -1988,11 +1988,14 @@ const PASSPORT_DESTINATIONS = [
     pronunciation: "GDYE yest TSÉN-trum",
     question: "¿Qué ciudad es la capital de Polonia?",
     options: ["Kraków", "Warszawa", "Gdańsk"],
-    correct: 1
+    correct: 1,
+    imageFile: "Warszawa panorama.jpg",
+    imageAuthor: "Robert Parma",
+    imageLicense: "CC BY-SA 3.0"
   },
   {
     id: "krakow", name: "Kraków", spanish: "Cracovia",
-    region: "Małopolskie", x: 57, y: 79, icon: "🏰",
+    region: "Małopolskie", x: 58, y: 82, icon: "🏰",
     description: "Una de las ciudades históricas más conocidas de Polonia.",
     landmark: "Wawel y Rynek Główny",
     culture: "Su plaza medieval y el castillo de Wawel forman parte de su identidad.",
@@ -2001,7 +2004,10 @@ const PASSPORT_DESTINATIONS = [
     pronunciation: "GDYE yest RÍ-nek",
     question: "¿Qué castillo histórico se encuentra en Cracovia?",
     options: ["Wawel", "Malbork", "Książ"],
-    correct: 0
+    correct: 0,
+    imageFile: "Old Town, view from S, Kraków, Poland.jpg",
+    imageAuthor: "Zygmunt Put",
+    imageLicense: "CC BY-SA 4.0"
   },
   {
     id: "gdansk", name: "Gdańsk", spanish: "Gdansk",
@@ -2014,7 +2020,10 @@ const PASSPORT_DESTINATIONS = [
     pronunciation: "GDYE yest MÓ-zhe",
     question: "¿Junto a qué mar se encuentra Gdańsk?",
     options: ["Mar Negro", "Mar Báltico", "Mar Mediterráneo"],
-    correct: 1
+    correct: 1,
+    imageFile: "Gdansk stare miasto.jpg",
+    imageAuthor: "Winchester1899",
+    imageLicense: "CC BY-SA 4.0"
   },
   {
     id: "wroclaw", name: "Wrocław", spanish: "Breslavia",
@@ -2027,11 +2036,14 @@ const PASSPORT_DESTINATIONS = [
     pronunciation: "Í-le kosh-TÚ-ye BÍ-let",
     question: "¿Qué pequeñas figuras son famosas en Wrocław?",
     options: ["Gnomos", "Dragones marinos", "Águilas"],
-    correct: 0
+    correct: 0,
+    imageFile: "Wrocław Old Town.jpg",
+    imageAuthor: "Radek Kucharski",
+    imageLicense: "CC BY 4.0"
   },
   {
     id: "poznan", name: "Poznań", spanish: "Poznan",
-    region: "Wielkopolskie", x: 39, y: 48, icon: "🐐",
+    region: "Wielkopolskie", x: 29, y: 41, icon: "🐐",
     description: "Una ciudad importante en la historia temprana del Estado polaco.",
     landmark: "Stary Rynek y el Ayuntamiento",
     culture: "Dos cabritos mecánicos aparecen al mediodía en la torre del Ayuntamiento.",
@@ -2040,11 +2052,14 @@ const PASSPORT_DESTINATIONS = [
     pronunciation: "po-PRÓ-she KÁ-ve",
     question: "¿Qué animales aparecen en el reloj del Ayuntamiento?",
     options: ["Cabritos", "Caballos", "Cisnes"],
-    correct: 0
+    correct: 0,
+    imageFile: "Stare Miasto Poznań.jpg",
+    imageAuthor: "Andrzej Matras",
+    imageLicense: "CC0 1.0"
   },
   {
     id: "torun", name: "Toruń", spanish: "Toruń",
-    region: "Kujawsko-Pomorskie", x: 49, y: 35, icon: "🍪",
+    region: "Kujawsko-Pomorskie", x: 45, y: 31, icon: "🍪",
     description: "Ciudad medieval famosa por su arquitectura y sus tradicionales galletas de jengibre.",
     landmark: "Casco antiguo y Casa de Copérnico",
     culture: "El piernik es uno de sus productos tradicionales más conocidos.",
@@ -2053,11 +2068,14 @@ const PASSPORT_DESTINATIONS = [
     pronunciation: "CHI to yest da-LE-ko",
     question: "¿Por qué dulce tradicional es conocida Toruń?",
     options: ["Pierogi", "Piernik", "Sernik"],
-    correct: 1
+    correct: 1,
+    imageFile: "Toruń,Stare Miasto ,Panorama.jpg",
+    imageAuthor: "Justyna129",
+    imageLicense: "CC BY-SA 4.0"
   },
   {
     id: "lodz", name: "Łódź", spanish: "Lodz",
-    region: "Łódzkie", x: 49, y: 56, icon: "🎬",
+    region: "Łódzkie", x: 53, y: 52, icon: "🎬",
     description: "Ciudad marcada por su pasado industrial y su tradición cinematográfica.",
     landmark: "Ulica Piotrkowska y Manufaktura",
     culture: "Sus antiguas fábricas textiles se han transformado en espacios culturales y comerciales.",
@@ -2066,11 +2084,14 @@ const PASSPORT_DESTINATIONS = [
     pronunciation: "GDYE yest u-LÍ-tsa",
     question: "¿Qué actividad industrial marcó la historia de Łódź?",
     options: ["Pesca", "Industria textil", "Minería de sal"],
-    correct: 1
+    correct: 1,
+    imageFile: "Piotrkowska Street, Łódź.jpg",
+    imageAuthor: "Luxtaythe2nd",
+    imageLicense: "CC BY-SA 4.0"
   },
   {
     id: "lublin", name: "Lublin", spanish: "Lublin",
-    region: "Lubelskie", x: 77, y: 68, icon: "🏛️",
+    region: "Lubelskie", x: 84, y: 61, icon: "🏛️",
     description: "Ciudad histórica del este de Polonia, con una importante tradición universitaria.",
     landmark: "Castillo de Lublin y casco antiguo",
     culture: "Su historia refleja la convivencia de distintas culturas y tradiciones.",
@@ -2079,11 +2100,14 @@ const PASSPORT_DESTINATIONS = [
     pronunciation: "SHÚ-kam DVÓR-tsa",
     question: "¿En qué parte de Polonia se encuentra Lublin?",
     options: ["Este", "Oeste", "Norte"],
-    correct: 0
+    correct: 0,
+    imageFile: "Old Town Lublin (2).jpg",
+    imageAuthor: "MOs810",
+    imageLicense: "CC BY-SA 4.0"
   },
   {
     id: "szczecin", name: "Szczecin", spanish: "Szczecin",
-    region: "Zachodniopomorskie", x: 14, y: 34, icon: "⛵",
+    region: "Zachodniopomorskie", x: 8, y: 24, icon: "⛵",
     description: "Ciudad portuaria del noroeste de Polonia, cerca de la frontera alemana.",
     landmark: "Wały Chrobrego y el castillo de los duques de Pomerania",
     culture: "Su historia está estrechamente ligada al río Óder y a la navegación.",
@@ -2092,7 +2116,10 @@ const PASSPORT_DESTINATIONS = [
     pronunciation: "GDYE yest pshi-STA-nek",
     question: "¿Qué río está estrechamente relacionado con Szczecin?",
     options: ["Vístula", "Óder", "Dniéper"],
-    correct: 1
+    correct: 1,
+    imageFile: "Szczecin panorama.jpg",
+    imageAuthor: "Szczecinolog",
+    imageLicense: "CC BY-SA 3.0"
   },
   {
     id: "zakopane", name: "Zakopane", spanish: "Zakopane",
@@ -2105,7 +2132,10 @@ const PASSPORT_DESTINATIONS = [
     pronunciation: "LÚ-bye GÚ-ri",
     question: "¿En qué cordillera se encuentra Zakopane?",
     options: ["Tatras", "Sudetes", "Cárpatos occidentales"],
-    correct: 0
+    correct: 0,
+    imageFile: "Zakopane krupówki.jpg",
+    imageAuthor: "Zemxer",
+    imageLicense: "CC BY-SA 4.0"
   },
   {
     id: "malbork", name: "Malbork", spanish: "Malbork",
@@ -2118,11 +2148,14 @@ const PASSPORT_DESTINATIONS = [
     pronunciation: "JTSÉ ZVYE-dzhich ZÁ-mek",
     question: "¿De qué material destaca el castillo de Malbork?",
     options: ["Madera", "Ladrillo", "Mármol"],
-    correct: 1
+    correct: 1,
+    imageFile: "Malbork Castle.jpg",
+    imageAuthor: "KyokoMai",
+    imageLicense: "CC BY-SA 4.0"
   },
   {
     id: "bialystok", name: "Białystok", spanish: "Bialystok",
-    region: "Podlaskie", x: 85, y: 34, icon: "🌳",
+    region: "Podlaskie", x: 90, y: 29, icon: "🌳",
     description: "Ciudad del noreste de Polonia, rodeada de paisajes naturales.",
     landmark: "Palacio Branicki",
     culture: "La región de Podlasie es conocida por su diversidad cultural y natural.",
@@ -2131,11 +2164,14 @@ const PASSPORT_DESTINATIONS = [
     pronunciation: "GDYE yest park",
     question: "¿En qué región se encuentra Białystok?",
     options: ["Podlaskie", "Śląskie", "Lubuskie"],
-    correct: 0
+    correct: 0,
+    imageFile: "Bialystok Palac Branickich.jpg",
+    imageAuthor: "Marek and Ewa Wojciechowscy",
+    imageLicense: "CC BY-SA 3.0"
   },
   {
     id: "olsztyn", name: "Olsztyn", spanish: "Olsztyn",
-    region: "Warmińsko-Mazurskie", x: 66, y: 24, icon: "🌊",
+    region: "Warmińsko-Mazurskie", x: 63, y: 18, icon: "🌊",
     description: "Ciudad rodeada de lagos, en la región de Warmia y Masuria.",
     landmark: "Castillo capitular de Warmia",
     culture: "La zona es conocida por sus lagos, bosques y actividades al aire libre.",
@@ -2144,7 +2180,10 @@ const PASSPORT_DESTINATIONS = [
     pronunciation: "CHI yest ye-ZHÓ-ro",
     question: "¿Por qué paisaje es conocida Masuria?",
     options: ["Desiertos", "Lagos", "Volcanes"],
-    correct: 1
+    correct: 1,
+    imageFile: "Olsztyn – castle.jpg",
+    imageAuthor: "Julian Nyča",
+    imageLicense: "CC BY-SA 3.0"
   }
 ];
 
@@ -2173,6 +2212,177 @@ function passportSnapshot() {
   }
 }
 
+
+
+// ==================================================
+// AUDIO E IMÁGENES ABIERTAS · POLACO
+// Las grabaciones Commons se priorizan. Para el resto,
+// se usa únicamente una voz instalada con locale pl-*;
+// nunca se presenta TTS como grabación nativa.
+// ==================================================
+
+const POLISH_AUDIO_RECORDINGS = {
+  "dzień dobry": { file: "Pl-dzień dobry.ogg", author: "Odder", license: "CC BY-SA 2.5" },
+  "proszę": { file: "Pl-proszę.ogg", author: "Tomasz Kozłowski (Odder)", license: "CC BY-SA 2.5" },
+  "dziękuję": { file: "Pl-dziękuję.ogg", author: "Odder", license: "CC BY-SA 2.5" },
+  "dziękuję bardzo": { file: "Pl-dziękuję bardzo.ogg", author: "Equadus", license: "CC BY-SA 2.5 / GFDL; grabación descrita como voz masculina nativa" },
+  "nie rozumiem": { file: "Pl-nie rozumiem.ogg", author: "Derbeth", license: "CC BY 2.5 / CC BY-SA 3.0" },
+  "do widzenia": { file: "Pl-do widzenia-2.ogg", author: "SirPL0", license: "Dominio público" },
+  "tak": { file: "Pl-tak.ogg", author: "Odder", license: "CC BY-SA 2.5" },
+  "bigos": { file: "Pl-bigos.ogg", author: "Equadus", license: "CC BY-SA 3.0" },
+  "barszcz": { file: "Pl-barszcz.ogg", author: "Equadus", license: "CC BY-SA 3.0" },
+  "oscypek": { file: "Pl-oscypek.ogg", author: "Equadus", license: "CC BY-SA 3.0" },
+  "kraków": { file: "LL-Q809 (pol)-DrPZ-Kraków.wav", author: "DrPZ · Lingua Libre", license: "CC BY 4.0" },
+  "cześć": { file: "Pl-cześć-2.ogg", author: "SirPL0", license: "Dominio público; grabación descrita como voz nativa polaca" },
+  "dom": { file: "Pl-dom.ogg", author: "Tsca", license: "Dominio público; grabación descrita como voz nativa polaca" },
+  "kot": { file: "Pl-kot.ogg", author: "Halibutt", license: "CC BY-SA 3.0 / GFDL" },
+  "woda": { file: "Pl-woda.ogg", author: "Frizabela", license: "CC BY 2.5 / CC BY-SA 3.0" },
+  "dobranoc": { file: "Pl-dobranoc.ogg", author: "Odder", license: "CC BY-SA 2.5" },
+  "bardzo": { file: "Pl-bardzo.ogg", author: "Derbeth", license: "CC BY 2.5 / GFDL" },
+  "źle": { file: "Pl-źle.ogg", author: "Derbeth", license: "CC BY 2.5" },
+  "imię": { file: "Pl-imię.ogg", author: "Derbeth", license: "CC BY 2.5 / CC BY-SA 3.0" },
+  "jak masz na imię": { file: "Pl-jak masz na imię-3.oga", author: "Borys Kozielski", license: "CC BY 4.0" }
+};
+
+function normalizePolishAudioText(value) {
+  return String(value || "")
+    .normalize("NFC")
+    .toLocaleLowerCase("pl-PL")
+    .replace(/[.!?,;:]+$/g, "")
+    .trim();
+}
+
+function polishAudioIdleLabel(text) {
+  return POLISH_AUDIO_RECORDINGS[normalizePolishAudioText(text)]
+    ? "🔊 Escuchar"
+    : "🔊 Voz del dispositivo";
+}
+
+function polishAudioButton(text, extraClass = "") {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = ("polish-audio-button " + extraClass).trim();
+  button.dataset.polishAudio = text;
+  button.setAttribute("aria-label", "Escuchar en polaco: " + text);
+  const recording = POLISH_AUDIO_RECORDINGS[normalizePolishAudioText(text)];
+  button.textContent = polishAudioIdleLabel(text);
+  button.title = recording
+    ? "Grabación humana en polaco · " + recording.author + " · " + recording.license
+    : "Usa una voz polaca instalada en el dispositivo; esta alternativa es voz sintética, no una grabación humana.";
+  return button;
+}
+
+let activePolishAudio = null;
+let activePolishAudioButton = null;
+let activePolishSpeechButton = null;
+
+function playPolishAudio(text, button) {
+  const recording = POLISH_AUDIO_RECORDINGS[normalizePolishAudioText(text)];
+  if (activePolishAudio) {
+    activePolishAudio.pause();
+    if (activePolishAudioButton) {
+      activePolishAudioButton.disabled = false;
+      activePolishAudioButton.textContent = polishAudioIdleLabel(activePolishAudioButton.dataset.polishAudio);
+    }
+    activePolishAudio = null;
+    activePolishAudioButton = null;
+  }
+  if (activePolishSpeechButton) {
+    activePolishSpeechButton.disabled = false;
+    activePolishSpeechButton.textContent = polishAudioIdleLabel(activePolishSpeechButton.dataset.polishAudio);
+    activePolishSpeechButton = null;
+  }
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  if (recording) {
+    const audioUrl = "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(recording.file);
+    const audio = new Audio(audioUrl);
+    activePolishAudio = audio;
+    activePolishAudioButton = button;
+    button.disabled = true;
+    button.textContent = "▶ Reproduciendo";
+    audio.addEventListener("ended", () => {
+      button.disabled = false;
+      button.textContent = polishAudioIdleLabel(text);
+      activePolishAudio = null;
+      activePolishAudioButton = null;
+    }, { once: true });
+    audio.addEventListener("error", () => {
+      button.disabled = false;
+      button.textContent = "Audio no disponible";
+      activePolishAudio = null;
+      activePolishAudioButton = null;
+    }, { once: true });
+    audio.play().catch(() => {
+      button.disabled = false;
+      button.textContent = "Toca para volver a intentar";
+      activePolishAudio = null;
+      activePolishAudioButton = null;
+    });
+    return;
+  }
+
+  if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
+    button.textContent = "Audio no disponible";
+    return;
+  }
+  const voices = window.speechSynthesis.getVoices();
+  const polishVoice = voices.find(voice => /^pl([_-]|$)/i.test(voice.lang));
+  if (!polishVoice) {
+    button.textContent = "Voz polaca no instalada";
+    button.title = "Este dispositivo no ofrece una voz polaca. No se sustituirá por una voz de otro idioma.";
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = polishVoice.lang;
+  utterance.voice = polishVoice;
+  utterance.rate = 0.88;
+  utterance.onend = () => {
+    button.disabled = false;
+    button.textContent = polishAudioIdleLabel(text);
+    if (activePolishSpeechButton === button) activePolishSpeechButton = null;
+  };
+  utterance.onerror = () => {
+    button.disabled = false;
+    button.textContent = "No se pudo reproducir";
+    if (activePolishSpeechButton === button) activePolishSpeechButton = null;
+  };
+  activePolishSpeechButton = button;
+  button.disabled = true;
+  button.textContent = "▶ Reproduciendo";
+  window.speechSynthesis.speak(utterance);
+}
+
+document.addEventListener("click", event => {
+  const button = event.target.closest("[data-polish-audio]");
+  if (!button) return;
+  event.preventDefault();
+  playPolishAudio(button.dataset.polishAudio || "", button);
+});
+
+function commonsFileUrl(file, width = 900) {
+  return "https://commons.wikimedia.org/wiki/Special:FilePath/" +
+    encodeURIComponent(file) + "?width=" + width;
+}
+
+function commonsFilePage(file) {
+  return "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(file.replace(/ /g, "_"));
+}
+
+function passportPhoto(file, alt, className = "passport-photo") {
+  const img = document.createElement("img");
+  img.className = className;
+  img.src = commonsFileUrl(file, 1000);
+  img.alt = alt;
+  img.loading = "lazy";
+  img.decoding = "async";
+  img.referrerPolicy = "no-referrer";
+  img.addEventListener("error", () => {
+    img.hidden = true;
+  }, { once: true });
+  return img;
+}
+
 function passportElement(tag, className, text) {
   const element = document.createElement(tag);
   if (className) element.className = className;
@@ -2186,20 +2396,19 @@ function renderPassportMap(snapshot) {
   const mapSection = passportElement("section", "passport-map-section");
   mapSection.append(
     passportElement("h2", "", "Explora el mapa de Polonia"),
-    passportElement("p", "passport-note", "Mapa ilustrativo con la silueta del país y las ubicaciones aproximadas de sus ciudades. Selecciona un destino para conocerlo.")
+    passportElement("p", "passport-note", "Silueta real de las fronteras de Polonia. Los marcadores son aproximados: pulsa una ciudad para abrir su ficha, ver fotografías y escuchar una frase en polaco.")
   );
 
   const map = passportElement("div", "passport-map-surface");
   map.setAttribute("role", "group");
-  map.setAttribute("aria-label", "Mapa ilustrativo de Polonia con ciudades interactivas");
-  map.innerHTML = `
-    <svg class="passport-poland-shape" viewBox="0 0 100 100" role="img" aria-label="Silueta geográfica ilustrativa de Polonia" preserveAspectRatio="xMidYMid meet">
-      <path class="passport-poland-land" d="M17 13 L25 8 L34 11 L42 7 L49 11 L58 8 L66 13 L75 11 L82 18 L89 21 L86 30 L91 37 L85 45 L88 54 L80 60 L82 69 L75 75 L70 85 L61 88 L54 84 L46 91 L38 86 L31 88 L26 80 L19 78 L17 69 L11 63 L15 54 L10 46 L14 38 L11 29 L16 22 Z"/>
-      <path class="passport-poland-border" d="M17 13 L25 8 L34 11 L42 7 L49 11 L58 8 L66 13 L75 11 L82 18 L89 21 L86 30 L91 37 L85 45 L88 54 L80 60 L82 69 L75 75 L70 85 L61 88 L54 84 L46 91 L38 86 L31 88 L26 80 L19 78 L17 69 L11 63 L15 54 L10 46 L14 38 L11 29 L16 22 Z"/>
-      <text x="50" y="51" class="passport-map-country-label">POLSKA</text>
-      <text x="50" y="57" class="passport-map-country-subtitle">POLONIA</text>
-    </svg>
-  `;
+  map.setAttribute("aria-label", "Mapa real de Polonia con ciudades seleccionables");
+  const mapImage = passportElement("img", "passport-poland-shape");
+  mapImage.src = "https://commons.wikimedia.org/wiki/Special:FilePath/Poland_-_shape.svg";
+  mapImage.alt = "Silueta real de las fronteras de Polonia";
+  mapImage.loading = "lazy";
+  mapImage.decoding = "async";
+  map.appendChild(mapImage);
+  map.appendChild(passportElement("span", "passport-map-country-label", "POLSKA"));
 
   PASSPORT_DESTINATIONS.forEach(city => {
     const pin = passportElement(
@@ -2225,6 +2434,11 @@ function renderPassportMap(snapshot) {
     passportElement("span", "", "🟢 Descubierto")
   );
   mapSection.appendChild(legend);
+  const mapCreditLink = passportElement("a", "passport-photo-credit", "Silueta de Polonia: Marcin “dome” Dąbrowski · dominio público · Wikimedia Commons");
+  mapCreditLink.href = "https://commons.wikimedia.org/wiki/File:Poland_-_shape.svg";
+  mapCreditLink.target = "_blank";
+  mapCreditLink.rel = "noopener noreferrer";
+  mapSection.appendChild(mapCreditLink);
 
   const list = passportElement("div", "passport-city-grid");
   PASSPORT_DESTINATIONS.forEach(city => {
@@ -2235,6 +2449,14 @@ function renderPassportMap(snapshot) {
       passportElement("span", "passport-city-icon", city.icon),
       passportElement("span", "passport-city-status", isDiscovered ? "Descubierto" : "Por descubrir")
     );
+    if (city.imageFile) {
+      card.appendChild(passportPhoto(city.imageFile, "Fotografía de " + city.name));
+      const credit = passportElement("a", "passport-photo-credit", "Foto: " + city.imageAuthor + " · " + city.imageLicense);
+      credit.href = commonsFilePage(city.imageFile);
+      credit.target = "_blank";
+      credit.rel = "noopener noreferrer";
+      card.appendChild(credit);
+    }
     card.append(
       top,
       passportElement("h3", "", city.name),
@@ -2267,11 +2489,20 @@ function renderPassportDestination(snapshot, id) {
   const back = passportElement("button", "back-button", "← Volver al mapa");
   back.type = "button";
   back.dataset.passportAction = "back";
+  detail.append(back);
+  if (city.imageFile) {
+    detail.appendChild(passportPhoto(city.imageFile, "Vista de " + city.name, "passport-photo passport-city-hero"));
+    const credit = passportElement("a", "passport-photo-credit", "Fotografía: " + city.imageAuthor + " · " + city.imageLicense + " · Wikimedia Commons");
+    credit.href = commonsFilePage(city.imageFile);
+    credit.target = "_blank";
+    credit.rel = "noopener noreferrer";
+    detail.appendChild(credit);
+  }
   detail.append(
-    back,
     passportElement("span", "passport-detail-icon", city.icon),
     passportElement("p", "eyebrow", city.region),
     passportElement("h2", "", city.name + " · " + city.spanish),
+    polishAudioButton(city.name),
     passportElement("p", "passport-detail-description", city.description),
     passportElement("h3", "", "Lugar emblemático"),
     passportElement("p", "", city.landmark),
@@ -2279,6 +2510,7 @@ function renderPassportDestination(snapshot, id) {
     passportElement("p", "", city.culture),
     passportElement("h3", "", "Una frase para tu viaje"),
     passportElement("p", "passport-polish-phrase", city.phrase),
+    polishAudioButton(city.phrase),
     passportElement("p", "", city.translation),
     passportElement("small", "passport-pronunciation", "Pronunciación: " + city.pronunciation)
   );
@@ -2387,12 +2619,44 @@ function renderPassportCultureDetail() {
     );
   });
 
+  if (passportSelectedCulture === "gastronomy") {
+    const foods = [
+      { name: "Pierogi", note: "Masa rellena; puede llevar patata y queso, carne, col, setas o fruta.", file: "Just made pierogi.jpg", author: "Jakub T. Jankiewicz", license: "CC BY-SA 4.0" },
+      { name: "Żurek", note: "Sopa de centeno fermentado, a menudo con huevo y salchicha blanca.", file: "Żurek soup.jpg", author: "Maksym Kozlenko", license: "CC BY-SA 4.0" },
+      { name: "Bigos", note: "Guiso de col fresca y fermentada con distintas carnes.", file: "Bigos - 2024.03.01.jpg", author: "Aw58", license: "CC BY-SA 4.0" },
+      { name: "Barszcz", note: "Sopa de remolacha, servida clara o con uszka.", file: "Barszcz.jpg", author: "Ludek", license: "CC BY-SA 4.0 / GFDL" },
+      { name: "Oscypek", note: "Queso ahumado de oveja tradicional de Podhale.", file: "Oscypki.jpg", author: "Pawel Swiegoda", license: "CC BY-SA 2.5" },
+      { name: "Sernik", note: "Tarta polaca de queso fresco.", file: "2023 Sernik polski (1).jpg", author: "Jacek Halicki", license: "CC BY-SA 4.0" }
+    ];
+    const gallery = passportElement("div", "passport-food-grid");
+    foods.forEach(food => {
+      const foodCard = passportElement("article", "passport-food-card");
+      foodCard.appendChild(passportPhoto(food.file, "Plato polaco: " + food.name));
+      foodCard.append(
+        passportElement("h3", "", food.name),
+        passportElement("p", "", food.note),
+        polishAudioButton(food.name)
+      );
+      const credit = passportElement("a", "passport-photo-credit", food.author + " · " + food.license + " · Wikimedia Commons");
+      credit.href = commonsFilePage(food.file);
+      credit.target = "_blank";
+      credit.rel = "noopener noreferrer";
+      foodCard.appendChild(credit);
+      gallery.appendChild(foodCard);
+    });
+    detail.append(
+      passportElement("h3", "passport-culture-section-title", "Platos polacos en fotografías"),
+      gallery
+    );
+  }
+
   detail.appendChild(passportElement("h3", "passport-culture-section-title", "Palabras en polaco"));
   const words = passportElement("div", "passport-culture-words");
   data.words.forEach(word => {
     const card = passportElement("article", "passport-phrase-card");
     card.append(
       passportElement("strong", "passport-polish-phrase", word[0]),
+      polishAudioButton(word[0]),
       passportElement("span", "", word[1]),
       passportElement("small", "passport-pronunciation", "Pronunciación: " + word[2])
     );
@@ -2445,6 +2709,7 @@ function renderPassportLearning() {
     const card = passportElement("article", "passport-phrase-card");
     card.append(
       passportElement("strong", "passport-polish-phrase", phrase[0]),
+      polishAudioButton(phrase[0]),
       passportElement("span", "", phrase[1]),
       passportElement("small", "passport-pronunciation", "Pronunciación: " + phrase[2])
     );
@@ -2831,6 +3096,7 @@ function renderCafeStep() {
     <div class="daily-phrase">
       <p><strong>${step.speaker}</strong></p>
       <h2>${step.polish}</h2>
+      <button type="button" class="polish-audio-button" data-polish-audio="${escapeA0(step.polish)}">🔊 Escuchar en polaco</button>
 
       <p class="translation">
         ${step.translation}
@@ -4858,6 +5124,7 @@ function renderA0Lesson(lessonId) {
       <article class="lesson-card">
         <div class="unit-content">
           <h3>${escapeA0(word.word)}</h3>
+          <button type="button" class="polish-audio-button" data-polish-audio="${escapeA0(word.word)}">🔊 Escuchar en polaco</button>
           <p>${escapeA0(word.meaning)}</p>
 
           <p class="pronunciation">
@@ -4896,6 +5163,7 @@ function renderA0Lesson(lessonId) {
       <article class="feature-card">
         <div class="feature-content">
           <h3>${escapeA0(example.polish)}</h3>
+          <button type="button" class="polish-audio-button" data-polish-audio="${escapeA0(example.polish)}">🔊 Escuchar en polaco</button>
           <p>${escapeA0(example.translation)}</p>
 
           <p class="pronunciation">
