@@ -2005,9 +2005,9 @@ const PASSPORT_DESTINATIONS = [
     question: "¿Qué castillo histórico se encuentra en Cracovia?",
     options: ["Wawel", "Malbork", "Książ"],
     correct: 0,
-    imageFile: "Krakow Old Town (Stare Miasto).jpg",
-    imageAuthor: "Poeticbent",
-    imageLicense: "licencia indicada en Commons"
+    imageFile: "Old Town, view from S, Kraków, Poland.jpg",
+    imageAuthor: "Zygmunt Put",
+    imageLicense: "CC BY-SA 4.0"
   },
   {
     id: "gdansk", name: "Gdańsk", spanish: "Gdansk",
@@ -2222,11 +2222,22 @@ function passportSnapshot() {
 // ==================================================
 
 const POLISH_AUDIO_RECORDINGS = {
-  "Dzień dobry!": "https://commons.wikimedia.org/wiki/Special:FilePath/Pl-dzie%C5%84_dobry.ogg",
-  "Dzień dobry": "https://commons.wikimedia.org/wiki/Special:FilePath/Pl-dzie%C5%84_dobry.ogg",
-  "proszę": "https://commons.wikimedia.org/wiki/Special:FilePath/Pl-prosz%C4%99.ogg",
-  "Proszę": "https://commons.wikimedia.org/wiki/Special:FilePath/Pl-prosz%C4%99.ogg"
+  "dzień dobry": { file: "Pl-dzień dobry.ogg", author: "Odder", license: "CC BY-SA 2.5" },
+  "proszę": { file: "Pl-proszę.ogg", author: "Tomasz Kozłowski (Odder)", license: "CC BY-SA 2.5" },
+  "dziękuję": { file: "Pl-dziękuję.ogg", author: "Odder", license: "CC BY-SA 2.5" },
+  "dziękuję bardzo": { file: "Pl-dziękuję bardzo.ogg", author: "Equadus", license: "CC BY-SA 2.5 / GFDL; grabación descrita como voz masculina nativa" },
+  "nie rozumiem": { file: "Pl-nie rozumiem.ogg", author: "Derbeth", license: "CC BY 2.5 / CC BY-SA 3.0" },
+  "do widzenia": { file: "Pl-do widzenia-2.ogg", author: "SirPL0", license: "Dominio público" },
+  "tak": { file: "Pl-tak.ogg", author: "Odder", license: "CC BY-SA 2.5" }
 };
+
+function normalizePolishAudioText(value) {
+  return String(value || "")
+    .normalize("NFC")
+    .toLocaleLowerCase("pl-PL")
+    .replace(/[.!?,;:]+$/g, "")
+    .trim();
+}
 
 function polishAudioButton(text, extraClass = "") {
   const button = document.createElement("button");
@@ -2234,20 +2245,25 @@ function polishAudioButton(text, extraClass = "") {
   button.className = ("polish-audio-button " + extraClass).trim();
   button.dataset.polishAudio = text;
   button.setAttribute("aria-label", "Escuchar en polaco: " + text);
+  const recording = POLISH_AUDIO_RECORDINGS[normalizePolishAudioText(text)];
   button.textContent = "🔊 Escuchar";
+  button.title = recording
+    ? "Grabación humana en polaco · " + recording.author + " · " + recording.license
+    : "Usa una voz polaca instalada en el dispositivo; esta alternativa es voz sintética, no una grabación humana.";
   return button;
 }
 
 let activePolishAudio = null;
 
 function playPolishAudio(text, button) {
-  const recordedUrl = POLISH_AUDIO_RECORDINGS[text];
+  const recording = POLISH_AUDIO_RECORDINGS[normalizePolishAudioText(text)];
   if (activePolishAudio) {
     activePolishAudio.pause();
     activePolishAudio = null;
   }
-  if (recordedUrl) {
-    const audio = new Audio(recordedUrl);
+  if (recording) {
+    const audioUrl = "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(recording.file);
+    const audio = new Audio(audioUrl);
     activePolishAudio = audio;
     button.disabled = true;
     button.textContent = "▶ Reproduciendo";
@@ -2561,11 +2577,11 @@ function renderPassportCultureDetail() {
   if (passportSelectedCulture === "gastronomy") {
     const foods = [
       { name: "Pierogi", note: "Masa rellena; puede llevar patata y queso, carne, col, setas o fruta.", file: "Just made pierogi.jpg", author: "Jakub T. Jankiewicz", license: "CC BY-SA 4.0" },
-      { name: "Żurek", note: "Sopa de centeno fermentado, a menudo con huevo y salchicha blanca.", file: "Żurek.jpg", author: "Ludek", license: "licencia indicada en Commons" },
+      { name: "Żurek", note: "Sopa de centeno fermentado, a menudo con huevo y salchicha blanca.", file: "Żurek soup.jpg", author: "Maksym Kozlenko", license: "CC BY-SA 4.0" },
       { name: "Bigos", note: "Guiso de col fresca y fermentada con distintas carnes.", file: "Bigos - 2024.03.01.jpg", author: "Aw58", license: "CC BY-SA 4.0" },
-      { name: "Barszcz", note: "Sopa de remolacha, servida clara o con uszka.", file: "Barszcz.jpg", author: "Ludek", license: "licencia indicada en Commons" },
+      { name: "Barszcz", note: "Sopa de remolacha, servida clara o con uszka.", file: "Barszcz.jpg", author: "Ludek", license: "CC BY-SA 4.0 / GFDL" },
       { name: "Oscypek", note: "Queso ahumado de oveja tradicional de Podhale.", file: "Oscypki.jpg", author: "Pawel Swiegoda", license: "CC BY-SA 2.5" },
-      { name: "Sernik", note: "Tarta polaca de queso fresco.", file: "2023 Sernik polski (1).jpg", author: "Jacek Halicki", license: "licencia indicada en Commons" }
+      { name: "Sernik", note: "Tarta polaca de queso fresco.", file: "2023 Sernik polski (1).jpg", author: "Jacek Halicki", license: "CC BY-SA 4.0" }
     ];
     const gallery = passportElement("div", "passport-food-grid");
     foods.forEach(food => {
