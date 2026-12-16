@@ -3297,11 +3297,11 @@ function updateCafeMissionDisplay() {
 
   if (button) {
     if (completed) {
-      button.textContent = "Volver a practicar →";
+      button.textContent = "Practicar de nuevo →";
 
       button.setAttribute(
         "aria-label",
-        "Repetir la misión Un café en Polonia. Recompensa ya conseguida."
+        "Volver a practicar la misión Un café en Polonia. Recompensa ya conseguida."
       );
 
       button.title =
@@ -3720,15 +3720,17 @@ function completeCafeMission() {
 
       ${rewardMessage}
 
-      <button
-        type="button"
-        class="primary-button"
-        id="cafe-finish"
-      >
-        Volver a misiones →
+      <button type="button" class="primary-button" id="cafe-replay">
+        Practicar la misión otra vez →
+      </button>
+      <button type="button" class="text-button" id="cafe-finish">
+        Volver a misiones
       </button>
     </div>
   `;
+
+  document.getElementById("cafe-replay")
+    .addEventListener("click", beginCafeMission);
 
   document.getElementById("cafe-finish")
     .addEventListener("click", exitCafeMission);
@@ -3749,14 +3751,17 @@ function exitCafeMission() {
 // 40. INICIAR LA MISIÓN
 // ==================================================
 
-if (startCafeButton && cafeMissionPanel) {
-  startCafeButton.addEventListener("click", () => {
-    cafeStep = 0;
-
-    renderCafeStep();
-    navigateTo("cafe-mission");
-  });
+function beginCafeMission() {
+  cafeStep = 0;
+  renderCafeStep();
+  navigateTo("cafe-mission");
 }
+document.addEventListener("click", event => {
+  const trigger = event.target.closest("#start-cafe-mission");
+  if (!trigger) return;
+  event.preventDefault();
+  beginCafeMission();
+});
 
 
 // ==================================================
@@ -3790,6 +3795,58 @@ if (!showScreen(initialScreen)) {
 // FIN DEL MOTOR CZEŚĆ AMIGO
 // VERSIÓN 6
 // ==================================================
+
+/* LÁMINAS VISUALES INTERACTIVAS COMPARTIDAS POR A0 Y A1 */
+function escapeVisualWord(value) {
+  return String(value == null ? "" : value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+}
+function getVisualWordIcon(word) {
+  const text = (String(word.meaning || "") + " " + String(word.word || "")).toLowerCase();
+  const rules = [
+    [/famil|madre|padre|herman|mamá|papá|hijo|hija/, "👨‍👩‍👧‍👦"],
+    [/salud|hola|adiós|desped|buenos días/, "👋"],
+    [/nombre|llamo|nazywam/, "🪪"],
+    [/país|origen|colombia|polsk|ciudad|lugar/, "🗺️"],
+    [/idioma|hablo|mówię|lengua|español|polaco/, "💬"],
+    [/edad|años|lat|cumple/, "🎂"],
+    [/profes|trabaj|student|estudiante|nauczyciel/, "🧑‍💼"],
+    [/casa|habitación|dom|hogar|piso/, "🏠"],
+    [/comida|comer|pan|chleb|café|kawa|agua|woda|bebida/, "🥐"],
+    [/transporte|autobús|bus|tren|billete/, "🚌"],
+    [/letra|alfabeto|sonido|vocal/, "🔤"],
+    [/número|uno|dos|tres|cuatro|cinco|liczb/, "🔢"],
+    [/color|rojo|azul|verde|amarillo/, "🎨"],
+    [/gato|kot|perro|pies/, "🐾"],
+    [/tiempo|día|mañana|noche|hora/, "🕒"]
+  ];
+  const match = rules.find(([pattern]) => pattern.test(text));
+  return match ? match[1] : "✨";
+}
+function renderInteractiveVocabularyScene(vocabulary, sceneLabel) {
+  if (!Array.isArray(vocabulary) || !vocabulary.length) return "";
+  return '<section class="section-block visual-vocabulary-section"><div class="section-heading"><span class="eyebrow">DESCUBRE TOCANDO</span><h2>Explora las palabras</h2><p>Toca cada ilustración para descubrir su significado y escuchar cómo se pronuncia.</p></div><div class="visual-word-grid">' +
+    vocabulary.map((word, index) => {
+      const id = escapeVisualWord(sceneLabel + "-" + index);
+      const polish = escapeVisualWord(word.word);
+      const meaning = escapeVisualWord(word.meaning);
+      const pronunciation = escapeVisualWord(word.pronunciation || "");
+      return '<article class="visual-word-card"><button type="button" class="visual-word-trigger" data-visual-toggle="' + id + '" aria-expanded="false" aria-controls="visual-detail-' + id + '">' +
+        '<span class="visual-word-illustration" aria-hidden="true">' + getVisualWordIcon(word) + '</span><span class="visual-word-polish">' + polish + '</span><span class="visual-word-hint">Toca para descubrir</span></button>' +
+        '<div class="visual-word-detail" id="visual-detail-' + id + '" hidden><strong>' + meaning + '</strong><span>Pronunciación: ' + pronunciation + '</span><button type="button" class="polish-audio-button" data-polish-audio="' + polish + '">🔊 Escuchar</button></div></article>';
+    }).join("") + '</div></section>';
+}
+document.addEventListener("click", event => {
+  const toggle = event.target.closest("[data-visual-toggle]");
+  if (!toggle) return;
+  const detail = document.getElementById("visual-detail-" + toggle.dataset.visualToggle);
+  if (!detail) return;
+  const expanded = toggle.getAttribute("aria-expanded") === "true";
+  toggle.setAttribute("aria-expanded", String(!expanded));
+  detail.hidden = expanded;
+  const hint = toggle.querySelector(".visual-word-hint");
+  if (hint) hint.textContent = expanded ? "Toca para descubrir" : "Toca para ocultar";
+});
+
 /* =========================================================
    CZEŚĆ AMIGO · CURSO A0
    MÓDULO COMPLETO DE APRENDIZAJE
@@ -5498,6 +5555,8 @@ function renderA0Lesson(lessonId) {
       </div>
     </section>
 
+    ${renderInteractiveVocabularyScene(lesson.vocabulary, "a0-" + lesson.id)}
+
     <section class="section-block">
       <div class="section-heading">
         <h2>Vocabulario</h2>
@@ -7118,12 +7177,14 @@ function synchronizeA1Progress() {
 
 function getA1Access() {
   const api = window.CzeAmigoA0;
-  if (!api || typeof api.getProgressSnapshot !== "function") {
-    return { unlocked: false, completed: 0, total: 0, evaluations: 0, totalEvaluations: 0 };
+  let progress = null;
+  if (api && typeof api.getProgressSnapshot === "function") {
+    try { progress = api.getProgressSnapshot(); } catch (error) {
+      console.error("No se pudo consultar el progreso A0:", error);
+    }
   }
-  const progress = api.getProgressSnapshot();
   return {
-    unlocked: Boolean(progress && progress.isComplete),
+    unlocked: true,
     completed: progress ? progress.completedLessonCount : 0,
     total: progress ? progress.totalLessons : 0,
     evaluations: progress ? progress.completedEvaluations : 0,
@@ -7148,20 +7209,6 @@ function renderA1Dashboard() {
   synchronizeA1Progress();
 
   const access = getA1Access();
-  if (!access.unlocked) {
-    a1Screen.innerHTML =
-      '<section class="page-heading"><button class="back-button" data-a1-action="back-courses">← Volver a cursos</button>' +
-      '<span class="eyebrow">NIVEL A1 · PRINCIPIANTE</span><h1>Tu siguiente etapa en polaco</h1>' +
-      '<p>El nivel A1 amplía lo que aprendiste en A0 y te ayuda a desenvolverte en más situaciones cotidianas.</p></section>' +
-      '<section class="a1-lock-panel"><span class="a1-lock-icon">🔒</span><h2>Primero, consolida tu A0</h2>' +
-      '<p>La primera unidad A1 se abrirá cuando completes las 18 lecciones y las 6 evaluaciones del nivel inicial.</p>' +
-      '<div class="a1-gate-stats"><span><strong>' + access.completed + ' / ' + access.total + '</strong> lecciones A0</span>' +
-      '<span><strong>' + access.evaluations + ' / ' + access.totalEvaluations + '</strong> evaluaciones A0</span></div>' +
-      '<button type="button" class="primary-button" data-a1-action="open-a0">Continuar con A0 →</button></section>' +
-      renderA1Roadmap(false);
-    return;
-  }
-
   const totalLessons = A1_UNITS.reduce((sum, unit) => sum + unit.lessons.length, 0);
   const completedLessons = A1_UNITS.reduce((sum, unit) => sum + getA1UnitLessonCount(unit), 0);
   const completedEvaluations = A1_UNITS.filter(isA1EvaluationCompleted).length;
@@ -7207,9 +7254,8 @@ function renderA1Roadmap(unlocked) {
 
 function renderA1Unit(unitId) {
   if (!a1Screen) return;
-  const access = getA1Access();
   const unit = findA1Unit(unitId);
-  if (!access.unlocked || !unit) {
+  if (!unit) {
     renderA1Dashboard();
     return;
   }
@@ -7253,9 +7299,8 @@ function renderA1Unit(unitId) {
 
 function renderA1Lesson(lessonId) {
   if (!a1Screen) return;
-  const access = getA1Access();
   const result = findA1Lesson(lessonId);
-  if (!access.unlocked || !result) {
+  if (!result) {
     renderA1Dashboard();
     return;
   }
@@ -7273,6 +7318,7 @@ function renderA1Lesson(lessonId) {
     escapeA1(lesson.objective) + '</p></section>' +
     '<section class="a1-explanation"><span class="eyebrow">APRENDE</span><h2>La idea principal</h2><p>' +
     escapeA1(lesson.explanation).replace(/\n/g, "<br>") + '</p></section>' +
+    renderInteractiveVocabularyScene(lesson.vocabulary, "a1-" + lesson.id) +
     '<section class="section-block"><div class="section-heading"><h2>Vocabulario</h2>' +
     '<p>Escucha cada expresión y añádela a tu colección personal.</p></div><div class="a1-word-grid">';
 
