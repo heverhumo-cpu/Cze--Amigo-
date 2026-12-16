@@ -4113,3 +4113,106 @@ textarea:focus-visible {
   border: 1px solid #E8DCC8;
   font-weight: 800;
 }
+
+
+/* =====================================================
+   PASAPORTE · MAPA REAL, FOTOGRAFÍAS Y AUDIO POLACO
+===================================================== */
+#pasaporte .passport-map-surface {
+  min-height: 470px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: #EAF4F0;
+  overflow: hidden;
+  border: 1px solid #B7D9D0;
+}
+#pasaporte .passport-poland-shape {
+  position: absolute;
+  width: 84%;
+  height: 92%;
+  object-fit: contain;
+  inset: 4% 8%;
+  opacity: .98;
+  filter: drop-shadow(0 7px 8px rgba(0, 80, 70, .10));
+}
+#pasaporte .passport-map-country-label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  color: rgba(0,115,110,.20);
+  font-size: clamp(24px, 6vw, 48px);
+  font-weight: 900;
+  letter-spacing: 5px;
+  pointer-events: none;
+}
+#pasaporte .passport-map-pin {
+  width: 36px;
+  height: 36px;
+  z-index: 3;
+  box-shadow: 0 3px 12px rgba(38,54,45,.24);
+  cursor: pointer;
+}
+#pasaporte .passport-map-pin:hover { transform: translate(-50%,-50%) scale(1.13); }
+.passport-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 13px;
+  background: #F2EEE6;
+}
+.passport-city-hero {
+  aspect-ratio: 16 / 7;
+  margin: 15px 0 7px;
+}
+.passport-photo-credit {
+  display: block;
+  margin-top: 6px;
+  color: #77685B;
+  font-size: 10px;
+  line-height: 1.4;
+  text-decoration: underline;
+}
+.passport-food-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 14px;
+  margin: 12px 0 20px;
+}
+.passport-food-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--white);
+}
+.passport-food-card h3 { margin: 0; color: var(--culture-purple); }
+.passport-food-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+.polish-audio-button {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 6px 0;
+  padding: 8px 12px;
+  border: 1px solid #9BCBC5;
+  border-radius: 999px;
+  background: #E7F5F3;
+  color: #006E68;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.polish-audio-button:disabled { opacity: .7; cursor: wait; }
+.passport-phrase-card .polish-audio-button { margin: 2px 0; }
+@media (max-width: 700px) {
+  #pasaporte .passport-map-surface { min-height: 360px; }
+  .passport-food-grid { grid-template-columns: 1fr; }
+  #pasaporte .passport-map-pin { width: 32px; height: 32px; }
+}
