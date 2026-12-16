@@ -5560,3 +5560,24 @@ textarea:focus-visible {
 .passport-photo-frame{overflow:visible}
 .passport-photo-frame>.passport-photo{border-radius:12px}
 .passport-inline-photo-card,.passport-gallery-card,.passport-city-card{overflow:visible}
+
+.lesson-explanation-carousel{width:min(100%,900px);margin:0 auto 28px;padding:clamp(18px,3vw,26px);border:1px solid rgba(96,75,61,.13);border-radius:22px;background:#fff;box-shadow:0 8px 26px rgba(96,75,61,.07)}
+.lesson-explanation-top,.lesson-explanation-controls{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.explanation-counter,.explanation-step{color:#604B3D;font-size:.78rem;font-weight:800;letter-spacing:.04em}
+.lesson-explanation-card{min-height:210px;padding:clamp(18px,3vw,28px) 2px 18px;animation:explanation-card-in .22s ease-out}
+.lesson-explanation-card[hidden]{display:none!important}
+.lesson-explanation-card h3{margin:9px 0 14px;color:#604B3D;font-size:clamp(1.2rem,2.4vw,1.55rem)}
+.lesson-explanation-card p{margin:0;color:#604B3D;font-size:1rem;line-height:1.8;white-space:normal}
+.explanation-step{color:#16834A}
+.lesson-explanation-controls{padding-top:14px;border-top:1px solid rgba(96,75,61,.12)}
+.explanation-nav-button{min-height:42px;padding:10px 16px;border:0;border-radius:13px;background:#F07818;color:#fff;font:inherit;font-weight:750;cursor:pointer}
+.explanation-nav-button.secondary{background:#FFF0D5;color:#604B3D}
+.explanation-nav-button:disabled{opacity:.42;cursor:not-allowed}
+.explanation-dots{display:flex;align-items:center;gap:7px}
+.explanation-dots span{width:8px;height:8px;border-radius:50%;background:#E7DCCB;transition:transform .18s,background .18s}
+.explanation-dots span.active{background:#B5C94A;transform:scale(1.35)}
+.country-flag-svg{display:block;width:min(100%,88px);height:auto;filter:drop-shadow(0 3px 4px rgba(50,35,20,.14))}
+.visual-word-illustration:has(.country-flag-svg){display:grid;place-items:center}
+@keyframes explanation-card-in{from{opacity:.55;transform:translateX(8px)}to{opacity:1;transform:translateX(0)}}
+@media(max-width:520px){.lesson-explanation-carousel{padding:16px;border-radius:18px}.lesson-explanation-card{min-height:235px}.explanation-nav-button{padding:9px 12px;font-size:.9rem}}
+@media(prefers-reduced-motion:reduce){.lesson-explanation-card{animation:none}}
