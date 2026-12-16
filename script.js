@@ -3154,6 +3154,7 @@ const PASSPORT_CULTURE_DETAILS = {
       { name:"Bigos", note:"Guiso de col fresca y fermentada con distintas carnes.", file:"Bigos - 2024.03.01.jpg", author:"Aw58", license:"CC BY-SA 4.0" },
       { name:"Barszcz", note:"Sopa de remolacha, servida clara o con uszka.", file:"Barszcz.jpg", author:"Ludek", license:"CC BY-SA 4.0 / GFDL" },
       { name:"Oscypek", note:"Queso ahumado de oveja tradicional de Podhale.", file:"Oscypki.jpg", author:"Pawel Swiegoda", license:"CC BY-SA 2.5" },
+      { name:"Piernik de Toruń", note:"Galletas de jengibre tradicionales de Toruń.", file:"PL gingerbread from Torun.jpg", author:"Marcin Floryan", license:"CC BY 2.5" },
       { name:"Sernik", note:"Tarta polaca de queso fresco.", file:"2023 Sernik polski (1).jpg", author:"Jacek Halicki", license:"CC BY-SA 4.0" }
     ],
     words: [["Pierogi","Empanadillas rellenas","pye-RÓ-gui"],["Żurek","Sopa de centeno fermentado","ZHÚ-rek"],["Bigos","Guiso de col y carne","BÍ-gos"],["Barszcz","Sopa de remolacha","BÁR-shch"],["Smacznego!","¡Buen provecho!","smach-NÉ-go"]]
@@ -3275,7 +3276,7 @@ function renderPassportCultureDetail() {
       let targetIndex = -1;
       if (title === "Gastronomía polaca") {
         targetIndex = ["Pierogi","Żurek","Bigos","Barszcz"].includes(item.name) ? 0 :
-          ["Oscypek","Sernik"].includes(item.name) ? 1 : -1;
+          ["Oscypek","Piernik de Toruń","Sernik"].includes(item.name) ? 1 : -1;
       } else if (title === "Fiestas y tradiciones") {
         targetIndex = item.name.includes("Wigilia") ? 0 : item.name.includes("Śmigus") ? 1 : -1;
       } else if (title === "Castillos de Polonia") {
