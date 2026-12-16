@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 300" role="img" aria-labelledby="title desc">
+<title id="title">Águila de Cześć Amigo</title><desc id="desc">Personaje águila amistoso con plumas crema, alas marrones y pañuelo verde pistacho.</desc>
+<defs></defs>
+<style>
+.eagle-left-wing,.eagle-right-wing{transform-box:fill-box;transform-origin:center;animation:eagle-wing 3.2s ease-in-out infinite}.eagle-right-wing{animation-delay:.08s}.eagle-tail{transform-box:fill-box;transform-origin:top center;animation:eagle-tail 2.8s ease-in-out infinite}.eagle-blink{opacity:0;animation:eagle-blink 4.8s linear infinite}.eagle-eyes{animation:eagle-eyes 4.8s linear infinite}.eagle-shadow{transform-box:fill-box;transform-origin:center;animation:eagle-shadow 3.8s ease-in-out infinite}
+@keyframes eagle-wing{0%,100%{transform:rotate(0)}45%{transform:rotate(-9deg)}55%{transform:rotate(9deg)}}@keyframes eagle-tail{0%,100%{transform:rotate(0)}50%{transform:rotate(4deg)}}@keyframes eagle-blink{0%,91%,95%,100%{opacity:0}92%,94%{opacity:1}}@keyframes eagle-eyes{0%,91%,95%,100%{opacity:1}92%,94%{opacity:0}}@keyframes eagle-shadow{0%,100%{transform:scaleX(1);opacity:.12}50%{transform:scaleX(.88);opacity:.08}}
+@media(prefers-reduced-motion:reduce){.eagle-left-wing,.eagle-right-wing,.eagle-tail,.eagle-blink,.eagle-eyes,.eagle-shadow{animation:none}}
+</style>
+<g class="eagle-shadow"><ellipse cx="140" cy="276" rx="66" ry="10" fill="#604B3D" opacity=".12"/></g>
+<g class="eagle-tail"><path d="M118 219 84 260l41-12 15 18 13-21 39 15-27-43" fill="#80533A" stroke="#604B3D" stroke-width="4" stroke-linejoin="round"/></g>
+<g class="eagle-left-wing"><path d="M104 146Q53 100 19 126q23 4 35 23-22-6-40 8 34 3 48 23-17 1-28 15 42-1 75 29l24-47z" fill="#604536" stroke="#604B3D" stroke-width="5" stroke-linejoin="round"/><path d="M61 153q28 4 50 31M47 181q31 0 58 19" fill="none" stroke="#B88A5C" stroke-width="5" stroke-linecap="round"/></g>
+<g class="eagle-right-wing"><path d="M176 146q51-46 85-20-23 4-35 23 22-6 40 8-34 3-48 23 17 1 28 15-42-1-75 29l-24-47z" fill="#604536" stroke="#604B3D" stroke-width="5" stroke-linejoin="round"/><path d="M219 153q-28 4-50 31m64-3q-31 0-58 19" fill="none" stroke="#B88A5C" stroke-width="5" stroke-linecap="round"/></g>
+<path d="M102 142q-8-35 5-65 13-31 34-33 21 2 34 33 13 30 5 65l-10 89q-29 31-58 0z" fill="#F4E7CF" stroke="#604B3D" stroke-width="5"/>
+<path d="M109 185q31 22 62 0l-7 47q-24 23-48 0z" fill="#B5C94A" stroke="#82952D" stroke-width="4"/>
+<path d="m137 188 3 29 13-15 13 15 3-29" fill="none" stroke="#FFF0D5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M104 77Q91 37 120 18q-4 19 8 25 7-30 27-35-9 24 4 38 25-8 31-25 9 40-15 65z" fill="#FFF8E9" stroke="#604B3D" stroke-width="5" stroke-linejoin="round"/>
+<path d="M102 89q38-27 76 0 12 18 3 45-14 30-41 30t-41-30q-9-27 3-45" fill="#FFF8E9" stroke="#604B3D" stroke-width="5"/>
+<g class="eagle-eyes"><ellipse cx="124" cy="111" rx="8" ry="11" fill="#604B3D"/><ellipse cx="157" cy="111" rx="8" ry="11" fill="#604B3D"/><circle cx="127" cy="107" r="2.5" fill="#FFFFFF"/><circle cx="160" cy="107" r="2.5" fill="#FFFFFF"/></g>
+<path d="M133 127q8 8 16 0" fill="none" stroke="#B56B4A" stroke-width="3" stroke-linecap="round"/>
+<path d="M137 132q3 19 10 0l18-7q4-3 8 0-3 14-22 20-20-5-23-20 4-3 9 0z" fill="#F07818" stroke="#B66A25" stroke-width="3" stroke-linejoin="round"/>
+<path d="M118 250h19l-5 17h-19zM151 250h19l5 17h-19z" fill="#E5A02D" stroke="#B66A25" stroke-width="3"/>
+<path d="M112 267h23m20 0h23" stroke="#B66A25" stroke-width="5" stroke-linecap="round"/>
+<g class="eagle-blink"><path d="M115 111q9 7 18 0m16 0q9 7 18 0" fill="none" stroke="#604B3D" stroke-width="4" stroke-linecap="round"/></g>
+</svg>

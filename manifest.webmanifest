@@ -1,0 +1,14 @@
+{
+  "name": "Cześć Amigo · Aprende polaco",
+  "short_name": "Cześć Amigo",
+  "description": "Aprende polaco en español con cursos, misiones y práctica cotidiana.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFF0D5",
+  "theme_color": "#FFF0D5",
+  "icons": [
+    {"src":"eagle-mascot.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
