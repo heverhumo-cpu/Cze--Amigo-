@@ -3793,7 +3793,21 @@ if (!showScreen(normalizedInitialScreen)) {
 function escapeVisualWord(value) {
   return String(value == null ? "" : value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
 }
+function getCountryFlagIllustration(word) {
+ const value=(String(word.word||"")+" "+String(word.meaning||"")).toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+ const flags=[
+ {pattern:/\bpolska\b|\bpolonia\b|\bpolski\b|\bpolaco\b/,name:"Polonia",svg:'<rect width="96" height="48" fill="#FFFFFF"/><rect y="48" width="96" height="48" fill="#DC143C"/>'},
+ {pattern:/\bkolumbia\b|\bcolombia\b|\bkolumbii\b/,name:"Colombia",svg:'<rect width="96" height="48" fill="#FCD116"/><rect y="48" width="96" height="24" fill="#003893"/><rect y="72" width="96" height="24" fill="#CE1126"/>'},
+ {pattern:/\bukraina\b|\bucrania\b|\bukrainy\b/,name:"Ucrania",svg:'<rect width="96" height="48" fill="#0057B7"/><rect y="48" width="96" height="48" fill="#FFD700"/>'},
+ {pattern:/\bhiszpania\b|\bespana\b|\bhiszpanski\b|\bespanol\b/,name:"España",svg:'<rect width="96" height="24" fill="#AA151B"/><rect y="24" width="96" height="48" fill="#F1BF00"/><rect y="72" width="96" height="24" fill="#AA151B"/>'}
+ ];
+ const match=flags.find(item=>item.pattern.test(value));if(!match)return "";
+ return '<svg class="country-flag-svg" viewBox="0 0 96 96" role="img" aria-label="Bandera de '+match.name+'"><defs><clipPath id="flag-round-'+match.name.toLowerCase()+'"><rect x="3" y="12" width="90" height="72" rx="8"/></clipPath></defs><g clip-path="url(#flag-round-'+match.name.toLowerCase()+')">'+match.svg+'</g><rect x="3" y="12" width="90" height="72" rx="8" fill="none" stroke="#604B3D" stroke-width="4"/></svg>';
+}
+
 function getVisualWordIcon(word) {
+  const countryFlag = getCountryFlagIllustration(word);
+  if (countryFlag) return countryFlag;
   const text = (String(word.meaning || "") + " " + String(word.word || ""))
     .toLocaleLowerCase("es")
     .normalize("NFD")
@@ -5657,6 +5671,34 @@ function renderA0Unit(unitId) {
 // 6. VISTA DE LECCIÓN
 // -------------------------------------------------------
 
+function splitLessonExplanationIntoThreeCards(explanation) {
+ const text=String(explanation||"").trim();if(!text)return ["Idea principal","Observa los ejemplos","Ponlo en práctica"];
+ let sentences=text.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚĄĆĘŁŃÓŚŹŻ•0-9])/u).filter(Boolean);
+ if(sentences.length<3){const words=text.split(/\s+/),chunks=[[],[],[]];words.forEach((word,index)=>chunks[Math.min(2,Math.floor(index*3/words.length))].push(word));sentences=chunks.map(x=>x.join(" ")).filter(Boolean);}
+ const target=sentences.reduce((n,x)=>n+x.length,0)/3,cards=[];let current=[],length=0;
+ sentences.forEach((sentence,index)=>{const remaining=sentences.length-index,needed=3-cards.length;if(cards.length<2&&current.length&&length>=target&&remaining>=needed){cards.push(current.join(" "));current=[];length=0;}current.push(sentence);length+=sentence.length;});
+ if(current.length)cards.push(current.join(" "));
+ while(cards.length<3){const idx=cards.reduce((best,item,i)=>item.length>cards[best].length?i:best,0),parts=cards[idx].split(/(?<=[,;:])\s+/u);if(parts.length<2)break;const mid=Math.ceil(parts.length/2);cards.splice(idx,1,parts.slice(0,mid).join(" "),parts.slice(mid).join(" "));}
+ if(cards.length>3)cards.splice(2,cards.length-2,cards.slice(2).join(" "));
+ while(cards.length<3)cards.push("Vuelve a leer la idea principal y observa los ejemplos de la lección.");
+ return cards.slice(0,3);
+}
+function renderLessonExplanationCards(explanation,level){
+ const cards=splitLessonExplanationIntoThreeCards(explanation),labels=["Comprende la idea","Fíjate en los detalles","Qué debes recordar"];
+ return '<section class="lesson-explanation-carousel" data-explanation-carousel data-level="'+level+'" aria-label="Explicación en tres pasos"><div class="lesson-explanation-top"><span class="eyebrow">APRENDE PASO A PASO</span><span class="explanation-counter" data-explanation-counter aria-live="polite">1 / 3</span></div><div class="lesson-explanation-track">'+cards.map((card,index)=>'<article class="lesson-explanation-card" data-explanation-panel'+(index?' hidden':'')+'><span class="explanation-step">PASO '+(index+1)+' DE 3</span><h3>'+labels[index]+'</h3><p>'+escapeA0(card).replace(/\n/g,"<br>")+'</p></article>').join("")+'</div><div class="lesson-explanation-controls"><button type="button" class="explanation-nav-button secondary" data-explanation-prev disabled>← Anterior</button><div class="explanation-dots" aria-hidden="true"><span class="active"></span><span></span><span></span></div><button type="button" class="explanation-nav-button" data-explanation-next>Siguiente →</button></div></section>';
+}
+document.addEventListener("click",event=>{
+ const button=event.target.closest("[data-explanation-prev], [data-explanation-next]");if(!button)return;
+ const carousel=button.closest("[data-explanation-carousel]");if(!carousel)return;
+ const panels=Array.from(carousel.querySelectorAll("[data-explanation-panel]"));if(panels.length!==3)return;
+ let index=Number(carousel.dataset.currentStep||0);index=button.hasAttribute("data-explanation-next")?(index+1)%3:Math.max(0,index-1);
+ carousel.dataset.currentStep=String(index);panels.forEach((panel,i)=>{panel.hidden=i!==index;});
+ const counter=carousel.querySelector("[data-explanation-counter]");if(counter)counter.textContent=(index+1)+" / 3";
+ const prev=carousel.querySelector("[data-explanation-prev]"),next=carousel.querySelector("[data-explanation-next]");
+ if(prev)prev.disabled=index===0;if(next)next.textContent=index===2?"Volver al inicio ↺":"Siguiente →";
+ carousel.querySelectorAll(".explanation-dots span").forEach((dot,i)=>dot.classList.toggle("active",i===index));
+});
+
 function renderA0Lesson(lessonId) {
   const result = findLesson(lessonId);
 
@@ -5675,13 +5717,7 @@ function renderA0Lesson(lessonId) {
   );
 
   html += `
-    <section class="section-block">
-      <div class="course-information">
-        <span class="level-label">UNIDAD ${unit.number}</span>
-        <h3>Explicación</h3>
-        <p>${escapeA0(lesson.explanation).replace(/\n/g, "<br>")}</p>
-      </div>
-    </section>
+    ${renderLessonExplanationCards(lesson.explanation, "A0")}
 
     ${renderInteractiveVocabularyScene(lesson.vocabulary, "a0-" + lesson.id)}
     ${renderVocabularyMatchGame(lesson.vocabulary, "a0-match-" + lesson.id)}
@@ -7519,8 +7555,7 @@ function renderA1Lesson(lessonId) {
     unit.id + '">← Volver a la unidad</button><span class="eyebrow">A1 · UNIDAD ' +
     unit.number + '</span><h1>' + escapeA1(lesson.title) + '</h1><p>' +
     escapeA1(lesson.objective) + '</p></section>' +
-    '<section class="a1-explanation"><span class="eyebrow">APRENDE</span><h2>La idea principal</h2><p>' +
-    escapeA1(lesson.explanation).replace(/\n/g, "<br>") + '</p></section>' +
+    renderLessonExplanationCards(lesson.explanation, "A1") +
     renderInteractiveVocabularyScene(lesson.vocabulary, "a1-" + lesson.id) +
     renderVocabularyMatchGame(lesson.vocabulary, "a1-match-" + lesson.id) +
     '<section class="section-block"><div class="section-heading"><h2>Vocabulario</h2>' +
