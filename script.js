@@ -33,7 +33,8 @@ const MODULE_SCREENS = {
   "mission-stage": "misiones",
   "curso-a0": "cursos",
   "curso-a1": "cursos",
-  "placement-test": "cursos"
+  "placement-test": "cursos",
+  laboratorio: "laboratorio"
 };
 
 const AVAILABLE_LEVELS = ["A0", "A1", "A2", "B1", "B2"];
