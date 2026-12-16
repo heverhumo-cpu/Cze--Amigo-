@@ -3454,32 +3454,32 @@ if (passportApp) {
 // ==================================================
 const MISSION_DATA = {
  "cafe-01": {id:"cafe-01",title:"Un café en Polonia",level:"A0",setting:"Cafetería",scene:"cafe",intro:"Entra en una cafetería, saluda, pide tu bebida y paga.",steps:[
- {speaker:"Camarera",polish:"Dzień dobry!",translation:"¡Buenos días!",pronunciation:"DYEN DO-bri",question:"La camarera te saluda. ¿Qué respondes?",options:["Dzień dobry!","Dobranoc!","Do widzenia!"],correct:0,explanation:"Dzień dobry es un saludo educado durante el día.",speech:"Dzień dobry"},
- {speaker:"Camarera",polish:"Co podać?",translation:"¿Qué le sirvo?",pronunciation:"tso PÓ-dach",question:"Quieres pedir un café. ¿Qué dices?",options:["Poproszę kawę.","Mam kawę.","Gdzie jest kawa?"],correct:0,explanation:"Poproszę kawę significa «Un café, por favor».",speech:"Poproszę kawę"},
- {speaker:"Camarera",polish:"Z mlekiem czy bez?",translation:"¿Con leche o sin ella?",pronunciation:"z MLE-kyem chi BES",question:"Quieres el café con leche. ¿Qué respondes?",options:["Z mlekiem, proszę.","Bez cukru.","Na wynos."],correct:0,explanation:"Z mlekiem significa «con leche».",speech:"Z mlekiem, proszę"},
- {speaker:"Camarera",polish:"Płatność kartą czy gotówką?",translation:"¿Pago con tarjeta o en efectivo?",pronunciation:"PWAT-noshch KAR-tong chi go-TÚF-kong",question:"Vas a pagar con tarjeta. ¿Qué dices?",options:["Kartą, proszę.","Jestem z Kolumbii.","Poproszę herbatę."],correct:0,explanation:"Kartą significa «con tarjeta».",speech:"Kartą, proszę"},
- {speaker:"Tú",polish:"Dziękuję, do widzenia!",translation:"¡Gracias, hasta luego!",pronunciation:"djen-KÚ-ye do vi-DZE-nya",question:"¿Cómo terminas la conversación?",options:["Dziękuję, do widzenia!","Dobranoc, dzień dobry!","Ile to kosztuje?"],correct:0,explanation:"Dziękuję, do widzenia es una despedida educada.",speech:"Dziękuję, do widzenia"}
+ {speaker:"Camarera",polish:"Dzień dobry!",translation:"¡Buenos días!",pronunciation:"DYEN DO-bri",question:"La camarera te saluda. ¿Qué respondes?",options:["Dzień dobry!","Dobranoc!","Do widzenia!"],correct:0,explanation:"Dzień dobry es un saludo educado durante el día."},
+ {speaker:"Camarera",polish:"Co podać?",translation:"¿Qué le sirvo?",pronunciation:"tso PÓ-dach",question:"Quieres pedir un café. ¿Qué dices?",options:["Poproszę kawę.","Mam kawę.","Gdzie jest kawa?"],correct:0,explanation:"Poproszę kawę significa «Un café, por favor»."},
+ {speaker:"Camarera",polish:"Z mlekiem czy bez?",translation:"¿Con leche o sin ella?",pronunciation:"z MLE-kyem chi BES",question:"Quieres el café con leche. ¿Qué respondes?",options:["Z mlekiem, proszę.","Bez cukru.","Na wynos."],correct:0,explanation:"Z mlekiem significa «con leche»."},
+ {speaker:"Camarera",polish:"Płatność kartą czy gotówką?",translation:"¿Pago con tarjeta o en efectivo?",pronunciation:"PWAT-noshch KAR-tong chi go-TÚF-kong",question:"Vas a pagar con tarjeta. ¿Qué dices?",options:["Kartą, proszę.","Jestem z Kolumbii.","Poproszę herbatę."],correct:0,explanation:"Kartą significa «con tarjeta»."},
+ {speaker:"Tú",polish:"Dziękuję, do widzenia!",translation:"¡Gracias, hasta luego!",pronunciation:"djen-KÚ-ye do vi-DZE-nya",question:"¿Cómo terminas la conversación?",options:["Dziękuję, do widzenia!","Dobranoc, dzień dobry!","Ile to kosztuje?"],correct:0,explanation:"Dziękuję, do widzenia es una despedida educada."}
  ]},
  "home-01": {id:"home-01",title:"Buscando vivienda",level:"A1",setting:"Agencia inmobiliaria",scene:"home",intro:"Pregunta por el alquiler, los gastos y visita un apartamento.",steps:[
- {speaker:"Agente",polish:"Dzień dobry. W czym mogę pomóc?",translation:"Buenos días. ¿En qué puedo ayudarle?",pronunciation:"DYEN DO-bri. f CHIM MÓ-ge PÓ-muts",question:"Buscas un apartamento. ¿Qué dices?",options:["Szukam mieszkania.","Mam pociąg.","Jestem głodny."],correct:0,explanation:"Szukam mieszkania significa «Busco un apartamento».",speech:"Szukam mieszkania"},
- {speaker:"Agente",polish:"Ile osób będzie mieszkać?",translation:"¿Cuántas personas vivirán allí?",pronunciation:"Í-le Ó-sup BEN-dje MYESH-kach",question:"Vivirás con otra persona. ¿Qué respondes?",options:["Dwie osoby.","Dwa bilety.","Dwie kawy."],correct:0,explanation:"Dwie osoby significa «dos personas».",speech:"Dwie osoby"},
- {speaker:"Agente",polish:"Czynsz wynosi dwa tysiące złotych.",translation:"El alquiler es de dos mil zlotys.",pronunciation:"CHINSH vi-NÓ-shi dva ti-SHON-tse ZWÓ-tih",question:"Quieres preguntar si los gastos están incluidos. ¿Qué dices?",options:["Czy opłaty są wliczone?","Gdzie jest przystanek?","O której zaczynam pracę?"],correct:0,explanation:"Czy opłaty są wliczone? pregunta si los gastos están incluidos.",speech:"Czy opłaty są wliczone"},
- {speaker:"Agente",polish:"Czy możemy obejrzeć mieszkanie?",translation:"¿Podemos ver el apartamento?",pronunciation:"chi mo-ZHE-mi o-BEY-zhetch MYESH-ka-nye",question:"Aceptas la visita. ¿Qué respondes?",options:["Tak, chętnie.","Nie mam biletu.","Poproszę rachunek."],correct:0,explanation:"Tak, chętnie significa «Sí, con mucho gusto».",speech:"Tak, chętnie"},
- {speaker:"Tú",polish:"Dziękuję za pomoc. Do zobaczenia!",translation:"Gracias por la ayuda. ¡Hasta la vista!",pronunciation:"djen-KÚ-ye za PÓ-mots do zo-ba-CHÉ-nya",question:"¿Cómo te despides del agente?",options:["Dziękuję za pomoc. Do zobaczenia!","Ile to kosztuje?","Nie rozumiem adresu."],correct:0,explanation:"Dziękuję za pomoc es una forma cortés de agradecer.",speech:"Dziękuję za pomoc. Do zobaczenia"}
+ {speaker:"Agente",polish:"Dzień dobry. W czym mogę pomóc?",translation:"Buenos días. ¿En qué puedo ayudarle?",pronunciation:"DYEN DO-bri. f CHIM MÓ-ge PÓ-muts",question:"Buscas un apartamento. ¿Qué dices?",options:["Szukam mieszkania.","Mam pociąg.","Jestem głodny."],correct:0,explanation:"Szukam mieszkania significa «Busco un apartamento»."},
+ {speaker:"Agente",polish:"Ile osób będzie mieszkać?",translation:"¿Cuántas personas vivirán allí?",pronunciation:"Í-le Ó-sup BEN-dje MYESH-kach",question:"Vivirás con otra persona. ¿Qué respondes?",options:["Dwie osoby.","Dwa bilety.","Dwie kawy."],correct:0,explanation:"Dwie osoby significa «dos personas»."},
+ {speaker:"Agente",polish:"Czynsz wynosi dwa tysiące złotych.",translation:"El alquiler es de dos mil zlotys.",pronunciation:"CHINSH vi-NÓ-shi dva ti-SHON-tse ZWÓ-tih",question:"Quieres preguntar si los gastos están incluidos. ¿Qué dices?",options:["Czy opłaty są wliczone?","Gdzie jest przystanek?","O której zaczynam pracę?"],correct:0,explanation:"Czy opłaty są wliczone? pregunta si los gastos están incluidos."},
+ {speaker:"Agente",polish:"Czy możemy obejrzeć mieszkanie?",translation:"¿Podemos ver el apartamento?",pronunciation:"chi mo-ZHE-mi o-BEY-zhetch MYESH-ka-nye",question:"Aceptas la visita. ¿Qué respondes?",options:["Tak, chętnie.","Nie mam biletu.","Poproszę rachunek."],correct:0,explanation:"Tak, chętnie significa «Sí, con mucho gusto»."},
+ {speaker:"Tú",polish:"Dziękuję za pomoc. Do zobaczenia!",translation:"Gracias por la ayuda. ¡Hasta la vista!",pronunciation:"djen-KÚ-ye za PÓ-mots do zo-ba-CHÉ-nya",question:"¿Cómo te despides del agente?",options:["Dziękuję za pomoc. Do zobaczenia!","Ile to kosztuje?","Nie rozumiem adresu."],correct:0,explanation:"Dziękuję za pomoc es una forma cortés de agradecer."}
  ]},
  "transport-01": {id:"transport-01",title:"Un viaje en tren",level:"A1",setting:"Estación de tren",scene:"transport",intro:"Compra un billete, encuentra el andén y confirma tu destino.",steps:[
- {speaker:"Taquilla",polish:"Dzień dobry. Dokąd?",translation:"Buenos días. ¿Adónde?",pronunciation:"DYEN DO-bri DÓ-kont",question:"Quieres viajar a Gdańsk. ¿Qué pides?",options:["Poproszę bilet do Gdańska.","Poproszę kawę z mlekiem.","Szukam mieszkania."],correct:0,explanation:"Poproszę bilet do Gdańska significa «Un billete a Gdańsk, por favor».",speech:"Poproszę bilet do Gdańska"},
- {speaker:"Taquilla",polish:"W jedną stronę czy w obie strony?",translation:"¿Solo ida o ida y vuelta?",pronunciation:"f YED-nong STRÓ-ne chi f Ó-bye STRÓ-ni",question:"Necesitas un billete de ida y vuelta. ¿Qué dices?",options:["W obie strony, proszę.","Na peronie.","O siódmej rano."],correct:0,explanation:"W obie strony significa «ida y vuelta».",speech:"W obie strony, proszę"},
- {speaker:"Viajero",polish:"Z którego peronu odjeżdża pociąg?",translation:"¿De qué andén sale el tren?",pronunciation:"z KTÚ-re-go pe-RÓ-nu od-YEZH-zha PÓ-chong",question:"Quieres preguntar por el andén. ¿Qué dices?",options:["Z którego peronu?","Ile kosztuje mieszkanie?","Gdzie pracujesz?"],correct:0,explanation:"Z którego peronu? pregunta por el número de andén.",speech:"Z którego peronu"},
- {speaker:"Información",polish:"Pociąg odjeżdża o dziesiątej.",translation:"El tren sale a las diez.",pronunciation:"PÓ-chong od-YEZH-zha o dje-SHON-tey",question:"¿Cómo confirmas que has entendido?",options:["Dobrze, dziękuję.","Nie mam domu.","Poproszę wodę."],correct:0,explanation:"Dobrze, dziękuję significa «De acuerdo, gracias».",speech:"Dobrze, dziękuję"},
- {speaker:"Tú",polish:"Przepraszam, gdzie jest peron drugi?",translation:"Disculpe, ¿dónde está el andén dos?",pronunciation:"pshe-PRA-sham gde yest PÉ-ron DRÚ-gi",question:"Necesitas encontrar el andén dos. ¿Qué dices?",options:["Przepraszam, gdzie jest peron drugi?","Mam dwadzieścia lat.","Jestem studentem."],correct:0,explanation:"Przepraszam es una forma educada de pedir ayuda.",speech:"Przepraszam, gdzie jest peron drugi"}
+ {speaker:"Taquilla",polish:"Dzień dobry. Dokąd?",translation:"Buenos días. ¿Adónde?",pronunciation:"DYEN DO-bri DÓ-kont",question:"Quieres viajar a Gdańsk. ¿Qué pides?",options:["Poproszę bilet do Gdańska.","Poproszę kawę z mlekiem.","Szukam mieszkania."],correct:0,explanation:"Poproszę bilet do Gdańska significa «Un billete a Gdańsk, por favor»."},
+ {speaker:"Taquilla",polish:"W jedną stronę czy w obie strony?",translation:"¿Solo ida o ida y vuelta?",pronunciation:"f YED-nong STRÓ-ne chi f Ó-bye STRÓ-ni",question:"Necesitas un billete de ida y vuelta. ¿Qué dices?",options:["W obie strony, proszę.","Na peronie.","O siódmej rano."],correct:0,explanation:"W obie strony significa «ida y vuelta»."},
+ {speaker:"Viajero",polish:"Z którego peronu odjeżdża pociąg?",translation:"¿De qué andén sale el tren?",pronunciation:"z KTÚ-re-go pe-RÓ-nu od-YEZH-zha PÓ-chong",question:"Quieres preguntar por el andén. ¿Qué dices?",options:["Z którego peronu?","Ile kosztuje mieszkanie?","Gdzie pracujesz?"],correct:0,explanation:"Z którego peronu? pregunta por el número de andén."},
+ {speaker:"Información",polish:"Pociąg odjeżdża o dziesiątej.",translation:"El tren sale a las diez.",pronunciation:"PÓ-chong od-YEZH-zha o dje-SHON-tey",question:"¿Cómo confirmas que has entendido?",options:["Dobrze, dziękuję.","Nie mam domu.","Poproszę wodę."],correct:0,explanation:"Dobrze, dziękuję significa «De acuerdo, gracias»."},
+ {speaker:"Tú",polish:"Przepraszam, gdzie jest peron drugi?",translation:"Disculpe, ¿dónde está el andén dos?",pronunciation:"pshe-PRA-sham gde yest PÉ-ron DRÚ-gi",question:"Necesitas encontrar el andén dos. ¿Qué dices?",options:["Przepraszam, gdzie jest peron drugi?","Mam dwadzieścia lat.","Jestem studentem."],correct:0,explanation:"Przepraszam es una forma educada de pedir ayuda."}
  ]},
  "work-01": {id:"work-01",title:"Tu primer día de trabajo",level:"A1",setting:"Lugar de trabajo",scene:"work",intro:"Habla con tus compañeros, pregunta por tus tareas y pide ayuda.",steps:[
- {speaker:"Compañero",polish:"Czy to twój pierwszy dzień?",translation:"¿Es tu primer día?",pronunciation:"chi to tvuy PYER-fshi DYEN",question:"Es tu primer día. ¿Qué respondes?",options:["Tak, to mój pierwszy dzień.","Poproszę bilet.","Szukam mieszkania."],correct:0,explanation:"Tak, to mój pierwszy dzień significa «Sí, es mi primer día».",speech:"Tak, to mój pierwszy dzień"},
- {speaker:"Compañero",polish:"Gdzie była twoja poprzednia praca?",translation:"¿Dónde estaba tu trabajo anterior?",pronunciation:"gde BI-wa TVÓ-ya po-PSHED-nya PRA-tsa",question:"Quieres decir que tu trabajo anterior estaba en Colombia. ¿Qué dices?",options:["Moja poprzednia praca była w Kolumbii.","Mieszkam na dworcu.","Jadę do Gdańska."],correct:0,explanation:"Moja poprzednia praca była w Kolumbii significa «Mi trabajo anterior estaba en Colombia». La frase evita cambiar la forma verbal según el género.",speech:"Moja poprzednia praca była w Kolumbii"},
- {speaker:"Supervisor",polish:"Proszę zacząć od pakowania.",translation:"Por favor, empieza por el empaquetado.",pronunciation:"PRÓ-she ZA-chonch ot pa-ko-VA-nya",question:"Quieres preguntar dónde está tu puesto. ¿Qué dices?",options:["Gdzie mam pracować?","Ile kosztuje bilet?","Czy jest wolny pokój?"],correct:0,explanation:"Gdzie mam pracować? significa «¿Dónde debo trabajar?».",speech:"Gdzie mam pracować"},
- {speaker:"Compañero",polish:"Czy wszystko jasne?",translation:"¿Está todo claro?",pronunciation:"chi FSHIST-ko YAS-ne",question:"Necesitas pedir que te lo muestren. ¿Qué dices?",options:["Czy możesz mi pokazać?","Dziękuję za kawę.","Jestem z Gdańska."],correct:0,explanation:"Czy możesz mi pokazać? significa «¿Puedes mostrármelo?».",speech:"Czy możesz mi pokazać"},
- {speaker:"Tú",polish:"Zadanie jest gotowe. Dziękuję!",translation:"La tarea está lista. ¡Gracias!",pronunciation:"za-DA-nye yest go-TÓ-ve djen-KÚ-ye",question:"Has terminado tu tarea. ¿Qué comunicas?",options:["Zadanie jest gotowe. Dziękuję!","Nie rozumiem biletu.","Poproszę mieszkanie."],correct:0,explanation:"Zadanie jest gotowe significa «La tarea está lista». Es una forma natural y no cambia según el género.",speech:"Zadanie jest gotowe. Dziękuję"}
+ {speaker:"Compañero",polish:"Czy to twój pierwszy dzień?",translation:"¿Es tu primer día?",pronunciation:"chi to tvuy PYER-fshi DYEN",question:"Es tu primer día. ¿Qué respondes?",options:["Tak, to mój pierwszy dzień.","Poproszę bilet.","Szukam mieszkania."],correct:0,explanation:"Tak, to mój pierwszy dzień significa «Sí, es mi primer día»."},
+ {speaker:"Compañero",polish:"Gdzie była twoja poprzednia praca?",translation:"¿Dónde estaba tu trabajo anterior?",pronunciation:"gde BI-wa TVÓ-ya po-PSHED-nya PRA-tsa",question:"Quieres decir que tu trabajo anterior estaba en Colombia. ¿Qué dices?",options:["Moja poprzednia praca była w Kolumbii.","Mieszkam na dworcu.","Jadę do Gdańska."],correct:0,explanation:"Moja poprzednia praca była w Kolumbii significa «Mi trabajo anterior estaba en Colombia». La frase evita cambiar la forma verbal según el género."},
+ {speaker:"Supervisor",polish:"Proszę zacząć od pakowania.",translation:"Por favor, empieza por el empaquetado.",pronunciation:"PRÓ-she ZA-chonch ot pa-ko-VA-nya",question:"Quieres preguntar dónde está tu puesto. ¿Qué dices?",options:["Gdzie mam pracować?","Ile kosztuje bilet?","Czy jest wolny pokój?"],correct:0,explanation:"Gdzie mam pracować? significa «¿Dónde debo trabajar?»."},
+ {speaker:"Compañero",polish:"Czy wszystko jasne?",translation:"¿Está todo claro?",pronunciation:"chi FSHIST-ko YAS-ne",question:"Necesitas pedir que te lo muestren. ¿Qué dices?",options:["Czy możesz mi pokazać?","Dziękuję za kawę.","Jestem z Gdańska."],correct:0,explanation:"Czy możesz mi pokazać? significa «¿Puedes mostrármelo?»."},
+ {speaker:"Tú",polish:"Zadanie jest gotowe. Dziękuję!",translation:"La tarea está lista. ¡Gracias!",pronunciation:"za-DA-nye yest go-TÓ-ve djen-KÚ-ye",question:"Has terminado tu tarea. ¿Qué comunicas?",options:["Zadanie jest gotowe. Dziękuję!","Nie rozumiem biletu.","Poproszę mieszkanie."],correct:0,explanation:"Zadanie jest gotowe significa «La tarea está lista». Es una forma natural y no cambia según el género."}
  ]}
 };
 let activeMissionId=null, activeMissionStep=0, activeMissionAnswered=false, activeSpeechRecognition=null;
@@ -3523,6 +3523,8 @@ function beginMission(id){
  navigateTo("mission-stage");renderMissionStage();
 }
 
+function getMissionExpectedReply(step){return step&&Array.isArray(step.options)&&Number.isInteger(step.correct)?String(step.options[step.correct]||""):"";}
+
 function renderMissionStage(){
  const stage=document.getElementById("mission-stage"),m=MISSION_DATA[activeMissionId];
  if(!stage||!m)return;
@@ -3531,7 +3533,7 @@ function renderMissionStage(){
  const order=s.options.map(function(_,i){return i;});
  for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
  const answers=order.map(function(i){return '<button type="button" class="mission-answer" data-mission-answer="'+i+'">'+escapeMissionText(s.options[i])+'</button>';}).join("");
- stage.innerHTML='<div class="mission-stage-wrap"><button type="button" class="mission-back-link" data-mission-action="exit">← Volver a misiones</button><header class="mission-stage-heading"><span class="eyebrow">'+m.level+' · '+escapeMissionText(m.setting)+'</span><h1>'+escapeMissionText(m.title)+'</h1><p>Etapa '+(activeMissionStep+1)+' de '+m.steps.length+'</p><div class="mission-progress-track"><span style="width:'+(((activeMissionStep+1)/m.steps.length)*100)+'%"></span></div></header><div class="mission-scene">'+missionIllustration(m.scene,m.setting)+'</div><section class="mission-dialogue-card"><span class="mission-speaker">'+escapeMissionText(s.speaker)+'</span><h2 lang="pl">'+escapeMissionText(s.polish)+'</h2><p>'+escapeMissionText(s.translation)+'</p><p class="pronunciation">Pronunciación aproximada: '+escapeMissionText(s.pronunciation)+'</p><button type="button" class="mission-audio-button" data-mission-action="listen">Escuchar pronunciación</button></section><section class="mission-question"><h2>'+escapeMissionText(s.question)+'</h2><div class="mission-answer-list">'+answers+'</div><div class="mission-feedback" id="mission-feedback" aria-live="polite"></div><button type="button" class="primary-button mission-next" data-mission-action="next" hidden>Continuar →</button><button type="button" class="primary-button mission-next" data-mission-action="retry" hidden>Intentar de nuevo</button></section><section class="mission-speaking"><div class="mission-speaking-heading"><span class="mission-mic-symbol" aria-hidden="true">MIC</span><div><h2>Ahora dilo tú</h2><p>Pronuncia la frase y comprueba qué reconoce el sistema.</p></div></div><p class="mission-speech-target" lang="pl">'+escapeMissionText(s.speech||s.polish)+'</p><button type="button" class="mission-mic-button" data-mission-action="microphone">Usar mi micrófono</button><p class="mission-privacy-note">El reconocimiento depende del navegador. Según el servicio disponible, el audio puede procesarse en el dispositivo o enviarse a un servicio de reconocimiento. No se guarda una grabación.</p><div class="mission-speech-result" id="mission-speech-result" aria-live="polite"></div><details class="mission-typing-fallback"><summary>¿No funciona el micrófono? Practicar escribiendo</summary><label for="mission-typed-answer">Escribe lo que dirías en polaco</label><input id="mission-typed-answer" type="text" autocomplete="off" lang="pl" placeholder="Escribe la frase en polaco"><button type="button" class="secondary-button" data-mission-action="check-typed">Comprobar texto</button></details></section></div>';
+ stage.innerHTML='<div class="mission-stage-wrap"><button type="button" class="mission-back-link" data-mission-action="exit">← Volver a misiones</button><header class="mission-stage-heading"><span class="eyebrow">'+m.level+' · '+escapeMissionText(m.setting)+'</span><h1>'+escapeMissionText(m.title)+'</h1><p>Etapa '+(activeMissionStep+1)+' de '+m.steps.length+'</p><div class="mission-progress-track"><span style="width:'+(((activeMissionStep+1)/m.steps.length)*100)+'%"></span></div></header><div class="mission-scene">'+missionIllustration(m.scene,m.setting)+'</div><section class="mission-dialogue-card"><span class="mission-speaker">'+escapeMissionText(s.speaker)+'</span><h2 lang="pl">'+escapeMissionText(s.polish)+'</h2><p>'+escapeMissionText(s.translation)+'</p><p class="pronunciation">Pronunciación aproximada: '+escapeMissionText(s.pronunciation)+'</p><button type="button" class="mission-audio-button" data-mission-action="listen">Escuchar diálogo</button></section><section class="mission-question"><h2>'+escapeMissionText(s.question)+'</h2><div class="mission-answer-list">'+answers+'</div><div class="mission-feedback" id="mission-feedback" aria-live="polite"></div><button type="button" class="primary-button mission-next" data-mission-action="next" hidden>Continuar →</button><button type="button" class="primary-button mission-next" data-mission-action="retry" hidden>Intentar de nuevo</button></section><section class="mission-speaking"><div class="mission-speaking-heading"><span class="mission-mic-symbol" aria-hidden="true">MIC</span><div><h2>Ahora dilo tú</h2><p>Pronuncia la frase y comprueba qué reconoce el sistema.</p></div></div><p class="mission-speech-target" lang="pl">'+escapeMissionText(getMissionExpectedReply(s))+'</p><button type="button" class="mission-mic-button" data-mission-action="microphone">Usar mi micrófono</button><p class="mission-privacy-note">El reconocimiento depende del navegador. Según el servicio disponible, el audio puede procesarse en el dispositivo o enviarse a un servicio de reconocimiento. No se guarda una grabación.</p><div class="mission-speech-result" id="mission-speech-result" aria-live="polite"></div><details class="mission-typing-fallback"><summary>¿No funciona el micrófono? Practicar escribiendo</summary><label for="mission-typed-answer">Escribe lo que dirías en polaco</label><input id="mission-typed-answer" type="text" autocomplete="off" lang="pl" placeholder="Escribe la frase en polaco"><button type="button" class="secondary-button" data-mission-action="check-typed">Comprobar texto</button></details></section></div>';
 }
 
 function normalizeMissionSpeech(value){return String(value||"").toLocaleLowerCase("pl-PL").normalize("NFC").replace(/[.,!?;:¿¡"'„”()]/g," ").replace(/\s+/g," ").trim();}
@@ -3545,7 +3547,7 @@ function missionSimilarity(expected,actual){
 
 function showMissionSpeechResult(transcript,source){
  const m=MISSION_DATA[activeMissionId],s=m&&m.steps[activeMissionStep],out=document.getElementById("mission-speech-result");if(!s||!out)return;
- const expected=s.speech||s.polish.replace(/[!?.,]/g,""),score=missionSimilarity(expected,transcript),passed=score>=78;
+ const expected=getMissionExpectedReply(s),score=missionSimilarity(expected,transcript),passed=score>=78;
  out.innerHTML='<div class="mission-speech-score '+(passed?"is-good":"needs-practice")+'"><strong>'+(passed?"¡Bien dicho!":"Vamos a repetirlo")+'</strong><span class="mission-speech-percent">'+score+'%</span><p>El sistema '+(source==="voice"?"ha reconocido":"ha comparado")+': <strong>'+escapeMissionText(transcript)+'</strong></p><p>Frase objetivo: <strong lang="pl">'+escapeMissionText(expected)+'</strong></p><small>'+(source==="voice"?"Resultado de reconocimiento de palabras; no es una medición fonética de la pronunciación.":"Práctica escrita: no evalúa tu voz.")+'</small></div>';
 }
 
@@ -3563,7 +3565,7 @@ function startMissionMicrophone(){
 
 function listenToMissionPhrase(){
  const m=MISSION_DATA[activeMissionId],s=m&&m.steps[activeMissionStep];if(!s||!("speechSynthesis" in window))return;
- window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(s.speech||s.polish);utterance.lang="pl-PL";utterance.rate=.88;window.speechSynthesis.speak(utterance);
+ window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(s.polish);utterance.lang="pl-PL";utterance.rate=.88;window.speechSynthesis.speak(utterance);
 }
 
 function advanceMission(){const m=MISSION_DATA[activeMissionId];if(!m)return;activeMissionStep++;if(activeMissionStep>=m.steps.length){finishMission();return;}stopMissionRecognition();renderMissionStage();}
@@ -3641,26 +3643,53 @@ function escapeVisualWord(value) {
   return String(value == null ? "" : value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
 }
 function getVisualWordIcon(word) {
-  const text = (String(word.meaning || "") + " " + String(word.word || "")).toLowerCase();
+  const text = (String(word.meaning || "") + " " + String(word.word || ""))
+    .toLocaleLowerCase("es")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/ł/g, "l");
+
+  const illustrations = [
+    { pattern: /\bsilla\b|\bkrzeslo\b/, svg: '<svg viewBox="0 0 96 96" role="img" aria-label="Ilustración de una silla"><path d="M29 15h38v39H29z" fill="#D9B58D" stroke="#604B3D" stroke-width="4"/><path d="M25 49h46v13H25z" fill="#C96B38" stroke="#604B3D" stroke-width="4"/><path d="M31 62 27 88M65 62l4 26M38 62l-2 26M58 62l4 26" stroke="#806044" stroke-width="6" stroke-linecap="round"/></svg>' },
+    { pattern: /\bmesa\b|\bstol\b/, svg: '<svg viewBox="0 0 96 96" role="img" aria-label="Ilustración de una mesa"><path d="M12 31h72v13H12z" fill="#C96B38" stroke="#604B3D" stroke-width="4" stroke-linejoin="round"/><path d="M22 44 19 86M74 44l3 42M34 44l-2 42M62 44l2 42" stroke="#806044" stroke-width="6" stroke-linecap="round"/></svg>' },
+    { pattern: /\bventana\b|\bokno\b/, svg: '<svg viewBox="0 0 96 96" role="img" aria-label="Ilustración de una ventana"><rect x="13" y="12" width="70" height="72" rx="3" fill="#B5D9D3" stroke="#604B3D" stroke-width="6"/><path d="M48 14v68M15 48h66" stroke="#FFFFFF" stroke-width="6"/><path d="M20 20h22v22H20zM54 20h22v22H54z" fill="#DCEAF5"/></svg>' },
+    { pattern: /\blibro\b|\bksiazka\b/, svg: '<svg viewBox="0 0 96 96" role="img" aria-label="Ilustración de un libro"><path d="M15 20q19-7 33 5 14-12 33-5v57q-19-7-33 5-14-12-33-5z" fill="#2457D6" stroke="#604B3D" stroke-width="4" stroke-linejoin="round"/><path d="M48 25v55M23 34q11-3 19 2M23 46q11-3 19 2M57 36q8-5 16-2M57 48q8-5 16-2" fill="none" stroke="#FFF0D5" stroke-width="4" stroke-linecap="round"/></svg>' },
+    { pattern: /\bpuerta\b|\bdrzwi\b/, svg: '<svg viewBox="0 0 96 96" role="img" aria-label="Ilustración de una puerta"><path d="M20 84V13h56v71z" fill="#C99A68" stroke="#604B3D" stroke-width="5"/><path d="M31 25h34v47H31z" fill="none" stroke="#EBD0A8" stroke-width="3"/><circle cx="65" cy="52" r="3.5" fill="#604B3D"/></svg>' },
+    { pattern: /\bhabitacion\b|\bpokoj\b/, svg: '<svg viewBox="0 0 96 96" role="img" aria-label="Ilustración de una habitación"><path d="M12 83V19l36-10 36 10v64" fill="#FFF8EC" stroke="#604B3D" stroke-width="4" stroke-linejoin="round"/><rect x="20" y="28" width="25" height="25" fill="#B5D9D3" stroke="#604B3D" stroke-width="3"/><path d="M32 28v25M20 40h25" stroke="#FFFFFF" stroke-width="3"/><path d="M56 83V54h22v29" fill="#D9B58D" stroke="#604B3D" stroke-width="3"/></svg>' },
+    { pattern: /\bcasa\b|\bdom\b/, svg: '<svg viewBox="0 0 96 96" role="img" aria-label="Ilustración de una casa"><path d="M9 43 48 11l39 32" fill="none" stroke="#C96B38" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 40v45h60V40L48 16z" fill="#FFF8EC" stroke="#604B3D" stroke-width="4" stroke-linejoin="round"/><rect x="39" y="57" width="18" height="28" fill="#D9B58D" stroke="#604B3D" stroke-width="3"/><rect x="23" y="49" width="12" height="13" fill="#B5D9D3" stroke="#604B3D" stroke-width="2"/><rect x="62" y="49" width="12" height="13" fill="#B5D9D3" stroke="#604B3D" stroke-width="2"/></svg>' }
+  ];
+  const object = illustrations.find(({ pattern }) => pattern.test(text));
+  if (object) return object.svg;
+
   const rules = [
-    [/famil|madre|padre|herman|mamá|papá|hijo|hija/, "👨‍👩‍👧‍👦"],
-    [/salud|hola|adiós|desped|buenos días/, "👋"],
+    [/famil|madre|padre|herman|mama|papa|hijo|hija/, "👨‍👩‍👧‍👦"],
+    [/salud|hola|adios|desped|buenos dias/, "👋"],
     [/nombre|llamo|nazywam/, "🪪"],
-    [/país|origen|colombia|polsk|ciudad|lugar/, "🗺️"],
-    [/idioma|hablo|mówię|lengua|español|polaco/, "💬"],
-    [/edad|años|lat|cumple/, "🎂"],
+    [/pais|origen|colombia|polsk|ciudad|lugar/, "🗺️"],
+    [/idioma|hablo|mowie|lengua|espanol|polaco/, "💬"],
+    [/edad|anos|lat|cumple/, "🎂"],
     [/profes|trabaj|student|estudiante|nauczyciel/, "🧑‍💼"],
-    [/casa|habitación|dom|hogar|piso/, "🏠"],
-    [/comida|comer|pan|chleb|café|kawa|agua|woda|bebida/, "🥐"],
-    [/transporte|autobús|bus|tren|billete/, "🚌"],
+    [/comida|comer|pan|chleb|cafe|kawa|agua|woda|bebida|mleko|leche|herbata|te|ser|queso|jablko|manzana/, "🥐"],
+    [/transporte|autobus|bus|tren|billete|pociag|tramwaj/, "🚆"],
+    [/escuela|szkola/, "🏫"],
+    [/rana|zaba/, "🐸"],
+    [/oso|osito|mis/, "🧸"],
     [/letra|alfabeto|sonido|vocal/, "🔤"],
-    [/número|uno|dos|tres|cuatro|cinco|liczb/, "🔢"],
+    [/numero|uno|dos|tres|cuatro|cinco|liczb/, "🔢"],
     [/color|rojo|azul|verde|amarillo/, "🎨"],
     [/gato|kot|perro|pies/, "🐾"],
-    [/tiempo|día|mañana|noche|hora/, "🕒"]
+    [/tiempo|dia|manana|noche|hora/, "🕒"],
+    [/tarjeta|karta/, "💳"],
+    [/farmacia|apteka/, "💊"],
+    [/hospital|szpital/, "🏥"],
+    [/tienda|sklep/, "🏪"],
+    [/restaurante|restauracja/, "🍽️"],
+    [/banco|bank/, "🏦"],
+    [/bano|toaleta/, "🚻"],
+    [/coche|samochod/, "🚗"]
   ];
   const match = rules.find(([pattern]) => pattern.test(text));
-  return match ? match[1] : "✨";
+  return match ? match[1] : "🔤";
 }
 
 const vocabularyMatchSessions = Object.create(null);
