@@ -7,17 +7,20 @@
 
 
 :root {
+
+:root {
   /* BASE */
   --cream: #FFF0D5;
   --white: #FFFFFF;
-  --brown: #49301F;
+  --brown: #604B3D;
   --muted: #806D5B;
 
-  /* IDENTIDAD · VERDE OLIVA */
-  --blue: #176B78;
---blue-dark: #10515B;
---blue-light: #348895;
---blue-soft: #E6F1F2;
+  /* IDENTIDAD · VERDE PISTACHO */
+  --brand-pistachio: #B5C94A;
+  --blue: #687A24;
+  --blue-dark: #53621B;
+  --blue-light: #B5C94A;
+  --blue-soft: #F1F6D8;
 
   /* ACCIONES · NARANJA */
   --orange: #F07818;
@@ -3569,4 +3572,186 @@ footer {
   .passport-stamp-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+/* =====================================================
+   CZEŚĆ AMIGO · IDENTIDAD VISUAL MULTICOLOR
+   PALETA PISTACHO · COLORES POR SECCIÓN
+===================================================== */
+
+/* MARCA Y NAVEGACIÓN */
+.logo {
+  color: #687A24;
+}
+
+.main-navigation button.active {
+  background: var(--brand-pistachio);
+  color: #3F4A18;
+  box-shadow: 0 4px 10px rgba(113, 133, 28, 0.16);
+}
+
+.main-navigation button:hover {
+  background: var(--blue-soft);
+}
+
+/* SUPERFICIES CLARAS Y ACENTOS */
+.app-screen .feature-card {
+  border-top: 3px solid var(--blue-light);
+}
+
+.app-screen .feature-icon {
+  background: var(--blue-soft);
+  color: var(--blue);
+  border: 1px solid var(--blue-light);
+}
+
+.app-screen .feature-content strong,
+.app-screen .feature-card h3,
+.app-screen .feature-link,
+.app-screen .unit-content h3,
+.app-screen .page-heading h1,
+.app-screen .section-heading h2,
+.app-screen .eyebrow,
+.app-screen .level-label,
+.app-screen .text-button,
+.app-screen .back-button {
+  color: var(--blue);
+}
+
+.app-screen .unit-number {
+  background: var(--blue-soft);
+  color: var(--blue);
+  border: 1px solid var(--blue-light);
+}
+
+.app-screen .mission-icon {
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+/* INICIO · PISTACHO */
+#inicio {
+  --blue: #687A24;
+  --blue-dark: #53621B;
+  --blue-light: #B5C94A;
+  --blue-soft: #F1F6D8;
+}
+
+/* MISIONES · ROJO CEREZA */
+#misiones {
+  --blue: #B42340;
+  --blue-dark: #8F1931;
+  --blue-light: #E88A9D;
+  --blue-soft: #FFF0F2;
+}
+
+/* CURSOS · AZUL REY */
+#cursos,
+#curso-a0 {
+  --blue: #2457D6;
+  --blue-dark: #1942A8;
+  --blue-light: #8AA9F0;
+  --blue-soft: #EDF2FF;
+}
+
+/* PASAPORTE · TURQUESA */
+#pasaporte {
+  --blue: #008F89;
+  --blue-dark: #006E69;
+  --blue-light: #73CEC8;
+  --blue-soft: #E7F5F3;
+}
+
+/* PERFIL · DORADO */
+#perfil {
+  --blue: #A77B13;
+  --blue-dark: #805D0D;
+  --blue-light: #E5B323;
+  --blue-soft: #FFF8E3;
+}
+
+/* VOCABULARIO · FUCSIA */
+#vocabulario {
+  --blue: #BD2786;
+  --blue-dark: #941D69;
+  --blue-light: #E68BC4;
+  --blue-soft: #FCECF6;
+}
+
+/* GRAMÁTICA · MORADO */
+#gramatica {
+  --blue: #783DB5;
+  --blue-dark: #5D2D91;
+  --blue-light: #B995DC;
+  --blue-soft: #F3ECFA;
+}
+
+/* CONVERSACIONES · CORAL */
+#conversaciones {
+  --blue: #D9563F;
+  --blue-dark: #AC3E2C;
+  --blue-light: #F0A08F;
+  --blue-soft: #FFF0EC;
+}
+
+/* EJERCICIOS · AZUL ELÉCTRICO */
+#ejercicios {
+  --blue: #2457D6;
+  --blue-dark: #1942A8;
+  --blue-light: #8AA9F0;
+  --blue-soft: #EDF2FF;
+}
+
+/* PORTADA DEL PASAPORTE */
+#pasaporte .passport-visual {
+  background: var(--blue-soft);
+  border: 2px solid var(--blue-light);
+  color: var(--blue-dark);
+}
+
+#pasaporte .passport-visual h2,
+#pasaporte .passport-visual p,
+#pasaporte .passport-visual small {
+  color: var(--blue-dark);
+}
+
+/* TARJETAS Y ELEMENTOS INTERACTIVOS */
+.app-screen .feature-card:hover {
+  border-color: var(--blue-light);
+}
+
+.app-screen .unit-card:hover {
+  border-color: var(--blue-light);
+}
+
+.app-screen .level-card:hover {
+  border-color: var(--blue-light);
+}
+
+.app-screen .back-button:hover,
+.app-screen .text-button:hover {
+  color: var(--blue-dark);
+}
+
+/* CONSERVAR EL COLOR PROPIO DE LOS BOTONES DE ACCIÓN */
+.primary-button {
+  background: var(--orange);
+  border-color: var(--orange-dark);
+  color: #FFFFFF;
+}
+
+/* PROGRESO: ESMERALDA */
+.progress-fill,
+.course-progress-fill,
+.learning-progress-fill {
+  background: var(--green);
+}
+
+/* RESPETAR LOS FONDOS CLAROS */
+.feature-card,
+.mission-card,
+.unit-card,
+.course-introduction,
+.lesson-card,
+.evaluation-card {
+  background-color: #FFFFFF;
 }
