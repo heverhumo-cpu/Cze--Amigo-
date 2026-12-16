@@ -4837,3 +4837,447 @@ textarea:focus-visible {
   .vocab-stat > span:last-child { grid-column: 2; }
   .vocab-tabs { flex-direction: column; }
 }
+
+
+
+/* =====================================================
+   CURSO A1 · PRIMERA UNIDAD Y RECORRIDO
+===================================================== */
+
+.a1-lock-panel,
+.a1-progress-panel,
+.a1-evaluation-panel,
+.a1-question-panel,
+.a1-result-panel {
+  padding: 24px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-large);
+  box-shadow: var(--shadow);
+}
+
+.a1-lock-panel {
+  max-width: 720px;
+  margin: 0 auto 28px;
+  border-top: 5px solid var(--course-blue);
+  text-align: center;
+}
+
+.a1-lock-icon,
+.a1-result-icon {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 42px;
+}
+
+.a1-lock-panel h2,
+.a1-result-panel h2 {
+  margin-bottom: 9px;
+  color: var(--brown);
+}
+
+.a1-lock-panel > p,
+.a1-result-panel > p {
+  color: var(--muted);
+}
+
+.a1-gate-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.a1-gate-stats span {
+  padding: 13px;
+  border-radius: 13px;
+  background: #EEF2FF;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.a1-gate-stats strong {
+  display: block;
+  color: var(--course-blue);
+  font-size: 22px;
+}
+
+.a1-roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.a1-roadmap-card {
+  min-width: 0;
+  padding: 19px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-medium);
+  box-shadow: var(--shadow);
+}
+
+.a1-roadmap-card.available {
+  border-top: 4px solid var(--course-blue);
+}
+
+.a1-roadmap-card.locked {
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.a1-roadmap-number {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-right: 8px;
+  border-radius: 11px;
+  background: #EEF2FF;
+  color: var(--course-blue);
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.a1-roadmap-status {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+}
+
+.a1-roadmap-card h3 {
+  margin-top: 13px;
+  color: var(--brown);
+  font-size: 18px;
+}
+
+.a1-roadmap-card p {
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.a1-roadmap-progress {
+  color: var(--course-blue) !important;
+  font-weight: 800;
+}
+
+.a1-progress-panel {
+  margin-bottom: 24px;
+  border-top: 4px solid var(--course-blue);
+}
+
+.a1-progress-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--brown);
+}
+
+.a1-progress-panel .progress-bar,
+.a1-question-panel .progress-bar {
+  margin-top: 12px;
+}
+
+.a1-progress-panel .progress-fill,
+.a1-question-panel .progress-fill {
+  background: var(--course-blue);
+}
+
+.a1-progress-panel > p {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.a1-lesson-list {
+  display: grid;
+  gap: 10px;
+}
+
+.a1-lesson-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-medium);
+}
+
+.a1-lesson-number {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #EEF2FF;
+  color: var(--course-blue);
+  font-weight: 900;
+}
+
+.a1-lesson-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.a1-lesson-copy h3 {
+  color: var(--brown);
+  font-size: 16px;
+}
+
+.a1-lesson-copy p {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.a1-status {
+  display: inline-block;
+  margin-top: 5px;
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.a1-evaluation-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 24px;
+  border-left: 5px solid var(--achievement-gold);
+}
+
+.a1-evaluation-panel h2 {
+  color: var(--brown);
+}
+
+.a1-evaluation-panel p {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.a1-evaluation-panel .primary-button {
+  flex: 0 0 auto;
+}
+
+.a1-explanation {
+  padding: 22px;
+  background: var(--white);
+  border-left: 5px solid var(--course-blue);
+  border-radius: var(--radius-medium);
+  box-shadow: var(--shadow);
+}
+
+.a1-explanation h2 {
+  margin-bottom: 10px;
+  color: var(--brown);
+}
+
+.a1-explanation p {
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.a1-word-grid,
+.a1-example-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.a1-word-card,
+.a1-example-card {
+  min-width: 0;
+  padding: 16px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-medium);
+  box-shadow: var(--shadow);
+}
+
+.a1-word-card h3,
+.a1-example-card h3 {
+  color: var(--brown);
+  font-size: 19px;
+  overflow-wrap: anywhere;
+}
+
+.a1-word-card > p,
+.a1-example-card > p {
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.a1-word-card .pronunciation,
+.a1-example-card .pronunciation {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.a1-word-card .polish-audio-button,
+.a1-example-card .polish-audio-button {
+  margin-top: 8px;
+}
+
+.a1-question-panel {
+  max-width: 720px;
+  margin: 0 auto;
+  border-top: 5px solid var(--course-blue);
+}
+
+.a1-question-progress {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.a1-question-panel h2 {
+  margin: 26px 0 18px;
+  color: var(--brown);
+  font-size: 22px;
+}
+
+.a1-answer-options {
+  display: grid;
+  gap: 10px;
+}
+
+.a1-answer-option {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid rgba(36, 87, 214, 0.25);
+  border-radius: 12px;
+  background: #F7F8FF;
+  color: var(--brown);
+  font-weight: 700;
+  text-align: left;
+}
+
+.a1-answer-option:disabled {
+  opacity: 1;
+}
+
+.a1-answer-option.correct {
+  border-color: #16834A;
+  background: #E5F4E9;
+  color: #245A3A;
+}
+
+.a1-answer-option.incorrect {
+  border-color: #C62845;
+  background: #FCE8EC;
+  color: #8F2630;
+}
+
+.a1-feedback {
+  padding: 15px;
+  margin-top: 18px;
+  border-radius: 13px;
+  text-align: left;
+}
+
+.a1-feedback.correct {
+  background: #E5F4E9;
+  color: #245A3A;
+}
+
+.a1-feedback.incorrect {
+  background: #FFF0E3;
+  color: #74400F;
+}
+
+.a1-feedback p {
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.a1-feedback .primary-button {
+  margin-top: 12px;
+}
+
+.a1-question-hint {
+  margin-top: 15px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.a1-result-panel {
+  max-width: 620px;
+  margin: 30px auto;
+  text-align: center;
+  border-top: 5px solid var(--course-blue);
+}
+
+.a1-result-xp {
+  display: block;
+  margin: 14px 0;
+  color: var(--green);
+  font-size: 28px;
+}
+
+.a1-result-panel .primary-button {
+  margin-top: 16px;
+}
+
+.a1-result-panel .text-button {
+  display: flex;
+  justify-content: center;
+  margin: 10px auto 0;
+}
+
+@media (max-width: 700px) {
+  .a1-roadmap-grid,
+  .a1-word-grid,
+  .a1-example-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .a1-lock-panel,
+  .a1-progress-panel,
+  .a1-evaluation-panel,
+  .a1-question-panel,
+  .a1-result-panel {
+    padding: 18px;
+  }
+
+  .a1-lesson-row {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .a1-lesson-copy {
+    flex-basis: calc(100% - 55px);
+  }
+
+  .a1-lesson-row .text-button {
+    margin-left: 52px;
+  }
+
+  .a1-evaluation-panel {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .a1-evaluation-panel .primary-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .a1-gate-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .a1-progress-heading {
+    flex-wrap: wrap;
+  }
+}
