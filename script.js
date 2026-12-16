@@ -2160,6 +2160,7 @@ const PASSPORT_PHRASES = [
 ];
 
 let passportSelectedDestination = null;
+let passportSelectedCulture = null;
 
 function passportSnapshot() {
   const api = window.CzeAmigoProgress;
@@ -2185,11 +2186,20 @@ function renderPassportMap(snapshot) {
   const mapSection = passportElement("section", "passport-map-section");
   mapSection.append(
     passportElement("h2", "", "Explora el mapa de Polonia"),
-    passportElement("p", "passport-note", "Mapa esquemático: las posiciones de las ciudades son aproximadas. Selecciona un destino para conocerlo.")
+    passportElement("p", "passport-note", "Mapa ilustrativo con la silueta del país y las ubicaciones aproximadas de sus ciudades. Selecciona un destino para conocerlo.")
   );
 
   const map = passportElement("div", "passport-map-surface");
-  map.setAttribute("aria-label", "Mapa esquemático interactivo de Polonia");
+  map.setAttribute("role", "group");
+  map.setAttribute("aria-label", "Mapa ilustrativo de Polonia con ciudades interactivas");
+  map.innerHTML = `
+    <svg class="passport-poland-shape" viewBox="0 0 100 100" role="img" aria-label="Silueta geográfica ilustrativa de Polonia" preserveAspectRatio="xMidYMid meet">
+      <path class="passport-poland-land" d="M17 13 L25 8 L34 11 L42 7 L49 11 L58 8 L66 13 L75 11 L82 18 L89 21 L86 30 L91 37 L85 45 L88 54 L80 60 L82 69 L75 75 L70 85 L61 88 L54 84 L46 91 L38 86 L31 88 L26 80 L19 78 L17 69 L11 63 L15 54 L10 46 L14 38 L11 29 L16 22 Z"/>
+      <path class="passport-poland-border" d="M17 13 L25 8 L34 11 L42 7 L49 11 L58 8 L66 13 L75 11 L82 18 L89 21 L86 30 L91 37 L85 45 L88 54 L80 60 L82 69 L75 75 L70 85 L61 88 L54 84 L46 91 L38 86 L31 88 L26 80 L19 78 L17 69 L11 63 L15 54 L10 46 L14 38 L11 29 L16 22 Z"/>
+      <text x="50" y="51" class="passport-map-country-label">POLSKA</text>
+      <text x="50" y="57" class="passport-map-country-subtitle">POLONIA</text>
+    </svg>
+  `;
 
   PASSPORT_DESTINATIONS.forEach(city => {
     const pin = passportElement(
@@ -2203,7 +2213,7 @@ function renderPassportMap(snapshot) {
     pin.dataset.passportAction = "open";
     pin.dataset.destination = city.id;
     pin.title = city.name + " · " + city.spanish;
-    pin.setAttribute("aria-label", "Ver " + city.name);
+    pin.setAttribute("aria-label", "Ver " + city.name + (discovered.includes(city.id) ? ", descubierto" : ", pendiente"));
     map.appendChild(pin);
   });
 
@@ -2321,15 +2331,86 @@ function renderPassportStamps(snapshot) {
   );
 }
 
+const PASSPORT_CULTURE_DETAILS = {
+  gastronomy: {
+    title: "Gastronomía polaca",
+    intro: "La cocina polaca combina sopas contundentes, masas rellenas, platos de temporada y recetas familiares. Los ingredientes y las preparaciones cambian según la región.",
+    sections: [
+      { heading: "Platos que conviene conocer", body: "Pierogi (empanadillas cocidas o doradas) pueden llevar patata y queso, carne, col y setas o fruta. Żurek es una sopa ligeramente ácida preparada con fermento de harina de centeno; suele servirse con huevo y salchicha blanca. Bigos combina col fermentada, col fresca y distintas carnes. Barszcz es una sopa de remolacha que puede servirse clara o con pequeños raviolis llamados uszka." },
+      { heading: "Pan, dulces y productos regionales", body: "Piernik es un pan de especias tradicional, especialmente asociado a Toruń. Sernik es una tarta de queso. Oscypek es un queso ahumado de leche de oveja protegido como producto regional de Podhale. No todos estos platos se comen a diario: muchos aparecen en celebraciones o reuniones familiares." },
+      { heading: "En la mesa", body: "En una comida familiar es habitual empezar con sopa y continuar con un plato principal. Para pedir con cortesía puedes decir «Poproszę…» (Quisiera…), y para dar las gracias «Dziękuję»." }
+    ],
+    words: [["Pierogi","Empanadillas rellenas","pye-RÓ-gui"],["Żurek","Sopa de centeno fermentado","ZHÚ-rek"],["Bigos","Guiso de col y carne","BÍ-gos"],["Barszcz","Sopa de remolacha","BÁR-shch"],["Smacznego!","¡Buen provecho!","smach-NÉ-go"]]
+  },
+  festivals: {
+    title: "Fiestas y tradiciones",
+    intro: "El calendario polaco reúne celebraciones religiosas, familiares y nacionales. Algunas costumbres son muy extendidas, aunque las familias pueden vivirlas de maneras diferentes.",
+    sections: [
+      { heading: "Boże Narodzenie · Navidad", body: "La cena de Wigilia se celebra tradicionalmente el 24 de diciembre. En muchas familias se comparte una cena especial, se deja un lugar libre en la mesa y se intercambia el opłatek, una oblea fina. La tradición de doce platos es conocida, pero no todas las casas siguen exactamente el mismo menú." },
+      { heading: "Wielkanoc · Pascua", body: "La Semana Santa y la Pascua tienen gran importancia cultural. El Sábado Santo muchas familias llevan a bendecir una cesta de alimentos llamada święconka. El lunes de Pascua se conoce como Śmigus-Dyngus y está asociado a la costumbre festiva de salpicarse con agua." },
+      { heading: "Días de memoria y celebraciones nacionales", body: "El 1 de noviembre, Wszystkich Świętych (Todos los Santos), muchas personas visitan los cementerios y encienden velas. El 11 de noviembre se celebra el Día de la Independencia de Polonia. El 3 de mayo se conmemora la Constitución de 1791." }
+    ],
+    words: [["Wigilia","Cena de Nochebuena","vi-GUI-lia"],["Wielkanoc","Pascua","vye-LKÁ-nots"],["Święconka","Cesta de alimentos bendecidos","shfyen-TSON-ka"],["Wszystkich Świętych","Todos los Santos","FSHÍS-tkih shfYÉN-tih"],["Wesołych Świąt!","¡Felices fiestas!","ve-SÓ-uij shfyont"]]
+  },
+  castles: {
+    title: "Castillos de Polonia",
+    intro: "Los castillos polacos reflejan siglos de historia: fortalezas medievales, residencias reales y edificios reconstruidos que hoy funcionan como museos y espacios culturales.",
+    sections: [
+      { heading: "Malbork · El gran castillo de ladrillo", body: "El castillo de Malbork fue construido por la Orden Teutónica y es uno de los mayores complejos de castillo y fortificación de ladrillo del mundo. Está inscrito en la Lista del Patrimonio Mundial de la UNESCO desde 1997." },
+      { heading: "Wawel · La residencia real de Cracovia", body: "La colina de Wawel reúne el castillo real y la catedral, vinculados durante siglos a la monarquía y a la historia del Estado polaco. Es uno de los lugares históricos más reconocibles del país." },
+      { heading: "Książ y otras fortalezas", body: "El castillo de Książ, cerca de Wałbrzych, destaca por su tamaño y su ubicación sobre un promontorio. En distintas regiones también se conservan ruinas de castillos, fortalezas urbanas y residencias aristocráticas. Conviene comprobar horarios y acceso antes de viajar." }
+    ],
+    words: [["Zamek","Castillo","ZÁ-mek"],["Zamek w Malborku","Castillo de Malbork","ZÁ-mek f mal-BÓR-ku"],["Wawel","Wawel, conjunto histórico de Cracovia","VÁ-vel"],["Zwiedzanie","Visita turística","zvye-DZÁ-nye"],["Bilet wstępu","Entrada","BÍ-let FSTÉM-pu"]]
+  }
+};
+
+function renderPassportCultureDetail() {
+  const content = document.getElementById("passport-content");
+  const data = PASSPORT_CULTURE_DETAILS[passportSelectedCulture];
+  if (!content || !data) return;
+
+  const detail = passportElement("article", "passport-culture-detail");
+  const back = passportElement("button", "back-button", "← Volver a Cultura");
+  back.type = "button";
+  back.dataset.passportAction = "culture-back";
+  detail.append(
+    back,
+    passportElement("p", "eyebrow", "CULTURA POLACA"),
+    passportElement("h2", "", data.title),
+    passportElement("p", "passport-culture-intro", data.intro)
+  );
+
+  data.sections.forEach(section => {
+    detail.append(
+      passportElement("h3", "passport-culture-section-title", section.heading),
+      passportElement("p", "passport-culture-section-body", section.body)
+    );
+  });
+
+  detail.appendChild(passportElement("h3", "passport-culture-section-title", "Palabras en polaco"));
+  const words = passportElement("div", "passport-culture-words");
+  data.words.forEach(word => {
+    const card = passportElement("article", "passport-phrase-card");
+    card.append(
+      passportElement("strong", "passport-polish-phrase", word[0]),
+      passportElement("span", "", word[1]),
+      passportElement("small", "passport-pronunciation", "Pronunciación: " + word[2])
+    );
+    words.appendChild(card);
+  });
+  detail.appendChild(words);
+  content.replaceChildren(detail);
+}
+
 function renderPassportCulture() {
   const content = document.getElementById("passport-content");
   const items = [
-    ["🥟", "Gastronomía", "Pierogi, żurek, bigos, barszcz y piernik forman parte de la cocina tradicional polaca."],
-    ["🎄", "Festividades", "La Navidad, Wielkanoc (Pascua) y las celebraciones familiares tienen un lugar importante en el calendario."],
-    ["🎶", "Música y folclore", "Mazurca, polonesa y polca son nombres asociados a distintas tradiciones musicales."],
-    ["🏡", "Costumbres", "La hospitalidad, las visitas familiares y las tradiciones regionales forman parte de la vida cultural."],
-    ["🏰", "Arquitectura", "Castillos, iglesias, plazas medievales y edificios de distintas épocas muestran la historia del país."],
-    ["🦅", "Símbolos", "La bandera blanca y roja y el águila blanca coronada son símbolos nacionales de Polonia."]
+    ["🥟", "Gastronomía", "Platos, ingredientes y costumbres de la mesa polaca.", "gastronomy"],
+    ["🎄", "Fiestas", "Navidad, Pascua y fechas importantes del calendario.", "festivals"],
+    ["🏰", "Castillos", "Fortalezas medievales y antiguas residencias reales.", "castles"],
+    ["🎶", "Música y folclore", "Tradiciones musicales de distintas regiones."],
+    ["🏡", "Costumbres", "Hábitos cotidianos y tradiciones familiares."],
+    ["🦅", "Símbolos", "La bandera y otros símbolos nacionales de Polonia."]
   ];
 
   const grid = passportElement("div", "passport-culture-grid");
@@ -2340,11 +2421,18 @@ function renderPassportCulture() {
       passportElement("h3", "", item[1]),
       passportElement("p", "", item[2])
     );
+    if (item[3]) {
+      const button = passportElement("button", "passport-small-button", "Explorar tema →");
+      button.type = "button";
+      button.dataset.passportAction = "culture-open";
+      button.dataset.culture = item[3];
+      card.appendChild(button);
+    }
     grid.appendChild(card);
   });
   content.replaceChildren(
     passportElement("h2", "", "Conoce la cultura polaca"),
-    passportElement("p", "passport-note", "Pequeñas ventanas a las tradiciones, la historia y la vida cotidiana de Polonia."),
+    passportElement("p", "passport-note", "Explora temas de gastronomía, fiestas y patrimonio histórico. Cada apartado incluye explicaciones y vocabulario con pronunciación."),
     grid
   );
 }
@@ -2457,7 +2545,10 @@ function updatePassport() {
 
   if (tab === "map") renderPassportMap(snapshot);
   if (tab === "stamps") renderPassportStamps(snapshot);
-  if (tab === "culture") renderPassportCulture();
+  if (tab === "culture") {
+    if (passportSelectedCulture) renderPassportCultureDetail();
+    else renderPassportCulture();
+  }
   if (tab === "learn") renderPassportLearning();
   if (tab === "journey") renderPassportJourney(snapshot);
 }
@@ -2469,6 +2560,7 @@ if (passportApp) {
     const tabButton = event.target.closest("[data-passport-tab]");
     if (tabButton) {
       passportSelectedDestination = null;
+      passportSelectedCulture = null;
       passportApp.dataset.activeTab = tabButton.dataset.passportTab;
       updatePassport();
       return;
@@ -2479,6 +2571,18 @@ if (passportApp) {
 
     const action = actionButton.dataset.passportAction;
     const destinationId = actionButton.dataset.destination;
+
+    if (action === "culture-open") {
+      passportSelectedCulture = actionButton.dataset.culture;
+      updatePassport();
+      return;
+    }
+
+    if (action === "culture-back") {
+      passportSelectedCulture = null;
+      updatePassport();
+      return;
+    }
 
     if (action === "back") {
       passportSelectedDestination = null;
