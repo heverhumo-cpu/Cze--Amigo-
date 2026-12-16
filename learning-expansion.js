@@ -69,6 +69,11 @@
     const nav=event.target.closest("[data-view]");
     if(nav){
       const view=nav.dataset.view||"inicio";
+      if(view==="memoria"){
+        event.preventDefault();
+        if(location.hash!=="#memoria")location.hash="memoria";
+        else{document.querySelectorAll(".app-screen").forEach(screen=>{screen.hidden=screen.dataset.screen!=="memoria";});renderMemoryPage();}
+      }
       const messages=mascotMessages[view]||mascotMessages.inicio;
       const bubble=$(".eagle-companion-bubble");
       const tip=$(".eagle-companion-tip",bubble||document);
@@ -95,8 +100,8 @@
 
   /* 2. RUTA DIDÁCTICA DE CINCO ETAPAS EN CADA LECCIÓN A1. */
   const lessonSteps=[
-    {title:"Descubre",hint:"Lee la explicación y comprende la idea principal.",selector:".lesson-explanation-cards,.a1-lesson-explanation,.lesson-explanation"},
-    {title:"Observa",hint:"Explora la escena visual y relaciona palabras con significados.",selector:".interactive-vocabulary-scene,.vocabulary-match-game"},
+    {title:"Descubre",hint:"Lee la explicación y comprende la idea principal.",selector:".lesson-explanation-carousel"},
+    {title:"Observa",hint:"Explora la escena visual y relaciona palabras con significados.",selector:".visual-vocabulary-section,.vocabulary-match-section"},
     {title:"Escucha",hint:"Escucha el vocabulario y repite las expresiones en voz alta.",selector:".a1-word-grid"},
     {title:"Usa la frase",hint:"Lee los ejemplos completos y fíjate en cómo se utilizan.",selector:".a1-example-grid"},
     {title:"Demuestra",hint:"Resuelve los ejercicios. Necesitas dos aciertos de tres.",selector:".a1-evaluation-panel"}
