@@ -3993,16 +3993,22 @@ function escapeLessonCardText(value) {
  return String(value==null?"":value).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");
 }
 function splitLessonExplanationIntoThreeCards(explanation) {
- const text=String(explanation||"").trim();if(!text)return ["Idea principal","Observa los ejemplos","Ponlo en práctica"];
- let sentences=text.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚĄĆĘŁŃÓŚŹŻ•0-9])/u).filter(Boolean);
- if(sentences.length<3){const words=text.split(/\s+/),chunks=[[],[],[]];words.forEach((word,index)=>chunks[Math.min(2,Math.floor(index*3/words.length))].push(word));sentences=chunks.map(x=>x.join(" ")).filter(Boolean);}
- const target=sentences.reduce((n,x)=>n+x.length,0)/3,cards=[];let current=[],length=0;
- sentences.forEach((sentence,index)=>{const remaining=sentences.length-index,needed=3-cards.length;if(cards.length<2&&current.length&&length>=target&&remaining>=needed){cards.push(current.join(" "));current=[];length=0;}current.push(sentence);length+=sentence.length;});
- if(current.length)cards.push(current.join(" "));
- while(cards.length<3){const idx=cards.reduce((best,item,i)=>item.length>cards[best].length?i:best,0),parts=cards[idx].split(/(?<=[,;:])\s+/u);if(parts.length<2)break;const mid=Math.ceil(parts.length/2);cards.splice(idx,1,parts.slice(0,mid).join(" "),parts.slice(mid).join(" "));}
- if(cards.length>3)cards.splice(2,cards.length-2,cards.slice(2).join(" "));
- while(cards.length<3)cards.push("Vuelve a leer la idea principal y observa los ejemplos de la lección.");
- return cards.slice(0,3);
+ const text=String(explanation||"").trim();
+ if(!text)return ["Idea principal","Observa los ejemplos","Ponlo en práctica"];
+ let pieces=text.split(/\n+|(?<=[.!?])\s+/u).filter(Boolean);
+ if(pieces.length<3){
+  const words=text.split(/\s+/),groups=[[],[],[]];
+  words.forEach((word,index)=>groups[Math.min(2,Math.floor(index*3/words.length))].push(word));
+  return groups.map(group=>group.join(" "));
+ }
+ const groups=[[],[],[]];let cursor=0,remainingLength=pieces.reduce((sum,item)=>sum+item.length,0);
+ for(let group=0;group<3;group++){
+  const groupsLeft=3-group,target=remainingLength/groupsLeft;let length=0;
+  while(cursor<pieces.length-(groupsLeft-1)&&(group===2||groups[group].length===0||length<target)){
+   const piece=pieces[cursor++];groups[group].push(piece);length+=piece.length;remainingLength-=piece.length;
+  }
+ }
+ return groups.map(group=>group.join("\n"));
 }
 function renderLessonExplanationCards(explanation,level){
  const cards=splitLessonExplanationIntoThreeCards(explanation),labels=["Comprende la idea","Fíjate en los detalles","Qué debes recordar"];
