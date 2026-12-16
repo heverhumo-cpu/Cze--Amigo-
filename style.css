@@ -7,20 +7,18 @@
 
 
 :root {
-
-:root {
   /* BASE */
   --cream: #FFF0D5;
   --white: #FFFFFF;
   --brown: #604B3D;
   --muted: #806D5B;
 
-  /* IDENTIDAD · VERDE PISTACHO */
-  --brand-pistachio: #B5C94A;
-  --blue: #687A24;
-  --blue-dark: #53621B;
-  --blue-light: #B5C94A;
-  --blue-soft: #F1F6D8;
+  /* IDENTIDAD PRINCIPAL · AZUL PETRÓLEO */
+  --brand-petroleum: #176B78;
+  --blue: #176B78;
+  --blue-dark: #10515C;
+  --blue-light: #75B7BF;
+  --blue-soft: #E8F3F4;
 
   /* ACCIONES · NARANJA */
   --orange: #F07818;
@@ -3184,10 +3182,7 @@ footer {
   border: 1px solid rgba(0, 156, 149, .2);
   border-radius: 22px;
   background-color: #E8F3E9;
-  background-image:
-    linear-gradient(rgba(0, 156, 149, .07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 156, 149, .07) 1px, transparent 1px);
-  background-size: 28px 28px;
+  background-image: none;
 }
 
 .passport-map-surface::before {
@@ -3575,27 +3570,104 @@ footer {
 }
 /* =====================================================
    CZEŚĆ AMIGO · IDENTIDAD VISUAL MULTICOLOR
-   PALETA PISTACHO · COLORES POR SECCIÓN
+   PALETA OFICIAL · COLORES SÓLIDOS SIN DEGRADADOS
 ===================================================== */
 
-/* MARCA Y NAVEGACIÓN */
-.logo {
-  color: #687A24;
+/* IDENTIDAD GENERAL Y NAVEGACIÓN */
+.logo,
+.logo-icon {
+  color: var(--brand-petroleum);
 }
 
-.main-navigation button.active {
-  background: var(--brand-pistachio);
-  color: #3F4A18;
-  box-shadow: 0 4px 10px rgba(113, 133, 28, 0.16);
+.main-navigation button {
+  background: var(--white);
+  color: var(--brand-petroleum);
+  border: 1px solid transparent;
+  font-weight: 800;
+  opacity: 1;
 }
 
 .main-navigation button:hover {
   background: var(--blue-soft);
+  color: var(--brand-petroleum);
 }
 
-/* SUPERFICIES CLARAS Y ACENTOS */
+.main-navigation button.active {
+  background: var(--brand-petroleum);
+  color: var(--white);
+  border-color: var(--brand-petroleum);
+  box-shadow: 0 4px 10px rgba(23, 107, 120, .16);
+}
+
+/* COLORES FUNCIONALES POR PANTALLA */
+#inicio {
+  --blue: #176B78;
+  --blue-dark: #10515C;
+  --blue-light: #75B7BF;
+  --blue-soft: #E8F3F4;
+}
+
+#misiones {
+  --blue: #C62845;
+  --blue-dark: #941D35;
+  --blue-light: #E99AAA;
+  --blue-soft: #FFF0F2;
+}
+
+#cursos,
+#curso-a0,
+#ejercicios {
+  --blue: #2457D6;
+  --blue-dark: #1942A8;
+  --blue-light: #8AA9F0;
+  --blue-soft: #EDF2FF;
+}
+
+#pasaporte {
+  --blue: #009C95;
+  --blue-dark: #00736E;
+  --blue-light: #78D0CA;
+  --blue-soft: #E7F5F3;
+}
+
+#perfil {
+  --blue: #176B78;
+  --blue-dark: #10515C;
+  --blue-light: #75B7BF;
+  --blue-soft: #E8F3F4;
+}
+
+#vocabulario {
+  --blue: #D12C91;
+  --blue-dark: #9E1E6B;
+  --blue-light: #E99BCB;
+  --blue-soft: #FCECF6;
+}
+
+#gramatica {
+  --blue: #783DB5;
+  --blue-dark: #5D2D91;
+  --blue-light: #B995DC;
+  --blue-soft: #F3ECFA;
+}
+
+#conversaciones {
+  --blue: #E65D43;
+  --blue-dark: #AC3E2C;
+  --blue-light: #F0A08F;
+  --blue-soft: #FFF0EC;
+}
+
+/* ACENTOS GENERALES DE CADA MÓDULO */
 .app-screen .feature-card {
+  background: var(--white);
   border-top: 3px solid var(--blue-light);
+}
+
+.app-screen .feature-card:hover,
+.app-screen .unit-card:hover,
+.app-screen .level-card:hover {
+  border-color: var(--blue-light);
 }
 
 .app-screen .feature-icon {
@@ -3628,182 +3700,177 @@ footer {
   color: var(--blue);
 }
 
-/* INICIO · PISTACHO */
-#inicio {
-  --blue: #687A24;
-  --blue-dark: #53621B;
-  --blue-light: #B5C94A;
-  --blue-soft: #F1F6D8;
-}
-
-/* MISIONES · ROJO CEREZA */
-#misiones {
-  --blue: #B42340;
-  --blue-dark: #8F1931;
-  --blue-light: #E88A9D;
-  --blue-soft: #FFF0F2;
-}
-
-/* CURSOS · AZUL REY */
-#cursos,
-#curso-a0 {
-  --blue: #2457D6;
-  --blue-dark: #1942A8;
-  --blue-light: #8AA9F0;
-  --blue-soft: #EDF2FF;
-}
-
-/* PASAPORTE · TURQUESA */
-#pasaporte {
-  --blue: #008F89;
-  --blue-dark: #006E69;
-  --blue-light: #73CEC8;
-  --blue-soft: #E7F5F3;
-}
-
-/* PERFIL · DORADO */
-#perfil {
-  --blue: #A77B13;
-  --blue-dark: #805D0D;
-  --blue-light: #E5B323;
-  --blue-soft: #FFF8E3;
-}
-
-/* VOCABULARIO · FUCSIA */
-#vocabulario {
-  --blue: #BD2786;
-  --blue-dark: #941D69;
-  --blue-light: #E68BC4;
-  --blue-soft: #FCECF6;
-}
-
-/* GRAMÁTICA · MORADO */
-#gramatica {
-  --blue: #783DB5;
-  --blue-dark: #5D2D91;
-  --blue-light: #B995DC;
-  --blue-soft: #F3ECFA;
-}
-
-/* CONVERSACIONES · CORAL */
-#conversaciones {
-  --blue: #D9563F;
-  --blue-dark: #AC3E2C;
-  --blue-light: #F0A08F;
-  --blue-soft: #FFF0EC;
-}
-
-/* EJERCICIOS · AZUL ELÉCTRICO */
-#ejercicios {
-  --blue: #2457D6;
-  --blue-dark: #1942A8;
-  --blue-light: #8AA9F0;
-  --blue-soft: #EDF2FF;
-}
-
-/* PORTADA DEL PASAPORTE */
-#pasaporte .passport-visual {
-  background: var(--blue-soft);
-  border: 2px solid var(--blue-light);
-  color: var(--blue-dark);
-}
-
-#pasaporte .passport-visual h2,
-#pasaporte .passport-visual p,
-#pasaporte .passport-visual small {
-  color: var(--blue-dark);
-}
-
-/* TARJETAS Y ELEMENTOS INTERACTIVOS */
-.app-screen .feature-card:hover {
-  border-color: var(--blue-light);
-}
-
-.app-screen .unit-card:hover {
-  border-color: var(--blue-light);
-}
-
-.app-screen .level-card:hover {
-  border-color: var(--blue-light);
-}
-
 .app-screen .back-button:hover,
 .app-screen .text-button:hover {
   color: var(--blue-dark);
 }
 
-/* CONSERVAR EL COLOR PROPIO DE LOS BOTONES DE ACCIÓN */
-.primary-button {
-  background: var(--orange);
-  border-color: var(--orange-dark);
-  color: #FFFFFF;
+/* INICIO · AZUL PETRÓLEO Y ACCIONES NARANJAS */
+#inicio .welcome,
+#inicio .feature-card {
+  background: var(--white);
 }
 
-/* PROGRESO: ESMERALDA */
+#inicio .primary-button,
+#inicio a.primary-button,
+#inicio button.primary-button,
+.primary-button {
+  background: var(--orange);
+  color: var(--white);
+  border-color: var(--orange-dark);
+}
+
+#inicio .primary-button:hover,
+.primary-button:hover {
+  background: var(--orange-dark);
+  color: var(--white);
+}
+
+/* MISIONES · ROJO CEREZA */
+#misiones .mission-card {
+  background: var(--white);
+}
+
+#misiones .mission-content h3,
+#misiones .mission-card h3 {
+  color: var(--mission-red);
+}
+
+#misiones .mission-icon {
+  background: #FFF0F2;
+  color: var(--mission-red);
+}
+
+#misiones .mission-reward {
+  color: var(--green);
+}
+
+/* CURSOS · AZUL ELÉCTRICO */
+#cursos .course-introduction,
+#curso-a0 .course-introduction,
+#curso-a0 .lesson-card,
+#curso-a0 .evaluation-card {
+  background: var(--white);
+}
+
+#cursos .unit-number,
+#curso-a0 .unit-number {
+  background: #EDF2FF;
+  color: var(--course-blue);
+  border-color: #8AA9F0;
+}
+
+/* PROGRESO · VERDE ESMERALDA */
 .progress-fill,
 .course-progress-fill,
 .learning-progress-fill {
   background: var(--green);
 }
 
-/* RESPETAR LOS FONDOS CLAROS */
-.feature-card,
-.mission-card,
-.unit-card,
-.course-introduction,
-.lesson-card,
-.evaluation-card {
-  background-color: #FFFFFF;
-}
-/* =====================================================
-   CORRECCIÓN VISUAL · NAVEGACIÓN, BOTONES Y FONDO
-===================================================== */
-
-/* FONDO GENERAL: CREMA MÁS VISIBLE */
-html,
-body {
-  background-color: #F8EBCF !important;
+/* PASAPORTE · TURQUESA */
+#pasaporte .passport-heading {
+  border-left-color: var(--passport-teal);
 }
 
-/* NAVEGACIÓN: BOTONES SIEMPRE VISIBLES */
-.main-navigation button {
-  background-color: #F1F6D8 !important;
-  color: #53621B !important;
-  border: 1px solid #DCE8A8 !important;
-  font-weight: 800;
-  opacity: 1;
+#pasaporte .passport-heading h1,
+#pasaporte .passport-map-section > h2,
+#pasaporte .passport-content > h2,
+#pasaporte .passport-destination-detail h2 {
+  color: var(--passport-teal);
 }
 
-.main-navigation button:hover {
-  background-color: #E5EDBD !important;
-  color: #465719 !important;
+#pasaporte .passport-visual {
+  background: var(--passport-teal);
+  border: 2px solid #00736E;
+  color: var(--white);
 }
 
-.main-navigation button.active {
-  background-color: #B5C94A !important;
-  color: #354012 !important;
-  border-color: #9BAD36 !important;
-  box-shadow: 0 3px 9px rgba(83, 98, 27, 0.18);
+#pasaporte .passport-visual h2,
+#pasaporte .passport-visual p,
+#pasaporte .passport-visual small {
+  color: var(--white);
 }
 
-/* BOTÓN PRINCIPAL DE INICIO */
-#inicio .primary-button,
-#inicio a.primary-button,
-#inicio button.primary-button {
-  background-color: #F07818 !important;
-  color: #FFFFFF !important;
-  border: 2px solid #B94F0A !important;
-  font-weight: 800;
-  opacity: 1;
-  box-shadow: 0 4px 10px rgba(190, 83, 0, 0.18);
+#pasaporte .passport-tabs button.active {
+  background: var(--passport-teal);
+  border-color: var(--passport-teal);
+  color: var(--white);
 }
 
-#inicio .primary-button:hover {
-  background-color: #B94F0A !important;
-  color: #FFFFFF !important;
+#pasaporte .passport-city-card h3,
+#pasaporte .passport-destination-detail h3,
+#pasaporte .passport-polish-phrase,
+#pasaporte .passport-stamp strong,
+#pasaporte .passport-milestone strong {
+  color: var(--passport-teal);
 }
 
-/* CONSERVAR TARJETAS BLANCAS */
+#pasaporte .passport-culture-card h3 {
+  color: var(--culture-purple);
+}
+
+#pasaporte .passport-journey-number {
+  background: var(--passport-teal);
+}
+
+#pasaporte .passport-stamp.unlocked {
+  border-color: var(--passport-teal);
+  background: #E7F5F3;
+}
+
+#pasaporte .passport-milestone.unlocked {
+  border-color: var(--achievement-gold);
+  background: #FFF9E8;
+}
+
+#pasaporte .passport-map-surface {
+  background-color: #E8F3E9;
+  background-image: none;
+}
+
+/* PERFIL · IDENTIDAD PETRÓLEO */
+#perfil .feature-icon {
+  background: var(--blue-soft);
+  color: var(--brand-petroleum);
+}
+
+/* VOCABULARIO · FUCSIA */
+#vocabulario .feature-card {
+  border-top-color: var(--vocabulary-pink);
+}
+
+#vocabulario .feature-icon,
+#vocabulario .unit-number {
+  background: #FCECF6;
+  color: var(--vocabulary-pink);
+}
+
+/* GRAMÁTICA / CULTURA · MORADO */
+#gramatica .feature-icon,
+#gramatica .unit-number {
+  background: #F3ECFA;
+  color: var(--culture-purple);
+}
+
+/* CONVERSACIONES · CORAL */
+#conversaciones .feature-icon,
+#conversaciones .unit-number {
+  background: #FFF0EC;
+  color: var(--conversation-coral);
+}
+
+/* LOGROS · DORADO */
+.passport-milestone.unlocked,
+.achievement-card.unlocked {
+  border-color: var(--achievement-gold);
+}
+
+.achievement-gold,
+.achievement-icon {
+  color: var(--achievement-gold);
+}
+
+/* SUPERFICIES CLARAS */
 .feature-card,
 .progress,
 .welcome,
@@ -3811,6 +3878,46 @@ body {
 .mission-card,
 .course-introduction,
 .lesson-card,
-.evaluation-card {
-  background-color: #FFFFFF;
+.evaluation-card,
+.passport-city-card,
+.passport-culture-card,
+.passport-destination-detail,
+.passport-phrase-card,
+.passport-journey-item {
+  background-color: var(--white);
+}
+
+/* ACCESIBILIDAD Y MOVIMIENTO REDUCIDO */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline-color: var(--orange);
+}
+
+@media (max-width: 700px) {
+  .main-navigation {
+    background: var(--white);
+  }
+
+  .main-navigation button {
+    font-weight: 800;
+  }
+
+  .main-navigation button.active {
+    background: var(--brand-petroleum);
+    color: var(--white);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
