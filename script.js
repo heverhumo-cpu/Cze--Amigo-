@@ -2702,7 +2702,7 @@ const PASSPORT_CITY_EXTRAS = {
     taste: ["Oscypek", "Queso ahumado tradicional de leche de oveja de Podhale."],
     tip: "Antes de salir a caminar por la montaña, consulta las condiciones y avisos oficiales del Parque Nacional de los Tatras.",
     phrases: [
-      ["Gdzie jest Krupówki?", "¿Dónde está Krupówki?", "GDYE yest kru-PÚF-ki"],
+      ["Gdzie są Krupówki?", "¿Dónde está Krupówki?", "GDYE son kru-PÚF-ki"],
       ["Poproszę oscypek.", "Un oscypek, por favor.", "po-PRÓ-she os-TSÍ-pek"]
     ]
   },
