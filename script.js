@@ -6891,3 +6891,749 @@ document.addEventListener("input", event => {
 
 window.renderVocabularyModule = renderVocabularyModule;
 renderVocabularyModule();
+
+
+// ==================================================
+// 27. CURSO A1 · PRIMERA UNIDAD
+// ==================================================
+
+const A1_STORAGE_KEY = "cze-amigo-a1-learning-v1";
+const A1_XP = { lesson: 20, evaluation: 25 };
+
+const A1V = (id, word, meaning, pronunciation) => ({ id, word, meaning, pronunciation });
+const A1E = (polish, translation, pronunciation) => ({ polish, translation, pronunciation });
+const A1Q = (question, options, correct, explanation) => ({ question, options, correct, explanation });
+const A1L = (id, title, objective, explanation, vocabulary, examples, questions) => ({
+  id, title, objective, explanation, vocabulary, examples, questions
+});
+const A1U = (id, number, title, description, objective, lessons) => ({
+  id,
+  number,
+  title,
+  description,
+  objective,
+  lessons,
+  evaluation: [
+    lessons[0].questions[0],
+    lessons[0].questions[1],
+    lessons[1].questions[0],
+    lessons[1].questions[1],
+    lessons[2].questions[0],
+    lessons[2].questions[1]
+  ]
+});
+
+const A1_UNITS = [
+  A1U(
+    "a1-u1", "01",
+    "Presentarte y hablar de ti",
+    "Aprende a hablar de tu nombre, origen, idiomas, familia, edad y ocupación.",
+    "Presentarte con frases completas y compartir información personal sencilla.",
+    [
+      A1L(
+        "a1-u1-l1",
+        "Decir quién eres",
+        "Presentarte, decir de dónde eres, dónde vives y qué idiomas hablas.",
+        "En A1 empezamos a unir las expresiones que ya conoces para construir una presentación breve.\n\n• Mam na imię… = Me llamo…\n• Nazywam się… = Me llamo… / Mi nombre es…\n• Jestem z… = Soy de…\n• Mieszkam w… = Vivo en…\n• Mówię po… = Hablo en…\n\nPara hablar de ti puedes usar el pronombre ja (yo), pero en polaco suele omitirse porque la forma del verbo ya indica quién habla.\n\nEjemplo: Mieszkam w Polsce. No necesitas decir Ja mieszkam w Polsce salvo que quieras dar énfasis.",
+        [
+          A1V("a1-word-mam-na-imie", "Mam na imię", "Me llamo", "mam na Í-mye"),
+          A1V("a1-word-nazywam-sie", "Nazywam się", "Me llamo / Mi nombre es", "na-ZÍ-vam shye"),
+          A1V("a1-word-jestem-z", "Jestem z", "Soy de", "YES-tem s"),
+          A1V("a1-word-mieszkam-w", "Mieszkam w", "Vivo en", "MYESH-kam f"),
+          A1V("a1-word-mowie-po", "Mówię po", "Hablo en", "MÚ-vye po")
+        ],
+        [
+          A1E("Mam na imię Anna.", "Me llamo Anna.", "mam na Í-mye ÁN-na"),
+          A1E("Jestem z Kolumbii.", "Soy de Colombia.", "YES-tem s ko-LUM-byi"),
+          A1E("Mieszkam w Polsce i mówię po hiszpańsku.", "Vivo en Polonia y hablo español.", "MYESH-kam f PÓL-she i MÚ-vye po hisz-PÁN-sku")
+        ],
+        [
+          A1Q("¿Cómo dices «Me llamo Anna»?", ["Jestem Anna.", "Mam na imię Anna.", "Mieszkam Anna."], 1, "Mam na imię… es una forma habitual de decir tu nombre."),
+          A1Q("¿Qué significa «Mieszkam w Polsce»?", ["Trabajo en Polonia.", "Soy de Polonia.", "Vivo en Polonia."], 2, "Mieszkam significa vivo y w Polsce significa en Polonia."),
+          A1Q("¿Qué expresión significa «Hablo español»?", ["Mówię po hiszpańsku.", "Jestem z Hiszpanii.", "Uczę się polskiego."], 0, "Mówię po hiszpańsku significa hablo español.")
+        ]
+      ),
+      A1L(
+        "a1-u1-l2",
+        "Tu familia y las personas",
+        "Hablar de familiares y utilizar posesivos sencillos.",
+        "Los sustantivos polacos tienen género gramatical. Por eso el posesivo cambia según el sustantivo:\n\n• mój brat = mi hermano\n• moja mama = mi mamá\n• moje dziecko = mi hijo / mi hija\n\nEn esta lección también practicamos mam (tengo) para hablar de familiares. No traduzcas palabra por palabra desde el español: aprende las expresiones completas y observa el género de cada nombre.",
+        [
+          A1V("a1-word-rodzina", "rodzina", "familia", "ro-JÍ-na"),
+          A1V("a1-word-mama", "mama", "mamá", "MÁ-ma"),
+          A1V("a1-word-tata", "tata", "papá", "TÁ-ta"),
+          A1V("a1-word-corka", "córka", "hija", "TSÚR-ka"),
+          A1V("a1-word-brat", "brat", "hermano", "BRAT"),
+          A1V("a1-word-siostra", "siostra", "hermana", "SHÓ-stra"),
+          A1V("a1-word-moja", "moja", "mi (femenino)", "MÓ-ya")
+        ],
+        [
+          A1E("To jest moja rodzina.", "Esta es mi familia.", "to yest MÓ-ya ro-JÍ-na"),
+          A1E("Mam córkę i brata.", "Tengo una hija y un hermano.", "mam TSÚR-ke i BRÁ-ta"),
+          A1E("Moja siostra mieszka w Polsce.", "Mi hermana vive en Polonia.", "MÓ-ya SHÓ-stra MYESH-ka f PÓL-she")
+        ],
+        [
+          A1Q("¿Cómo se dice «mi familia»?", ["mój rodzina", "moja rodzina", "moje rodzina"], 1, "Rodzina es femenino; por eso usamos moja."),
+          A1Q("¿Qué significa «córka»?", ["madre", "hermana", "hija"], 2, "Córka significa hija."),
+          A1Q("¿Qué significa «Mam brata»?", ["Tengo un hermano.", "Soy un hermano.", "Veo a mi hermano."], 0, "Mam es la forma de primera persona del verbo mieć: tener.")
+        ]
+      ),
+      A1L(
+        "a1-u1-l3",
+        "Edad, profesión y datos personales",
+        "Preguntar la edad y hablar de tu ocupación con expresiones sencillas.",
+        "Para preguntar la edad decimos Ile masz lat? (¿Cuántos años tienes?). La respuesta habitual es Mam … lat, literalmente «tengo … años».\n\nCon profesiones aparece una forma importante del instrumental después de być (ser/estar):\n\n• Jestem studentem. = Soy estudiante (masculino).\n• Jestem studentką. = Soy estudiante (femenino).\n\nTambién puedes decir Pracuję jako… (Trabajo como…). Aprende primero las expresiones completas; más adelante ampliaremos las terminaciones de los casos.",
+        [
+          A1V("a1-word-ile-masz-lat", "Ile masz lat?", "¿Cuántos años tienes?", "Í-le mash LAT"),
+          A1V("a1-word-mam-lat", "Mam ... lat", "Tengo ... años", "mam ... LAT"),
+          A1V("a1-word-pracuje", "Pracuję", "Trabajo", "pra-TSÚ-ye"),
+          A1V("a1-word-nauczyciel", "nauczyciel", "profesor / maestro", "na-u-CHÍ-chyel"),
+          A1V("a1-word-student", "student / studentka", "estudiante (masculino / femenino)", "stu-DENT / stu-DENT-ka"),
+          A1V("a1-word-jako", "jako", "como (profesión)", "YÁ-ko")
+        ],
+        [
+          A1E("Ile masz lat? Mam dwadzieścia lat.", "¿Cuántos años tienes? Tengo veinte años.", "Í-le mash LAT? mam dva-JYESH-cha LAT"),
+          A1E("Jestem studentem. / Jestem studentką.", "Soy estudiante (masculino / femenino).", "YES-tem stu-DEN-tem / YES-tem stu-DENT-kong"),
+          A1E("Pracuję jako nauczyciel.", "Trabajo como profesor.", "pra-TSÚ-ye YÁ-ko na-u-CHÍ-chyel")
+        ],
+        [
+          A1Q("¿Cómo preguntas «¿Cuántos años tienes?»?", ["Ile masz lat?", "Jak masz na imię?", "Gdzie mieszkasz?"], 0, "Ile masz lat? es la pregunta habitual para saber la edad."),
+          A1Q("¿Qué significa «Mam dwadzieścia lat»?", ["Tengo veinte años.", "Vivo veinte años.", "Trabajo veinte días."], 0, "En polaco se utiliza el verbo tener para expresar la edad."),
+          A1Q("¿Qué forma completa correctamente «Jestem…» para un hombre que dice que es estudiante?", ["studentką", "studentem", "studenta"], 1, "Después de Jestem, studentem es la forma masculina del instrumental.")
+        ]
+      )
+    ]
+  )
+];
+
+const A1_ROADMAP = [
+  { title: "Presentarte y hablar de ti", description: "Nombre, origen, idiomas, familia, edad y ocupación.", status: "Disponible" },
+  { title: "Mi día a día y el trabajo", description: "Profesiones, días de la semana, horarios y rutina.", status: "Próxima unidad" },
+  { title: "Comer, pedir y comprar", description: "Alimentos, cafeterías, precios y acusativo básico.", status: "En preparación" },
+  { title: "Mi casa y las descripciones", description: "Habitaciones, objetos, colores, adjetivos y posesivos.", status: "En preparación" },
+  { title: "La ciudad y el transporte", description: "Lugares, desplazamientos, billetes y direcciones.", status: "En preparación" },
+  { title: "Tiempo libre y planes", description: "Aficiones, gustos, actividades y conversaciones integradas.", status: "En preparación" }
+];
+
+function createEmptyA1State() {
+  return { version: 1, completedLessons: [], completedEvaluations: [], currentUnit: null };
+}
+
+function loadA1State() {
+  try {
+    const raw = localStorage.getItem(A1_STORAGE_KEY);
+    if (!raw) return createEmptyA1State();
+    const saved = JSON.parse(raw);
+    if (!saved || typeof saved !== "object") return createEmptyA1State();
+    return {
+      version: 1,
+      completedLessons: Array.isArray(saved.completedLessons)
+        ? [...new Set(saved.completedLessons.filter(id => typeof id === "string"))]
+        : [],
+      completedEvaluations: Array.isArray(saved.completedEvaluations)
+        ? [...new Set(saved.completedEvaluations.filter(id => typeof id === "string"))]
+        : [],
+      currentUnit: typeof saved.currentUnit === "string" ? saved.currentUnit : null
+    };
+  } catch (error) {
+    console.error("No se pudo leer el progreso A1:", error);
+    return createEmptyA1State();
+  }
+}
+
+let a1State = loadA1State();
+let a1Session = null;
+let a1PendingSession = null;
+const a1Screen = document.querySelector('[data-screen="curso-a1"]');
+
+function saveA1State() {
+  try {
+    localStorage.setItem(A1_STORAGE_KEY, JSON.stringify(a1State));
+    return true;
+  } catch (error) {
+    console.error("No se pudo guardar el progreso A1:", error);
+    return false;
+  }
+}
+
+function escapeA1(value) {
+  return String(value == null ? "" : value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+function findA1Unit(id) {
+  return A1_UNITS.find(unit => unit.id === id) || null;
+}
+
+function findA1Lesson(id) {
+  for (const unit of A1_UNITS) {
+    const lesson = unit.lessons.find(item => item.id === id);
+    if (lesson) return { unit, lesson };
+  }
+  return null;
+}
+
+function synchronizeA1Progress() {
+  const api = window.CzeAmigoProgress;
+  if (!api || typeof api.getSnapshot !== "function") return;
+
+  let snapshot;
+  try {
+    snapshot = api.getSnapshot();
+  } catch (error) {
+    console.error("No se pudo sincronizar el progreso A1:", error);
+    return;
+  }
+
+  if (!snapshot) return;
+  let changed = false;
+
+  A1_UNITS.forEach(unit => {
+    unit.lessons.forEach(lesson => {
+      if (Array.isArray(snapshot.completedLessons) &&
+          snapshot.completedLessons.includes(lesson.id) &&
+          !a1State.completedLessons.includes(lesson.id)) {
+        a1State.completedLessons.push(lesson.id);
+        changed = true;
+      }
+    });
+
+    const evaluationId = unit.id + "-evaluation";
+    if (Array.isArray(snapshot.rewardedActivities) &&
+        snapshot.rewardedActivities.includes("special-evaluation:" + evaluationId) &&
+        !a1State.completedEvaluations.includes(evaluationId)) {
+      a1State.completedEvaluations.push(evaluationId);
+      changed = true;
+    }
+  });
+
+  if (changed) saveA1State();
+}
+
+function getA1Access() {
+  const api = window.CzeAmigoA0;
+  if (!api || typeof api.getProgressSnapshot !== "function") {
+    return { unlocked: false, completed: 0, total: 0, evaluations: 0, totalEvaluations: 0 };
+  }
+  const progress = api.getProgressSnapshot();
+  return {
+    unlocked: Boolean(progress && progress.isComplete),
+    completed: progress ? progress.completedLessonCount : 0,
+    total: progress ? progress.totalLessons : 0,
+    evaluations: progress ? progress.completedEvaluations : 0,
+    totalEvaluations: progress ? progress.totalEvaluations : 0
+  };
+}
+
+function isA1LessonCompleted(id) {
+  return a1State.completedLessons.includes(id);
+}
+
+function isA1EvaluationCompleted(unit) {
+  return a1State.completedEvaluations.includes(unit.id + "-evaluation");
+}
+
+function getA1UnitLessonCount(unit) {
+  return unit.lessons.filter(lesson => isA1LessonCompleted(lesson.id)).length;
+}
+
+function renderA1Dashboard() {
+  if (!a1Screen) return;
+  synchronizeA1Progress();
+
+  const access = getA1Access();
+  if (!access.unlocked) {
+    a1Screen.innerHTML =
+      '<section class="page-heading"><button class="back-button" data-view="cursos">← Volver a cursos</button>' +
+      '<span class="eyebrow">NIVEL A1 · PRINCIPIANTE</span><h1>Tu siguiente etapa en polaco</h1>' +
+      '<p>El nivel A1 amplía lo que aprendiste en A0 y te ayuda a desenvolverte en más situaciones cotidianas.</p></section>' +
+      '<section class="a1-lock-panel"><span class="a1-lock-icon">🔒</span><h2>Primero, consolida tu A0</h2>' +
+      '<p>La primera unidad A1 se abrirá cuando completes las 18 lecciones y las 6 evaluaciones del nivel inicial.</p>' +
+      '<div class="a1-gate-stats"><span><strong>' + access.completed + ' / ' + access.total + '</strong> lecciones A0</span>' +
+      '<span><strong>' + access.evaluations + ' / ' + access.totalEvaluations + '</strong> evaluaciones A0</span></div>' +
+      '<button type="button" class="primary-button" data-view="curso-a0">Continuar con A0 →</button></section>' +
+      renderA1Roadmap(false);
+    return;
+  }
+
+  const totalLessons = A1_UNITS.reduce((sum, unit) => sum + unit.lessons.length, 0);
+  const completedLessons = A1_UNITS.reduce((sum, unit) => sum + getA1UnitLessonCount(unit), 0);
+  const completedEvaluations = A1_UNITS.filter(isA1EvaluationCompleted).length;
+  const percent = totalLessons ? Math.round(completedLessons / totalLessons * 100) : 0;
+
+  a1Screen.innerHTML =
+    '<section class="page-heading"><button class="back-button" data-view="cursos">← Volver a cursos</button>' +
+    '<span class="eyebrow">NIVEL A1 · PRINCIPIANTE</span><h1>Tu polaco empieza a crecer</h1>' +
+    '<p>Ya puedes construir una base. Ahora aprenderás a hablar de tu vida y participar en conversaciones sencillas.</p></section>' +
+    '<section class="a1-progress-panel"><div class="a1-progress-heading"><strong>' + completedLessons + ' de ' + totalLessons + ' lecciones</strong>' +
+    '<strong>' + percent + '%</strong></div><div class="progress-bar"><div class="progress-fill" style="width:' + percent + '%"></div></div>' +
+    '<p>Evaluaciones superadas: ' + completedEvaluations + ' de ' + A1_UNITS.length + '</p></section>' +
+    renderA1Roadmap(true);
+}
+
+function renderA1Roadmap(unlocked) {
+  let html = '<section class="section-block"><div class="section-heading"><span class="eyebrow">TU RECORRIDO A1</span>' +
+    '<h2>Unidades del nivel</h2><p>Un camino gradual para pasar de las presentaciones a conversaciones cotidianas.</p></div>' +
+    '<div class="a1-roadmap-grid">';
+
+  A1_ROADMAP.forEach((item, index) => {
+    if (index === 0 && unlocked) {
+      const unit = A1_UNITS[0];
+      const done = getA1UnitLessonCount(unit);
+      const total = unit.lessons.length;
+      html += '<article class="a1-roadmap-card available"><span class="a1-roadmap-number">01</span>' +
+        '<span class="a1-roadmap-status">DISPONIBLE</span><h3>' + escapeA1(item.title) + '</h3>' +
+        '<p>' + escapeA1(item.description) + '</p><p class="a1-roadmap-progress">' + done + ' de ' + total + ' lecciones · ' +
+        (isA1EvaluationCompleted(unit) ? "Evaluación superada" : "Evaluación pendiente") + '</p>' +
+        '<button type="button" class="primary-button" data-a1-action="open-unit" data-unit="' + unit.id + '">Entrar en la unidad →</button></article>';
+    } else {
+      const state = index === 0 && !unlocked ? "Se abre al completar A0" : item.status;
+      html += '<article class="a1-roadmap-card locked"><span class="a1-roadmap-number">' +
+        String(index + 1).padStart(2, "0") + '</span><span class="a1-roadmap-status">' +
+        escapeA1(state.toUpperCase()) + '</span><h3>' + escapeA1(item.title) + '</h3>' +
+        '<p>' + escapeA1(item.description) + '</p></article>';
+    }
+  });
+
+  html += '</div></section>';
+  return html;
+}
+
+function renderA1Unit(unitId) {
+  if (!a1Screen) return;
+  const access = getA1Access();
+  const unit = findA1Unit(unitId);
+  if (!access.unlocked || !unit) {
+    renderA1Dashboard();
+    return;
+  }
+
+  a1State.currentUnit = unit.id;
+  saveA1State();
+
+  const completed = getA1UnitLessonCount(unit);
+  const evaluationReady = completed === unit.lessons.length;
+  let html =
+    '<section class="page-heading"><button class="back-button" data-a1-action="dashboard">← Volver al nivel A1</button>' +
+    '<span class="eyebrow">UNIDAD ' + unit.number + ' · A1</span><h1>' + escapeA1(unit.title) + '</h1>' +
+    '<p>' + escapeA1(unit.objective) + '</p></section>' +
+    '<section class="a1-progress-panel"><strong>' + completed + ' de ' + unit.lessons.length + ' lecciones completadas</strong>' +
+    '<div class="progress-bar"><div class="progress-fill" style="width:' +
+    Math.round(completed / unit.lessons.length * 100) + '%"></div></div></section>' +
+    '<section class="section-block"><div class="section-heading"><h2>Lecciones</h2>' +
+    '<p>Estudia el contenido, escucha las expresiones y completa los ejercicios.</p></div><div class="a1-lesson-list">';
+
+  unit.lessons.forEach((lesson, index) => {
+    const done = isA1LessonCompleted(lesson.id);
+    html += '<article class="a1-lesson-row"><span class="a1-lesson-number">' +
+      String(index + 1).padStart(2, "0") + '</span><div class="a1-lesson-copy"><h3>' +
+      escapeA1(lesson.title) + '</h3><p>' + escapeA1(lesson.objective) + '</p>' +
+      '<span class="a1-status">' + (done ? "✓ Completada" : "Disponible") + '</span></div>' +
+      '<button type="button" class="text-button" data-a1-action="open-lesson" data-lesson="' +
+      lesson.id + '">' + (done ? "Repasar →" : "Estudiar →") + '</button></article>';
+  });
+
+  html += '</div></section><section class="a1-evaluation-panel"><div><span class="eyebrow">EVALUACIÓN DE UNIDAD</span>' +
+    '<h2>Comprueba lo aprendido</h2><p>' +
+    (evaluationReady ? "Responde seis preguntas. Necesitas al menos cuatro aciertos." :
+      "Completa las tres lecciones para desbloquear la evaluación.") + '</p>' +
+    (isA1EvaluationCompleted(unit) ? '<span class="a1-status">✓ Evaluación superada</span>' : "") +
+    '</div><button type="button" class="primary-button" data-a1-action="start-evaluation" data-unit="' +
+    unit.id + '"' + (evaluationReady ? "" : " disabled") + '>' +
+    (isA1EvaluationCompleted(unit) ? "Repetir evaluación" : "Comenzar evaluación") + '</button></section>';
+
+  a1Screen.innerHTML = html;
+}
+
+function renderA1Lesson(lessonId) {
+  if (!a1Screen) return;
+  const access = getA1Access();
+  const result = findA1Lesson(lessonId);
+  if (!access.unlocked || !result) {
+    renderA1Dashboard();
+    return;
+  }
+
+  const unit = result.unit;
+  const lesson = result.lesson;
+  const snapshot = getVocabularyProgress();
+  const learned = new Set(snapshot && Array.isArray(snapshot.learnedWords)
+    ? snapshot.learnedWords.map(item => item.id) : []);
+
+  let html =
+    '<section class="page-heading"><button class="back-button" data-a1-action="open-unit" data-unit="' +
+    unit.id + '">← Volver a la unidad</button><span class="eyebrow">A1 · UNIDAD ' +
+    unit.number + '</span><h1>' + escapeA1(lesson.title) + '</h1><p>' +
+    escapeA1(lesson.objective) + '</p></section>' +
+    '<section class="a1-explanation"><span class="eyebrow">APRENDE</span><h2>La idea principal</h2><p>' +
+    escapeA1(lesson.explanation).replace(/\n/g, "<br>") + '</p></section>' +
+    '<section class="section-block"><div class="section-heading"><h2>Vocabulario</h2>' +
+    '<p>Escucha cada expresión y añádela a tu colección personal.</p></div><div class="a1-word-grid">';
+
+  lesson.vocabulary.forEach(word => {
+    const saved = learned.has(word.id);
+    html += '<article class="a1-word-card"><h3>' + escapeA1(word.word) + '</h3>' +
+      '<button type="button" class="polish-audio-button" data-polish-audio="' +
+      escapeA1(word.word) + '">🔊 Escuchar</button><p>' + escapeA1(word.meaning) +
+      '</p><p class="pronunciation">Pronunciación: ' + escapeA1(word.pronunciation) + '</p>' +
+      '<button type="button" class="text-button" data-a1-action="register-word" data-word-id="' +
+      word.id + '" data-word="' + escapeA1(word.word) + '"' + (saved ? " disabled" : "") + '>' +
+      (saved ? "✓ En mi colección" : "＋ Añadir a mis palabras") + '</button></article>';
+  });
+
+  html += '</div></section><section class="section-block"><div class="section-heading"><h2>Ejemplos</h2>' +
+    '<p>Observa cómo se utilizan las expresiones en frases completas.</p></div><div class="a1-example-grid">';
+
+  lesson.examples.forEach(example => {
+    html += '<article class="a1-example-card"><h3>' + escapeA1(example.polish) +
+      '</h3><button type="button" class="polish-audio-button" data-polish-audio="' +
+      escapeA1(example.polish) + '">🔊 Escuchar</button><p>' + escapeA1(example.translation) +
+      '</p><p class="pronunciation">Pronunciación: ' + escapeA1(example.pronunciation) + '</p></article>';
+  });
+
+  html += '</div></section><section class="a1-evaluation-panel"><div><span class="eyebrow">PRACTICA</span>' +
+    '<h2>Comprueba lo aprendido</h2><p>Responde tres preguntas. Necesitas al menos dos aciertos para completar la lección.</p>' +
+    '<p>' + (isA1LessonCompleted(lesson.id) ? "Esta lección ya está completada; puedes repetirla sin recibir XP adicionales." :
+      "Primera finalización: 20 XP.") + '</p></div><button type="button" class="primary-button" data-a1-action="start-lesson" data-lesson="' +
+    lesson.id + '">' + (isA1LessonCompleted(lesson.id) ? "Repetir ejercicios →" : "Comenzar ejercicios →") + '</button></section>';
+
+  a1Screen.innerHTML = html;
+}
+
+function startA1Session(type, targetId, unitId) {
+  const unit = findA1Unit(unitId);
+  if (!unit) return;
+
+  let title = unit.title;
+  let questions = unit.evaluation;
+  let minimum = 4;
+
+  if (type === "lesson") {
+    const result = findA1Lesson(targetId);
+    if (!result) return;
+    title = result.lesson.title;
+    questions = result.lesson.questions;
+    minimum = 2;
+  } else if (getA1UnitLessonCount(unit) !== unit.lessons.length) {
+    renderA1Unit(unitId);
+    return;
+  }
+
+  a1Session = {
+    type,
+    targetId,
+    unitId,
+    title,
+    questions,
+    minimum,
+    index: 0,
+    firstTryCorrect: 0,
+    answered: false,
+    lastCorrect: false
+  };
+
+  renderA1Question();
+}
+
+function renderA1Question() {
+  if (!a1Session || !a1Screen) return;
+  const session = a1Session;
+  const question = session.questions[session.index];
+  if (!question) {
+    finishA1Session();
+    return;
+  }
+
+  let html =
+    '<section class="page-heading"><button class="back-button" data-a1-action="cancel-session">← Salir de la práctica</button>' +
+    '<span class="eyebrow">' + (session.type === "lesson" ? "EJERCICIO DE LECCIÓN" : "EVALUACIÓN A1") +
+    '</span><h1>' + escapeA1(session.title) + '</h1></section>' +
+    '<section class="a1-question-panel"><div class="a1-question-progress"><strong>Pregunta ' +
+    (session.index + 1) + ' de ' + session.questions.length + '</strong><span>' +
+    session.firstTryCorrect + ' aciertos</span></div><div class="progress-bar"><div class="progress-fill" style="width:' +
+    Math.round(session.index / session.questions.length * 100) + '%"></div></div>' +
+    '<h2>' + escapeA1(question.question) + '</h2><div class="a1-answer-options">';
+
+  question.options.forEach((option, index) => {
+    let stateClass = "";
+    if (session.answered && index === question.correct) stateClass = " correct";
+    else if (session.answered && index === session.selectedAnswer) stateClass = " incorrect";
+
+    html += '<button type="button" class="a1-answer-option' + stateClass +
+      '" data-a1-action="answer" data-answer="' + index + '"' +
+      (session.answered ? " disabled" : "") + '>' + escapeA1(option) + '</button>';
+  });
+
+  html += '</div>' + (session.answered
+    ? '<div class="a1-feedback ' + (session.lastCorrect ? "correct" : "incorrect") + '"><strong>' +
+      (session.lastCorrect ? "¡Correcto!" : "Vamos a aprenderlo.") + '</strong><p>' +
+      escapeA1(question.explanation) + '</p><button type="button" class="primary-button" data-a1-action="next-question">' +
+      (session.index + 1 === session.questions.length ? "Ver resultado" : "Siguiente pregunta →") + '</button></div>'
+    : '<p class="a1-question-hint">Elige la respuesta que consideres correcta.</p>') +
+    '</section>';
+
+  a1Screen.innerHTML = html;
+}
+
+function answerA1Question(index) {
+  if (!a1Session || a1Session.answered) return;
+  const question = a1Session.questions[a1Session.index];
+  if (!question || !Number.isInteger(index) || index < 0 || index >= question.options.length) return;
+
+  a1Session.selectedAnswer = index;
+  a1Session.answered = true;
+  a1Session.lastCorrect = index === question.correct;
+  if (a1Session.lastCorrect) a1Session.firstTryCorrect++;
+  renderA1Question();
+}
+
+function nextA1Question() {
+  if (!a1Session || !a1Session.answered) return;
+  if (a1Session.index + 1 >= a1Session.questions.length) {
+    finishA1Session();
+    return;
+  }
+
+  a1Session.index++;
+  a1Session.answered = false;
+  a1Session.lastCorrect = false;
+  a1Session.selectedAnswer = null;
+  renderA1Question();
+}
+
+function finishA1Session() {
+  if (!a1Session) return;
+  const session = a1Session;
+  const passed = session.firstTryCorrect >= session.minimum;
+
+  if (!passed) {
+    renderA1Result({
+      passed: false,
+      session,
+      total: session.questions.length,
+      score: session.firstTryCorrect,
+      minimum: session.minimum
+    });
+    return;
+  }
+
+  synchronizeA1Progress();
+  const alreadyCompleted = session.type === "lesson"
+    ? isA1LessonCompleted(session.targetId)
+    : isA1EvaluationCompleted(findA1Unit(session.unitId));
+
+  let rewardResult = { saved: true, awarded: false, amount: 0 };
+  if (!alreadyCompleted) {
+    const api = window.CzeAmigoProgress;
+    if (!api) {
+      renderA1SaveError(session);
+      return;
+    }
+
+    try {
+      rewardResult = session.type === "lesson"
+        ? api.completeLesson(session.targetId, session.title, A1_XP.lesson)
+        : api.completeSpecialEvaluation(session.targetId, session.title, A1_XP.evaluation);
+
+      if (!rewardResult || rewardResult.saved !== true) {
+        renderA1SaveError(session);
+        return;
+      }
+
+      if (session.type === "lesson") {
+        if (!a1State.completedLessons.includes(session.targetId)) {
+          a1State.completedLessons.push(session.targetId);
+        }
+      } else if (!a1State.completedEvaluations.includes(session.targetId)) {
+        a1State.completedEvaluations.push(session.targetId);
+      }
+
+      if (!saveA1State()) {
+        renderA1SaveError(session);
+        return;
+      }
+    } catch (error) {
+      console.error("No se pudo guardar el resultado A1:", error);
+      renderA1SaveError(session);
+      return;
+    }
+  }
+
+  synchronizeA1Progress();
+  renderA1Result({
+    passed: true,
+    session,
+    total: session.questions.length,
+    score: session.firstTryCorrect,
+    reward: rewardResult.awarded ? rewardResult.amount : 0,
+    alreadyCompleted
+  });
+}
+
+function renderA1SaveError(session) {
+  a1PendingSession = session;
+  a1Screen.innerHTML =
+    '<section class="a1-result-panel"><span class="a1-result-icon">💾</span><h2>No se pudo guardar el progreso</h2>' +
+    '<p>Tu resultado está listo, pero no marcaremos la actividad como completada hasta confirmar que se ha guardado.</p>' +
+    '<button type="button" class="primary-button" data-a1-action="retry-save">Intentar guardar de nuevo</button>' +
+    '<button type="button" class="text-button" data-a1-action="dashboard">Volver al nivel A1</button></section>';
+}
+
+function retryA1Save() {
+  const session = a1PendingSession;
+  a1PendingSession = null;
+  if (!session) {
+    renderA1Dashboard();
+    return;
+  }
+  a1Session = session;
+  finishA1Session();
+}
+
+function renderA1Result(data) {
+  const session = data.session;
+  if (!data.passed) {
+    a1Screen.innerHTML =
+      '<section class="a1-result-panel"><span class="a1-result-icon">📘</span><h2>Sigue practicando</h2>' +
+      '<p>Has acertado ' + data.score + ' de ' + data.total + ' preguntas.</p>' +
+      '<p>Necesitas al menos ' + data.minimum + ' aciertos. No has perdido XP.</p>' +
+      '<button type="button" class="primary-button" data-a1-action="retry-session">Volver a intentarlo →</button>' +
+      '<button type="button" class="text-button" data-a1-action="open-unit" data-unit="' + session.unitId + '">Volver a la unidad</button></section>';
+    return;
+  }
+
+  const reward = data.reward > 0
+    ? '<strong class="a1-result-xp">+' + data.reward + ' XP</strong>'
+    : '<p>' + (data.alreadyCompleted ? "La recompensa de esta actividad ya estaba conseguida." : "Actividad completada.") + '</p>';
+
+  a1Screen.innerHTML =
+    '<section class="a1-result-panel"><span class="a1-result-icon">🎉</span><span class="eyebrow">A1 · ACTIVIDAD SUPERADA</span>' +
+    '<h2>¡Gratulacje!</h2><p>Has acertado ' + data.score + ' de ' + data.total + ' preguntas.</p>' +
+    reward + '<p>' + (session.type === "lesson" ? "Tu lección ya forma parte de tu progreso A1." : "Has superado la evaluación de la unidad.") + '</p>' +
+    (session.type === "lesson"
+      ? '<button type="button" class="primary-button" data-a1-action="open-unit" data-unit="' + session.unitId + '">Continuar con la unidad →</button>'
+      : '<button type="button" class="primary-button" data-a1-action="dashboard">Volver al nivel A1 →</button>') +
+    '</section>';
+}
+
+function renderA1Module() {
+  if (!a1Screen) return;
+  a1Session = null;
+  a1PendingSession = null;
+  renderA1Dashboard();
+}
+
+function registerA1Word(button) {
+  const id = button.dataset.wordId;
+  const word = button.dataset.word;
+  const api = window.CzeAmigoProgress;
+  if (!id || !word || !api || typeof api.registerWord !== "function") return;
+
+  const registered = api.registerWord(id, word);
+  const snapshot = getVocabularyProgress();
+  const exists = Boolean(snapshot && Array.isArray(snapshot.learnedWords) &&
+    snapshot.learnedWords.some(item => item && item.id === id));
+
+  if (registered || exists) {
+    renderA1Lesson(findA1Lesson(button.dataset.lessonId)?.lesson.id || a1State.currentUnit);
+  }
+}
+
+if (a1Screen) {
+  a1Screen.addEventListener("click", event => {
+    const button = event.target.closest("[data-a1-action]");
+    if (!button) return;
+
+    const action = button.dataset.a1Action;
+
+    if (action === "dashboard") {
+      a1Session = null;
+      renderA1Dashboard();
+    } else if (action === "open-unit") {
+      a1Session = null;
+      renderA1Unit(button.dataset.unit);
+    } else if (action === "open-lesson") {
+      a1Session = null;
+      renderA1Lesson(button.dataset.lesson);
+    } else if (action === "register-word") {
+      const lessonCard = button.closest(".a1-word-card");
+      const lessonTitle = a1Screen.querySelector(".page-heading h1");
+      const result = A1_UNITS[0].lessons.find(item => item.title === (lessonTitle && lessonTitle.textContent));
+      const id = button.dataset.wordId;
+      const word = button.dataset.word;
+      const api = window.CzeAmigoProgress;
+
+      if (id && word && api && typeof api.registerWord === "function") {
+        const registered = api.registerWord(id, word);
+        const snapshot = getVocabularyProgress();
+        const exists = Boolean(snapshot && Array.isArray(snapshot.learnedWords) &&
+          snapshot.learnedWords.some(item => item && item.id === id));
+        if (registered || exists) {
+          if (result) renderA1Lesson(result.id);
+          else if (lessonCard) lessonCard.querySelector("button").disabled = true;
+        }
+      }
+    } else if (action === "start-lesson") {
+      startA1Session("lesson", button.dataset.lesson, "a1-u1");
+    } else if (action === "start-evaluation") {
+      startA1Session("evaluation", "a1-u1-evaluation", button.dataset.unit);
+    } else if (action === "answer") {
+      answerA1Question(Number(button.dataset.answer));
+    } else if (action === "next-question") {
+      nextA1Question();
+    } else if (action === "cancel-session") {
+      a1Session = null;
+      renderA1Unit(a1State.currentUnit || "a1-u1");
+    } else if (action === "retry-session") {
+      if (a1Session) startA1Session(a1Session.type, a1Session.targetId, a1Session.unitId);
+    } else if (action === "retry-save") {
+      retryA1Save();
+    }
+  });
+}
+
+window.CzeAmigoA1 = {
+  getVocabularyCatalog() {
+    const catalog = [];
+    const seen = new Set();
+
+    A1_UNITS.forEach(unit => {
+      unit.lessons.forEach(lesson => {
+        lesson.vocabulary.forEach(word => {
+          if (!word || typeof word.id !== "string" || seen.has(word.id)) return;
+          seen.add(word.id);
+          catalog.push({
+            id: word.id,
+            word: word.word,
+            meaning: word.meaning,
+            pronunciation: word.pronunciation || "",
+            unitId: unit.id,
+            unitTitle: "A1 · " + unit.title,
+            lessonId: lesson.id,
+            lessonTitle: lesson.title
+          });
+        });
+      });
+    });
+
+    return catalog;
+  },
+
+  getProgressSnapshot() {
+    synchronizeA1Progress();
+    return {
+      completedLessons: [...a1State.completedLessons],
+      completedEvaluations: [...a1State.completedEvaluations],
+      totalLessons: A1_UNITS.reduce((sum, unit) => sum + unit.lessons.length, 0),
+      totalEvaluations: A1_UNITS.length
+    };
+  }
+};
+
+synchronizeA1Progress();
+window.renderA1Module = renderA1Module;
+renderA1Module();
