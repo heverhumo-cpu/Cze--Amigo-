@@ -7454,7 +7454,9 @@ function renderA1Dashboard() {
   const levelPercent = Math.round(completedUnits / totalUnits * 100);
   const lessonPercent = totalLessons ? Math.round(completedLessons / totalLessons * 100) : 0;
   const availableUnits = A1_UNITS.length;
-  const isLevelComplete = availableUnits === totalUnits && completedUnits === totalUnits;
+  let capstonePassed = false;
+  try { capstonePassed = JSON.parse(localStorage.getItem("cze-amigo-a1-capstone-v1") || "{}").passed === true; } catch (error) {}
+  const isLevelComplete = availableUnits === totalUnits && completedUnits === totalUnits && capstonePassed;
 
   a1Screen.innerHTML =
     '<section class="page-heading"><button class="back-button" data-a1-action="back-courses">← Volver a cursos</button>' +
@@ -7468,7 +7470,7 @@ function renderA1Dashboard() {
     '<div class="progress-bar"><div class="progress-fill" style="width:' + lessonPercent + '%"></div></div>' +
     '<p>Evaluaciones superadas: ' + completedEvaluations + ' de ' + availableUnits + ' disponibles.</p>' +
     (isLevelComplete ? '<p class="a1-level-earned">✓ Has completado el nivel A1 en Cześć Amigo.</p>' :
-      '<p class="a1-level-pending">Completa las seis unidades y sus evaluaciones para conseguir el reconocimiento interno A1.</p>') +
+      (completedUnits === totalUnits ? '<p class="a1-level-pending">Has completado las seis unidades. Supera el reto integrador final para conseguir el reconocimiento interno A1.</p>' : '<p class="a1-level-pending">Completa las seis unidades y sus evaluaciones para desbloquear el reto integrador A1.</p>')) +
     '</section>' +
     renderA1Roadmap(true);
 }
@@ -7595,7 +7597,7 @@ function renderA1Lesson(lessonId) {
     '<h2>Comprueba lo aprendido</h2><p>Responde tres preguntas. Necesitas al menos dos aciertos para completar la lección.</p>' +
     '<p>' + (isA1LessonCompleted(lesson.id) ? "Esta lección ya está completada; puedes repetirla sin recibir XP adicionales." :
       "Primera finalización: 20 XP.") + '</p></div><button type="button" class="primary-button" data-a1-action="start-lesson" data-lesson="' +
-    lesson.id + '">' + (isA1LessonCompleted(lesson.id) ? "Repetir ejercicios →" : "Comenzar ejercicios →") + '</button></section>';
+    lesson.id + '" data-unit="' + unit.id + '">' + (isA1LessonCompleted(lesson.id) ? "Repetir ejercicios →" : "Comenzar ejercicios →") + '</button></section>';
 
   a1Screen.innerHTML = html;
 }
@@ -7859,7 +7861,7 @@ if (a1Screen) {
         if (registered || exists) renderA1Lesson(lessonId);
       }
     } else if (action === "start-lesson") {
-      startA1Session("lesson", button.dataset.lesson, "a1-u1");
+      startA1Session("lesson", button.dataset.lesson, button.dataset.unit);
     } else if (action === "start-evaluation") {
       startA1Session("evaluation", "a1-u1-evaluation", button.dataset.unit);
     } else if (action === "answer") {
