@@ -3164,7 +3164,6 @@ const PASSPORT_CULTURE_DETAILS = {
     ],
     gallery: [
       { name:"Músicos y bailarines", note:"Actuación de músicos y bailarines folclóricos polacos en Katowice.", file:"Polish folk dancers and musicians at Wikimania 2024 Katowice Poland Aug 2024.jpg", author:"Heidi Meudt", license:"CC BY 4.0" },
-      { name:"Música regional", note:"La música folclórica polaca conserva estilos e instrumentos locales.", file:"Kapela Dudziarska z Wielkopolski.jpg", author:"Wikimedia Commons", license:"Consultar licencia en el archivo" }
     ],
     words: [["Muzyka","Música","MÚ-zi-ka"],["Taniec","Baile","TÁ-nyets"],["Skrzypce","Violín","SKSHIP-tse"],["Śpiewać","Cantar","SHPIE-vach"],["Koncert","Concierto","KÓN-tsert"]]
   },
@@ -3469,7 +3468,7 @@ if (passportApp) {
       actionButton.classList.toggle("is-selected", !selected);
       actionButton.textContent = selected ? "＋ Añadir a mi ruta" : "✓ Añadido a mi ruta";
       const place = actionButton.dataset.place;
-      const name = passportApp.querySelector('[data-route-name="' + CSS.escape(place) + '"]');
+      const name = Array.from(passportApp.querySelectorAll("[data-route-name]")).find(node => node.dataset.routeName === place);
       if (name) name.hidden = selected;
       const chosen = Array.from(passportApp.querySelectorAll('[data-route-name]:not([hidden])')).map(node => node.textContent);
       const status = document.getElementById("passport-city-route-status");
