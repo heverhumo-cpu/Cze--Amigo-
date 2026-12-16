@@ -79,7 +79,7 @@
     const utterance=new SpeechSynthesisUtterance(text);utterance.lang="pl-PL";utterance.voice=voice;utterance.rate=rate;window.speechSynthesis.speak(utterance);return true;
   }
   function announce(message,kind=""){
-    const box=$(".experience-feedback",root);if(box){box.textContent=message;box.className="experience-feedback "+kind;}
+    const box=$('[data-exp-panel="'+activeTab+'"] .experience-feedback',root);if(box){box.textContent=message;box.className="experience-feedback "+kind;}
     const bird=$(".eagle-mascot",root);if(bird){bird.classList.remove("is-proud","is-thinking","is-sad");bird.classList.add(kind==="good"?"is-proud":kind==="bad"?"is-thinking":"is-idle");}
     const bubble=$(".eagle-speech",root);if(bubble)bubble.textContent=message;
   }
@@ -245,7 +245,7 @@
     if(action==="match-es"){
       if(!matchState||!matchState.selected)return;
       const id=button.dataset.id,correct=id===matchState.selected;
-      if(correct&&!matchState.matched.includes(id)){matchState.matched.push(id);button.disabled=true;button.classList.add("is-correct");root.querySelector('[data-exp-action="match-pl"][data-id="'+CSS.escape(id)+'"]')?.setAttribute("disabled","disabled");}
+      if(correct&&!matchState.matched.includes(id)){matchState.matched.push(id);button.disabled=true;button.classList.add("is-correct");const matchedWord=root.querySelector('[data-exp-action="match-pl"][data-id="'+CSS.escape(id)+'"]');if(matchedWord){matchedWord.disabled=true;matchedWord.classList.remove("is-selected");matchedWord.classList.add("is-correct");}}
       else if(!correct){button.classList.add("is-wrong");addMistake(matchState.selected);saveSession(false);}
       const fb=$("#match-feedback",root);if(fb)fb.textContent=correct?matchState.matched.length+" de 4 parejas":"No coincide. Prueba con otra ilustración.";
       if(matchState.matched.length===4){if(fb)fb.textContent="¡Todas las parejas correctas!";saveSession(true);}
