@@ -2,7 +2,7 @@
 /* CZEŚĆ AMIGO · EXPERIENCIA AMPLIADA */
 .logo-icon{display:inline-flex;width:36px;height:36px;align-items:center;justify-content:center;overflow:hidden}
 .logo-icon img{width:44px;height:44px;object-fit:contain}
-.welcome-mascot{background:transparent!important;min-width:190px!important;min-height:190px!important;border-radius:0!important}
+.welcome-mascot{background:transparent!important;min-width:clamp(90px,18vw,190px)!important;min-height:clamp(90px,18vw,190px)!important;border-radius:0!important}
 .eagle-mascot{display:grid;place-items:center;position:relative;min-width:0}
 .eagle-mascot img{display:block;width:min(100%,230px);height:auto;filter:drop-shadow(0 10px 8px rgba(96,75,61,.12));animation:eagle-float 3.8s ease-in-out infinite}
 .eagle-mascot.is-excited img{animation:eagle-hop .65s ease-in-out 2}
