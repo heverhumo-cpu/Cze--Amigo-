@@ -38,11 +38,16 @@
       const snapshot=safeSnapshot(window.CzeAmigoA1);
       if(!snapshot)return{available:false,completed:0,total:TOTAL_UNITS,percent:0,status:"No disponible"};
       const completed=Number(snapshot.completedUnits)||0,total=Number(snapshot.totalUnits)||TOTAL_UNITS;
-      const available=Number(snapshot.availableUnits)||0,earned=snapshot.isComplete===true;
+      const available=Number(snapshot.availableUnits)||0;
+      let capstonePassed=false;
+      try{capstonePassed=JSON.parse(localStorage.getItem("cze-amigo-a1-capstone-v1")||"{}").passed===true;}catch{}
+      const unitsComplete=snapshot.isComplete===true;
+      const earned=unitsComplete&&capstonePassed;
       return{
         available:available>0,completed,total,percent:Math.round(completed/total*100),earned,
-        status:earned?"Nivel completado":(available===total?"En curso":"En desarrollo"),
-        detail:available+" de "+total+" unidades tienen lecciones disponibles. "+completed+" unidades completadas."
+        status:earned?"Nivel completado":(unitsComplete?"Evaluación final pendiente":(available===total?"En curso":"En desarrollo")),
+        detail:unitsComplete&&!capstonePassed?"Has completado las seis unidades. Supera el reto integrador final para obtener el reconocimiento interno.":
+          available+" de "+total+" unidades tienen lecciones disponibles. "+completed+" unidades completadas."
       };
     }
     return{
