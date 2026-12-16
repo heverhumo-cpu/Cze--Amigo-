@@ -2228,7 +2228,10 @@ const POLISH_AUDIO_RECORDINGS = {
   "dziękuję bardzo": { file: "Pl-dziękuję bardzo.ogg", author: "Equadus", license: "CC BY-SA 2.5 / GFDL; grabación descrita como voz masculina nativa" },
   "nie rozumiem": { file: "Pl-nie rozumiem.ogg", author: "Derbeth", license: "CC BY 2.5 / CC BY-SA 3.0" },
   "do widzenia": { file: "Pl-do widzenia-2.ogg", author: "SirPL0", license: "Dominio público" },
-  "tak": { file: "Pl-tak.ogg", author: "Odder", license: "CC BY-SA 2.5" }
+  "tak": { file: "Pl-tak.ogg", author: "Odder", license: "CC BY-SA 2.5" },
+  "bigos": { file: "Pl-bigos.ogg", author: "Equadus", license: "CC BY-SA 3.0" },
+  "barszcz": { file: "Pl-barszcz.ogg", author: "Equadus", license: "CC BY-SA 3.0" },
+  "oscypek": { file: "Pl-oscypek.ogg", author: "Equadus", license: "CC BY-SA 3.0" }
 };
 
 function normalizePolishAudioText(value) {
@@ -2357,7 +2360,7 @@ function renderPassportMap(snapshot) {
   const mapSection = passportElement("section", "passport-map-section");
   mapSection.append(
     passportElement("h2", "", "Explora el mapa de Polonia"),
-    passportElement("p", "passport-note", "Silueta geográfica de Polonia. Pulsa una ciudad para abrir su ficha, ver fotografías y escuchar una frase en polaco.")
+    passportElement("p", "passport-note", "Silueta real de las fronteras de Polonia. Los marcadores son aproximados: pulsa una ciudad para abrir su ficha, ver fotografías y escuchar una frase en polaco.")
   );
 
   const map = passportElement("div", "passport-map-surface");
@@ -2395,6 +2398,11 @@ function renderPassportMap(snapshot) {
     passportElement("span", "", "🟢 Descubierto")
   );
   mapSection.appendChild(legend);
+  const mapCreditLink = passportElement("a", "passport-photo-credit", "Silueta de Polonia: Marcin “dome” Dąbrowski · dominio público · Wikimedia Commons");
+  mapCreditLink.href = "https://commons.wikimedia.org/wiki/File:Poland_-_shape.svg";
+  mapCreditLink.target = "_blank";
+  mapCreditLink.rel = "noopener noreferrer";
+  mapSection.appendChild(mapCreditLink);
 
   const list = passportElement("div", "passport-city-grid");
   PASSPORT_DESTINATIONS.forEach(city => {
