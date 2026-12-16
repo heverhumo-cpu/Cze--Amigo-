@@ -29,7 +29,9 @@ const MODULE_SCREENS = {
   gramatica: "cursos",
   conversaciones: "cursos",
   ejercicios: "cursos",
-  "cafe-mission": "misiones"
+  "cafe-mission": "misiones",
+  "curso-a0": "cursos",
+  "curso-a1": "cursos"
 };
 
 const AVAILABLE_LEVELS = ["A0", "A1", "A2", "B1", "B2"];
@@ -7148,14 +7150,14 @@ function renderA1Dashboard() {
   const access = getA1Access();
   if (!access.unlocked) {
     a1Screen.innerHTML =
-      '<section class="page-heading"><button class="back-button" data-view="cursos">← Volver a cursos</button>' +
+      '<section class="page-heading"><button class="back-button" data-a1-action="back-courses">← Volver a cursos</button>' +
       '<span class="eyebrow">NIVEL A1 · PRINCIPIANTE</span><h1>Tu siguiente etapa en polaco</h1>' +
       '<p>El nivel A1 amplía lo que aprendiste en A0 y te ayuda a desenvolverte en más situaciones cotidianas.</p></section>' +
       '<section class="a1-lock-panel"><span class="a1-lock-icon">🔒</span><h2>Primero, consolida tu A0</h2>' +
       '<p>La primera unidad A1 se abrirá cuando completes las 18 lecciones y las 6 evaluaciones del nivel inicial.</p>' +
       '<div class="a1-gate-stats"><span><strong>' + access.completed + ' / ' + access.total + '</strong> lecciones A0</span>' +
       '<span><strong>' + access.evaluations + ' / ' + access.totalEvaluations + '</strong> evaluaciones A0</span></div>' +
-      '<button type="button" class="primary-button" data-view="curso-a0">Continuar con A0 →</button></section>' +
+      '<button type="button" class="primary-button" data-a1-action="open-a0">Continuar con A0 →</button></section>' +
       renderA1Roadmap(false);
     return;
   }
@@ -7280,7 +7282,7 @@ function renderA1Lesson(lessonId) {
       '<button type="button" class="polish-audio-button" data-polish-audio="' +
       escapeA1(word.word) + '">🔊 Escuchar</button><p>' + escapeA1(word.meaning) +
       '</p><p class="pronunciation">Pronunciación: ' + escapeA1(word.pronunciation) + '</p>' +
-      '<button type="button" class="text-button" data-a1-action="register-word" data-word-id="' +
+      '<button type="button" class="text-button" data-a1-action="register-word" data-lesson-id="' + lesson.id + '" data-word-id="' +
       word.id + '" data-word="' + escapeA1(word.word) + '"' + (saved ? " disabled" : "") + '>' +
       (saved ? "✓ En mi colección" : "＋ Añadir a mis palabras") + '</button></article>';
   });
@@ -7527,21 +7529,6 @@ function renderA1Module() {
   renderA1Dashboard();
 }
 
-function registerA1Word(button) {
-  const id = button.dataset.wordId;
-  const word = button.dataset.word;
-  const api = window.CzeAmigoProgress;
-  if (!id || !word || !api || typeof api.registerWord !== "function") return;
-
-  const registered = api.registerWord(id, word);
-  const snapshot = getVocabularyProgress();
-  const exists = Boolean(snapshot && Array.isArray(snapshot.learnedWords) &&
-    snapshot.learnedWords.some(item => item && item.id === id));
-
-  if (registered || exists) {
-    renderA1Lesson(findA1Lesson(button.dataset.lessonId)?.lesson.id || a1State.currentUnit);
-  }
-}
 
 if (a1Screen) {
   a1Screen.addEventListener("click", event => {
@@ -7559,23 +7546,22 @@ if (a1Screen) {
     } else if (action === "open-lesson") {
       a1Session = null;
       renderA1Lesson(button.dataset.lesson);
+    } else if (action === "back-courses") {
+      navigateTo("cursos");
+    } else if (action === "open-a0") {
+      navigateTo("curso-a0");
     } else if (action === "register-word") {
-      const lessonCard = button.closest(".a1-word-card");
-      const lessonTitle = a1Screen.querySelector(".page-heading h1");
-      const result = A1_UNITS[0].lessons.find(item => item.title === (lessonTitle && lessonTitle.textContent));
       const id = button.dataset.wordId;
       const word = button.dataset.word;
+      const lessonId = button.dataset.lessonId;
       const api = window.CzeAmigoProgress;
 
-      if (id && word && api && typeof api.registerWord === "function") {
+      if (id && word && lessonId && api && typeof api.registerWord === "function") {
         const registered = api.registerWord(id, word);
         const snapshot = getVocabularyProgress();
         const exists = Boolean(snapshot && Array.isArray(snapshot.learnedWords) &&
           snapshot.learnedWords.some(item => item && item.id === id));
-        if (registered || exists) {
-          if (result) renderA1Lesson(result.id);
-          else if (lessonCard) lessonCard.querySelector("button").disabled = true;
-        }
+        if (registered || exists) renderA1Lesson(lessonId);
       }
     } else if (action === "start-lesson") {
       startA1Session("lesson", button.dataset.lesson, "a1-u1");
