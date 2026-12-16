@@ -5281,3 +5281,20 @@ textarea:focus-visible {
     flex-wrap: wrap;
   }
 }
+
+
+/* LÁMINAS VISUALES INTERACTIVAS · A0 / A1 */
+.visual-vocabulary-section { margin-top: 22px; }
+.visual-word-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(132px,1fr)); gap:12px; }
+.visual-word-card { min-width:0; overflow:hidden; border:1px solid var(--border); border-radius:17px; background:var(--white); box-shadow:var(--shadow); }
+.visual-word-trigger { display:flex; width:100%; min-height:142px; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:14px 10px; border:0; background:linear-gradient(145deg,#FFF9ED,#FFFFFF); color:var(--brown); cursor:pointer; text-align:center; transition:transform .18s ease,box-shadow .18s ease; }
+.visual-word-trigger:active { transform:scale(.97); }
+.visual-word-trigger:focus-visible { outline:3px solid var(--course-blue); outline-offset:-3px; }
+.visual-word-illustration { display:grid; width:68px; height:68px; place-items:center; border-radius:22px; background:#F4EBD8; font-size:39px; line-height:1; }
+.visual-word-polish { max-width:100%; color:var(--brown); font-size:15px; font-weight:900; overflow-wrap:anywhere; }
+.visual-word-hint { color:var(--muted); font-size:10px; font-weight:700; }
+.visual-word-detail { display:grid; gap:7px; padding:12px; border-top:1px solid var(--border); color:var(--brown); font-size:13px; }
+.visual-word-detail[hidden] { display:none; }
+.visual-word-detail > span { color:var(--muted); font-size:11px; }
+.visual-word-detail .polish-audio-button { justify-self:start; margin-top:2px; }
+@media (max-width:420px) { .visual-word-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; } .visual-word-trigger { min-height:132px; } }
