@@ -2241,7 +2241,7 @@ const POLISH_AUDIO_RECORDINGS = {
   "bardzo": { file: "Pl-bardzo.ogg", author: "Derbeth", license: "CC BY 2.5 / GFDL" },
   "źle": { file: "Pl-źle.ogg", author: "Derbeth", license: "CC BY 2.5" },
   "imię": { file: "Pl-imię.ogg", author: "Derbeth", license: "CC BY 2.5 / CC BY-SA 3.0" },
-  "jak masz na imię?": { file: "Pl-jak masz na imię-3.oga", author: "Borys Kozielski", license: "CC BY 4.0" }
+  "jak masz na imię": { file: "Pl-jak masz na imię-3.oga", author: "Borys Kozielski", license: "CC BY 4.0" }
 };
 
 function normalizePolishAudioText(value) {
@@ -2252,6 +2252,12 @@ function normalizePolishAudioText(value) {
     .trim();
 }
 
+function polishAudioIdleLabel(text) {
+  return POLISH_AUDIO_RECORDINGS[normalizePolishAudioText(text)]
+    ? "🔊 Escuchar"
+    : "🔊 Voz del dispositivo";
+}
+
 function polishAudioButton(text, extraClass = "") {
   const button = document.createElement("button");
   button.type = "button";
@@ -2259,7 +2265,7 @@ function polishAudioButton(text, extraClass = "") {
   button.dataset.polishAudio = text;
   button.setAttribute("aria-label", "Escuchar en polaco: " + text);
   const recording = POLISH_AUDIO_RECORDINGS[normalizePolishAudioText(text)];
-  button.textContent = "🔊 Escuchar";
+  button.textContent = polishAudioIdleLabel(text);
   button.title = recording
     ? "Grabación humana en polaco · " + recording.author + " · " + recording.license
     : "Usa una voz polaca instalada en el dispositivo; esta alternativa es voz sintética, no una grabación humana.";
@@ -2282,7 +2288,7 @@ function playPolishAudio(text, button) {
     button.textContent = "▶ Reproduciendo";
     audio.addEventListener("ended", () => {
       button.disabled = false;
-      button.textContent = "🔊 Escuchar";
+      button.textContent = polishAudioIdleLabel(text);
       activePolishAudio = null;
     }, { once: true });
     audio.addEventListener("error", () => {
@@ -2316,7 +2322,7 @@ function playPolishAudio(text, button) {
   utterance.rate = 0.88;
   utterance.onend = () => {
     button.disabled = false;
-    button.textContent = "🔊 Escuchar";
+    button.textContent = polishAudioIdleLabel(text);
   };
   utterance.onerror = () => {
     button.disabled = false;
