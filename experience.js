@@ -52,7 +52,7 @@
   const state=read(STORE,{daily:{},mistakes:{},sessions:[],answers:0,correct:0,lastVisit:null});
   state.daily=state.daily||{};state.mistakes=state.mistakes||{};state.sessions=Array.isArray(state.sessions)?state.sessions:[];
   const notebook=read(NOTEBOOK,[]);
-  let activeTab="daily",matchState=null,builderState=[],scenarioId="shop",reviewState=null,quickTest=null;
+  let activeTab="daily",matchState=null,builderState=[],scenarioId="shop",reviewState=null,quickTest=null,storyId="family";
   let sessionStarted=Date.now(),sessionRecorded=false;
   const root=document.getElementById("learning-experience");
   if(!root)return;
@@ -126,19 +126,23 @@
     return '<h2>Construye la frase</h2><p>Ordena las palabras para decir: «Mi hija se llama Sofía».</p><div class="experience-card"><strong>'+esc(sentence.es)+'</strong><p class="experience-muted">'+esc(sentence.say)+'</p><div class="experience-answer-line" id="builder-answer"></div><div class="experience-word-bank">'+tokens.map((t,i)=>'<button class="experience-chip" data-exp-action="builder-token" data-token="'+esc(t)+'" data-token-id="'+i+'">'+esc(t)+'</button>').join("")+'</div><button class="experience-action secondary" data-exp-action="builder-reset">Reiniciar</button><button class="experience-action" data-exp-action="builder-check">Comprobar frase</button><div class="experience-feedback" id="builder-feedback">Toca las palabras en el orden correcto.</div></div>';
   }
   function renderQuickTest(){
-    const pool=[...baseWords].sort(()=>Math.random()-.5).slice(0,5);quickTest={pool,index:0,score:0};return quickTestQuestion();
+    const pool=[...baseWords].sort(()=>Math.random()-.5).slice(0,5);
+    quickTest={pool,index:0,score:0,answered:false,selected:null};
+    return quickTestQuestion();
   }
   function quickTestQuestion(){
-    if(!quickTest||quickTest.index>=quickTest.pool.length)return '<div class="experience-card"><h2>Mini evaluación terminada</h2><p>Resultado: '+(quickTest?quickTest.score:0)+' de 5.</p><p>Es una práctica orientativa; no sustituye las evaluaciones oficiales del curso.</p><button class="experience-action secondary" data-exp-action="open-test">Repetir evaluación</button></div>';
+    if(!quickTest||quickTest.index>=quickTest.pool.length){
+      return '<div class="experience-card"><h2>Mini evaluación terminada</h2><p>Resultado: '+(quickTest?quickTest.score:0)+' de 5.</p><p>Es una práctica orientativa; no sustituye las evaluaciones oficiales del curso.</p><button class="experience-action secondary" data-exp-action="open-test">Repetir evaluación</button></div>';
+    }
     const q=quickTest.pool[quickTest.index],index=baseWords.findIndex(w=>w.id===q.id);
     const options=[q.es,baseWords[(index+2)%baseWords.length].es,baseWords[(index+5)%baseWords.length].es].sort(()=>Math.random()-.5);
-    return '<div class="experience-card"><span class="eyebrow">PREGUNTA '+(quickTest.index+1)+' DE 5</span><h2>¿Qué significa «'+esc(q.pl)+'»?</h2><p>'+esc(q.say)+'</p><div class="experience-options">'+options.map(o=>'<button class="experience-option" data-exp-action="test-answer" data-answer="'+esc(o)+'" data-correct="'+esc(q.es)+'">'+esc(o)+'</button>').join("")+'</div><div class="experience-feedback">Responde para continuar.</div></div>';
+    return '<div class="experience-card"><span class="eyebrow">PREGUNTA '+(quickTest.index+1)+' DE 5</span><h2>¿Qué significa «'+esc(q.pl)+'»?</h2><p>'+esc(q.say)+'</p><div class="experience-options">'+options.map(o=>'<button class="experience-option '+(quickTest.answered&&o===q.es?'is-correct':quickTest.answered&&o===quickTest.selected?'is-wrong':'')+'" data-exp-action="test-answer" data-answer="'+esc(o)+'" data-correct="'+esc(q.es)+'" '+(quickTest.answered?'disabled':'')+'>'+esc(o)+'</button>').join("")+'</div>'+(quickTest.answered?'<div class="experience-feedback '+(quickTest.selected===q.es?'good':'bad')+'">'+(quickTest.selected===q.es?'¡Correcto! ':'La respuesta correcta es '+esc(q.es)+'. ')+'<button class="experience-action" data-exp-action="test-next">Siguiente →</button></div>':'<div class="experience-feedback">Responde para continuar.</div>')+'</div>';
   }
   function renderListening(){
     const day=Math.floor(new Date(today()+"T00:00:00").getTime()/86400000);
     const phrase=phrases[day%phrases.length];
     const choices=[phrase.es,"¿Dónde está la farmacia?","¿Cuánto cuesta el café?"];
-    return '<h2>Escucha y comprende</h2><p>Primero escucha sin mirar la traducción. Después elige lo que has entendido.</p><div class="experience-card"><p class="experience-muted">Frase de hoy</p><button class="experience-action" data-exp-action="listen-phrase" data-text="'+esc(phrase.pl)+'">▶ Escuchar en polaco</button><p><strong>'+esc(phrase.pl)+'</strong></p><p>'+esc(phrase.say)+'</p><div class="experience-options">'+choices.map(c=>'<button class="experience-option" data-exp-action="listen-answer" data-answer="'+esc(c)+'" data-correct="'+esc(phrase.es)+'">'+esc(c)+'</button>').join("")+'</div><div class="experience-feedback">La voz depende de las voces polacas instaladas en tu dispositivo.</div></div>';
+    return '<h2>Escucha y comprende</h2><p>Escucha la frase sin verla escrita. Después elige lo que has entendido.</p><div class="experience-card"><p class="experience-muted">Frase de hoy</p><button class="experience-action" data-exp-action="listen-phrase" data-text="'+esc(phrase.pl)+'">▶ Escuchar en polaco</button><div class="experience-options">'+choices.map(c=>'<button class="experience-option" data-exp-action="listen-answer" data-answer="'+esc(c)+'" data-correct="'+esc(phrase.es)+'" data-polish="'+esc(phrase.pl)+'" data-pron="'+esc(phrase.say)+'">'+esc(c)+'</button>').join("")+'</div><div class="experience-feedback">La frase y su pronunciación aparecerán después de responder. La voz depende de las voces polacas instaladas en tu dispositivo.</div></div>';
   }
   function renderScenario(){
     const item=scenarios.find(s=>s.id===scenarioId)||scenarios[0];
@@ -180,8 +184,14 @@
     }
     return '<div class="experience-card"><h2>Repaso terminado</h2><p>Has recordado '+reviewState.score+' de '+reviewState.queue.length+' palabras.</p><p>'+(earned?"Has conseguido 5 XP por completar este repaso diario.":"La recompensa diaria ya se había obtenido o no se pudo guardar.")+'</p>'+panelButton("Volver a empezar","review-start","secondary")+'</div>';
   }
+  const stories=[
+    {id:"family",title:"Mała rodzina",label:"En casa",lines:[["To jest moja rodzina.","Esta es mi familia.","to yest MÓ-ya ro-DZÍ-na"],["Moja córka ma na imię Sofía.","Mi hija se llama Sofía.","MÓ-ya TSÓR-ka ma na Í-mye SO-fya"],["Rano jemy śniadanie.","Por la mañana desayunamos.","RÁ-no YÉ-mi shnya-DÁ-nye"],["Potem idziemy na spacer.","Después vamos a dar un paseo.","PÓ-tem i-DZYE-mi na SPÁ-tser"]],question:"¿Cómo se llama la hija?",options:["Sofía","Anna","Marta"],answer:"Sofía",explain:"La frase «Moja córka ma na imię Sofía» dice cómo se llama la hija."},
+    {id:"workday",title:"Mój dzień",label:"Un día de trabajo",lines:[["Rano wstaję o szóstej.","Por la mañana me levanto a las seis.","RÁ-no FSTÁ-ye o SHÚS-tey"],["Pracuję na drugiej zmianie.","Trabajo en el segundo turno.","pra-TSÚ-ye na DRÚ-ghey ZMYÁ-nye"],["Po pracy odpoczywam.","Después del trabajo descanso.","po PRÁ-tsi ot-po-chi-VAM"]],question:"¿En qué turno trabaja?",options:["En el primero","En el segundo","Por la noche"],answer:"En el segundo",explain:"«Na drugiej zmianie» significa en el segundo turno."},
+    {id:"cityday",title:"Dzień w mieście",label:"Un día en la ciudad",lines:[["Jadę autobusem do centrum.","Voy en autobús al centro.","YÁ-de áu-to-BÚ-sem do TSÉN-trum"],["Kupuję bilet.","Compro un billete.","ku-PÚ-ye BÍ-let"],["Potem idę do kawiarni.","Después voy a una cafetería.","PÓ-tem Í-de do ka-VYÁR-ni"]],question:"¿Cómo va al centro?",options:["En tren","En autobús","Caminando"],answer:"En autobús",explain:"«Jadę autobusem» significa voy en autobús."}
+  ];
   function renderStory(){
-    return '<h2>Una pequeña historia</h2><div class="experience-story"><span class="eyebrow">HISTORIA A1 · EN CASA</span><h3>Mała rodzina</h3><p><strong>To jest moja rodzina.</strong><br>Esta es mi familia.</p><p><strong>Moja córka ma na imię Sofía.</strong><br>Mi hija se llama Sofía.</p><p><strong>Rano jemy śniadanie.</strong><br>Por la mañana desayunamos.</p><p><strong>Potem idziemy na spacer.</strong><br>Después vamos a dar un paseo.</p><p class="experience-muted">La historia utiliza frases sencillas. Escucha cada una y trata de reconocer las palabras familiares.</p>'+["To jest moja rodzina.","Moja córka ma na imię Sofía.","Rano jemy śniadanie.","Potem idziemy na spacer."].map(t=>'<button class="experience-action secondary" data-exp-action="speak" data-text="'+esc(t)+'">🔊 '+esc(t)+'</button> ').join("")+'</div><div class="experience-card"><h3>Comprueba lo que has entendido</h3><p>¿Cómo se llama la hija?</p><div class="experience-options"><button class="experience-option" data-exp-action="story-answer" data-answer="Sofía" data-correct="Sofía">Sofía</button><button class="experience-option" data-exp-action="story-answer" data-answer="Anna" data-correct="Sofía">Anna</button><button class="experience-option" data-exp-action="story-answer" data-answer="Marta" data-correct="Sofía">Marta</button></div><div class="experience-feedback">Lee la historia y responde.</div></div>';
+    const story=stories.find(item=>item.id===storyId)||stories[0];
+    return '<h2>Historias breves en polaco</h2><p>Lee, escucha y comprueba qué has entendido. Empieza con textos sencillos y reconoce las expresiones dentro de una situación.</p><div class="experience-nav-grid">'+stories.map(item=>'<button class="experience-nav-card" data-exp-action="story-open" data-id="'+item.id+'"><span>📖</span><span><strong>'+esc(item.title)+'</strong><small>'+esc(item.label)+'</small></span></button>').join("")+'</div><div class="experience-story"><span class="eyebrow">LECTURA A1</span><h3>'+esc(story.title)+'</h3>'+story.lines.map(line=>'<p><strong>'+esc(line[0])+'</strong><br>'+esc(line[1])+'<br><small>'+esc(line[2])+'</small><br><button class="experience-action secondary" data-exp-action="speak" data-text="'+esc(line[0])+'">🔊 Escuchar</button></p>').join("")+'</div><div class="experience-card"><h3>Comprueba lo que has entendido</h3><p>'+esc(story.question)+'</p><div class="experience-options">'+story.options.map(option=>'<button class="experience-option" data-exp-action="story-answer" data-answer="'+esc(option)+'" data-correct="'+esc(story.answer)+'">'+esc(option)+'</button>').join("")+'</div><div class="experience-feedback">'+esc(story.explain)+'</div></div>';
   }
   function renderProgress(){
     const api=window.CzeAmigoProgress;let snap={xp:0,learnedWords:[],completedLessons:[],activeDays:[],completedMissions:[]};
@@ -238,7 +248,8 @@
     if(action==="open-builder"){setTask(renderBuilder());return;}
     if(action==="open-listening"){setTask(renderListening());return;}
     if(action==="open-test"){setTask(renderQuickTest());return;}
-    if(action==="test-answer"){const correct=button.dataset.answer===button.dataset.correct;if(correct)quickTest.score++;saveSession(correct);quickTest.index++;setTask(quickTestQuestion());return;}
+    if(action==="test-answer"){if(quickTest.answered)return;const correct=button.dataset.answer===button.dataset.correct;quickTest.answered=true;quickTest.selected=button.dataset.answer;if(correct)quickTest.score++;saveSession(correct);setTask(quickTestQuestion());return;}
+    if(action==="test-next"){quickTest.index++;quickTest.answered=false;quickTest.selected=null;setTask(quickTestQuestion());return;}
     if(action==="match-pl"){
       if(!matchState)return;matchState.selected=button.dataset.id;root.querySelectorAll('[data-exp-action="match-pl"]').forEach(b=>b.classList.toggle("is-selected",b.dataset.id===matchState.selected));return;
     }
@@ -273,11 +284,12 @@
       if(action==="scenario-answer"){
         const item=scenarios.find(s=>s.id===scenarioId)||scenarios[0],choice=item.options[Number(button.dataset.index)];
         correct=Boolean(choice&&choice[2]);feedback=correct?"¡Buena respuesta! "+item.explain:"No es la opción adecuada para esta situación. "+item.explain;
-      }else{correct=button.dataset.answer===button.dataset.correct;feedback=correct?"¡Exactamente! Has comprendido la frase.":"No es esa. Vuelve a escuchar y compara el significado.";}
+      }else{correct=button.dataset.answer===button.dataset.correct;feedback=correct?"¡Exactamente! Has comprendido la frase.":"No es esa. Vuelve a escuchar y compara el significado.";if(action==="listen-answer")feedback+=" Frase: "+button.dataset.polish+" · "+button.dataset.pron+" · "+button.dataset.correct;}
       const fb=button.closest(".experience-panel")?.querySelector(".experience-feedback");if(fb){fb.textContent=feedback;fb.className="experience-feedback "+(correct?"good":"bad");}
       saveSession(correct);if(!correct)addMistake(action+"-"+(scenarioId||"item"));button.classList.add(correct?"is-correct":"is-wrong");return;
     }
     if(action==="scenario-open"){scenarioId=button.dataset.id;setTab("speak");return;}
+    if(action==="story-open"){storyId=button.dataset.id;setTab("story");return;}
     if(action==="review-start"){setTab("review");return;}
     if(action==="review-answer"){
       const correct=button.dataset.answer===button.dataset.correct;
