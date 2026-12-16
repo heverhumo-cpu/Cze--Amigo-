@@ -1880,6 +1880,44 @@ function navigateTo(screenName) {
   return true;
 }
 
+function getCourseRoute() {
+  const route = history.state && history.state.czeAmigoCourseRoute;
+  return route && typeof route === "object" ? route : null;
+}
+function renderCourseRoute(route) {
+  if (!route || !["curso-a0","curso-a1"].includes(route.screen)) return false;
+  showScreen(route.screen);
+  if (route.screen === "curso-a0") {
+    if (route.view === "lesson") renderA0Lesson(route.lessonId);
+    else if (route.view === "unit") renderA0Unit(route.unitId);
+    else renderA0Dashboard();
+  } else {
+    if (route.view === "lesson") renderA1Lesson(route.lessonId);
+    else if (route.view === "unit") renderA1Unit(route.unitId);
+    else renderA1Dashboard();
+  }
+  return true;
+}
+function setCourseRoute(route, mode = "push") {
+  const url = location.pathname + location.search + "#" + route.screen;
+  const state = {...(history.state || {}), czeAmigoCourseRoute:route};
+  if (mode === "replace") history.replaceState(state,"",url);
+  else history.pushState(state,"",url);
+  renderCourseRoute(route);
+}
+function returnToCourseParent(route) {
+  const previous = getCourseRoute();
+  if (previous && previous.screen === route.screen && previous.view === route.view &&
+      (route.view !== "unit" || previous.unitId === route.unitId)) history.back();
+  else setCourseRoute(route);
+}
+window.addEventListener("popstate", event => {
+  const route = event.state && event.state.czeAmigoCourseRoute;
+  if (route) renderCourseRoute(route);
+  else { const screen = location.hash.slice(1); if (findScreen(screen)) showScreen(screen); }
+});
+
+
 navigationLinks.forEach((link) => {
   link.addEventListener("click", (event) => {
     const screenName = link.dataset.view;
@@ -1893,11 +1931,14 @@ navigationLinks.forEach((link) => {
 
 window.addEventListener("hashchange", () => {
   const screenName = window.location.hash.slice(1);
-
-  if (showScreen(screenName)) return;
-
-  history.replaceState(null, "", "#inicio");
-  showScreen("inicio");
+  if (showScreen(screenName)) {
+    if (screenName === "curso-a0" || screenName === "curso-a1") {
+      const current = getCourseRoute();
+      if (!current || current.screen !== screenName) setCourseRoute({screen:screenName,view:"dashboard"},"replace");
+    }
+    return;
+  }
+  history.replaceState(null,"","#inicio"); showScreen("inicio");
 });
 
 
@@ -3805,58 +3846,22 @@ function getCountryFlagIllustration(word) {
  return '<svg class="country-flag-svg" viewBox="0 0 96 96" role="img" aria-label="Bandera de '+match.name+'"><defs><clipPath id="flag-round-'+match.name.toLowerCase()+'"><rect x="3" y="12" width="90" height="72" rx="8"/></clipPath></defs><g clip-path="url(#flag-round-'+match.name.toLowerCase()+')">'+match.svg+'</g><rect x="3" y="12" width="90" height="72" rx="8" fill="none" stroke="#604B3D" stroke-width="4"/></svg>';
 }
 
-function getVisualWordIcon(word) {
-  const countryFlag = getCountryFlagIllustration(word);
-  if (countryFlag) return countryFlag;
-  const text = (String(word.meaning || "") + " " + String(word.word || ""))
-    .toLocaleLowerCase("es")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/ł/g, "l");
-
-  const illustrations = [
-    { pattern: /\bsilla\b|\bkrzeslo\b/, svg: '<svg viewBox="0 0 96 96" role="img" aria-label="Ilustración de una silla"><path d="M29 15h38v39H29z" fill="#D9B58D" stroke="#604B3D" stroke-width="4"/><path d="M25 49h46v13H25z" fill="#C96B38" stroke="#604B3D" stroke-width="4"/><path d="M31 62 27 88M65 62l4 26M38 62l-2 26M58 62l4 26" stroke="#806044" stroke-width="6" stroke-linecap="round"/></svg>' },
-    { pattern: /\bmesa\b|\bstol\b/, svg: '<svg viewBox="0 0 96 96" role="img" aria-label="Ilustración de una mesa"><path d="M12 31h72v13H12z" fill="#C96B38" stroke="#604B3D" stroke-width="4" stroke-linejoin="round"/><path d="M22 44 19 86M74 44l3 42M34 44l-2 42M62 44l2 42" stroke="#806044" stroke-width="6" stroke-linecap="round"/></svg>' },
-    { pattern: /\bventana\b|\bokno\b/, svg: '<svg viewBox="0 0 96 96" role="img" aria-label="Ilustración de una ventana"><rect x="13" y="12" width="70" height="72" rx="3" fill="#B5D9D3" stroke="#604B3D" stroke-width="6"/><path d="M48 14v68M15 48h66" stroke="#FFFFFF" stroke-width="6"/><path d="M20 20h22v22H20zM54 20h22v22H54z" fill="#DCEAF5"/></svg>' },
-    { pattern: /\blibro\b|\bksiazka\b/, svg: '<svg viewBox="0 0 96 96" role="img" aria-label="Ilustración de un libro"><path d="M15 20q19-7 33 5 14-12 33-5v57q-19-7-33 5-14-12-33-5z" fill="#2457D6" stroke="#604B3D" stroke-width="4" stroke-linejoin="round"/><path d="M48 25v55M23 34q11-3 19 2M23 46q11-3 19 2M57 36q8-5 16-2M57 48q8-5 16-2" fill="none" stroke="#FFF0D5" stroke-width="4" stroke-linecap="round"/></svg>' },
-    { pattern: /\bpuerta\b|\bdrzwi\b/, svg: '<svg viewBox="0 0 96 96" role="img" aria-label="Ilustración de una puerta"><path d="M20 84V13h56v71z" fill="#C99A68" stroke="#604B3D" stroke-width="5"/><path d="M31 25h34v47H31z" fill="none" stroke="#EBD0A8" stroke-width="3"/><circle cx="65" cy="52" r="3.5" fill="#604B3D"/></svg>' },
-    { pattern: /\bhabitacion\b|\bpokoj\b/, svg: '<svg viewBox="0 0 96 96" role="img" aria-label="Ilustración de una habitación"><path d="M12 83V19l36-10 36 10v64" fill="#FFF8EC" stroke="#604B3D" stroke-width="4" stroke-linejoin="round"/><rect x="20" y="28" width="25" height="25" fill="#B5D9D3" stroke="#604B3D" stroke-width="3"/><path d="M32 28v25M20 40h25" stroke="#FFFFFF" stroke-width="3"/><path d="M56 83V54h22v29" fill="#D9B58D" stroke="#604B3D" stroke-width="3"/></svg>' },
-    { pattern: /\bcasa\b|\bdom\b/, svg: '<svg viewBox="0 0 96 96" role="img" aria-label="Ilustración de una casa"><path d="M9 43 48 11l39 32" fill="none" stroke="#C96B38" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 40v45h60V40L48 16z" fill="#FFF8EC" stroke="#604B3D" stroke-width="4" stroke-linejoin="round"/><rect x="39" y="57" width="18" height="28" fill="#D9B58D" stroke="#604B3D" stroke-width="3"/><rect x="23" y="49" width="12" height="13" fill="#B5D9D3" stroke="#604B3D" stroke-width="2"/><rect x="62" y="49" width="12" height="13" fill="#B5D9D3" stroke="#604B3D" stroke-width="2"/></svg>' }
-  ];
-  const object = illustrations.find(({ pattern }) => pattern.test(text));
-  if (object) return object.svg;
-
-  const rules = [
-    [/famil|madre|padre|herman|mama|papa|hijo|hija/, "👨‍👩‍👧‍👦"],
-    [/salud|hola|adios|desped|buenos dias/, "👋"],
-    [/nombre|llamo|nazywam/, "🪪"],
-    [/pais|origen|colombia|polsk|ciudad|lugar/, "🗺️"],
-    [/idioma|hablo|mowie|lengua|espanol|polaco/, "💬"],
-    [/edad|anos|lat|cumple/, "🎂"],
-    [/profes|trabaj|student|estudiante|nauczyciel/, "🧑‍💼"],
-    [/comida|comer|pan|chleb|cafe|kawa|agua|woda|bebida|mleko|leche|herbata|te|ser|queso|jablko|manzana/, "🥐"],
-    [/transporte|autobus|bus|tren|billete|pociag|tramwaj/, "🚆"],
-    [/escuela|szkola/, "🏫"],
-    [/rana|zaba/, "🐸"],
-    [/oso|osito|mis/, "🧸"],
-    [/letra|alfabeto|sonido|vocal/, "🔤"],
-    [/numero|uno|dos|tres|cuatro|cinco|liczb/, "🔢"],
-    [/color|rojo|azul|verde|amarillo/, "🎨"],
-    [/gato|kot|perro|pies/, "🐾"],
-    [/tiempo|dia|manana|noche|hora/, "🕒"],
-    [/tarjeta|karta/, "💳"],
-    [/farmacia|apteka/, "💊"],
-    [/hospital|szpital/, "🏥"],
-    [/tienda|sklep/, "🏪"],
-    [/restaurante|restauracja/, "🍽️"],
-    [/banco|bank/, "🏦"],
-    [/bano|toaleta/, "🚻"],
-    [/coche|samochod/, "🚗"]
-  ];
-  const match = rules.find(([pattern]) => pattern.test(text));
-  return match ? match[1] : "🔤";
+function makeVocabularySticker(symbol,label) {
+ return '<svg viewBox="0 0 112 112" role="img" aria-label="Sticker de '+label+'" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="5" width="102" height="102" rx="25" fill="#FFF0D5" stroke="#604B3D" stroke-width="3"/><circle cx="56" cy="48" r="34" fill="#fff" stroke="#B5C94A" stroke-width="3"/><text x="56" y="63" text-anchor="middle" font-size="43" font-family="Arial,sans-serif">'+symbol+'</text><path d="M25 91h62" stroke="#E8D8BE" stroke-width="3" stroke-linecap="round"/></svg>';
 }
-
+function getVisualWordIcon(word) {
+ const flag=getCountryFlagIllustration(word); if(flag)return flag;
+ const text=(String(word.meaning||"")+" "+String(word.word||"")).toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ł/g,"l");
+ const stickers=[
+ [/\bmanzana\b|\bjablko\b/,"🍎","manzana"],[/\bpera\b|\bgruszka\b/,"🍐","pera"],[/\bplatano\b|\bbanana\b|\bbanan\b/,"🍌","plátano"],[/\bnaranja\b|\bpomarancza\b/,"🍊","naranja"],
+ [/\bpan\b|\bchleb\b|\bbulka\b/,"🍞","pan"],[/\bcafe\b|\bkawa\b/,"☕","café"],[/\bagua\b|\bwoda\b/,"💧","agua"],[/\bleche\b|\bmleko\b/,"🥛","leche"],[/\bherbata\b/,"🍵","té"],[/\bqueso\b|\bser\b/,"🧀","queso"],[/\bhuevo\b|\bjajko\b/,"🥚","huevo"],[/\bsopa\b|\bzupa\b|\bzurek\b|\bbarszcz\b/,"🍲","sopa"],[/\bpierogi\b/,"🥟","pierogi"],[/\bpescado\b|\bryba\b/,"🐟","pescado"],[/\bcarne\b|\bmieso\b/,"🥩","carne"],[/\bpatata\b|\bziemniak\b/,"🥔","patata"],
+ [/\bperro\b|\bpies\b/,"🐕","perro"],[/\bgato\b|\bkot\b/,"🐈","gato"],[/\bcaballo\b|\bkonia\b/,"🐎","caballo"],[/\bvaca\b|\bkrowa\b/,"🐄","vaca"],[/\bpajaro\b|\bptak\b/,"🐦","pájaro"],[/\brana\b|\bzaba\b/,"🐸","rana"],[/\boso\b|\bniedz\b/,"🐻","oso"],
+ [/\bsilla\b|\bkrzeslo\b/,"🪑","silla"],[/\bmesa\b|\bstol\b/,"🪵","mesa"],[/\bventana\b|\bokno\b/,"🪟","ventana"],[/\blibro\b|\bksiazka\b/,"📖","libro"],[/\bpuerta\b|\bdrzwi\b/,"🚪","puerta"],[/\bhabitacion\b|\bpokoj\b/,"🛏️","habitación"],[/\bcasa\b|\bdom\b/,"🏠","casa"],[/\bautobus\b|\bbus\b/,"🚌","autobús"],[/\btren\b|\bpociag\b/,"🚆","tren"],[/\bcoche\b|\bsamochod\b/,"🚗","coche"],[/\bbicicleta\b|\brower\b/,"🚲","bicicleta"],
+ [/\bescuela\b|\bszkola\b/,"🏫","escuela"],[/\bfarmacia\b|\bapteka\b/,"💊","farmacia"],[/\bhospital\b|\bszpital\b/,"🏥","hospital"],[/\btienda\b|\bsklep\b/,"🏪","tienda"],[/\brestaurante\b|\brestauracja\b/,"🍽️","restaurante"],[/\bbanco\b|\bbank\b/,"🏦","banco"],[/\bbano\b|\btoaleta\b/,"🚻","baño"],
+ [/\bfamilia\b|\bfamil\b|\bmadre\b|\bpadre\b|\bherman\b/,"👨‍👩‍👧‍👦","familia"],[/\bnombre\b|\bnazywam\b|\bimie\b/,"🪪","nombre"],[/\bidioma\b|\bmowie\b|\bespanol\b|\bpolaco\b/,"💬","idioma"],[/\bnumero\b|\bliczb\b/,"🔢","número"],[/\bcolor\b|\bkolor\b/,"🎨","color"],[/\btiempo\b|\bdzien\b|\bnoc\b|\bgodzina\b/,"🕒","tiempo"]];
+ const found=stickers.find(([pattern])=>pattern.test(text));
+ return found?makeVocabularySticker(found[1],found[2]):makeVocabularySticker("🔤","palabra nueva");
+}
 const vocabularyMatchSessions = Object.create(null);
 function renderVocabularyMatchGame(vocabulary, gameId) {
   if (!Array.isArray(vocabulary) || vocabulary.length < 3) return "";
@@ -3992,6 +3997,14 @@ document.addEventListener("click", event => {
 function escapeLessonCardText(value) {
  return String(value==null?"":value).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");
 }
+
+function formatBilingualExplanation(value) {
+ return String(value==null?"":value).split(/\n/).map(line=>{
+  const match=line.match(/^(\s*(?:[•*-]\s*)?)([^=\n]{2,90}?)(\s*=\s*)(.+)$/u);
+  if(!match)return escapeLessonCardText(line);
+  return escapeLessonCardText(match[1])+'<strong class="polish-language"><em>'+escapeLessonCardText(match[2].trim())+'</em></strong>'+escapeLessonCardText(match[3])+'<span class="spanish-language">'+escapeLessonCardText(match[4])+'</span>';
+ }).join("<br>");
+}
 function splitLessonExplanationIntoThreeCards(explanation) {
  const text=String(explanation||"").trim();
  if(!text)return ["Idea principal","Observa los ejemplos","Ponlo en práctica"];
@@ -4012,7 +4025,7 @@ function splitLessonExplanationIntoThreeCards(explanation) {
 }
 function renderLessonExplanationCards(explanation,level){
  const cards=splitLessonExplanationIntoThreeCards(explanation),labels=["Comprende la idea","Fíjate en los detalles","Qué debes recordar"];
- return '<section class="lesson-explanation-carousel" data-explanation-carousel data-level="'+level+'" aria-label="Explicación en tres pasos"><div class="lesson-explanation-top"><span class="eyebrow">APRENDE PASO A PASO</span><span class="explanation-counter" data-explanation-counter aria-live="polite">1 / 3</span></div><div class="lesson-explanation-track">'+cards.map((card,index)=>'<article class="lesson-explanation-card" data-explanation-panel'+(index?' hidden':'')+'><span class="explanation-step">PASO '+(index+1)+' DE 3</span><h3>'+labels[index]+'</h3><p>'+escapeLessonCardText(card).replace(/\n/g,"<br>")+'</p></article>').join("")+'</div><div class="lesson-explanation-controls"><button type="button" class="explanation-nav-button secondary" data-explanation-prev disabled>← Anterior</button><div class="explanation-dots" aria-hidden="true"><span class="active"></span><span></span><span></span></div><button type="button" class="explanation-nav-button" data-explanation-next>Siguiente →</button></div></section>';
+ return '<section class="lesson-explanation-carousel" data-explanation-carousel data-level="'+level+'" aria-label="Explicación en tres pasos"><div class="lesson-explanation-top"><span class="eyebrow">APRENDE PASO A PASO</span><span class="explanation-counter" data-explanation-counter aria-live="polite">1 / 3</span></div><div class="lesson-explanation-track">'+cards.map((card,index)=>'<article class="lesson-explanation-card" data-explanation-panel'+(index?' hidden':'')+'><span class="explanation-step">PASO '+(index+1)+' DE 3</span><h3>'+labels[index]+'</h3><p>'+formatBilingualExplanation(card)+'</p></article>').join("")+'</div><div class="lesson-explanation-controls"><button type="button" class="explanation-nav-button secondary" data-explanation-prev disabled>← Anterior</button><div class="explanation-dots" aria-hidden="true"><span class="active"></span><span></span><span></span></div><button type="button" class="explanation-nav-button" data-explanation-next>Siguiente →</button></div></section>';
 }
 document.addEventListener("click",event=>{
  const button=event.target.closest("[data-explanation-prev], [data-explanation-next]");if(!button)return;
@@ -5748,9 +5761,9 @@ function renderA0Lesson(lessonId) {
     html += `
       <article class="lesson-card">
         <div class="unit-content">
-          <h3>${escapeA0(word.word)}</h3>
+          <h3 class="polish-language"><em>${escapeA0(word.word)}</em></h3><span class="language-label">POLACO</span>
           <button type="button" class="polish-audio-button" data-polish-audio="${escapeA0(word.word)}">🔊 Escuchar en polaco</button>
-          <p>${escapeA0(word.meaning)}</p>
+          <p class="spanish-language">${escapeA0(word.meaning)}</p><span class="language-label">ESPAÑOL</span>
 
           <p class="pronunciation">
             Pronunciación: ${escapeA0(word.pronunciation)}
@@ -5787,9 +5800,9 @@ function renderA0Lesson(lessonId) {
     html += `
       <article class="feature-card">
         <div class="feature-content">
-          <h3>${escapeA0(example.polish)}</h3>
+          <h3 class="polish-language"><em>${escapeA0(example.polish)}</em></h3><span class="language-label">POLACO</span>
           <button type="button" class="polish-audio-button" data-polish-audio="${escapeA0(example.polish)}">🔊 Escuchar en polaco</button>
-          <p>${escapeA0(example.translation)}</p>
+          <p class="spanish-language">${escapeA0(example.translation)}</p><span class="language-label">ESPAÑOL</span>
 
           <p class="pronunciation">
             Pronunciación: ${escapeA0(example.pronunciation)}
@@ -6501,21 +6514,17 @@ a0Container.addEventListener("click", event => {
   switch (action) {
 
     case "dashboard":
-      a0Session = null;
-      a0PendingSession = null;
-      renderA0Dashboard();
+      a0Session = null; a0PendingSession = null;
+      returnToCourseParent({screen:"curso-a0",view:"dashboard"});
       break;
-
     case "open-unit":
-      a0Session = null;
-      a0PendingSession = null;
-      renderA0Unit(button.dataset.unit);
+      a0Session = null; a0PendingSession = null;
+      if (button.classList.contains("back-button")) returnToCourseParent({screen:"curso-a0",view:"unit",unitId:button.dataset.unit});
+      else setCourseRoute({screen:"curso-a0",view:"unit",unitId:button.dataset.unit});
       break;
-
     case "open-lesson":
-      a0Session = null;
-      a0PendingSession = null;
-      renderA0Lesson(button.dataset.lesson);
+      a0Session = null; a0PendingSession = null;
+      setCourseRoute({screen:"curso-a0",view:"lesson",lessonId:button.dataset.lesson});
       break;
 
     case "start-lesson":
@@ -7574,10 +7583,9 @@ function renderA1Lesson(lessonId) {
 
   lesson.vocabulary.forEach(word => {
     const saved = learned.has(word.id);
-    html += '<article class="a1-word-card"><h3>' + escapeA1(word.word) + '</h3>' +
+    html += '<article class="a1-word-card"><h3 class="polish-language"><em>' + escapeA1(word.word) + '</em></h3><span class="language-label">POLACO</span>' +
       '<button type="button" class="polish-audio-button" data-polish-audio="' +
-      escapeA1(word.word) + '">🔊 Escuchar</button><p>' + escapeA1(word.meaning) +
-      '</p><p class="pronunciation">Pronunciación: ' + escapeA1(word.pronunciation) + '</p>' +
+      escapeA1(word.word) + '">🔊 Escuchar</button><p>' + '<span class="spanish-language">' + escapeA1(word.meaning) + '</span></p><span class="language-label">ESPAÑOL</span><p class="pronunciation">Pronunciación: ' + escapeA1(word.pronunciation) + '</p>' +
       '<button type="button" class="text-button" data-a1-action="register-word" data-lesson-id="' + lesson.id + '" data-word-id="' +
       word.id + '" data-word="' + escapeA1(word.word) + '"' + (saved ? " disabled" : "") + '>' +
       (saved ? "✓ En mi colección" : "＋ Añadir a mis palabras") + '</button></article>';
@@ -7587,10 +7595,9 @@ function renderA1Lesson(lessonId) {
     '<p>Observa cómo se utilizan las expresiones en frases completas.</p></div><div class="a1-example-grid">';
 
   lesson.examples.forEach(example => {
-    html += '<article class="a1-example-card"><h3>' + escapeA1(example.polish) +
-      '</h3><button type="button" class="polish-audio-button" data-polish-audio="' +
-      escapeA1(example.polish) + '">🔊 Escuchar</button><p>' + escapeA1(example.translation) +
-      '</p><p class="pronunciation">Pronunciación: ' + escapeA1(example.pronunciation) + '</p></article>';
+    html += '<article class="a1-example-card"><h3 class="polish-language"><em>' + escapeA1(example.polish) +
+      '</em></h3><span class="language-label">POLACO</span><button type="button" class="polish-audio-button" data-polish-audio="' +
+      escapeA1(example.polish) + '">🔊 Escuchar</button><p>' + '<span class="spanish-language">' + escapeA1(example.translation) + '</span></p><span class="language-label">ESPAÑOL</span><p class="pronunciation">Pronunciación: ' + escapeA1(example.pronunciation) + '</p></article>';
   });
 
   html += '</div></section><section class="a1-evaluation-panel"><div><span class="eyebrow">PRACTICA</span>' +
@@ -7835,14 +7842,13 @@ if (a1Screen) {
     const action = button.dataset.a1Action;
 
     if (action === "dashboard") {
-      a1Session = null;
-      renderA1Dashboard();
+      a1Session = null; returnToCourseParent({screen:"curso-a1",view:"dashboard"});
     } else if (action === "open-unit") {
       a1Session = null;
-      renderA1Unit(button.dataset.unit);
+      if (button.classList.contains("back-button")) returnToCourseParent({screen:"curso-a1",view:"unit",unitId:button.dataset.unit});
+      else setCourseRoute({screen:"curso-a1",view:"unit",unitId:button.dataset.unit});
     } else if (action === "open-lesson") {
-      a1Session = null;
-      renderA1Lesson(button.dataset.lesson);
+      a1Session = null; setCourseRoute({screen:"curso-a1",view:"lesson",lessonId:button.dataset.lesson});
     } else if (action === "back-courses") {
       navigateTo("cursos");
     } else if (action === "open-a0") {
