@@ -13,12 +13,12 @@
   --brown: #604B3D;
   --muted: #806D5B;
 
-  /* IDENTIDAD PRINCIPAL · AZUL PETRÓLEO */
-  --brand-petroleum: #176B78;
-  --blue: #176B78;
-  --blue-dark: #10515C;
-  --blue-light: #75B7BF;
-  --blue-soft: #E8F3F4;
+  /* IDENTIDAD PRINCIPAL · VERDE PISTACHO */
+  --brand-pistachio: #B5C94A;
+  --blue: #B5C94A;
+  --blue-dark: #82952D;
+  --blue-light: #DCE7A5;
+  --blue-soft: #F2F6DD;
 
   /* ACCIONES · NARANJA */
   --orange: #F07818;
@@ -3573,15 +3573,15 @@ footer {
    PALETA OFICIAL · COLORES SÓLIDOS SIN DEGRADADOS
 ===================================================== */
 
-/* IDENTIDAD GENERAL Y NAVEGACIÓN */
+/* IDENTIDAD GENERAL Y NAVEGACIÓN · VERDE PISTACHO */
 .logo,
 .logo-icon {
-  color: var(--brand-petroleum);
+  color: var(--brand-pistachio);
 }
 
 .main-navigation button {
   background: var(--white);
-  color: var(--brand-petroleum);
+  color: var(--brand-pistachio);
   border: 1px solid transparent;
   font-weight: 800;
   opacity: 1;
@@ -3589,22 +3589,22 @@ footer {
 
 .main-navigation button:hover {
   background: var(--blue-soft);
-  color: var(--brand-petroleum);
+  color: var(--brand-pistachio);
 }
 
 .main-navigation button.active {
-  background: var(--brand-petroleum);
+  background: var(--brand-pistachio);
   color: var(--white);
-  border-color: var(--brand-petroleum);
-  box-shadow: 0 4px 10px rgba(23, 107, 120, .16);
+  border-color: var(--brand-pistachio);
+  box-shadow: 0 4px 10px rgba(181, 201, 74, .22);
 }
 
 /* COLORES FUNCIONALES POR PANTALLA */
 #inicio {
-  --blue: #176B78;
-  --blue-dark: #10515C;
-  --blue-light: #75B7BF;
-  --blue-soft: #E8F3F4;
+  --blue: #B5C94A;
+  --blue-dark: #82952D;
+  --blue-light: #DCE7A5;
+  --blue-soft: #F2F6DD;
 }
 
 #misiones {
@@ -3631,10 +3631,10 @@ footer {
 }
 
 #perfil {
-  --blue: #176B78;
-  --blue-dark: #10515C;
-  --blue-light: #75B7BF;
-  --blue-soft: #E8F3F4;
+  --blue: #B5C94A;
+  --blue-dark: #82952D;
+  --blue-light: #DCE7A5;
+  --blue-soft: #F2F6DD;
 }
 
 #vocabulario {
@@ -3828,10 +3828,10 @@ footer {
   background-image: none;
 }
 
-/* PERFIL · IDENTIDAD PETRÓLEO */
+/* PERFIL · IDENTIDAD PISTACHO */
 #perfil .feature-icon {
   background: var(--blue-soft);
-  color: var(--brand-petroleum);
+  color: var(--brand-pistachio);
 }
 
 /* VOCABULARIO · FUCSIA */
@@ -3906,7 +3906,7 @@ textarea:focus-visible {
   }
 
   .main-navigation button.active {
-    background: var(--brand-petroleum);
+    background: var(--brand-pistachio);
     color: var(--white);
   }
 }
