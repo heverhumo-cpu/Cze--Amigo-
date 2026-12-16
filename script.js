@@ -3907,15 +3907,15 @@ function renderVocabularyMatchGame(vocabulary, gameId) {
   const pairs = vocabulary.slice(0, Math.min(4, vocabulary.length));
   const key = escapeVisualWord(gameId);
   const left = pairs.map((word,index) =>
-    '<button type="button" class="match-choice match-polish" data-match-side="polish" data-match-index="' + index + '" data-match-game="' + key + '" data-polish-audio="' + escapeVisualWord(word.word) + '">' +
-    '<span>' + (index + 1) + '</span><strong>' + escapeVisualWord(word.word) + '</strong><span class="match-audio" aria-hidden="true">🔊</span></button>'
+    '<button type="button" class="match-choice match-polish" data-match-side="polish" data-match-index="' + index + '" data-match-game="' + key + '">' +
+    '<span>' + (index + 1) + '</span><strong>' + escapeVisualWord(word.word) + '</strong></button>'
   ).join("");
   const right = pairs.map((word,index) => ({word,index})).reverse().map(({word,index}) =>
     '<button type="button" class="match-choice match-meaning" data-match-side="meaning" data-match-index="' + index + '" data-match-game="' + key + '">' +
     escapeVisualWord(word.meaning) + '</button>'
   ).join("");
   return '<section class="section-block vocabulary-match-section" data-match-container="' + key + '">' +
-    '<div class="section-heading"><span class="eyebrow">RETO RÁPIDO</span><h2>Une las parejas</h2><p>Elige una palabra en polaco y después su significado en español. Puedes escuchar cada palabra.</p></div>' +
+    '<div class="section-heading"><span class="eyebrow">RETO RÁPIDO</span><h2>Une las parejas</h2><p>Elige una palabra en polaco y después su significado en español. La pronunciación está disponible en las tarjetas de vocabulario de esta lección.</p></div>' +
     '<div class="match-board"><div class="match-column"><span class="match-column-title">POLACO</span>' + left + '</div>' +
     '<div class="match-column"><span class="match-column-title">ESPAÑOL</span>' + right + '</div></div>' +
     '<p class="match-feedback" data-match-feedback aria-live="polite">Encuentra las ' + pairs.length + ' parejas.</p>' +
