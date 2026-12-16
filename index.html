@@ -517,54 +517,54 @@
     <!-- =====================================
          PASAPORTE
     ====================================== -->
+    
+<section id="pasaporte" class="app-screen" data-screen="pasaporte" hidden>
+  <section class="page-heading passport-heading">
+    <span class="eyebrow">DESCUBRE POLONIA</span>
+    <h1>Mi pasaporte polaco</h1>
+    <p>Explora ciudades, conoce su cultura y consigue sellos en tu recorrido por Polonia.</p>
+  </section>
 
-    <section id="pasaporte" class="app-screen" data-screen="pasaporte" hidden>
+  <section class="passport-overview">
+    <div class="passport-visual">
+      <span>🦅</span>
+      <h2>Cześć Amigo</h2>
+      <p>Twoja polska przygoda</p>
+      <small>MI PASAPORTE DE EXPLORADOR</small>
+    </div>
 
-      <section class="page-heading">
-        <span class="eyebrow">DESCUBRE POLONIA</span>
-        <h1>Tu pasaporte</h1>
-        <p>
-          Cada lugar que descubras será una nueva página
-          de tu aventura por Polonia.
-        </p>
-      </section>
+    <div class="passport-stats">
+      <div class="stat-card">
+        <strong id="passport-destinations">0</strong>
+        <span>Destinos</span>
+      </div>
+      <div class="stat-card">
+        <strong id="passport-stamps">0</strong>
+        <span>Sellos</span>
+      </div>
+      <div class="stat-card">
+        <strong id="passport-regions">0</strong>
+        <span>Regiones</span>
+      </div>
+      <div class="stat-card">
+        <strong id="passport-percentage">0%</strong>
+        <span>Exploración</span>
+      </div>
+    </div>
+  </section>
 
-      <section class="passport-overview">
-        <div class="passport-visual">
-          <span>🛂</span>
-          <h2>Pasaporte Cześć Amigo</h2>
-          <p>Twoja polska przygoda</p>
-        </div>
+  <div id="passport-app" class="passport-app" data-active-tab="map">
+    <nav class="passport-tabs" aria-label="Secciones del pasaporte">
+      <button type="button" class="active" data-passport-tab="map">🗺️ Mapa</button>
+      <button type="button" data-passport-tab="stamps">🎟️ Sellos</button>
+      <button type="button" data-passport-tab="culture">🏛️ Cultura</button>
+      <button type="button" data-passport-tab="learn">💬 Aprender</button>
+      <button type="button" data-passport-tab="journey">🧭 Recorrido</button>
+    </nav>
 
-        <div class="passport-stats">
-          <div class="stat-card">
-            <strong id="passport-destinations">0</strong>
-            <span>Destinos descubiertos</span>
-          </div>
-
-          <div class="stat-card">
-            <strong id="passport-stamps">0</strong>
-            <span>Sellos obtenidos</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="section-block">
-        <h2>Tu colección de destinos</h2>
-        <p>
-          Aquí aparecerán los lugares que descubras
-          a medida que avances en tus aventuras.
-        </p>
-        <div id="passport-collection" class="passport-collection">
-          <div class="empty-state">
-            <span>🗺️</span>
-            <h3>Tu viaje apenas comienza</h3>
-            <p>Pronto podrás coleccionar tus primeros destinos.</p>
-          </div>
-        </div>
-      </section>
-
-    </section>
+    <div id="passport-content" class="passport-content"></div>
+  </div>
+</section>
 
 
     <!-- =====================================
