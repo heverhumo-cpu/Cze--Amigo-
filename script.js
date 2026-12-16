@@ -3348,6 +3348,7 @@ if (passportApp) {
     const search = event.target.closest("[data-passport-search='cities']");
     if (!search) return;
     const query = search.value.trim().toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    .replace(/ł/g, "l");
     const items = passportApp.querySelectorAll("[data-city-search]");
     let visible = 0;
     items.forEach(item => {
