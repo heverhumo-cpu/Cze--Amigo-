@@ -4026,3 +4026,96 @@ textarea:focus-visible {
 #perfil .feature-link {
   color: #687B25;
 }
+
+/* MAPA DEL PASAPORTE · SILUETA ILUSTRATIVA DE POLONIA */
+#pasaporte .passport-map-surface {
+  min-height: 430px;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 50% 45%, rgba(255,255,255,.82), rgba(232,243,233,.96) 72%);
+}
+#pasaporte .passport-map-surface::before { content: none; }
+#pasaporte .passport-poland-shape {
+  position: absolute;
+  inset: 3% 7%;
+  width: 86%;
+  height: 94%;
+  overflow: visible;
+  pointer-events: none;
+}
+#pasaporte .passport-poland-land { fill: #FFFDF7; stroke: none; }
+#pasaporte .passport-poland-border {
+  fill: none;
+  stroke: #77B9A7;
+  stroke-width: 1.15;
+  stroke-linejoin: round;
+}
+#pasaporte .passport-map-country-label {
+  fill: rgba(0,115,110,.25);
+  font-size: 7px;
+  font-weight: 900;
+  letter-spacing: 1.3px;
+  text-anchor: middle;
+}
+#pasaporte .passport-map-country-subtitle {
+  fill: rgba(0,115,110,.48);
+  font-size: 3px;
+  font-weight: 800;
+  letter-spacing: .8px;
+  text-anchor: middle;
+}
+#pasaporte .passport-map-pin { z-index: 2; }
+#pasaporte .passport-map-pin.discovered { background: #16834A; }
+#pasaporte .passport-culture-detail {
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 21px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+#pasaporte .passport-culture-intro {
+  color: var(--muted);
+  line-height: 1.7;
+  margin: 10px 0 20px;
+}
+#pasaporte .passport-culture-section-title {
+  color: var(--culture-purple);
+  margin: 22px 0 7px;
+}
+#pasaporte .passport-culture-section-body {
+  color: var(--brown);
+  line-height: 1.75;
+}
+#pasaporte .passport-culture-words {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 11px;
+  margin-top: 12px;
+}
+#pasaporte .passport-culture-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+#pasaporte .passport-culture-card .passport-small-button { margin-top: auto; }
+@media (max-width: 700px) {
+  #pasaporte .passport-map-surface { min-height: 340px; }
+  #pasaporte .passport-culture-detail { padding: 18px; }
+  #pasaporte .passport-culture-words { grid-template-columns: 1fr; }
+}
+
+/* TARJETAS A0 · NÚMEROS CLAROS Y DE ALTO CONTRASTE */
+#cursos .unit-card .unit-number,
+#curso-a0 .unit-card .unit-number,
+.app-screen .unit-card .unit-number {
+  background: #FFF8EA;
+  color: #604B3D;
+  border: 1px solid #E8DCC8;
+  font-weight: 800;
+}
+#cursos .unit-card .unit-number,
+#curso-a0 .unit-card .unit-number {
+  background: #EDF2FF;
+  color: #193D91;
+  border-color: #C5D4FA;
+}
