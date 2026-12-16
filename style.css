@@ -3659,6 +3659,14 @@ footer {
   --blue-soft: #FFF0EC;
 }
 
+/* NIVELES FUTUROS · CONSERVAN EL COLOR DE LOS CURSOS */
+.course-level-screen {
+  --blue: var(--course-blue);
+  --blue-dark: #1942A8;
+  --blue-light: #8AA9F0;
+  --blue-soft: #EDF2FF;
+}
+
 /* ACENTOS GENERALES DE CADA MÓDULO */
 .app-screen .feature-card {
   background: var(--white);
@@ -4229,3 +4237,20 @@ textarea:focus-visible {
   line-height: 1.55;
 }
 .media-attribution a { color: #006E68; text-decoration: underline; }
+
+
+/* ACCESIBILIDAD · RESPETAR LA PREFERENCIA DE MOVIMIENTO */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
