@@ -1480,7 +1480,8 @@ document.addEventListener("click", event => {
   const actionButton = event.target.closest("[data-placement-action]");
   if (!actionButton) return;
   const action = actionButton.dataset.placementAction;
-  if (action==="start") {placementTestState={index:0,answers:[]};renderPlacementQuestion();navigateTo("placement-test");}
+  if (action==="open") {renderPlacementIntro();navigateTo("placement-test");}
+  else if (action==="start") {placementTestState={index:0,answers:[]};renderPlacementQuestion();}
   else if (action==="next" && placementTestState) {placementTestState.index++;renderPlacementQuestion();}
   else if (action==="choose-recommended") {selectLearningLevel(actionButton.dataset.level);}
   else if (action==="restart") {renderPlacementIntro();navigateTo("placement-test");}
