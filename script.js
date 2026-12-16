@@ -3999,8 +3999,8 @@ function escapeLessonCardText(value) {
 }
 
 function formatBilingualExplanation(value) {
- return String(value==null?"":value).split("\\n").map(line=>{
-  const match=line.match(/^(\\s*(?:[•*-]\\s*)?)([^=\\n]{2,90}?)(\\s*=\\s*)(.+)$/u);
+ return String(value==null?"":value).split(/\n/).map(line=>{
+  const match=line.match(/^(\s*(?:[•*-]\s*)?)([^=\n]{2,90}?)(\s*=\s*)(.+)$/u);
   if(!match)return escapeLessonCardText(line);
   return escapeLessonCardText(match[1])+'<strong class="polish-language"><em>'+escapeLessonCardText(match[2].trim())+'</em></strong>'+escapeLessonCardText(match[3])+'<span class="spanish-language">'+escapeLessonCardText(match[4])+'</span>';
  }).join("<br>");
