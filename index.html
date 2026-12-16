@@ -7,13 +7,17 @@
   <meta name="theme-color" content="#FFF0D5">
   <meta name="description" content="Aprende polaco desde cero con Cześć Amigo. Cursos, misiones y aventuras para desenvolverte en Polonia.">
   <title>Cześć Amigo | Aprende polaco</title>
-  <link rel="stylesheet" href="style.css?v=20261216-23">
+  <link rel="stylesheet" href="style.css?v=20261216-24">
+  <link rel="stylesheet" href="experience.css?v=20261216-24">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="eagle-mascot.svg" type="image/svg+xml">
   <style>
     [hidden] {
       display: none !important;
     }
   </style>
-  <script src="script.js?v=20261216-23" defer></script>
+  <script src="script.js?v=20261216-24" defer></script>
+  <script src="experience.js?v=20261216-24" defer></script>
   <script src="academic-levels.js?v=20261216-20" defer></script>
 </head>
 
@@ -25,7 +29,7 @@
 
   <header class="header">
     <a href="#inicio" class="logo" data-view="inicio">
-      <span class="logo-icon">🦅</span>
+      <span class="logo-icon"><img src="eagle-mascot.svg" alt=""></span>
       <span>Cześć Amigo</span>
     </a>
 
@@ -34,6 +38,7 @@
       <button class="nav-link" data-view="misiones">Misiones</button>
       <button class="nav-link" data-view="cursos">Cursos</button>
       <button class="nav-link" data-view="pasaporte">Pasaporte</button>
+      <button class="nav-link" data-view="laboratorio">Practicar</button>
       <button class="nav-link" data-view="perfil">Mi perfil</button>
     </nav>
   </header>
@@ -59,8 +64,8 @@
           </button>
         </div>
 
-        <div class="welcome-mascot" aria-label="Águila de Cześć Amigo">
-          🦅
+        <div class="welcome-mascot eagle-mascot" aria-label="Águila de Cześć Amigo">
+          <img src="eagle-mascot.svg" alt="El águila protagonista de Cześć Amigo">
         </div>
       </section>
 
@@ -511,6 +516,10 @@
          PASAPORTE
     ====================================== -->
     
+<section id="laboratorio" class="app-screen experience-screen" data-screen="laboratorio" hidden>
+      <section id="learning-experience"></section>
+    </section>
+
 <section id="pasaporte" class="app-screen" data-screen="pasaporte" hidden>
   <section class="page-heading passport-heading">
     <span class="eyebrow">DESCUBRE POLONIA</span>
