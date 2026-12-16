@@ -6018,6 +6018,8 @@ function refreshA0Progress() {
       console.warn("No se pudo actualizar la interfaz central:", error);
     }
   }
+
+  window.dispatchEvent(new Event("czeamigo:academic-progress"));
 }
 
 // -------------------------------------------------------
@@ -6432,12 +6434,19 @@ window.CzeAmigoA0 = {
       isEvaluationCompleted(unit.id + "-evaluation")
     ).length;
 
+    const completedUnits = A0_UNITS.filter(unit =>
+      isUnitCompleted(unit) && isEvaluationCompleted(unit.id + "-evaluation")
+    ).length;
+
     return {
       completedLessons: [...a0State.completedLessons],
       totalLessons: getTotalA0Lessons(),
       completedLessonCount: getCompletedA0Lessons(),
       completedEvaluations: completedEvaluations,
       totalEvaluations: A0_UNITS.length,
+      completedUnits,
+      totalUnits: A0_UNITS.length,
+      availableUnits: A0_UNITS.length,
       isComplete: getCompletedA0Lessons() === getTotalA0Lessons() &&
         completedEvaluations === A0_UNITS.length
     };
@@ -7157,19 +7166,32 @@ function renderA1Dashboard() {
   if (!a1Screen) return;
   synchronizeA1Progress();
 
-  const access = getA1Access();
   const totalLessons = A1_UNITS.reduce((sum, unit) => sum + unit.lessons.length, 0);
   const completedLessons = A1_UNITS.reduce((sum, unit) => sum + getA1UnitLessonCount(unit), 0);
   const completedEvaluations = A1_UNITS.filter(isA1EvaluationCompleted).length;
-  const percent = totalLessons ? Math.round(completedLessons / totalLessons * 100) : 0;
+  const completedUnits = A1_UNITS.filter(unit =>
+    getA1UnitLessonCount(unit) === unit.lessons.length && isA1EvaluationCompleted(unit)
+  ).length;
+  const totalUnits = A1_ROADMAP.length;
+  const levelPercent = Math.round(completedUnits / totalUnits * 100);
+  const lessonPercent = totalLessons ? Math.round(completedLessons / totalLessons * 100) : 0;
+  const availableUnits = A1_UNITS.length;
+  const isLevelComplete = availableUnits === totalUnits && completedUnits === totalUnits;
 
   a1Screen.innerHTML =
     '<section class="page-heading"><button class="back-button" data-a1-action="back-courses">← Volver a cursos</button>' +
     '<span class="eyebrow">NIVEL A1 · PRINCIPIANTE</span><h1>Tu polaco empieza a crecer</h1>' +
     '<p>Ya puedes construir una base. Ahora aprenderás a hablar de tu vida y participar en conversaciones sencillas.</p></section>' +
-    '<section class="a1-progress-panel"><div class="a1-progress-heading"><strong>' + completedLessons + ' de ' + totalLessons + ' lecciones</strong>' +
-    '<strong>' + percent + '%</strong></div><div class="progress-bar"><div class="progress-fill" style="width:' + percent + '%"></div></div>' +
-    '<p>Evaluaciones superadas: ' + completedEvaluations + ' de ' + A1_UNITS.length + '</p></section>' +
+    '<section class="a1-progress-panel a1-level-progress"><div class="a1-progress-heading"><strong>Progreso real del nivel A1</strong>' +
+    '<strong>' + completedUnits + ' de ' + totalUnits + ' unidades · ' + levelPercent + '%</strong></div>' +
+    '<div class="progress-bar"><div class="progress-fill" style="width:' + levelPercent + '%"></div></div>' +
+    '<p>Contenido disponible: ' + availableUnits + ' de ' + totalUnits + ' unidades. Solo se cuenta una unidad cuando completas todas sus lecciones y superas su evaluación.</p>' +
+    '<div class="a1-progress-heading"><strong>Lecciones de las unidades disponibles</strong><strong>' + completedLessons + ' de ' + totalLessons + ' · ' + lessonPercent + '%</strong></div>' +
+    '<div class="progress-bar"><div class="progress-fill" style="width:' + lessonPercent + '%"></div></div>' +
+    '<p>Evaluaciones superadas: ' + completedEvaluations + ' de ' + availableUnits + ' disponibles.</p>' +
+    (isLevelComplete ? '<p class="a1-level-earned">✓ Has completado el nivel A1 en Cześć Amigo.</p>' :
+      '<p class="a1-level-pending">El reconocimiento A1 se activará cuando estén desarrolladas y superadas las seis unidades del programa.</p>') +
+    '</section>' +
     renderA1Roadmap(true);
 }
 
@@ -7462,6 +7484,7 @@ function finishA1Session() {
   }
 
   synchronizeA1Progress();
+  window.dispatchEvent(new Event("czeamigo:academic-progress"));
   renderA1Result({
     passed: true,
     session,
@@ -7607,11 +7630,19 @@ window.CzeAmigoA1 = {
 
   getProgressSnapshot() {
     synchronizeA1Progress();
+    const completedUnits = A1_UNITS.filter(unit =>
+      getA1UnitLessonCount(unit) === unit.lessons.length && isA1EvaluationCompleted(unit)
+    ).length;
+    const totalUnits = A1_ROADMAP.length;
     return {
       completedLessons: [...a1State.completedLessons],
       completedEvaluations: [...a1State.completedEvaluations],
       totalLessons: A1_UNITS.reduce((sum, unit) => sum + unit.lessons.length, 0),
-      totalEvaluations: A1_UNITS.length
+      totalEvaluations: A1_UNITS.length,
+      completedUnits,
+      availableUnits: A1_UNITS.length,
+      totalUnits,
+      isComplete: A1_UNITS.length === totalUnits && completedUnits === totalUnits
     };
   }
 };
