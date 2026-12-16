@@ -1681,6 +1681,13 @@ function showScreen(screenName) {
     behavior: "smooth"
   });
 
+  if (
+    screenName === "vocabulario" &&
+    typeof window.renderVocabularyModule === "function"
+  ) {
+    window.renderVocabularyModule();
+  }
+
   return true;
 }
 
@@ -6363,4 +6370,490 @@ console.log(
   "lecciones disponibles."
 );
 
+// -------------------------------------------------------
+// 18. CATÁLOGO PÚBLICO DE VOCABULARIO A0
+// Se expone una copia de lectura; el contenido original
+// y el motor académico permanecen dentro de este módulo.
+// -------------------------------------------------------
+
+window.CzeAmigoA0 = {
+  getVocabularyCatalog() {
+    const catalog = [];
+    const seen = new Set();
+
+    A0_UNITS.forEach(unit => {
+      unit.lessons.forEach(lesson => {
+        lesson.vocabulary.forEach(word => {
+          if (
+            !word ||
+            typeof word.id !== "string" ||
+            typeof word.word !== "string" ||
+            typeof word.meaning !== "string" ||
+            seen.has(word.id)
+          ) return;
+
+          seen.add(word.id);
+          catalog.push({
+            id: word.id,
+            word: word.word,
+            meaning: word.meaning,
+            pronunciation: word.pronunciation || "",
+            unitId: unit.id,
+            unitTitle: unit.title,
+            lessonId: lesson.id,
+            lessonTitle: lesson.title
+          });
+        });
+      });
+    });
+
+    return catalog;
+  }
+};
+
+
 })();
+
+
+// ==================================================
+// 26. VOCABULARIO Y REPASO ESPACIADO
+// ==================================================
+
+const VOCABULARY_REVIEW_KEY = "cze-amigo-vocabulary-review-v1";
+const VOCABULARY_SESSION_SIZE = 5;
+const VOCABULARY_INTERVALS = [1, 3, 7, 14, 30, 60];
+
+let vocabularyCurrentTab = "library";
+let vocabularySearchTerm = "";
+let vocabularyVisibleCount = 24;
+let vocabularySessionQueue = [];
+let vocabularySessionReviewed = 0;
+let vocabularyAnswerVisible = false;
+let vocabularySessionResult = null;
+
+function escapeVocabulary(value) {
+  return String(value == null ? "" : value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+function normalizeVocabularySearch(value) {
+  return String(value == null ? "" : value)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[ąĄ]/g, "a")
+    .replace(/[ćĆ]/g, "c")
+    .replace(/[ęĘ]/g, "e")
+    .replace(/[łŁ]/g, "l")
+    .replace(/[ńŃ]/g, "n")
+    .replace(/[óÓ]/g, "o")
+    .replace(/[śŚ]/g, "s")
+    .replace(/[źŹżŻ]/g, "z")
+    .toLocaleLowerCase("es");
+}
+
+function getVocabularyToday() {
+  const now = new Date();
+  return now.getFullYear() + "-" +
+    String(now.getMonth() + 1).padStart(2, "0") + "-" +
+    String(now.getDate()).padStart(2, "0");
+}
+
+function addVocabularyDays(dateString, days) {
+  const parts = dateString.split("-").map(Number);
+  const date = new Date(parts[0], parts[1] - 1, parts[2]);
+  date.setDate(date.getDate() + days);
+  return date.getFullYear() + "-" +
+    String(date.getMonth() + 1).padStart(2, "0") + "-" +
+    String(date.getDate()).padStart(2, "0");
+}
+
+function loadVocabularyReviewState() {
+  try {
+    const raw = localStorage.getItem(VOCABULARY_REVIEW_KEY);
+    if (!raw) return { version: 1, cards: {} };
+    const saved = JSON.parse(raw);
+    if (!saved || typeof saved !== "object" ||
+        !saved.cards || typeof saved.cards !== "object") {
+      return { version: 1, cards: {} };
+    }
+    return { version: 1, cards: saved.cards };
+  } catch (error) {
+    console.error("No se pudo leer el calendario de repaso:", error);
+    return { version: 1, cards: {} };
+  }
+}
+
+let vocabularyReviewState = loadVocabularyReviewState();
+
+function saveVocabularyReviewState() {
+  try {
+    localStorage.setItem(VOCABULARY_REVIEW_KEY, JSON.stringify(vocabularyReviewState));
+    return true;
+  } catch (error) {
+    console.error("No se pudo guardar el calendario de repaso:", error);
+    return false;
+  }
+}
+
+function getVocabularyCatalog() {
+  const api = window.CzeAmigoA0;
+  if (!api || typeof api.getVocabularyCatalog !== "function") return [];
+  try {
+    const items = api.getVocabularyCatalog();
+    return Array.isArray(items) ? items : [];
+  } catch (error) {
+    console.error("No se pudo cargar el vocabulario A0:", error);
+    return [];
+  }
+}
+
+function getVocabularyProgress() {
+  const api = window.CzeAmigoProgress;
+  if (!api || typeof api.getSnapshot !== "function") return null;
+  try {
+    return api.getSnapshot();
+  } catch (error) {
+    console.error("No se pudo consultar el progreso:", error);
+    return null;
+  }
+}
+
+function getLearnedVocabulary() {
+  const snapshot = getVocabularyProgress();
+  if (!snapshot || !Array.isArray(snapshot.learnedWords)) return [];
+  const byId = new Map(getVocabularyCatalog().map(item => [item.id, item]));
+  return snapshot.learnedWords.map(item => byId.get(item.id)).filter(Boolean);
+}
+
+function getDueVocabulary() {
+  const today = getVocabularyToday();
+  return getLearnedVocabulary()
+    .filter(item => {
+      const state = vocabularyReviewState.cards[item.id];
+      return !state || typeof state.dueDate !== "string" || state.dueDate <= today;
+    })
+    .sort((a, b) => {
+      const aDate = vocabularyReviewState.cards[a.id] &&
+        vocabularyReviewState.cards[a.id].dueDate || today;
+      const bDate = vocabularyReviewState.cards[b.id] &&
+        vocabularyReviewState.cards[b.id].dueDate || today;
+      return aDate.localeCompare(bDate);
+    });
+}
+
+function getVocabularyStats() {
+  return {
+    total: getVocabularyCatalog().length,
+    learned: getLearnedVocabulary().length,
+    due: getDueVocabulary().length
+  };
+}
+
+function ensureVocabularyReviewCard(id) {
+  if (!vocabularyReviewState.cards[id]) {
+    vocabularyReviewState.cards[id] = {
+      step: 0,
+      dueDate: getVocabularyToday(),
+      reviews: 0,
+      lastReviewed: null
+    };
+  }
+}
+
+function renderVocabularyStats() {
+  const stats = getVocabularyStats();
+  return '<div class="vocab-stats">' +
+    '<article class="vocab-stat"><span class="vocab-stat-icon">📚</span><strong>' + stats.total + '</strong><span>Palabras disponibles</span></article>' +
+    '<article class="vocab-stat"><span class="vocab-stat-icon">🧠</span><strong>' + stats.learned + '</strong><span>En tu colección</span></article>' +
+    '<article class="vocab-stat"><span class="vocab-stat-icon">🔁</span><strong>' + stats.due + '</strong><span>Pendientes de repaso</span></article>' +
+    '</div>';
+}
+
+function renderVocabularyTabs() {
+  return '<div class="vocab-tabs" role="tablist" aria-label="Secciones de vocabulario">' +
+    '<button type="button" class="vocab-tab ' + (vocabularyCurrentTab === "library" ? "active" : "") +
+    '" data-vocab-action="library" role="tab" aria-selected="' + (vocabularyCurrentTab === "library") + '">Explorar palabras</button>' +
+    '<button type="button" class="vocab-tab ' + (vocabularyCurrentTab === "review" ? "active" : "") +
+    '" data-vocab-action="review" role="tab" aria-selected="' + (vocabularyCurrentTab === "review") + '">Repaso inteligente</button>' +
+    '</div>';
+}
+
+function renderVocabularyLibraryList() {
+  const list = document.getElementById("vocab-library-list");
+  if (!list) return;
+
+  const learnedIds = new Set(getLearnedVocabulary().map(item => item.id));
+  const query = normalizeVocabularySearch(vocabularySearchTerm);
+  const filtered = getVocabularyCatalog().filter(item => {
+    const searchable = [item.word, item.meaning, item.pronunciation,
+      item.unitTitle, item.lessonTitle].join(" ");
+    const normalizedSearchable = normalizeVocabularySearch(searchable);
+    return !query || normalizedSearchable.includes(query);
+  });
+
+  if (!filtered.length) {
+    list.innerHTML = '<div class="empty-state vocab-empty"><span>🔎</span>' +
+      '<h3>No encontramos esa palabra</h3><p>Prueba con el término polaco, su traducción o el nombre de una unidad.</p></div>';
+    return;
+  }
+
+  const visible = filtered.slice(0, vocabularyVisibleCount);
+  list.innerHTML = visible.map(item => {
+    const learned = learnedIds.has(item.id);
+    return '<article class="vocab-card">' +
+      '<div class="vocab-card-heading"><div><span class="vocab-unit">' +
+      escapeVocabulary(item.unitTitle) + '</span><h3>' + escapeVocabulary(item.word) +
+      '</h3></div><button type="button" class="polish-audio-button" data-polish-audio="' +
+      escapeVocabulary(item.word) + '" aria-label="Escuchar ' + escapeVocabulary(item.word) +
+      '">🔊 Escuchar</button></div>' +
+      '<p class="vocab-meaning">' + escapeVocabulary(item.meaning) + '</p>' +
+      '<p class="vocab-pronunciation">Pronunciación: <strong>' +
+      escapeVocabulary(item.pronunciation) + '</strong></p>' +
+      '<p class="vocab-lesson">' + escapeVocabulary(item.lessonTitle) + '</p>' +
+      '<button type="button" class="vocab-add-button" data-vocab-action="add" data-word-id="' +
+      escapeVocabulary(item.id) + '" data-word="' + escapeVocabulary(item.word) + '"' +
+      (learned ? " disabled" : "") + '>' +
+      (learned ? "✓ En mi colección" : "＋ Añadir a mis palabras") + '</button></article>';
+  }).join("");
+
+  if (filtered.length > visible.length) {
+    list.insertAdjacentHTML("beforeend",
+      '<button type="button" class="vocab-more-button" data-vocab-action="more">Mostrar más palabras (' +
+      (filtered.length - visible.length) + ' restantes)</button>');
+  }
+}
+
+function renderVocabularyLibrary() {
+  return '<section class="vocab-intro"><div><span class="eyebrow">TU BANCO DE PALABRAS</span>' +
+    '<h2>Aprende y guarda vocabulario</h2>' +
+    '<p>Explora las palabras de las seis unidades A0. Añade las que quieras estudiar y aparecerán en tu repaso personal.</p>' +
+    '</div><span class="vocab-intro-icon" aria-hidden="true">🧠</span></section>' +
+    '<label class="vocab-search-label" for="vocab-search">Buscar por palabra, traducción o unidad</label>' +
+    '<input id="vocab-search" class="vocab-search" type="search" placeholder="Ej. dzień dobry, casa, saludos..." value="' +
+    escapeVocabulary(vocabularySearchTerm) + '" autocomplete="off">' +
+    '<div id="vocab-library-list" class="vocab-list"></div>';
+}
+
+function renderVocabularyReview() {
+  const due = getDueVocabulary();
+
+  if (vocabularySessionResult) {
+    return '<section class="vocab-review-panel vocab-review-complete">' +
+      '<span class="vocab-review-icon">🎉</span><span class="eyebrow">SESIÓN TERMINADA</span>' +
+      '<h2>¡Buen trabajo!</h2><p>Has repasado ' + vocabularySessionResult.count + ' ' +
+      (vocabularySessionResult.count === 1 ? "palabra" : "palabras") + '.</p>' +
+      '<strong class="vocab-xp-result">' + (vocabularySessionResult.awarded ? "+5 XP" : "Repaso completado") +
+      '</strong><p>' + (vocabularySessionResult.awarded
+        ? "Tu recompensa diaria se ha guardado."
+        : "Los 5 XP del repaso diario ya se habían conseguido hoy. Puedes seguir practicando.") + '</p>' +
+      '<button type="button" class="vocab-add-button" data-vocab-action="review">Volver al repaso</button>' +
+      '<button type="button" class="vocab-secondary-button" data-vocab-action="library">Explorar palabras</button></section>';
+  }
+
+  if (vocabularySessionQueue.length) {
+    const currentId = vocabularySessionQueue[0];
+    const item = getVocabularyCatalog().find(word => word.id === currentId);
+    if (!item) {
+      vocabularySessionQueue.shift();
+      return renderVocabularyReview();
+    }
+
+    const total = vocabularySessionReviewed + vocabularySessionQueue.length;
+    const percent = total ? Math.round((vocabularySessionReviewed / total) * 100) : 0;
+
+    return '<section class="vocab-review-panel"><div class="vocab-review-topline">' +
+      '<span>REPASO ACTIVO</span><strong>' + (vocabularySessionReviewed + 1) + ' de ' + total +
+      '</strong></div><div class="vocab-review-progress"><span style="width:' + percent + '%"></span></div>' +
+      '<span class="vocab-review-prompt">¿Cómo se dice en polaco?</span><h2 class="vocab-review-meaning">' +
+      escapeVocabulary(item.meaning) + '</h2><p class="vocab-review-hint">Intenta recordar la palabra antes de mostrar la respuesta.</p>' +
+      (vocabularyAnswerVisible
+        ? '<div class="vocab-answer"><h3>' + escapeVocabulary(item.word) +
+          '</h3><button type="button" class="polish-audio-button" data-polish-audio="' +
+          escapeVocabulary(item.word) + '">🔊 Escuchar</button><p>Pronunciación: <strong>' +
+          escapeVocabulary(item.pronunciation) + '</strong></p></div>' +
+          '<p class="vocab-grade-label">¿Qué tan fácil fue recordarla?</p>' +
+          '<div class="vocab-grade-actions"><button type="button" class="vocab-grade again" data-vocab-action="again">Otra vez</button>' +
+          '<button type="button" class="vocab-grade hard" data-vocab-action="hard">Difícil</button>' +
+          '<button type="button" class="vocab-grade good" data-vocab-action="good">Bien</button>' +
+          '<button type="button" class="vocab-grade easy" data-vocab-action="easy">Fácil</button></div>'
+        : '<button type="button" class="vocab-reveal-button" data-vocab-action="reveal">Mostrar respuesta</button>') +
+      '</section><p class="vocab-review-note">Las respuestas no restan puntos. El calendario ajusta cuándo volverás a ver cada palabra.</p>';
+  }
+
+  if (!due.length) {
+    const learned = getLearnedVocabulary().length;
+    return '<section class="vocab-review-panel vocab-review-empty"><span class="vocab-review-icon">🌿</span>' +
+      '<h2>' + (learned ? "¡Estás al día!" : "Tu repaso comienza aquí") + '</h2><p>' +
+      (learned
+        ? "No tienes palabras pendientes ahora. Vuelve más tarde o añade nuevas palabras desde la biblioteca."
+        : "Todavía no has añadido palabras. Explora el vocabulario A0 y guarda las que quieras practicar.") +
+      '</p><button type="button" class="vocab-add-button" data-vocab-action="library">Explorar palabras</button></section>';
+  }
+
+  return '<section class="vocab-review-panel"><span class="eyebrow">RECUERDA SIN MIRAR</span>' +
+    '<h2>Tu repaso está listo</h2><p>Tienes <strong>' + due.length + '</strong> ' +
+    (due.length === 1 ? "palabra pendiente" : "palabras pendientes") + '.</p>' +
+    '<p>Verás hasta cinco palabras en una sesión breve. Después, cada una volverá cuando toque según tu respuesta.</p>' +
+    '<button type="button" class="vocab-reveal-button" data-vocab-action="start-review">Comenzar repaso →</button></section>';
+}
+
+function renderVocabularyModule() {
+  const root = document.getElementById("vocabulary-content");
+  if (!root) return;
+
+  if (!window.CzeAmigoA0 || !window.CzeAmigoProgress) {
+    root.innerHTML = '<div class="empty-state"><span>⚠️</span><h2>No se pudo cargar el vocabulario</h2>' +
+      '<p>Vuelve a abrir esta sección. Tu progreso guardado no se ha modificado.</p></div>';
+    return;
+  }
+
+  const body = vocabularyCurrentTab === "review"
+    ? renderVocabularyReview()
+    : renderVocabularyLibrary();
+
+  root.innerHTML = renderVocabularyStats() + renderVocabularyTabs() + body;
+
+  if (vocabularyCurrentTab === "library") renderVocabularyLibraryList();
+}
+
+function startVocabularyReview() {
+  const due = getDueVocabulary();
+  vocabularySessionQueue = due.slice(0, VOCABULARY_SESSION_SIZE).map(item => item.id);
+  vocabularySessionReviewed = 0;
+  vocabularyAnswerVisible = false;
+  vocabularySessionResult = null;
+
+  if (!vocabularySessionQueue.length) {
+    renderVocabularyModule();
+    return;
+  }
+
+  vocabularyCurrentTab = "review";
+  renderVocabularyModule();
+}
+
+function finishVocabularyReview() {
+  const count = vocabularySessionReviewed;
+  const api = window.CzeAmigoProgress;
+  let result = null;
+
+  if (api && typeof api.completeDailyReview === "function") {
+    try {
+      result = api.completeDailyReview("vocabulary-" + getVocabularyToday(), "vocabulario", 5);
+    } catch (error) {
+      console.error("No se pudo registrar la recompensa del repaso:", error);
+    }
+  }
+
+  vocabularySessionQueue = [];
+  vocabularyAnswerVisible = false;
+  vocabularySessionResult = {
+    count,
+    awarded: Boolean(result && result.awarded)
+  };
+  renderVocabularyModule();
+}
+
+function gradeVocabularyCard(grade) {
+  const id = vocabularySessionQueue[0];
+  if (!id) return;
+
+  const state = vocabularyReviewState.cards[id] || {
+    step: 0,
+    dueDate: getVocabularyToday(),
+    reviews: 0,
+    lastReviewed: null
+  };
+  const today = getVocabularyToday();
+
+  if (grade === "again") {
+    state.step = 0;
+    state.dueDate = today;
+  } else if (grade === "hard") {
+    state.dueDate = addVocabularyDays(today, 1);
+  } else if (grade === "good") {
+    state.step = Math.min(VOCABULARY_INTERVALS.length, Math.max(0, Number(state.step) || 0) + 1);
+    state.dueDate = addVocabularyDays(today, VOCABULARY_INTERVALS[state.step - 1]);
+  } else if (grade === "easy") {
+    state.step = Math.min(VOCABULARY_INTERVALS.length, Math.max(0, Number(state.step) || 0) + 2);
+    state.dueDate = addVocabularyDays(today, VOCABULARY_INTERVALS[state.step - 1]);
+  } else {
+    return;
+  }
+
+  state.reviews = Math.max(0, Number(state.reviews) || 0) + 1;
+  state.lastReviewed = today;
+  vocabularyReviewState.cards[id] = state;
+
+  if (!saveVocabularyReviewState()) return;
+
+  vocabularySessionReviewed++;
+  vocabularySessionQueue.shift();
+  vocabularyAnswerVisible = false;
+
+  if (!vocabularySessionQueue.length) finishVocabularyReview();
+  else renderVocabularyModule();
+}
+
+document.addEventListener("click", event => {
+  const button = event.target.closest("[data-vocab-action]");
+  if (!button) return;
+
+  const action = button.dataset.vocabAction;
+
+  if (action === "add") {
+    const id = button.dataset.wordId;
+    const word = button.dataset.word;
+    const api = window.CzeAmigoProgress;
+    if (!id || !word || !api || typeof api.registerWord !== "function") return;
+
+    const registered = api.registerWord(id, word);
+    const snapshot = getVocabularyProgress();
+    const alreadyThere = Boolean(snapshot && Array.isArray(snapshot.learnedWords) &&
+      snapshot.learnedWords.some(item => item && item.id === id));
+
+    if (registered || alreadyThere) {
+      ensureVocabularyReviewCard(id);
+      saveVocabularyReviewState();
+      renderVocabularyModule();
+    }
+    return;
+  }
+
+  if (action === "library") {
+    vocabularyCurrentTab = "library";
+    vocabularySessionQueue = [];
+    vocabularySessionResult = null;
+    renderVocabularyModule();
+  } else if (action === "review") {
+    vocabularyCurrentTab = "review";
+    vocabularySessionQueue = [];
+    vocabularySessionResult = null;
+    renderVocabularyModule();
+  } else if (action === "more") {
+    vocabularyVisibleCount += 24;
+    renderVocabularyLibraryList();
+  } else if (action === "start-review") {
+    startVocabularyReview();
+  } else if (action === "reveal") {
+    vocabularyAnswerVisible = true;
+    renderVocabularyModule();
+  } else if (action === "again" || action === "hard" ||
+             action === "good" || action === "easy") {
+    gradeVocabularyCard(action);
+  }
+});
+
+document.addEventListener("input", event => {
+  if (!event.target || event.target.id !== "vocab-search") return;
+  vocabularySearchTerm = event.target.value || "";
+  vocabularyVisibleCount = 24;
+  renderVocabularyLibraryList();
+});
+
+window.renderVocabularyModule = renderVocabularyModule;
+renderVocabularyModule();
