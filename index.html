@@ -7,13 +7,13 @@
   <meta name="theme-color" content="#FFF0D5">
   <meta name="description" content="Aprende polaco desde cero con Cześć Amigo. Cursos, misiones y aventuras para desenvolverte en Polonia.">
   <title>Cześć Amigo | Aprende polaco</title>
-  <link rel="stylesheet" href="style.css?v=20261216-18">
+  <link rel="stylesheet" href="style.css?v=20261216-19">
   <style>
     [hidden] {
       display: none !important;
     }
   </style>
-  <script src="script.js?v=20261216-18" defer></script>
+  <script src="script.js?v=20261216-19" defer></script>
 </head>
 
 <body>
@@ -227,8 +227,8 @@
           <span id="daily-missions-status">1 misión disponible</span>
         </div>
 
-        <article class="mission-card">
-          <div class="mission-icon">☕</div>
+        <article class="mission-card mission-card-playable">
+          <div class="mission-card-art"><svg viewBox="0 0 360 210" role="img" aria-label="Ilustración original de una cafetería polaca"><rect x="12" y="12" width="336" height="186" rx="22" fill="#F7DDB8"/><path d="M32 54h296v110H32z" fill="#FFF8EC"/><path d="M32 54h296v16H32z" fill="#C96B38"/><path d="M48 86h90v62H48z" fill="#B5D9D3"/><path d="M58 98h70M93 86v62" stroke="#FFFFFF" stroke-width="5"/><path d="M154 133h150v12H154z" fill="#8C583D"/><path d="M182 108h48l-5 25h-38z" fill="#FFFFFF" stroke="#604B3D" stroke-width="3"/><path d="M230 114h13q10 0 8 10t-17 10" fill="none" stroke="#604B3D" stroke-width="4"/><path d="M191 98q-8-12 0-20m15 20q-8-12 0-20m15 20q-8-12 0-20" stroke="#C96B38" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="278" cy="94" r="13" fill="#E9B44C"/></svg></div>
           <div class="mission-content">
             <span class="level-label">NIVEL A0</span>
             <h3>Un café en Polonia</h3>
@@ -239,7 +239,8 @@
             <div class="mission-reward">
               <span>🏅 Recompensa: 50 XP</span>
             </div>
-            <button id="start-cafe-mission" class="primary-button">
+            <span class="mission-card-status" data-mission-status="cafe-01">Disponible · 50 XP al completar por primera vez</span>
+            <button id="start-cafe-mission" data-mission-start="cafe-01" class="primary-button">
               Comenzar misión
             </button>
           </div>
@@ -247,42 +248,27 @@
       </section>
 
       <section class="section-block">
-        <div class="section-heading">
-          <h2>Más aventuras</h2>
-        </div>
-
-        <div class="mission-grid">
-          <article class="mission-card locked">
-            <div class="mission-icon">🏠</div>
-            <div>
-              <h3>Vivienda</h3>
-              <p>Busca un apartamento y habla sobre tu hogar.</p>
-              <span>Próximamente</span>
-            </div>
+        <div class="section-heading"><h2>Más aventuras</h2><p>Practica situaciones que puedes vivir en Polonia.</p></div>
+        <div class="mission-grid mission-grid-expanded">
+          <article class="mission-card mission-card-playable">
+            <div class="mission-card-art"><svg viewBox="0 0 360 210" role="img" aria-label="Ilustración original de una vivienda"><rect x="12" y="12" width="336" height="186" rx="22" fill="#E6EED8"/><path d="M64 94 180 34l116 60v84H64z" fill="#FFF8EC" stroke="#806B55" stroke-width="4"/><path d="M48 98 180 24l132 74" fill="none" stroke="#C96B38" stroke-width="10"/><rect x="92" y="110" width="58" height="68" fill="#B5D9D3" stroke="#806B55" stroke-width="4"/><path d="M121 110v68m-29-34h58" stroke="#FFF8EC" stroke-width="4"/><rect x="190" y="112" width="76" height="66" fill="#D6B38C" stroke="#806B55" stroke-width="4"/></svg></div>
+            <div class="mission-content"><span class="level-label">NIVEL A1</span><h3>Buscando vivienda</h3><p>Pregunta por el alquiler, los gastos y visita un apartamento.</p><span class="mission-card-status" data-mission-status="home-01">Disponible · 50 XP al completar por primera vez</span><button type="button" class="primary-button" data-mission-start="home-01">Comenzar misión →</button></div>
           </article>
-
-          <article class="mission-card locked">
-            <div class="mission-icon">🚌</div>
-            <div>
-              <h3>Transporte</h3>
-              <p>Compra billetes y utiliza el transporte público.</p>
-              <span>Próximamente</span>
-            </div>
+          <article class="mission-card mission-card-playable">
+            <div class="mission-card-art"><svg viewBox="0 0 360 210" role="img" aria-label="Ilustración original de un tren en una estación"><rect x="12" y="12" width="336" height="186" rx="22" fill="#DCEAF5"/><path d="M32 155h296" stroke="#647B8B" stroke-width="5"/><rect x="76" y="62" width="208" height="92" rx="18" fill="#2457D6"/><path d="M92 76h176v38H92z" fill="#D8EEF3"/><path d="M149 76v38m58-38v38" stroke="#FFFFFF" stroke-width="4"/><path d="M93 128h174v13H93z" fill="#F3C75B"/><circle cx="117" cy="157" r="12" fill="#34495E"/><circle cx="245" cy="157" r="12" fill="#34495E"/></svg></div>
+            <div class="mission-content"><span class="level-label">NIVEL A1</span><h3>Un viaje en tren</h3><p>Compra un billete, encuentra el andén y confirma tu destino.</p><span class="mission-card-status" data-mission-status="transport-01">Disponible · 50 XP al completar por primera vez</span><button type="button" class="primary-button" data-mission-start="transport-01">Comenzar misión →</button></div>
           </article>
-
-          <article class="mission-card locked">
-            <div class="mission-icon">🏭</div>
-            <div>
-              <h3>Trabajo</h3>
-              <p>Comunícate con tus compañeros y superiores.</p>
-              <span>Próximamente</span>
-            </div>
+          <article class="mission-card mission-card-playable">
+            <div class="mission-card-art"><svg viewBox="0 0 360 210" role="img" aria-label="Ilustración original de un lugar de trabajo"><rect x="12" y="12" width="336" height="186" rx="22" fill="#F3E2C8"/><path d="M40 166h280" stroke="#806B55" stroke-width="5"/><rect x="56" y="54" width="248" height="112" rx="8" fill="#FFF8EC" stroke="#806B55" stroke-width="4"/><path d="M56 82h248" stroke="#C96B38" stroke-width="8"/><rect x="82" y="100" width="64" height="52" rx="5" fill="#D9B58D"/><rect x="174" y="100" width="92" height="52" rx="5" fill="#B5D9D3"/></svg></div>
+            <div class="mission-content"><span class="level-label">NIVEL A1</span><h3>Tu primer día de trabajo</h3><p>Habla con tus compañeros, pregunta por tus tareas y pide ayuda.</p><span class="mission-card-status" data-mission-status="work-01">Disponible · 50 XP al completar por primera vez</span><button type="button" class="primary-button" data-mission-start="work-01">Comenzar misión →</button></div>
           </article>
         </div>
       </section>
 
     </section>
 
+
+    <section id="mission-stage" class="app-screen mission-stage-screen" data-screen="mission-stage" hidden aria-live="polite"></section>
 
     <!-- =====================================
          CURSOS

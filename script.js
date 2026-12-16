@@ -30,6 +30,7 @@ const MODULE_SCREENS = {
   conversaciones: "cursos",
   ejercicios: "cursos",
   "cafe-mission": "misiones",
+  "mission-stage": "misiones",
   "curso-a0": "cursos",
   "curso-a1": "cursos",
   "placement-test": "cursos"
@@ -3449,486 +3450,163 @@ if (passportApp) {
 }
 
 // ==================================================
-// 31. ESTADO DE LA MISIÓN DEL CAFÉ
+// MOTOR DE MISIONES · PANTALLA PERSISTENTE Y CONTROL DELEGADO
 // ==================================================
+const MISSION_DATA = {
+ "cafe-01": {id:"cafe-01",title:"Un café en Polonia",level:"A0",setting:"Cafetería",scene:"cafe",intro:"Entra en una cafetería, saluda, pide tu bebida y paga.",steps:[
+ {speaker:"Camarera",polish:"Dzień dobry!",translation:"¡Buenos días!",pronunciation:"DYEN DO-bri",question:"La camarera te saluda. ¿Qué respondes?",options:["Dzień dobry!","Dobranoc!","Do widzenia!"],correct:0,explanation:"Dzień dobry es un saludo educado durante el día.",speech:"Dzień dobry"},
+ {speaker:"Camarera",polish:"Co podać?",translation:"¿Qué le sirvo?",pronunciation:"tso PÓ-dach",question:"Quieres pedir un café. ¿Qué dices?",options:["Poproszę kawę.","Mam kawę.","Gdzie jest kawa?"],correct:0,explanation:"Poproszę kawę significa «Un café, por favor».",speech:"Poproszę kawę"},
+ {speaker:"Camarera",polish:"Z mlekiem czy bez?",translation:"¿Con leche o sin ella?",pronunciation:"z MLE-kyem chi BES",question:"Quieres el café con leche. ¿Qué respondes?",options:["Z mlekiem, proszę.","Bez cukru.","Na wynos."],correct:0,explanation:"Z mlekiem significa «con leche».",speech:"Z mlekiem, proszę"},
+ {speaker:"Camarera",polish:"Płatność kartą czy gotówką?",translation:"¿Pago con tarjeta o en efectivo?",pronunciation:"PWAT-noshch KAR-tong chi go-TÚF-kong",question:"Vas a pagar con tarjeta. ¿Qué dices?",options:["Kartą, proszę.","Jestem z Kolumbii.","Poproszę herbatę."],correct:0,explanation:"Kartą significa «con tarjeta».",speech:"Kartą, proszę"},
+ {speaker:"Tú",polish:"Dziękuję, do widzenia!",translation:"¡Gracias, hasta luego!",pronunciation:"djen-KÚ-ye do vi-DZE-nya",question:"¿Cómo terminas la conversación?",options:["Dziękuję, do widzenia!","Dobranoc, dzień dobry!","Ile to kosztuje?"],correct:0,explanation:"Dziękuję, do widzenia es una despedida educada.",speech:"Dziękuję, do widzenia"}
+ ]},
+ "home-01": {id:"home-01",title:"Buscando vivienda",level:"A1",setting:"Agencia inmobiliaria",scene:"home",intro:"Pregunta por el alquiler, los gastos y visita un apartamento.",steps:[
+ {speaker:"Agente",polish:"Dzień dobry. W czym mogę pomóc?",translation:"Buenos días. ¿En qué puedo ayudarle?",pronunciation:"DYEN DO-bri. f CHIM MÓ-ge PÓ-muts",question:"Buscas un apartamento. ¿Qué dices?",options:["Szukam mieszkania.","Mam pociąg.","Jestem głodny."],correct:0,explanation:"Szukam mieszkania significa «Busco un apartamento».",speech:"Szukam mieszkania"},
+ {speaker:"Agente",polish:"Ile osób będzie mieszkać?",translation:"¿Cuántas personas vivirán allí?",pronunciation:"Í-le Ó-sup BEN-dje MYESH-kach",question:"Vivirás con otra persona. ¿Qué respondes?",options:["Dwie osoby.","Dwa bilety.","Dwie kawy."],correct:0,explanation:"Dwie osoby significa «dos personas».",speech:"Dwie osoby"},
+ {speaker:"Agente",polish:"Czynsz wynosi dwa tysiące złotych.",translation:"El alquiler es de dos mil zlotys.",pronunciation:"CHINSH vi-NÓ-shi dva ti-SHON-tse ZWÓ-tih",question:"Quieres preguntar si los gastos están incluidos. ¿Qué dices?",options:["Czy opłaty są wliczone?","Gdzie jest przystanek?","O której zaczynam pracę?"],correct:0,explanation:"Czy opłaty są wliczone? pregunta si los gastos están incluidos.",speech:"Czy opłaty są wliczone"},
+ {speaker:"Agente",polish:"Czy możemy obejrzeć mieszkanie?",translation:"¿Podemos ver el apartamento?",pronunciation:"chi mo-ZHE-mi o-BEY-zhetch MYESH-ka-nye",question:"Aceptas la visita. ¿Qué respondes?",options:["Tak, chętnie.","Nie mam biletu.","Poproszę rachunek."],correct:0,explanation:"Tak, chętnie significa «Sí, con mucho gusto».",speech:"Tak, chętnie"},
+ {speaker:"Tú",polish:"Dziękuję za pomoc. Do zobaczenia!",translation:"Gracias por la ayuda. ¡Hasta la vista!",pronunciation:"djen-KÚ-ye za PÓ-mots do zo-ba-CHÉ-nya",question:"¿Cómo te despides del agente?",options:["Dziękuję za pomoc. Do zobaczenia!","Ile to kosztuje?","Nie rozumiem adresu."],correct:0,explanation:"Dziękuję za pomoc es una forma cortés de agradecer.",speech:"Dziękuję za pomoc. Do zobaczenia"}
+ ]},
+ "transport-01": {id:"transport-01",title:"Un viaje en tren",level:"A1",setting:"Estación de tren",scene:"transport",intro:"Compra un billete, encuentra el andén y confirma tu destino.",steps:[
+ {speaker:"Taquilla",polish:"Dzień dobry. Dokąd?",translation:"Buenos días. ¿Adónde?",pronunciation:"DYEN DO-bri DÓ-kont",question:"Quieres viajar a Gdańsk. ¿Qué pides?",options:["Poproszę bilet do Gdańska.","Poproszę kawę z mlekiem.","Szukam mieszkania."],correct:0,explanation:"Poproszę bilet do Gdańska significa «Un billete a Gdańsk, por favor».",speech:"Poproszę bilet do Gdańska"},
+ {speaker:"Taquilla",polish:"W jedną stronę czy w obie strony?",translation:"¿Solo ida o ida y vuelta?",pronunciation:"f YED-nong STRÓ-ne chi f Ó-bye STRÓ-ni",question:"Necesitas un billete de ida y vuelta. ¿Qué dices?",options:["W obie strony, proszę.","Na peronie.","O siódmej rano."],correct:0,explanation:"W obie strony significa «ida y vuelta».",speech:"W obie strony, proszę"},
+ {speaker:"Viajero",polish:"Z którego peronu odjeżdża pociąg?",translation:"¿De qué andén sale el tren?",pronunciation:"z KTÚ-re-go pe-RÓ-nu od-YEZH-zha PÓ-chong",question:"Quieres preguntar por el andén. ¿Qué dices?",options:["Z którego peronu?","Ile kosztuje mieszkanie?","Gdzie pracujesz?"],correct:0,explanation:"Z którego peronu? pregunta por el número de andén.",speech:"Z którego peronu"},
+ {speaker:"Información",polish:"Pociąg odjeżdża o dziesiątej.",translation:"El tren sale a las diez.",pronunciation:"PÓ-chong od-YEZH-zha o dje-SHON-tey",question:"¿Cómo confirmas que has entendido?",options:["Dobrze, dziękuję.","Nie mam domu.","Poproszę wodę."],correct:0,explanation:"Dobrze, dziękuję significa «De acuerdo, gracias».",speech:"Dobrze, dziękuję"},
+ {speaker:"Tú",polish:"Przepraszam, gdzie jest peron drugi?",translation:"Disculpe, ¿dónde está el andén dos?",pronunciation:"pshe-PRA-sham gde yest PÉ-ron DRÚ-gi",question:"Necesitas encontrar el andén dos. ¿Qué dices?",options:["Przepraszam, gdzie jest peron drugi?","Mam dwadzieścia lat.","Jestem studentem."],correct:0,explanation:"Przepraszam es una forma educada de pedir ayuda.",speech:"Przepraszam, gdzie jest peron drugi"}
+ ]},
+ "work-01": {id:"work-01",title:"Tu primer día de trabajo",level:"A1",setting:"Lugar de trabajo",scene:"work",intro:"Habla con tus compañeros, pregunta por tus tareas y pide ayuda.",steps:[
+ {speaker:"Compañero",polish:"Czy to twój pierwszy dzień?",translation:"¿Es tu primer día?",pronunciation:"chi to tvuy PYER-fshi DYEN",question:"Es tu primer día. ¿Qué respondes?",options:["Tak, to mój pierwszy dzień.","Poproszę bilet.","Szukam mieszkania."],correct:0,explanation:"Tak, to mój pierwszy dzień significa «Sí, es mi primer día».",speech:"Tak, to mój pierwszy dzień"},
+ {speaker:"Compañero",polish:"Gdzie była twoja poprzednia praca?",translation:"¿Dónde estaba tu trabajo anterior?",pronunciation:"gde BI-wa TVÓ-ya po-PSHED-nya PRA-tsa",question:"Quieres decir que tu trabajo anterior estaba en Colombia. ¿Qué dices?",options:["Moja poprzednia praca była w Kolumbii.","Mieszkam na dworcu.","Jadę do Gdańska."],correct:0,explanation:"Moja poprzednia praca była w Kolumbii significa «Mi trabajo anterior estaba en Colombia». La frase evita cambiar la forma verbal según el género.",speech:"Moja poprzednia praca była w Kolumbii"},
+ {speaker:"Supervisor",polish:"Proszę zacząć od pakowania.",translation:"Por favor, empieza por el empaquetado.",pronunciation:"PRÓ-she ZA-chonch ot pa-ko-VA-nya",question:"Quieres preguntar dónde está tu puesto. ¿Qué dices?",options:["Gdzie mam pracować?","Ile kosztuje bilet?","Czy jest wolny pokój?"],correct:0,explanation:"Gdzie mam pracować? significa «¿Dónde debo trabajar?».",speech:"Gdzie mam pracować"},
+ {speaker:"Compañero",polish:"Czy wszystko jasne?",translation:"¿Está todo claro?",pronunciation:"chi FSHIST-ko YAS-ne",question:"Necesitas pedir que te lo muestren. ¿Qué dices?",options:["Czy możesz mi pokazać?","Dziękuję za kawę.","Jestem z Gdańska."],correct:0,explanation:"Czy możesz mi pokazać? significa «¿Puedes mostrármelo?».",speech:"Czy możesz mi pokazać"},
+ {speaker:"Tú",polish:"Zadanie jest gotowe. Dziękuję!",translation:"La tarea está lista. ¡Gracias!",pronunciation:"za-DA-nye yest go-TÓ-ve djen-KÚ-ye",question:"Has terminado tu tarea. ¿Qué comunicas?",options:["Zadanie jest gotowe. Dziękuję!","Nie rozumiem biletu.","Poproszę mieszkanie."],correct:0,explanation:"Zadanie jest gotowe significa «La tarea está lista». Es una forma natural y no cambia según el género.",speech:"Zadanie jest gotowe. Dziękuję"}
+ ]}
+};
+let activeMissionId=null, activeMissionStep=0, activeMissionAnswered=false, activeSpeechRecognition=null;
 
-function updateCafeMissionDisplay() {
-  const button = document.getElementById("start-cafe-mission");
-  const status = document.getElementById("cafe-mission-status");
-  const categoryStatus = document.getElementById("daily-missions-status");
+function escapeMissionText(value){return String(value==null?"":value).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");}
 
-  const completed = progress.completedMissions.includes("cafe-01");
-
-  if (button) {
-    if (completed) {
-      button.textContent = "Practicar de nuevo →";
-
-      button.setAttribute(
-        "aria-label",
-        "Volver a practicar la misión Un café en Polonia. Recompensa ya conseguida."
-      );
-
-      button.title =
-        "Misión completada. Puedes repetirla para practicar.";
-    } else {
-      button.textContent = "Comenzar misión →";
-
-      button.setAttribute(
-        "aria-label",
-        "Comenzar la misión Un café en Polonia"
-      );
-
-      button.removeAttribute("title");
-    }
-  }
-
-  if (status) {
-    status.textContent = completed
-      ? "☕ Misión completada"
-      : "Disponible en Misiones";
-  }
-
-  if (categoryStatus) {
-    categoryStatus.textContent = completed
-      ? "1 misión completada"
-      : "1 misión disponible";
-  }
+function missionIllustration(type,label){
+ const commonStart='<svg viewBox="0 0 360 210" role="img" aria-label="'+escapeMissionText(label)+'"><rect x="12" y="12" width="336" height="186" rx="22" ';
+ const scenes={
+ cafe:commonStart+'fill="#F7DDB8"/><path d="M32 54h296v110H32z" fill="#FFF8EC"/><path d="M32 54h296v16H32z" fill="#C96B38"/><path d="M48 86h90v62H48z" fill="#B5D9D3"/><path d="M58 98h70M93 86v62" stroke="#FFFFFF" stroke-width="5"/><path d="M154 133h150v12H154z" fill="#8C583D"/><path d="M182 108h48l-5 25h-38z" fill="#FFFFFF" stroke="#604B3D" stroke-width="3"/><path d="M230 114h13q10 0 8 10t-17 10" fill="none" stroke="#604B3D" stroke-width="4"/><path d="M191 98q-8-12 0-20m15 20q-8-12 0-20m15 20q-8-12 0-20" stroke="#C96B38" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="278" cy="94" r="13" fill="#E9B44C"/></svg>',
+ home:commonStart+'fill="#E6EED8"/><path d="M64 94 180 34l116 60v84H64z" fill="#FFF8EC" stroke="#806B55" stroke-width="4"/><path d="M48 98 180 24l132 74" fill="none" stroke="#C96B38" stroke-width="10" stroke-linejoin="round"/><rect x="92" y="110" width="58" height="68" fill="#B5D9D3" stroke="#806B55" stroke-width="4"/><path d="M121 110v68m-29-34h58" stroke="#FFF8EC" stroke-width="4"/><rect x="190" y="112" width="76" height="66" fill="#D6B38C" stroke="#806B55" stroke-width="4"/><path d="M158 178v-39h44v39" fill="#C96B38"/></svg>',
+ transport:commonStart+'fill="#DCEAF5"/><path d="M32 155h296" stroke="#647B8B" stroke-width="5"/><path d="M42 166h276" stroke="#A6B6C2" stroke-width="3" stroke-dasharray="12 9"/><rect x="76" y="62" width="208" height="92" rx="18" fill="#2457D6"/><path d="M92 76h176v38H92z" fill="#D8EEF3"/><path d="M149 76v38m58-38v38" stroke="#FFFFFF" stroke-width="4"/><path d="M93 128h174v13H93z" fill="#F3C75B"/><circle cx="117" cy="157" r="12" fill="#34495E"/><circle cx="245" cy="157" r="12" fill="#34495E"/><path d="M54 52h18v104H54z" fill="#8CA5B5"/></svg>',
+ work:commonStart+'fill="#F3E2C8"/><path d="M40 166h280" stroke="#806B55" stroke-width="5"/><rect x="56" y="54" width="248" height="112" rx="8" fill="#FFF8EC" stroke="#806B55" stroke-width="4"/><path d="M56 82h248" stroke="#C96B38" stroke-width="8"/><rect x="82" y="100" width="64" height="52" rx="5" fill="#D9B58D"/><path d="M82 116h64m-32-16v52" stroke="#FFF8EC" stroke-width="3"/><rect x="174" y="100" width="92" height="52" rx="5" fill="#B5D9D3"/><path d="M188 114h64m-64 12h48" stroke="#4F817D" stroke-width="4" stroke-linecap="round"/></svg>'
+ };
+ return scenes[type]||scenes.cafe;
 }
 
-
-// ==================================================
-// 32. ACTUALIZACIÓN GENERAL
-// ==================================================
-
-function renderProgress() {
-  updateRankDisplay("home");
-  updateRankDisplay("profile");
-
-  updateStatistics();
-  renderLastAchievement();
-  renderBadges();
-  renderHistory();
-  updatePassport();
-  updateCafeMissionDisplay();
-  renderLevelSelection();
+function updateMissionCardsDisplay(){
+ const completed=new Set(progress.completedMissions);
+ Object.values(MISSION_DATA).forEach(function(m){
+  const button=document.querySelector('[data-mission-start="'+m.id+'"]');
+  const status=document.querySelector('[data-mission-status="'+m.id+'"]');
+  if(button){button.textContent=completed.has(m.id)?"Practicar de nuevo →":"Comenzar misión →";button.setAttribute("aria-label",(completed.has(m.id)?"Volver a practicar ":"Comenzar ")+m.title+". Recompensa única de 50 XP.");}
+  if(status)status.textContent=completed.has(m.id)?"Completada · práctica libre":"Disponible · 50 XP al completar por primera vez";
+ });
+ const count=document.getElementById("daily-missions-status");
+ if(count){const done=Object.keys(MISSION_DATA).filter(id=>completed.has(id)).length;count.textContent=done+" de "+Object.keys(MISSION_DATA).length+" misiones completadas";}
 }
 
-
-// ==================================================
-// 33. MISIÓN 01 - UN CAFÉ EN POLONIA
-// ==================================================
-
-const startCafeButton = document.getElementById(
-  "start-cafe-mission"
-);
-
-let cafeStep = 0;
-let cafeAnswered = false;
-let cafeMissionPanel = null;
-
-const cafeMission = [
-  {
-    speaker: "Camarera",
-    polish: "Dzień dobry!",
-    translation: "¡Buenos días!",
-    pronunciation: "DYEN DO-bri",
-    question: "La camarera te saluda. ¿Qué respondes?",
-    options: [
-      "Dzień dobry",
-      "Dobranoc",
-      "Do widzenia"
-    ],
-    correct: 0,
-    explanation:
-      "¡Exacto! Dzień dobry es una forma habitual y educada de saludar durante el día."
-  },
-  {
-    speaker: "Camarera",
-    polish: "Co podać?",
-    translation: "¿Qué te sirvo?",
-    pronunciation: "Tso PO-dach",
-    question: "Quieres pedir un café. ¿Qué dices?",
-    options: [
-      "Dziękuję",
-      "Poproszę kawę",
-      "Do widzenia"
-    ],
-    correct: 1,
-    explanation:
-      "¡Muy bien! Poproszę kawę significa «Un café, por favor». Es una expresión muy útil para pedir algo."
-  },
-  {
-    speaker: "Camarera",
-    polish: "Czy coś jeszcze?",
-    translation: "¿Algo más?",
-    pronunciation: "Chi chosh YESH-che",
-    question: "No quieres pedir nada más. ¿Qué respondes?",
-    options: [
-      "Dzień dobry",
-      "Poproszę kawę",
-      "Nie, dziękuję"
-    ],
-    correct: 2,
-    explanation:
-      "¡Correcto! Nie, dziękuję significa «No, gracias»."
-  },
-  {
-    speaker: "Camarera",
-    polish: "Kartą czy gotówką?",
-    translation: "¿Con tarjeta o en efectivo?",
-    pronunciation: "KAR-tom chi go-TUUF-kom",
-    question: "Quieres pagar con tarjeta. ¿Qué dices?",
-    options: [
-      "Kartą, proszę",
-      "Nie, dziękuję",
-      "Dzień dobry"
-    ],
-    correct: 0,
-    explanation:
-      "¡Excelente! Kartą, proszę significa «Con tarjeta, por favor»."
-  },
-  {
-    speaker: "Camarera",
-    polish: "Proszę. Miłego dnia!",
-    translation: "Aquí tiene. ¡Que tenga un buen día!",
-    pronunciation: "PRO-she. Mi-WE-go DNIA",
-    question: "Recibes tu café. ¿Cómo te despides?",
-    options: [
-      "Co podać?",
-      "Dziękuję, do widzenia",
-      "Poproszę kawę"
-    ],
-    correct: 1,
-    explanation:
-      "¡Perfecto! Has terminado la conversación de forma educada: «Gracias, hasta luego»."
-  }
-];
-
-
-// ==================================================
-// 34. CREAR LA PANTALLA DE LA MISIÓN
-// ==================================================
-
-if (startCafeButton) {
-  cafeMissionPanel = document.createElement("section");
-
-  cafeMissionPanel.id = "cafe-mission-stage";
-  cafeMissionPanel.className = "app-screen";
-  cafeMissionPanel.dataset.screen = "cafe-mission";
-  cafeMissionPanel.hidden = true;
-
-  const mainElement = document.querySelector("main");
-
-  if (mainElement) {
-    mainElement.appendChild(cafeMissionPanel);
-  } else {
-    cafeMissionPanel = null;
-  }
+function renderProgress(){
+ updateRankDisplay("home");updateRankDisplay("profile");updateStatistics();renderLastAchievement();renderBadges();renderHistory();updatePassport();updateMissionCardsDisplay();renderLevelSelection();
 }
 
-
-// ==================================================
-// 35. MOSTRAR UNA ETAPA
-// ==================================================
-
-function renderCafeStep() {
-  if (!cafeMissionPanel) return;
-
-  cafeAnswered = false;
-
-  const step = cafeMission[cafeStep];
-
-  if (!step) return;
-
-  cafeMissionPanel.innerHTML = `
-    <p class="eyebrow">
-      MISIÓN 01 · UN CAFÉ EN POLONIA
-    </p>
-
-    <h2>☕ La conversación</h2>
-
-    <p>Etapa ${cafeStep + 1} de ${cafeMission.length}</p>
-
-    <div class="daily-phrase">
-      <p><strong>${step.speaker}</strong></p>
-      <h2>${step.polish}</h2>
-      <button type="button" class="polish-audio-button" data-polish-audio="${escapeA0(step.polish)}">🔊 Escuchar en polaco</button>
-
-      <p class="translation">
-        ${step.translation}
-      </p>
-
-      <p class="pronunciation">
-        Pronunciación aproximada: ${step.pronunciation}
-      </p>
-    </div>
-
-    <h3>${step.question}</h3>
-
-    <div id="cafe-options"></div>
-
-    <div id="cafe-feedback" aria-live="polite"></div>
-
-    <button
-      type="button"
-      class="primary-button"
-      id="cafe-next"
-      data-cafe-action="next"
-      hidden
-    >
-      Continuar →
-    </button>
-
-    <button
-      type="button"
-      class="primary-button"
-      id="cafe-retry"
-      data-cafe-action="retry"
-      hidden
-    >
-      Intentar de nuevo
-    </button>
-
-    <button
-      type="button"
-      class="primary-button"
-      id="cafe-exit"
-      data-cafe-action="exit"
-    >
-      Volver a misiones
-    </button>
-  `;
-
-  const optionsContainer = document.getElementById("cafe-options");
-
-  step.options.forEach((option, index) => {
-    const button = document.createElement("button");
-
-    button.type = "button";
-    button.className = "feature-card";
-    button.textContent = option;
-    button.style.width = "100%";
-    button.style.marginTop = "10px";
-    button.dataset.answer = index;
-
-    optionsContainer.appendChild(button);
-  });
-
+function stopMissionRecognition(){
+ if(activeSpeechRecognition){try{activeSpeechRecognition.abort();}catch(error){}activeSpeechRecognition=null;}
 }
 
-
-// ==================================================
-// 36. COMPROBAR LAS RESPUESTAS
-// ==================================================
-
-if (cafeMissionPanel) {
-  cafeMissionPanel.addEventListener("click", (event) => {
-    const actionButton = event.target.closest("[data-cafe-action]");
-    if (actionButton && cafeMissionPanel.contains(actionButton)) {
-      switch (actionButton.dataset.cafeAction) {
-        case "next": nextCafeStep(); break;
-        case "retry": renderCafeStep(); break;
-        case "exit":
-        case "finish": exitCafeMission(); break;
-        case "replay": beginCafeMission(); break;
-        case "save": completeCafeMission(); break;
-        default: break;
-      }
-      return;
-    }
-
-    const answerButton = event.target.closest("[data-answer]");
-    if (!answerButton || cafeAnswered) return;
-
-    const selectedAnswer = Number(answerButton.dataset.answer);
-    const step = cafeMission[cafeStep];
-
-    if (!step) return;
-
-    const feedback = document.getElementById("cafe-feedback");
-    const nextButton = document.getElementById("cafe-next");
-    const retryButton = document.getElementById("cafe-retry");
-
-    cafeAnswered = true;
-
-    cafeMissionPanel
-      .querySelectorAll("[data-answer]")
-      .forEach((button) => {
-        button.disabled = true;
-      });
-
-    if (selectedAnswer === step.correct) {
-      feedback.innerHTML = `
-        <div class="progress">
-          <h3>¡Muy bien! ✓</h3>
-          <p>${step.explanation}</p>
-        </div>
-      `;
-
-      nextButton.hidden = false;
-    } else {
-      feedback.innerHTML = `
-        <div class="content-sections">
-          <h3>¡Vamos a aprender!</h3>
-          <p>La respuesta correcta era:</p>
-          <h2>${step.options[step.correct]}</h2>
-          <p>${step.explanation}</p>
-        </div>
-      `;
-
-      retryButton.hidden = false;
-    }
-  });
+function beginMission(id){
+ if(!MISSION_DATA[id])return;
+ stopMissionRecognition();activeMissionId=id;activeMissionStep=0;activeMissionAnswered=false;
+ navigateTo("mission-stage");renderMissionStage();
 }
 
-
-// ==================================================
-// 37. AVANZAR EN LA MISIÓN
-// ==================================================
-
-function nextCafeStep() {
-  cafeStep++;
-
-  if (cafeStep < cafeMission.length) {
-    renderCafeStep();
-  } else {
-    completeCafeMission();
-  }
+function renderMissionStage(){
+ const stage=document.getElementById("mission-stage"),m=MISSION_DATA[activeMissionId];
+ if(!stage||!m)return;
+ const s=m.steps[activeMissionStep];if(!s)return;
+ activeMissionAnswered=false;
+ const order=s.options.map(function(_,i){return i;});
+ for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
+ const answers=order.map(function(i){return '<button type="button" class="mission-answer" data-mission-answer="'+i+'">'+escapeMissionText(s.options[i])+'</button>';}).join("");
+ stage.innerHTML='<div class="mission-stage-wrap"><button type="button" class="mission-back-link" data-mission-action="exit">← Volver a misiones</button><header class="mission-stage-heading"><span class="eyebrow">'+m.level+' · '+escapeMissionText(m.setting)+'</span><h1>'+escapeMissionText(m.title)+'</h1><p>Etapa '+(activeMissionStep+1)+' de '+m.steps.length+'</p><div class="mission-progress-track"><span style="width:'+(((activeMissionStep+1)/m.steps.length)*100)+'%"></span></div></header><div class="mission-scene">'+missionIllustration(m.scene,m.setting)+'</div><section class="mission-dialogue-card"><span class="mission-speaker">'+escapeMissionText(s.speaker)+'</span><h2 lang="pl">'+escapeMissionText(s.polish)+'</h2><p>'+escapeMissionText(s.translation)+'</p><p class="pronunciation">Pronunciación aproximada: '+escapeMissionText(s.pronunciation)+'</p><button type="button" class="mission-audio-button" data-mission-action="listen">Escuchar pronunciación</button></section><section class="mission-question"><h2>'+escapeMissionText(s.question)+'</h2><div class="mission-answer-list">'+answers+'</div><div class="mission-feedback" id="mission-feedback" aria-live="polite"></div><button type="button" class="primary-button mission-next" data-mission-action="next" hidden>Continuar →</button><button type="button" class="primary-button mission-next" data-mission-action="retry" hidden>Intentar de nuevo</button></section><section class="mission-speaking"><div class="mission-speaking-heading"><span class="mission-mic-symbol" aria-hidden="true">MIC</span><div><h2>Ahora dilo tú</h2><p>Pronuncia la frase y comprueba qué reconoce el sistema.</p></div></div><p class="mission-speech-target" lang="pl">'+escapeMissionText(s.speech||s.polish)+'</p><button type="button" class="mission-mic-button" data-mission-action="microphone">Usar mi micrófono</button><p class="mission-privacy-note">El reconocimiento depende del navegador. Según el servicio disponible, el audio puede procesarse en el dispositivo o enviarse a un servicio de reconocimiento. No se guarda una grabación.</p><div class="mission-speech-result" id="mission-speech-result" aria-live="polite"></div><details class="mission-typing-fallback"><summary>¿No funciona el micrófono? Practicar escribiendo</summary><label for="mission-typed-answer">Escribe lo que dirías en polaco</label><input id="mission-typed-answer" type="text" autocomplete="off" lang="pl" placeholder="Escribe la frase en polaco"><button type="button" class="secondary-button" data-mission-action="check-typed">Comprobar texto</button></details></section></div>';
 }
 
+function normalizeMissionSpeech(value){return String(value||"").toLocaleLowerCase("pl-PL").normalize("NFC").replace(/[.,!?;:¿¡"'„”()]/g," ").replace(/\s+/g," ").trim();}
 
-// ==================================================
-// 38. COMPLETAR LA MISIÓN
-// ==================================================
-
-function completeCafeMission() {
-  const rewardResult = completeMission(
-    "cafe-01",
-    "Un café en Polonia",
-    XP_REWARDS.mission
-  );
-
-  if (!rewardResult.saved) {
-    cafeMissionPanel.innerHTML = `
-      <div class="welcome">
-        <p class="eyebrow">NO SE PUDO GUARDAR</p>
-
-        <h2>Tu misión está terminada, pero falta guardar el progreso.</h2>
-
-        <p>
-          No hemos añadido XP ni marcado la misión como completada.
-          Comprueba tu conexión o el almacenamiento del navegador
-          y vuelve a intentarlo.
-        </p>
-
-        <button
-          type="button"
-          class="primary-button"
-          id="cafe-save-retry"
-          data-cafe-action="save"
-        >
-          Intentar guardar de nuevo
-        </button>
-
-        <button
-          type="button"
-          class="primary-button"
-          id="cafe-exit"
-          data-cafe-action="exit"
-        >
-          Volver a misiones
-        </button>
-      </div>
-    `;
-
-    return;
-  }
-
-  try {
-    localStorage.setItem(
-      STORAGE_KEYS.cafeMission,
-      "true"
-    );
-  } catch (error) {
-    console.error(
-      "No se pudo actualizar la clave antigua de la misión:",
-      error
-    );
-  }
-
-  renderProgress();
-
-  const rewardMessage = rewardResult.awarded
-    ? `
-      <h2>⭐ +${rewardResult.amount} XP</h2>
-      <p>Has ganado puntos de experiencia.</p>
-    `
-    : `
-      <h2>☕ Misión completada</h2>
-      <p>Ya habías obtenido la recompensa de esta misión.</p>
-    `;
-
-  cafeMissionPanel.innerHTML = `
-    <div class="welcome">
-      <p class="eyebrow">MISIÓN COMPLETADA</p>
-
-      <div class="mascot">
-        <span>🦅</span>
-        <p>
-          ¡Lo has conseguido! Tu primera aventura ha terminado.
-        </p>
-      </div>
-
-      <h2>¡Gratulacje!</h2>
-
-      <p>
-        Has completado tu primer pedido en polaco.
-        Ya sabes saludar, pedir un café y pagar con tarjeta.
-      </p>
-
-      ${rewardMessage}
-
-      <button type="button" class="primary-button" id="cafe-replay" data-cafe-action="replay">
-        Practicar la misión otra vez →
-      </button>
-      <button type="button" class="text-button" id="cafe-finish" data-cafe-action="finish">
-        Volver a misiones
-      </button>
-    </div>
-  `;
-
+function missionSimilarity(expected,actual){
+ const a=normalizeMissionSpeech(expected),b=normalizeMissionSpeech(actual);if(!a||!b)return 0;
+ let prev=Array.from({length:b.length+1},(_,i)=>i),curr=[];
+ for(let i=1;i<=a.length;i++){curr=[i];for(let j=1;j<=b.length;j++)curr[j]=Math.min(curr[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));for(let j=0;j<=b.length;j++)prev[j]=curr[j];}
+ return Math.max(0,Math.round((1-prev[b.length]/Math.max(a.length,b.length))*100));
 }
 
-
-// ==================================================
-// 39. SALIR DE LA MISIÓN
-// ==================================================
-
-function exitCafeMission() {
-  cafeStep = 0;
-  navigateTo("misiones");
+function showMissionSpeechResult(transcript,source){
+ const m=MISSION_DATA[activeMissionId],s=m&&m.steps[activeMissionStep],out=document.getElementById("mission-speech-result");if(!s||!out)return;
+ const expected=s.speech||s.polish.replace(/[!?.,]/g,""),score=missionSimilarity(expected,transcript),passed=score>=78;
+ out.innerHTML='<div class="mission-speech-score '+(passed?"is-good":"needs-practice")+'"><strong>'+(passed?"¡Bien dicho!":"Vamos a repetirlo")+'</strong><span class="mission-speech-percent">'+score+'%</span><p>El sistema '+(source==="voice"?"ha reconocido":"ha comparado")+': <strong>'+escapeMissionText(transcript)+'</strong></p><p>Frase objetivo: <strong lang="pl">'+escapeMissionText(expected)+'</strong></p><small>'+(source==="voice"?"Resultado de reconocimiento de palabras; no es una medición fonética de la pronunciación.":"Práctica escrita: no evalúa tu voz.")+'</small></div>';
 }
 
-
-// ==================================================
-// 40. INICIAR LA MISIÓN
-// ==================================================
-
-function beginCafeMission() {
-  cafeStep = 0;
-  cafeAnswered = false;
-  renderCafeStep();
-  if (!navigateTo("cafe-mission")) showScreen("cafe-mission");
+function startMissionMicrophone(){
+ const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition,out=document.getElementById("mission-speech-result");
+ if(!Recognition){if(out)out.textContent="Este navegador no ofrece reconocimiento de voz compatible. Puedes practicar escribiendo la frase.";return;}
+ stopMissionRecognition();const rec=new Recognition();activeSpeechRecognition=rec;rec.lang="pl-PL";rec.continuous=false;rec.interimResults=false;rec.maxAlternatives=3;
+ if(out)out.textContent="Escuchando… Di la frase en polaco con naturalidad.";
+ const mic=document.querySelector('[data-mission-action="microphone"]');if(mic){mic.disabled=true;mic.textContent="Escuchando…";}
+ rec.onresult=function(event){const list=event.results&&event.results[0]?Array.from(event.results[0]):[];list.sort((a,b)=>(b.confidence||0)-(a.confidence||0));if(list[0]&&list[0].transcript)showMissionSpeechResult(list[0].transcript,"voice");};
+ rec.onerror=function(event){if(out)out.textContent=event.error==="not-allowed"?"No se concedió permiso para usar el micrófono. Habilítalo en el navegador o practica escribiendo.":"No se pudo reconocer la voz ("+(event.error||"error")+"). Inténtalo otra vez o usa la práctica escrita.";};
+ rec.onend=function(){if(activeSpeechRecognition===rec)activeSpeechRecognition=null;const button=document.querySelector('[data-mission-action="microphone"]');if(button){button.disabled=false;button.textContent="Volver a intentarlo con el micrófono";}};
+ try{rec.start();}catch(error){if(out)out.textContent="No se pudo iniciar el micrófono. Comprueba los permisos del navegador.";activeSpeechRecognition=null;if(mic){mic.disabled=false;mic.textContent="Usar mi micrófono";}}
 }
-document.addEventListener("click", event => {
-  const trigger = event.target.closest("#start-cafe-mission");
-  if (!trigger) return;
+
+function listenToMissionPhrase(){
+ const m=MISSION_DATA[activeMissionId],s=m&&m.steps[activeMissionStep];if(!s||!("speechSynthesis" in window))return;
+ window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(s.speech||s.polish);utterance.lang="pl-PL";utterance.rate=.88;window.speechSynthesis.speak(utterance);
+}
+
+function advanceMission(){const m=MISSION_DATA[activeMissionId];if(!m)return;activeMissionStep++;if(activeMissionStep>=m.steps.length){finishMission();return;}stopMissionRecognition();renderMissionStage();}
+
+function finishMission(){
+ const m=MISSION_DATA[activeMissionId];if(!m)return;stopMissionRecognition();
+ const reward=completeMission(m.id,m.title,XP_REWARDS.mission),stage=document.getElementById("mission-stage");if(!stage)return;
+ if(!reward.saved){stage.innerHTML='<div class="mission-complete-card"><h1>No se pudo guardar el progreso</h1><p>Tu práctica ha terminado, pero no se han añadido puntos. Comprueba el almacenamiento del navegador y vuelve a intentarlo.</p><button type="button" class="primary-button" data-mission-action="save">Intentar guardar de nuevo</button><button type="button" class="secondary-button" data-mission-action="exit">Volver a misiones</button></div>';return;}
+ renderProgress();const msg=reward.awarded?"¡Has ganado "+reward.amount+" XP!":"La recompensa de esta misión ya estaba conseguida. Puedes practicar todas las veces que quieras.";
+ stage.innerHTML='<div class="mission-complete-card"><div class="mission-complete-art">'+missionIllustration(m.scene,m.setting)+'</div><p class="eyebrow">MISIÓN COMPLETADA</p><h1>¡Gratulacje!</h1><h2>'+escapeMissionText(m.title)+'</h2><p>'+escapeMissionText(msg)+'</p><button type="button" class="primary-button" data-mission-action="replay">Practicar esta misión otra vez →</button><button type="button" class="secondary-button" data-mission-action="exit">Volver a misiones</button></div>';
+}
+
+function handleMissionClick(event){
+ const target=event.target instanceof Element?event.target:null;if(!target)return;
+ const start=target.closest("[data-mission-start]");
+ if(start){event.preventDefault();beginMission(start.dataset.missionStart);return;}
+ const action=target.closest("[data-mission-action]");
+ if(action&&document.getElementById("mission-stage")&&document.getElementById("mission-stage").contains(action)){
   event.preventDefault();
-  beginCafeMission();
-});
+  switch(action.dataset.missionAction){
+   case "listen":listenToMissionPhrase();break;
+   case "microphone":startMissionMicrophone();break;
+   case "check-typed":{const input=document.getElementById("mission-typed-answer");if(input&&input.value.trim())showMissionSpeechResult(input.value,"typed");break;}
+   case "next":advanceMission();break;
+   case "retry":stopMissionRecognition();renderMissionStage();break;
+   case "replay":beginMission(activeMissionId);break;
+   case "save":finishMission();break;
+   case "exit":stopMissionRecognition();activeMissionId=null;navigateTo("misiones");break;
+  }
+  return;
+ }
+ const answer=target.closest("[data-mission-answer]");
+ if(!answer||!document.getElementById("mission-stage")||!document.getElementById("mission-stage").contains(answer)||activeMissionAnswered)return;
+ const m=MISSION_DATA[activeMissionId],s=m&&m.steps[activeMissionStep];if(!s)return;
+ const selected=Number(answer.dataset.missionAnswer);if(!Number.isInteger(selected)||selected<0||selected>=s.options.length)return;
+ activeMissionAnswered=true;document.querySelectorAll("[data-mission-answer]").forEach(button=>button.disabled=true);
+ const feedback=document.getElementById("mission-feedback");
+ if(selected===s.correct){if(feedback)feedback.innerHTML='<div class="mission-feedback-good"><strong>¡Muy bien!</strong><p>'+escapeMissionText(s.explanation)+'</p></div>';const next=document.querySelector('[data-mission-action="next"]');if(next)next.hidden=false;}
+ else{if(feedback)feedback.innerHTML='<div class="mission-feedback-retry"><strong>Vamos a aprender</strong><p>La respuesta correcta era: <b>'+escapeMissionText(s.options[s.correct])+'</b></p><p>'+escapeMissionText(s.explanation)+'</p></div>';const retry=document.querySelector('[data-mission-action="retry"]');if(retry)retry.hidden=false;}
+}
+document.addEventListener("click",handleMissionClick);
 
 
-// ==================================================
 // 41. INICIAR LA APLICACIÓN
 // ==================================================
 
@@ -3944,14 +3622,12 @@ renderProgress();
 
 const initialScreen = window.location.hash.slice(1);
 
-if (initialScreen === "cafe-mission" && cafeMissionPanel) {
-  cafeStep = 0;
-  renderCafeStep();
-}
-
-if (!showScreen(initialScreen)) {
+const normalizedInitialScreen = initialScreen === "cafe-mission" ? "misiones" : initialScreen;
+if (!showScreen(normalizedInitialScreen)) {
   history.replaceState(null, "", "#inicio");
   showScreen("inicio");
+} else if (normalizedInitialScreen === "mission-stage") {
+  beginMission("cafe-01");
 }
 
 
