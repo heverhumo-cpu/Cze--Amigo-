@@ -227,8 +227,8 @@
           <span id="daily-missions-status">1 misión disponible</span>
         </div>
 
-        <article class="mission-card">
-          <div class="mission-icon">☕</div>
+        <article class="mission-card mission-card-playable">
+          <div class="mission-card-art"><svg viewBox="0 0 360 210" role="img" aria-label="Ilustración original de una cafetería polaca"><rect x="12" y="12" width="336" height="186" rx="22" fill="#F7DDB8"/><path d="M32 54h296v110H32z" fill="#FFF8EC"/><path d="M32 54h296v16H32z" fill="#C96B38"/><path d="M48 86h90v62H48z" fill="#B5D9D3"/><path d="M58 98h70M93 86v62" stroke="#FFFFFF" stroke-width="5"/><path d="M154 133h150v12H154z" fill="#8C583D"/><path d="M182 108h48l-5 25h-38z" fill="#FFFFFF" stroke="#604B3D" stroke-width="3"/><path d="M230 114h13q10 0 8 10t-17 10" fill="none" stroke="#604B3D" stroke-width="4"/><path d="M191 98q-8-12 0-20m15 20q-8-12 0-20m15 20q-8-12 0-20" stroke="#C96B38" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="278" cy="94" r="13" fill="#E9B44C"/></svg></div>
           <div class="mission-content">
             <span class="level-label">NIVEL A0</span>
             <h3>Un café en Polonia</h3>
@@ -239,7 +239,8 @@
             <div class="mission-reward">
               <span>🏅 Recompensa: 50 XP</span>
             </div>
-            <button id="start-cafe-mission" class="primary-button">
+            <span class="mission-card-status" data-mission-status="cafe-01">Disponible · 50 XP al completar por primera vez</span>
+            <button id="start-cafe-mission" data-mission-start="cafe-01" class="primary-button">
               Comenzar misión
             </button>
           </div>
