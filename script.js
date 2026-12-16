@@ -7168,7 +7168,7 @@ function renderA1Dashboard() {
   const percent = totalLessons ? Math.round(completedLessons / totalLessons * 100) : 0;
 
   a1Screen.innerHTML =
-    '<section class="page-heading"><button class="back-button" data-view="cursos">← Volver a cursos</button>' +
+    '<section class="page-heading"><button class="back-button" data-a1-action="back-courses">← Volver a cursos</button>' +
     '<span class="eyebrow">NIVEL A1 · PRINCIPIANTE</span><h1>Tu polaco empieza a crecer</h1>' +
     '<p>Ya puedes construir una base. Ahora aprenderás a hablar de tu vida y participar en conversaciones sencillas.</p></section>' +
     '<section class="a1-progress-panel"><div class="a1-progress-heading"><strong>' + completedLessons + ' de ' + totalLessons + ' lecciones</strong>' +
