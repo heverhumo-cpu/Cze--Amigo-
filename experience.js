@@ -102,7 +102,7 @@
     const api=window.CzeAmigoProgress;
     if(!api||typeof api.completeChallenge!=="function")return false;
     const result=api.completeChallenge("eagle-daily-"+key,"Reto diario del águila");
-    if(result&&result.saved){state.daily[key]=true;write(STORE,state);return true;}
+    if(result&&result.saved){state.daily[key]=true;write(STORE,state);return Boolean(result.awarded);}
     if(result&&result.duplicate){state.daily[key]=true;write(STORE,state);}
     return Boolean(state.daily[key]);
   }
