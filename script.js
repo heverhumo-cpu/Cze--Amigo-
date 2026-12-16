@@ -6440,6 +6440,21 @@ function escapeVocabulary(value) {
     .replace(/'/g, "&#039;");
 }
 
+function normalizeVocabularySearch(value) {
+  return String(value == null ? "" : value)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[ąĄ]/g, "a")
+    .replace(/[ćĆ]/g, "c")
+    .replace(/[ęĘ]/g, "e")
+    .replace(/[łŁ]/g, "l")
+    .replace(/[ńŃ]/g, "n")
+    .replace(/[óÓ]/g, "o")
+    .replace(/[śŚ]/g, "s")
+    .replace(/[źŹżŻ]/g, "z")
+    .toLocaleLowerCase("es");
+}
+
 function getVocabularyToday() {
   const now = new Date();
   return now.getFullYear() + "-" +
@@ -6572,11 +6587,12 @@ function renderVocabularyLibraryList() {
   if (!list) return;
 
   const learnedIds = new Set(getLearnedVocabulary().map(item => item.id));
-  const query = vocabularySearchTerm.trim().toLocaleLowerCase("es");
+  const query = normalizeVocabularySearch(vocabularySearchTerm);
   const filtered = getVocabularyCatalog().filter(item => {
     const searchable = [item.word, item.meaning, item.pronunciation,
-      item.unitTitle, item.lessonTitle].join(" ").toLocaleLowerCase("es");
-    return !query || searchable.includes(query);
+      item.unitTitle, item.lessonTitle].join(" ");
+    const normalizedSearchable = normalizeVocabularySearch(searchable);
+    return !query || normalizedSearchable.includes(query);
   });
 
   if (!filtered.length) {
@@ -6760,10 +6776,10 @@ function gradeVocabularyCard(grade) {
   } else if (grade === "hard") {
     state.dueDate = addVocabularyDays(today, 1);
   } else if (grade === "good") {
-    state.step = Math.min(5, Math.max(0, Number(state.step) || 0) + 1);
+    state.step = Math.min(VOCABULARY_INTERVALS.length, Math.max(0, Number(state.step) || 0) + 1);
     state.dueDate = addVocabularyDays(today, VOCABULARY_INTERVALS[state.step - 1]);
   } else if (grade === "easy") {
-    state.step = Math.min(5, Math.max(0, Number(state.step) || 0) + 2);
+    state.step = Math.min(VOCABULARY_INTERVALS.length, Math.max(0, Number(state.step) || 0) + 2);
     state.dueDate = addVocabularyDays(today, VOCABULARY_INTERVALS[state.step - 1]);
   } else {
     return;
