@@ -3,7 +3,7 @@
 <defs></defs>
 <style>
 .eagle-left-wing,.eagle-right-wing{transform-box:fill-box;transform-origin:center;animation:eagle-wing 3.2s ease-in-out infinite}.eagle-right-wing{animation-delay:.08s}.eagle-tail{transform-box:fill-box;transform-origin:top center;animation:eagle-tail 2.8s ease-in-out infinite}.eagle-blink{opacity:0;animation:eagle-blink 4.8s linear infinite}.eagle-eyes{animation:eagle-eyes 4.8s linear infinite}.eagle-shadow{transform-box:fill-box;transform-origin:center;animation:eagle-shadow 3.8s ease-in-out infinite}
-@keyframes eagle-wing{0%,100%{transform:rotate(0)}45%{transform:rotate(-3deg)}55%{transform:rotate(3deg)}}@keyframes eagle-tail{0%,100%{transform:rotate(0)}50%{transform:rotate(4deg)}}@keyframes eagle-blink{0%,91%,95%,100%{opacity:0}92%,94%{opacity:1}}@keyframes eagle-eyes{0%,91%,95%,100%{opacity:1}92%,94%{opacity:0}}@keyframes eagle-shadow{0%,100%{transform:scaleX(1);opacity:.12}50%{transform:scaleX(.88);opacity:.08}}
+@keyframes eagle-wing{0%,100%{transform:rotate(0)}45%{transform:rotate(-9deg)}55%{transform:rotate(9deg)}}@keyframes eagle-tail{0%,100%{transform:rotate(0)}50%{transform:rotate(4deg)}}@keyframes eagle-blink{0%,91%,95%,100%{opacity:0}92%,94%{opacity:1}}@keyframes eagle-eyes{0%,91%,95%,100%{opacity:1}92%,94%{opacity:0}}@keyframes eagle-shadow{0%,100%{transform:scaleX(1);opacity:.12}50%{transform:scaleX(.88);opacity:.08}}
 @media(prefers-reduced-motion:reduce){.eagle-left-wing,.eagle-right-wing,.eagle-tail,.eagle-blink,.eagle-eyes,.eagle-shadow{animation:none}}
 </style>
 <g class="eagle-shadow"><ellipse cx="140" cy="276" rx="66" ry="10" fill="#604B3D" opacity=".12"/></g>
