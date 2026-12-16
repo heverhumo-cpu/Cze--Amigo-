@@ -80,6 +80,8 @@
   }
   function announce(message,kind=""){
     const box=$(".experience-feedback",root);if(box){box.textContent=message;box.className="experience-feedback "+kind;}
+    const bird=$(".eagle-mascot",root);if(bird){bird.classList.remove("is-proud","is-thinking","is-sad");bird.classList.add(kind==="good"?"is-proud":kind==="bad"?"is-thinking":"is-idle");}
+    const bubble=$(".eagle-speech",root);if(bubble)bubble.textContent=message;
   }
   function saveSession(correct){
     state.answers=(Number(state.answers)||0)+1;
@@ -305,5 +307,17 @@
   });
   window.CzeAmigoExperience={refresh:render,open(tab="daily"){activeTab=tab;location.hash="#laboratorio";render();},getStats(){return{answers:state.answers||0,correct:state.correct||0,mistakes:{...state.mistakes},dailyCompleted:Boolean(state.daily[today()])};}};
   render();
+  const companion=document.createElement("aside");
+  companion.className="eagle-companion";
+  companion.innerHTML='<button type="button" class="eagle-companion-toggle" aria-label="Hablar con el águila de Cześć Amigo" aria-expanded="false"><img src="eagle-mascot.svg" alt=""></button><div class="eagle-companion-bubble" hidden><strong>¡Cześć, amigo!</strong><p>¿Practicamos un poco de polaco?</p><a href="#laboratorio">Entrenar con el águila →</a></div>';
+  document.body.appendChild(companion);
+  const companionToggle=$(".eagle-companion-toggle",companion),companionBubble=$(".eagle-companion-bubble",companion);
+  companionToggle.addEventListener("click",()=>{
+    const open=companionBubble.hidden;
+    companionBubble.hidden=!open;
+    companionToggle.setAttribute("aria-expanded",String(open));
+    companionToggle.classList.toggle("is-excited",open);
+    if(open)speak("Cześć! Zaczynamy?");
+  });
   if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("./service-worker.js").catch(error=>console.info("La caché sin conexión no se pudo activar:",error));}
 })();
