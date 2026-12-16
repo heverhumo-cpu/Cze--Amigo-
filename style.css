@@ -139,7 +139,7 @@ button:disabled {
   display: flex;
   align-items: center;
   gap: 9px;
-  color: var(--blue);
+  color: var(--brown);
   font-size: 24px;
   font-weight: 800;
   text-decoration: none;
@@ -169,7 +169,7 @@ button:disabled {
 .main-navigation button {
   border: none;
   background: transparent;
-  color: var(--blue);
+  color: var(--brown);
   font-size: 14px;
   font-weight: 700;
   padding: 10px 17px;
@@ -182,9 +182,10 @@ button:disabled {
 }
 
 .main-navigation button.active {
-  background: var(--blue);
-  color: var(--white);
-  box-shadow: 0 4px 10px rgba(0, 71, 171, 0.18);
+  background: var(--brand-pistachio);
+  color: #30391A;
+  border: 1px solid #82952D;
+  box-shadow: 0 4px 10px rgba(181, 201, 74, 0.22);
 }
 
 /* =====================================================
@@ -335,7 +336,7 @@ p {
   align-items: center;
   gap: 8px;
   background: var(--orange);
-  color: var(--white);
+  color: #30251D;
   border: 2px solid var(--orange-dark);
   border-radius: 14px;
   padding: 13px 23px;
@@ -3601,8 +3602,8 @@ footer {
 
 /* COLORES FUNCIONALES POR PANTALLA */
 #inicio {
-  --blue: #B5C94A;
-  --blue-dark: #82952D;
+  --blue: #604B3D;
+  --blue-dark: #46362B;
   --blue-light: #DCE7A5;
   --blue-soft: #F2F6DD;
 }
@@ -3631,8 +3632,8 @@ footer {
 }
 
 #perfil {
-  --blue: #B5C94A;
-  --blue-dark: #82952D;
+  --blue: #604B3D;
+  --blue-dark: #46362B;
   --blue-light: #DCE7A5;
   --blue-soft: #F2F6DD;
 }
@@ -3656,6 +3657,14 @@ footer {
   --blue-dark: #AC3E2C;
   --blue-light: #F0A08F;
   --blue-soft: #FFF0EC;
+}
+
+/* NIVELES FUTUROS · CONSERVAN EL COLOR DE LOS CURSOS */
+.course-level-screen {
+  --blue: var(--course-blue);
+  --blue-dark: #1942A8;
+  --blue-light: #8AA9F0;
+  --blue-soft: #EDF2FF;
 }
 
 /* ACENTOS GENERALES DE CADA MÓDULO */
@@ -3716,7 +3725,7 @@ footer {
 #inicio button.primary-button,
 .primary-button {
   background: var(--orange);
-  color: var(--white);
+  color: #30251D;
   border-color: var(--orange-dark);
 }
 
@@ -3831,7 +3840,7 @@ footer {
 /* PERFIL · IDENTIDAD PISTACHO */
 #perfil .feature-icon {
   background: var(--blue-soft);
-  color: var(--brand-pistachio);
+  color: var(--brown);
 }
 
 /* VOCABULARIO · FUCSIA */
@@ -4031,7 +4040,8 @@ textarea:focus-visible {
 #pasaporte .passport-map-surface {
   min-height: 430px;
   isolation: isolate;
-  background: radial-gradient(ellipse at 50% 45%, rgba(255,255,255,.82), rgba(232,243,233,.96) 72%);
+  background: #EAF4F0;
+  background-image: none;
 }
 #pasaporte .passport-map-surface::before { content: none; }
 #pasaporte .passport-poland-shape {
@@ -4204,10 +4214,10 @@ textarea:focus-visible {
   gap: 6px;
   margin: 6px 0;
   padding: 8px 12px;
-  border: 1px solid #9BCBC5;
+  border: 1px solid var(--blue-light, #9BCBC5);
   border-radius: 999px;
-  background: #E7F5F3;
-  color: #006E68;
+  background: var(--blue-soft, #E7F5F3);
+  color: var(--blue-dark, #006E68);
   font-size: 12px;
   font-weight: 800;
   cursor: pointer;
@@ -4227,3 +4237,20 @@ textarea:focus-visible {
   line-height: 1.55;
 }
 .media-attribution a { color: #006E68; text-decoration: underline; }
+
+
+/* ACCESIBILIDAD · RESPETAR LA PREFERENCIA DE MOVIMIENTO */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
