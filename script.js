@@ -1292,8 +1292,8 @@ const COURSE_LEVEL_INFO = {
   },
   A1: {
     title: "A1 · Principiante",
-    description: "Aprende a comunicarte en situaciones sencillas y cotidianas.",
-    status: "En preparación"
+    description: "Construye conversaciones sencillas sobre ti, tu familia y tu vida cotidiana.",
+    status: "Primera unidad disponible al completar A0"
   },
   A2: {
     title: "A2 · Básico",
@@ -1686,6 +1686,13 @@ function showScreen(screenName) {
     typeof window.renderVocabularyModule === "function"
   ) {
     window.renderVocabularyModule();
+  }
+
+  if (
+    screenName === "curso-a1" &&
+    typeof window.renderA1Module === "function"
+  ) {
+    window.renderA1Module();
   }
 
   return true;
@@ -6399,7 +6406,7 @@ window.CzeAmigoA0 = {
             meaning: word.meaning,
             pronunciation: word.pronunciation || "",
             unitId: unit.id,
-            unitTitle: unit.title,
+            unitTitle: "A0 · " + unit.title,
             lessonId: lesson.id,
             lessonTitle: lesson.title
           });
@@ -6408,6 +6415,22 @@ window.CzeAmigoA0 = {
     });
 
     return catalog;
+  },
+
+  getProgressSnapshot() {
+    const completedEvaluations = A0_UNITS.filter(unit =>
+      isEvaluationCompleted(unit.id + "-evaluation")
+    ).length;
+
+    return {
+      completedLessons: [...a0State.completedLessons],
+      totalLessons: getTotalA0Lessons(),
+      completedLessonCount: getCompletedA0Lessons(),
+      completedEvaluations: completedEvaluations,
+      totalEvaluations: A0_UNITS.length,
+      isComplete: getCompletedA0Lessons() === getTotalA0Lessons() &&
+        completedEvaluations === A0_UNITS.length
+    };
   }
 };
 
@@ -6500,15 +6523,26 @@ function saveVocabularyReviewState() {
 }
 
 function getVocabularyCatalog() {
-  const api = window.CzeAmigoA0;
-  if (!api || typeof api.getVocabularyCatalog !== "function") return [];
-  try {
-    const items = api.getVocabularyCatalog();
-    return Array.isArray(items) ? items : [];
-  } catch (error) {
-    console.error("No se pudo cargar el vocabulario A0:", error);
-    return [];
-  }
+  const sources = [window.CzeAmigoA0, window.CzeAmigoA1];
+  const catalog = [];
+  const seen = new Set();
+
+  sources.forEach(api => {
+    if (!api || typeof api.getVocabularyCatalog !== "function") return;
+    try {
+      const items = api.getVocabularyCatalog();
+      if (!Array.isArray(items)) return;
+      items.forEach(item => {
+        if (!item || typeof item.id !== "string" || seen.has(item.id)) return;
+        seen.add(item.id);
+        catalog.push(item);
+      });
+    } catch (error) {
+      console.error("No se pudo cargar una colección de vocabulario:", error);
+    }
+  });
+
+  return catalog;
 }
 
 function getVocabularyProgress() {
