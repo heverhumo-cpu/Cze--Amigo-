@@ -2273,33 +2273,50 @@ function polishAudioButton(text, extraClass = "") {
 }
 
 let activePolishAudio = null;
+let activePolishAudioButton = null;
+let activePolishSpeechButton = null;
 
 function playPolishAudio(text, button) {
   const recording = POLISH_AUDIO_RECORDINGS[normalizePolishAudioText(text)];
   if (activePolishAudio) {
     activePolishAudio.pause();
+    if (activePolishAudioButton) {
+      activePolishAudioButton.disabled = false;
+      activePolishAudioButton.textContent = polishAudioIdleLabel(activePolishAudioButton.dataset.polishAudio);
+    }
     activePolishAudio = null;
+    activePolishAudioButton = null;
   }
+  if (activePolishSpeechButton) {
+    activePolishSpeechButton.disabled = false;
+    activePolishSpeechButton.textContent = polishAudioIdleLabel(activePolishSpeechButton.dataset.polishAudio);
+    activePolishSpeechButton = null;
+  }
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   if (recording) {
     const audioUrl = "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(recording.file);
     const audio = new Audio(audioUrl);
     activePolishAudio = audio;
+    activePolishAudioButton = button;
     button.disabled = true;
     button.textContent = "▶ Reproduciendo";
     audio.addEventListener("ended", () => {
       button.disabled = false;
       button.textContent = polishAudioIdleLabel(text);
       activePolishAudio = null;
+      activePolishAudioButton = null;
     }, { once: true });
     audio.addEventListener("error", () => {
       button.disabled = false;
       button.textContent = "Audio no disponible";
       activePolishAudio = null;
+      activePolishAudioButton = null;
     }, { once: true });
     audio.play().catch(() => {
       button.disabled = false;
       button.textContent = "Toca para volver a intentar";
       activePolishAudio = null;
+      activePolishAudioButton = null;
     });
     return;
   }
@@ -2323,11 +2340,14 @@ function playPolishAudio(text, button) {
   utterance.onend = () => {
     button.disabled = false;
     button.textContent = polishAudioIdleLabel(text);
+    if (activePolishSpeechButton === button) activePolishSpeechButton = null;
   };
   utterance.onerror = () => {
     button.disabled = false;
     button.textContent = "No se pudo reproducir";
+    if (activePolishSpeechButton === button) activePolishSpeechButton = null;
   };
+  activePolishSpeechButton = button;
   button.disabled = true;
   button.textContent = "▶ Reproduciendo";
   window.speechSynthesis.speak(utterance);
