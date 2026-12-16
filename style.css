@@ -4354,3 +4354,161 @@ textarea:focus-visible {
     padding: 10px 2px;
   }
 }
+
+
+/* =====================================================
+   PASAPORTE · EXPLORACIÓN AMPLIADA DE CIUDADES
+===================================================== */
+#pasaporte .passport-city-explorer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 2px;
+}
+#pasaporte .passport-city-search {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid #B7D9D0;
+  border-radius: 12px;
+  background: #FFFFFF;
+  color: #604B3D;
+  font: inherit;
+  font-size: 14px;
+}
+#pasaporte .passport-city-search::placeholder { color: #77685B; }
+#pasaporte .passport-city-search:focus-visible {
+  outline: 3px solid rgba(0, 156, 149, .25);
+  border-color: #009C95;
+}
+#pasaporte .passport-city-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+#pasaporte .passport-city-card .passport-photo {
+  margin-bottom: 3px;
+}
+#pasaporte .passport-city-card .passport-small-button {
+  align-self: flex-start;
+  margin-top: auto;
+}
+#pasaporte .passport-city-no-results {
+  padding: 15px;
+  border-radius: 13px;
+  background: #E7F5F3;
+  color: #604B3D;
+  text-align: center;
+}
+#pasaporte .passport-city-fact {
+  margin: 16px 0 22px;
+  padding: 15px 17px;
+  border-left: 4px solid #009C95;
+  border-radius: 0 13px 13px 0;
+  background: #E7F5F3;
+  color: #604B3D;
+  line-height: 1.65;
+}
+#pasaporte .passport-city-section {
+  margin-top: 23px;
+}
+#pasaporte .passport-city-section > h3 {
+  margin: 0 0 12px;
+  color: #00736E;
+}
+#pasaporte .passport-city-highlights,
+#pasaporte .passport-city-phrases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+}
+#pasaporte .passport-city-highlight,
+#pasaporte .passport-city-phrase {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid rgba(0, 156, 149, .18);
+  border-radius: 15px;
+  background: #FFFFFF;
+}
+#pasaporte .passport-city-highlight-number {
+  display: inline-grid;
+  width: 29px;
+  height: 29px;
+  place-items: center;
+  margin-bottom: 9px;
+  border-radius: 9px;
+  background: #E7F5F3;
+  color: #00736E;
+  font-size: 11px;
+  font-weight: 900;
+}
+#pasaporte .passport-city-highlight strong,
+#pasaporte .passport-city-phrase strong {
+  display: block;
+  color: #604B3D;
+  line-height: 1.4;
+}
+#pasaporte .passport-city-highlight p,
+#pasaporte .passport-city-phrase p,
+#pasaporte .passport-city-local p {
+  margin: 7px 0 0;
+  color: #77685B;
+  font-size: 13px;
+  line-height: 1.6;
+}
+#pasaporte .passport-city-local {
+  padding: 17px;
+  border: 1px solid rgba(0, 156, 149, .18);
+  border-radius: 16px;
+  background: #F7FBF9;
+}
+#pasaporte .passport-city-local h3:not(:first-child) {
+  margin-top: 18px;
+}
+#pasaporte .passport-city-local > strong {
+  color: #604B3D;
+}
+#pasaporte .passport-city-phrase .polish-audio-button {
+  margin: 8px 0 2px;
+}
+#pasaporte .passport-city-featured-phrase {
+  padding: 17px;
+  border-radius: 16px;
+  background: #F7FBF9;
+}
+#pasaporte .passport-city-challenge {
+  margin-top: 24px;
+}
+#pasaporte .passport-practice-again {
+  margin-top: 8px;
+}
+#pasaporte .passport-city-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(96, 75, 61, .14);
+}
+#pasaporte .passport-city-sources a {
+  color: #00736E;
+  font-size: 12px;
+  font-weight: 800;
+  text-underline-offset: 3px;
+}
+@media (max-width: 700px) {
+  #pasaporte .passport-city-explorer {
+    grid-template-columns: 1fr;
+  }
+  #pasaporte .passport-city-highlights,
+  #pasaporte .passport-city-phrases {
+    grid-template-columns: 1fr;
+  }
+  #pasaporte .passport-city-highlight,
+  #pasaporte .passport-city-phrase {
+    padding: 13px;
+  }
+}
