@@ -19,7 +19,7 @@
   const normalize=s=>String(s||"").toLocaleLowerCase("pl-PL").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[łŁ]/g,"l").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
   const api=()=>window.CzeAmigoProgress;
   const guideState=read(KEYS.guide,{});
-  let capstone={index:0,score:0,byUnit:{},writing:"",oral:false,recognized:"",phase:"quiz"};
+  let capstone={index:0,score:0,byUnit:{},writing:"",oral:false,listening:false,listeningMode:"audio",recognized:"",phase:"quiz"};
   let memorySession=null;
   let cultureSession=null;
   let recognition=null;
@@ -245,6 +245,9 @@
       if(!q){capstone.phase="writing";return capstoneMarkup();}
       return '<div class="growth-card capstone-card"><span class="eyebrow">RETO FINAL A1 · PREGUNTA '+(capstone.index+1)+' DE 12</span><h2>'+esc(q.q)+'</h2><div class="capstone-options">'+q.o.map((o,i)=>'<button type="button" class="experience-option" data-capstone-answer="'+i+'">'+esc(o)+'</button>').join("")+'</div><p class="growth-note">Unidad '+q.u+' de 6 · Respuestas correctas: '+capstone.score+'</p><div class="capstone-feedback" aria-live="polite"></div></div>';
     }
+    if(capstone.phase==="listening"){
+      return '<div class="growth-card capstone-card"><span class="eyebrow">COMPRENSIÓN AUDITIVA</span><h2>Escucha y comprende</h2><p>Pulsa escuchar y elige qué está pidiendo la persona.</p><button type="button" class="experience-action secondary" data-growth-action="capstone-listen">🔊 Escuchar frase</button><div class="capstone-options"><button type="button" class="experience-option" data-capstone-listening-answer="0">Está preguntando dónde está la estación.</button><button type="button" class="experience-option" data-capstone-listening-answer="1">Está pidiendo un billete a Gdańsk.</button><button type="button" class="experience-option" data-capstone-listening-answer="2">Está preguntando cuánto cuesta el café.</button></div><div class="capstone-feedback" id="capstone-listening-feedback" aria-live="polite">La frase no aparece escrita: escucha con atención.</div><p class="growth-note">Si tu dispositivo no tiene voz polaca, podrás utilizar una alternativa de lectura; quedará identificada como tal.</p></div>';
+    }
     if(capstone.phase==="writing"){
       return '<div class="growth-card capstone-card"><span class="eyebrow">EXPRESIÓN ESCRITA</span><h2>Preséntate en polaco</h2><p>Escribe dos o tres frases. Puedes incluir tu nombre, dónde vives y algo que te gusta hacer.</p><textarea id="capstone-writing" rows="4" maxlength="400" placeholder="Mam na imię… Mieszkam w… Lubię…">'+esc(capstone.writing)+'</textarea><p class="growth-note">Ejemplo de estructura: Mam na imię… · Mieszkam w… · Lubię…</p><button type="button" class="primary-button" data-growth-action="capstone-writing-next">Continuar →</button><div class="capstone-feedback" aria-live="polite"></div></div>';
     }
@@ -252,7 +255,7 @@
   }
   function startCapstone(){
     if(!a1IsComplete()){renderCapstoneCard();return;}
-    capstone={index:0,score:0,byUnit:{},writing:"",oral:false,recognized:"",phase:"quiz"};
+    capstone={index:0,score:0,byUnit:{},writing:"",oral:false,listening:false,listeningMode:"audio",recognized:"",phase:"quiz"};
     showCapstone();
   }
   function showCapstone(){
@@ -270,10 +273,11 @@
     const patterns=[/mam na imie/ ,/mieszkam/ ,/jestem/ ,/lubie/ ,/pracuje/].filter(re=>re.test(written)).length;
     const words=written.split(" ").filter(Boolean).length;
     if(words<7||patterns<2){if(feedback)feedback.textContent="Tu presentación necesita al menos dos estructuras (por ejemplo, mam na imię y mieszkam) y unas siete palabras. Puedes volver a escribirla.";return;}
+    if(!capstone.listening){if(feedback)feedback.textContent="Completa primero la actividad de comprensión auditiva.";return;}
     if(!capstone.oral){if(feedback)feedback.textContent="Completa la práctica oral o marca la autoevaluación después de decir la frase en voz alta.";return;}
     const saved=api()?.completeSpecialEvaluation?.("a1-integrative-capstone","Evaluación integradora final A1",25);
     if(!saved||saved.saved!==true){if(feedback)feedback.textContent="No se pudo guardar la evaluación. Comprueba el almacenamiento y vuelve a intentarlo.";return;}
-    const record={passed:true,score:capstone.score,total:capstoneQuestions.length,writing:true,oral:true,completedAt:new Date().toISOString()};
+    const record={passed:true,score:capstone.score,total:capstoneQuestions.length, listening:true,listeningMode:capstone.listeningMode,writing:true,oral:true,completedAt:new Date().toISOString()};
     if(!write(KEYS.capstone,record)){if(feedback)feedback.textContent="La evaluación se ha registrado, pero no se pudo guardar el reconocimiento local. No cierres esta pantalla y vuelve a intentarlo.";return;}
     window.dispatchEvent(new Event("czeamigo:academic-progress"));
     const host=$("#a1-integrative-challenge");
@@ -391,7 +395,7 @@
         if(text.split(" ").filter(Boolean).length<7||patterns<2){const f=$(".capstone-feedback");if(f)f.textContent="Escribe al menos siete palabras y utiliza dos estructuras, por ejemplo «mam na imię» y «mieszkam».";return;}
         capstone.phase="oral";showCapstone();return;
       }
-      if(name==="capstone-listen"){speakPolish("Mieszkam w Polsce i lubię czytać.");return;}
+      if(name==="capstone-listen"){if(!speakPolish("Poproszę bilet do Gdańska.")){capstone.listeningMode="text-fallback";const f=$("#capstone-listening-feedback");if(f)f.textContent="No hay una voz polaca instalada. Alternativa de lectura: «Poproszę bilet do Gdańska». Después elige su significado.";}return;}
       if(name==="capstone-record"){
         const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
         const feedback=$("#capstone-oral-feedback");
@@ -442,9 +446,19 @@
           if(host)host.innerHTML='<article class="growth-card capstone-card"><h2>Necesitas un poco más de práctica</h2><p>Resultado: '+capstone.score+'/12. Debes alcanzar 9 aciertos y responder al menos una pregunta de cada unidad.</p><button type="button" class="primary-button" data-growth-action="capstone-start">Repetir evaluación →</button></article>';
           return;
         }
-        capstone.phase="writing";
+        capstone.phase="listening";
       }
       showCapstone();return;
+    }
+    const listeningAnswer=event.target.closest("[data-capstone-listening-answer]");
+    if(listeningAnswer){
+      if(Number(listeningAnswer.dataset.capstoneListeningAnswer)===1){
+        capstone.listening=true;capstone.phase="writing";showCapstone();
+      }else{
+        const feedback=$("#capstone-listening-feedback");
+        if(feedback)feedback.textContent="No es esa respuesta. Escucha otra vez: «Poproszę bilet do Gdańska» significa que pide un billete a Gdańsk.";
+      }
+      return;
     }
     const cultureAnswer=event.target.closest("[data-culture-answer]");
     if(cultureAnswer&&cultureSession){
