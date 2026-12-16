@@ -31,7 +31,8 @@ const MODULE_SCREENS = {
   ejercicios: "cursos",
   "cafe-mission": "misiones",
   "curso-a0": "cursos",
-  "curso-a1": "cursos"
+  "curso-a1": "cursos",
+  "placement-test": "cursos"
 };
 
 const AVAILABLE_LEVELS = ["A0", "A1", "A2", "B1", "B2"];
@@ -1295,7 +1296,7 @@ const COURSE_LEVEL_INFO = {
   A1: {
     title: "A1 · Principiante",
     description: "Construye conversaciones sencillas sobre ti, tu familia y tu vida cotidiana.",
-    status: "Primera unidad disponible al completar A0"
+    status: "Primera unidad disponible"
   },
   A2: {
     title: "A2 · Básico",
@@ -1411,6 +1412,81 @@ function createCourseLevelScreen(level) {
 }
 
 
+
+/* PRUEBA DE NIVELACIÓN: orienta, nunca bloquea */
+const PLACEMENT_QUESTIONS = [
+{level:"A0",question:"¿Qué significa «Dzień dobry»?",options:["Buenos días","Buenas noches","Hasta mañana"],correct:0,explanation:"Dzień dobry es un saludo educado que se utiliza durante el día."},
+{level:"A0",question:"¿Cómo dices «Me llamo Marta»?",options:["Jestem z Marta.","Mam na imię Marta.","Mieszkam Marta."],correct:1,explanation:"Mam na imię… significa «Me llamo…»."},
+{level:"A0",question:"¿Cómo pides un café educadamente?",options:["Poproszę kawę.","Do widzenia kawę.","Mam kawę?"],correct:0,explanation:"Poproszę kawę significa «Un café, por favor»."},
+{level:"A1",question:"¿Qué significa «Mieszkam w Polsce»?",options:["Trabajo en Polonia.","Vivo en Polonia.","Vengo de Polonia."],correct:1,explanation:"Mieszkam significa «vivo»; w Polsce significa «en Polonia»."},
+{level:"A1",question:"Completa: «Ona jest…» (Ella es estudiante).",options:["studentem","studentką","student"],correct:1,explanation:"Studentka es la forma femenina; studentką es el instrumental requerido en esta frase."},
+{level:"A1",question:"¿Qué pregunta significa «¿Cuántos años tienes?»?",options:["Gdzie mieszkasz?","Co robisz?","Ile masz lat?"],correct:2,explanation:"Ile masz lat? pregunta por la edad."},
+{level:"A2",question:"¿Qué significa «Wczoraj pracowałem do późna»?",options:["Ayer trabajé hasta tarde.","Mañana trabajaré temprano.","Trabajo aquí desde hace tiempo."],correct:0,explanation:"Wczoraj significa «ayer» y pracowałem es el pasado masculino de pracować."},
+{level:"A2",question:"Completa: «Nie mam…» (No tengo tiempo).",options:["czas","czasu","czasem"],correct:1,explanation:"En esta expresión se usa el genitivo: Nie mam czasu."},
+{level:"A2",question:"¿Qué expresa «Chciałbym kupić bilet»?",options:["Quiero vender un billete.","Me gustaría comprar un billete.","Ya he comprado un billete."],correct:1,explanation:"Chciałbym es una forma condicional cortés: «Me gustaría»."},
+{level:"B1",question:"¿Qué significa «Gdybym miał więcej czasu, uczyłbym się polskiego»?",options:["Cuando tenga tiempo, dejaré el polaco.","Si tuviera más tiempo, estudiaría polaco.","Aunque tengo tiempo, no estudio polaco."],correct:1,explanation:"Gdybym… uczyłbym się… forma una oración condicional."},
+{level:"B1",question:"Completa: «Mimo że padało, … na spacer».",options:["poszliśmy","pójdziemy","chodzimy"],correct:0,explanation:"Poszliśmy es el pasado plural masculino-personal de pójść: fuimos."},
+{level:"B1",question:"¿Qué significa «Zajmuję się nauką języków»?",options:["Estoy aprendiendo a conducir.","Me dedico al estudio de idiomas.","Estoy buscando un curso."],correct:1,explanation:"Zajmować się + instrumental significa ocuparse de o dedicarse a algo."},
+{level:"B2",question:"¿Qué matiz expresa «Nie tyle chodzi o cenę, ile o jakość»?",options:["No se trata tanto del precio como de la calidad.","El precio y la calidad son idénticos.","La calidad importa menos que el precio."],correct:0,explanation:"Nie tyle…, ile… contrapone dos aspectos: no tanto…, sino…"},
+{level:"B2",question:"Completa: «Gdybyśmy wcześniej …, zdążylibyśmy na pociąg».",options:["wychodzimy","wyszli","wyjdziemy"],correct:1,explanation:"En una condición irreal del pasado se usa gdybyśmy + pasado: gdybyśmy wyszli."},
+{level:"B2",question:"¿Qué significa «Zostało to uzgodnione z wyprzedzeniem»?",options:["Se ha acordado con antelación.","Se canceló sin previo aviso.","Todavía debe negociarse."],correct:0,explanation:"Zostało uzgodnione expresa que algo quedó acordado."}
+];
+let placementTestState = null;
+function createPlacementTestScreen() {
+  let screen = document.querySelector('[data-screen="placement-test"]');
+  if (screen) return screen;
+  screen = document.createElement("section");
+  screen.id = "placement-test";
+  screen.className = "app-screen course-level-screen";
+  screen.dataset.screen = "placement-test";
+  screen.hidden = true;
+  const main = document.querySelector("main");
+  if (main) main.appendChild(screen);
+  return screen;
+}
+function renderPlacementIntro() {
+  const screen = createPlacementTestScreen();
+  placementTestState = {index:0,answers:[]};
+  screen.innerHTML = '<section class="page-heading"><button type="button" class="back-button" data-placement-action="back">← Volver a cursos</button><span class="eyebrow">TU PUNTO DE PARTIDA</span><h1>Prueba de nivelación</h1><p>15 preguntas breves para recomendarte dónde comenzar. No es un examen oficial y no bloquea ningún curso.</p></section><section class="placement-intro-card"><div class="placement-hero-icon">🧭</div><h2>Encuentra tu mejor punto de partida</h2><p>La prueba avanza desde A0 hasta B2. Responde sin traductor y elige la opción que te parezca correcta. Al terminar, podrás comenzar en cualquier nivel.</p><ul><li>15 preguntas · aproximadamente 5–8 minutos</li><li>Explicación después de cada respuesta</li><li>Resultado orientativo, sin XP ni penalizaciones</li></ul><button type="button" class="primary-button" data-placement-action="start">Comenzar prueba →</button></section>';
+}
+function renderPlacementQuestion() {
+  const screen = createPlacementTestScreen(), state = placementTestState;
+  if (!state) return renderPlacementIntro();
+  if (state.index >= PLACEMENT_QUESTIONS.length) return renderPlacementResult();
+  const q = PLACEMENT_QUESTIONS[state.index], answered = state.answers.length > state.index;
+  const selected = answered ? state.answers[state.index] : -1;
+  const pct = Math.round(state.index / PLACEMENT_QUESTIONS.length * 100);
+  screen.innerHTML = '<section class="page-heading"><button type="button" class="back-button" data-placement-action="quit">Salir de la prueba</button><span class="eyebrow">NIVELACIÓN · ' + q.level + '</span><h1>Pregunta ' + (state.index+1) + ' de ' + PLACEMENT_QUESTIONS.length + '</h1><div class="progress-bar"><div class="progress-fill" style="width:' + pct + '%"></div></div></section><section class="placement-question-card"><div class="placement-question-meta"><span>Bloque ' + q.level + '</span><span>' + pct + '%</span></div><h2>' + escapeVisualWord(q.question) + '</h2><div class="placement-options">' + q.options.map((option,index)=>'<button type="button" class="placement-option' + (answered && index===q.correct?' correct':'') + (answered && index===selected && selected!==q.correct?' incorrect':'') + '" data-placement-answer="' + index + '"' + (answered?' disabled':'') + '>' + escapeVisualWord(option) + '</button>').join("") + '</div>' + (answered?'<div class="placement-feedback"><strong>' + (selected===q.correct?'¡Correcto!':'La respuesta correcta es: '+escapeVisualWord(q.options[q.correct])) + '</strong><p>' + escapeVisualWord(q.explanation) + '</p><button type="button" class="primary-button" data-placement-action="next">' + (state.index===PLACEMENT_QUESTIONS.length-1?'Ver recomendación':'Siguiente pregunta →') + '</button></div>':'<p class="placement-hint">Tómate tu tiempo. No hay penalización por equivocarte.</p>') + '</section>';
+}
+function renderPlacementResult() {
+  const screen = createPlacementTestScreen(), levels = ["A0","A1","A2","B1","B2"];
+  const scores = Object.fromEntries(levels.map(level=>[level,0]));
+  PLACEMENT_QUESTIONS.forEach((q,index)=>{if(placementTestState.answers[index]===q.correct)scores[q.level]++;});
+  let recommendation = "A0";
+  for (let i=0;i<levels.length;i++) {
+    if (scores[levels[i]]>=2) recommendation = i===levels.length-1 ? "B2" : levels[i+1];
+    else break;
+  }
+  const descriptions = {A0:"Empieza por los sonidos, las palabras esenciales y las primeras frases.",A1:"Ya tienes una base. Trabaja presentaciones y conversaciones cotidianas.",A2:"Puedes ampliar estructuras y desenvolverte con más autonomía.",B1:"Estás preparado para trabajar la comunicación independiente y sus matices.",B2:"Puedes profundizar en precisión, fluidez y expresiones complejas."};
+  screen.innerHTML = '<section class="page-heading"><button type="button" class="back-button" data-placement-action="back">← Volver a cursos</button><span class="eyebrow">RESULTADO ORIENTATIVO</span><h1>Tu punto de partida</h1><p>Esta recomendación se basa en tus respuestas; no es una certificación oficial.</p></section><section class="placement-result-card"><div class="placement-hero-icon">🎯</div><span class="eyebrow">TE RECOMENDAMOS</span><h2>Nivel ' + recommendation + '</h2><p>' + descriptions[recommendation] + '</p><div class="placement-score-grid">' + levels.map(level=>'<div class="placement-score"><strong>' + level + '</strong><span>' + scores[level] + ' / 3</span></div>').join("") + '</div><p class="placement-freedom">Puedes elegir libremente A0, A1, A2, B1 o B2. Ningún nivel exige completar otro.</p><button type="button" class="primary-button" data-placement-action="choose-recommended" data-level="' + recommendation + '">Comenzar en ' + recommendation + ' →</button><button type="button" class="text-button" data-placement-action="back">Elegir otro nivel</button><button type="button" class="text-button" data-placement-action="restart">Repetir la prueba</button></section>';
+}
+document.addEventListener("click", event => {
+  const answer = event.target.closest("[data-placement-answer]");
+  if (answer && placementTestState && placementTestState.answers.length===placementTestState.index) {
+    placementTestState.answers.push(Number(answer.dataset.placementAnswer));
+    renderPlacementQuestion();
+    return;
+  }
+  const actionButton = event.target.closest("[data-placement-action]");
+  if (!actionButton) return;
+  const action = actionButton.dataset.placementAction;
+  if (action==="start") {placementTestState={index:0,answers:[]};renderPlacementQuestion();navigateTo("placement-test");}
+  else if (action==="next" && placementTestState) {placementTestState.index++;renderPlacementQuestion();}
+  else if (action==="choose-recommended") {selectLearningLevel(actionButton.dataset.level);}
+  else if (action==="restart") {renderPlacementIntro();navigateTo("placement-test");}
+  else if (action==="quit" || action==="back") {placementTestState=null;navigateTo("cursos");}
+});
+
 // Prepara A0 y los otros niveles.
 // El contenido original de A0 se traslada a su pantalla propia.
 
@@ -1486,6 +1562,7 @@ function prepareCourseLevelScreens() {
   ["A1", "A2", "B1", "B2"].forEach((level) => {
     createCourseLevelScreen(level);
   });
+  createPlacementTestScreen();
 
   renderLevelSelection();
 }
