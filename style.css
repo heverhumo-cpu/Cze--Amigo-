@@ -336,7 +336,7 @@ p {
   align-items: center;
   gap: 8px;
   background: var(--orange);
-  color: var(--white);
+  color: #30251D;
   border: 2px solid var(--orange-dark);
   border-radius: 14px;
   padding: 13px 23px;
@@ -3832,7 +3832,7 @@ footer {
 /* PERFIL · IDENTIDAD PISTACHO */
 #perfil .feature-icon {
   background: var(--blue-soft);
-  color: var(--brand-pistachio);
+  color: var(--brown);
 }
 
 /* VOCABULARIO · FUCSIA */
