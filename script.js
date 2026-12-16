@@ -2630,6 +2630,27 @@ function passportPhoto(file, alt, className = "passport-photo") {
   return img;
 }
 
+function passportPhotoWithCredit(item, alt, className = "passport-photo") {
+  const frame = passportElement("div", "passport-photo-frame");
+  frame.appendChild(passportPhoto(item.file, alt || item.name, className));
+  const details = passportElement("details", "passport-photo-info");
+  const trigger = passportElement("summary", "", "ⓘ");
+  trigger.setAttribute("aria-label", "Ver autor y licencia de la fotografía");
+  const panel = passportElement("div", "passport-photo-info-panel");
+  panel.append(
+    passportElement("strong", "", item.author || "Autor no indicado"),
+    passportElement("span", "", (item.license || "Licencia indicada en la fuente") + " · Wikimedia Commons")
+  );
+  const source = passportElement("a", "", "Ver fotografía original y créditos");
+  source.href = commonsFilePage(item.file);
+  source.target = "_blank";
+  source.rel = "noopener noreferrer";
+  panel.appendChild(source);
+  details.append(trigger, panel);
+  frame.appendChild(details);
+  return frame;
+}
+
 function passportElement(tag, className, text) {
   const element = document.createElement(tag);
   if (className) element.className = className;
@@ -2712,12 +2733,9 @@ function renderPassportMap(snapshot) {
       passportElement("span", "passport-city-status", isDiscovered ? "Descubierto" : "Por descubrir")
     );
     if (city.imageFile) {
-      card.appendChild(passportPhoto(city.imageFile, "Fotografía de " + city.name));
-      const credit = passportElement("a", "passport-photo-credit", "Foto: " + city.imageAuthor + " · " + city.imageLicense);
-      credit.href = commonsFilePage(city.imageFile);
-      credit.target = "_blank";
-      credit.rel = "noopener noreferrer";
-      card.appendChild(credit);
+      card.appendChild(passportPhotoWithCredit({
+        file: city.imageFile, name: city.name, author: city.imageAuthor, license: city.imageLicense
+      }, "Fotografía de " + city.name));
     }
     card.append(
       top,
@@ -2745,6 +2763,21 @@ function renderPassportMap(snapshot) {
     renderPassportDestination(snapshot, passportSelectedDestination);
   }
 }
+
+const PASSPORT_PLACE_PHOTOS = {
+  "warszawa|Stare Miasto": {
+    name: "Casco antiguo de Varsovia · Rynek Starego Miasta",
+    file: "Warszawa Rynek Starego Miasta.jpg",
+    author: "Andrzej Otrębski",
+    license: "CC BY-SA 3.0"
+  },
+  "krakow|Wawel": {
+    name: "Castillo de Wawel · Cracovia",
+    file: "Wawel Castle Krakow.jpg",
+    author: "Lotse8",
+    license: "CC BY-SA 4.0"
+  }
+};
 
 const PASSPORT_CITY_EXTRAS = {
   warszawa: {
@@ -2945,12 +2978,9 @@ function renderPassportDestination(snapshot, id) {
   detail.append(back);
 
   if (city.imageFile) {
-    detail.appendChild(passportPhoto(city.imageFile, "Vista de " + city.name, "passport-photo passport-city-hero"));
-    const credit = passportElement("a", "passport-photo-credit", "Fotografía: " + city.imageAuthor + " · " + city.imageLicense + " · Wikimedia Commons");
-    credit.href = commonsFilePage(city.imageFile);
-    credit.target = "_blank";
-    credit.rel = "noopener noreferrer";
-    detail.appendChild(credit);
+    detail.appendChild(passportPhotoWithCredit({
+      file: city.imageFile, name: city.name, author: city.imageAuthor, license: city.imageLicense
+    }, "Vista de " + city.name, "passport-photo passport-city-hero"));
   }
 
   detail.append(
@@ -2980,12 +3010,14 @@ function renderPassportDestination(snapshot, id) {
     placeButton.setAttribute("aria-pressed", "false");
     const heading = passportElement("strong", "", item[0]);
     const description = passportElement("p", "", item[1]);
+    const placePhoto = PASSPORT_PLACE_PHOTOS[id + "|" + item[0]];
     card.append(
       passportElement("span", "passport-city-highlight-number", String(index + 1).padStart(2, "0")),
       heading,
-      description,
-      placeButton
+      description
     );
+    if (placePhoto) card.appendChild(passportPhotoWithCredit(placePhoto, placePhoto.name));
+    card.appendChild(placeButton);
     highlightGrid.appendChild(card);
     const choice = passportElement("span", "passport-city-route-name", item[0]);
     choice.hidden = true;
@@ -3202,16 +3234,11 @@ function renderPassportGallery(items, heading) {
   const gallery = passportElement("div", "passport-photo-gallery");
   items.forEach(item => {
     const card = passportElement("article", "passport-gallery-card");
-    card.appendChild(passportPhoto(item.file, item.name));
+    card.appendChild(passportPhotoWithCredit(item, item.name));
     card.append(
       passportElement("h3", "", item.name),
       passportElement("p", "", item.note)
     );
-    const credit = passportElement("a", "passport-photo-credit", item.author + " · " + item.license + " · Wikimedia Commons");
-    credit.href = commonsFilePage(item.file);
-    credit.target = "_blank";
-    credit.rel = "noopener noreferrer";
-    card.appendChild(credit);
     gallery.appendChild(card);
   });
   const section = passportElement("section", "passport-gallery-section");
@@ -3236,13 +3263,50 @@ function renderPassportCultureDetail() {
     passportElement("h2", "", data.title),
     passportElement("p", "passport-culture-intro", data.intro)
   );
-  data.sections.forEach(section => {
-    detail.append(
+  const placedPhotos = new Set();
+  data.sections.forEach((section, sectionIndex) => {
+    const sectionBlock = passportElement("section", "passport-culture-topic");
+    sectionBlock.append(
       passportElement("h3", "passport-culture-section-title", section.heading),
       passportElement("p", "passport-culture-section-body", section.body)
     );
+    const matchingPhotos = (data.gallery || []).filter(item => {
+      const title = data.title;
+      let targetIndex = -1;
+      if (title === "Gastronomía polaca") {
+        targetIndex = ["Pierogi","Żurek","Bigos","Barszcz"].includes(item.name) ? 0 :
+          ["Oscypek","Sernik"].includes(item.name) ? 1 : -1;
+      } else if (title === "Fiestas y tradiciones") {
+        targetIndex = item.name.includes("Wigilia") ? 0 : item.name.includes("Śmigus") ? 1 : -1;
+      } else if (title === "Castillos de Polonia") {
+        targetIndex = item.name.includes("Malbork") ? 0 : item.name.includes("Wawel") ? 1 : -1;
+      } else if (title === "Música y folclore") {
+        targetIndex = 1;
+      } else if (title === "Costumbres y vida cotidiana") {
+        targetIndex = item.name.includes("Wigilia") ? 1 : item.name.includes("Łowicz") ? 2 : -1;
+      } else if (title === "Símbolos de Polonia") {
+        targetIndex = item.name.includes("Bandera") ? 0 : item.name.includes("Escudo") ? 1 : -1;
+      }
+      return targetIndex === sectionIndex && !placedPhotos.has(item.file);
+    });
+    if (matchingPhotos.length) {
+      const gallery = passportElement("div", "passport-inline-photo-grid");
+      matchingPhotos.forEach(item => {
+        placedPhotos.add(item.file);
+        const card = passportElement("article", "passport-inline-photo-card");
+        card.appendChild(passportPhotoWithCredit(item, item.name));
+        card.append(
+          passportElement("strong", "", item.name),
+          passportElement("p", "", item.note)
+        );
+        gallery.appendChild(card);
+      });
+      sectionBlock.appendChild(gallery);
+    }
+    detail.appendChild(sectionBlock);
   });
-  const gallery = renderPassportGallery(data.gallery, "Descubre con fotografías");
+  const remainingPhotos = (data.gallery || []).filter(item => !placedPhotos.has(item.file));
+  const gallery = renderPassportGallery(remainingPhotos, "Otras fotografías");
   if (gallery) detail.appendChild(gallery);
   detail.appendChild(passportElement("h3", "passport-culture-section-title", "Palabras en polaco"));
   const words = passportElement("div", "passport-culture-words");
