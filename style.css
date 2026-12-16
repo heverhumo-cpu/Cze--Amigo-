@@ -5432,3 +5432,59 @@ textarea:focus-visible {
   .course-roadmap-card { gap: 12px; }
   .course-roadmap-card .unit-number { flex-basis: 36px; min-width: 36px; min-height: 36px; }
 }
+
+/* Misiones jugables: escenas vectoriales originales y práctica oral */
+.mission-grid-expanded{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.mission-card-playable{display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.mission-card-art{width:100%;overflow:hidden;border-radius:16px;background:#FFF0D5}
+.mission-card-art svg{display:block;width:100%;height:auto}
+.mission-card-playable .mission-content{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:10px;padding:16px}
+.mission-card-status{color:#604B3D;font-size:.84rem;line-height:1.4}
+.mission-card-playable .primary-button{margin-top:auto}
+.mission-stage-screen{min-height:70vh;padding:clamp(16px,4vw,36px)}
+.mission-stage-wrap{width:min(100%,760px);margin:0 auto}
+.mission-back-link{border:0;background:transparent;color:#604B3D;padding:10px 0;font:inherit;font-weight:700;cursor:pointer}
+.mission-stage-heading{margin:14px 0 18px}
+.mission-stage-heading h1{margin:6px 0;color:#604B3D}
+.mission-stage-heading p{color:#604B3D;margin:6px 0 12px}
+.mission-progress-track{height:8px;overflow:hidden;border-radius:99px;background:#E9DDC9}
+.mission-progress-track span{display:block;height:100%;border-radius:99px;background:#B5C94A;transition:width .2s ease}
+.mission-scene{overflow:hidden;border-radius:20px;margin:18px 0;background:#FFF0D5}
+.mission-scene svg{display:block;width:100%;height:auto}
+.mission-dialogue-card,.mission-question,.mission-speaking,.mission-complete-card{padding:clamp(16px,3vw,24px);margin:16px 0;border:1px solid rgba(96,75,61,.14);border-radius:18px;background:#FFFFFF}
+.mission-speaker{display:inline-block;padding:5px 10px;border-radius:999px;background:#FFF0D5;color:#604B3D;font-size:.82rem;font-weight:700}
+.mission-dialogue-card h2{margin:12px 0 8px;color:#2457D6;font-size:clamp(1.35rem,4vw,2rem)}
+.mission-dialogue-card p{color:#604B3D}
+.mission-audio-button,.mission-mic-button,.secondary-button{min-height:44px;padding:10px 16px;border:1px solid #2457D6;border-radius:12px;background:#FFFFFF;color:#2457D6;font:inherit;font-weight:700;cursor:pointer}
+.mission-question h2,.mission-speaking h2{color:#604B3D;font-size:1.15rem}
+.mission-answer-list{display:grid;gap:10px;margin:14px 0}
+.mission-answer{width:100%;padding:14px 16px;border:1px solid rgba(96,75,61,.2);border-radius:12px;background:#FFF8EC;color:#604B3D;text-align:left;font:inherit;cursor:pointer}
+.mission-answer:disabled{opacity:.72;cursor:default}
+.mission-answer:focus-visible,.mission-mic-button:focus-visible,.mission-audio-button:focus-visible{outline:3px solid #2457D6;outline-offset:3px}
+.mission-feedback-good,.mission-feedback-retry{padding:14px;border-radius:12px;background:#F2F6E6;color:#604B3D}
+.mission-feedback-retry{background:#FFF0D5}
+.mission-next{margin-top:12px}
+.mission-speaking{border-color:rgba(36,87,214,.22)}
+.mission-speaking-heading{display:flex;align-items:center;gap:12px}
+.mission-speaking-heading h2{margin:0 0 4px}
+.mission-speaking-heading p{margin:0;color:#604B3D}
+.mission-mic-symbol{display:grid;flex:0 0 44px;width:44px;height:44px;place-items:center;border-radius:14px;background:#2457D6;color:#FFFFFF;font-size:.72rem;font-weight:800}
+.mission-speech-target{margin:16px 0;padding:14px;border-radius:12px;background:#FFF0D5;color:#2457D6;font-size:1.2rem;font-weight:700}
+.mission-mic-button{width:100%;border-color:#F07818;background:#F07818;color:#FFFFFF}
+.mission-mic-button:disabled{opacity:.65}
+.mission-privacy-note,.mission-speech-result small{display:block;margin-top:10px;color:#75685E;font-size:.8rem;line-height:1.5}
+.mission-speech-score{margin-top:12px;padding:14px;border-radius:12px;background:#FFF0D5;color:#604B3D}
+.mission-speech-score.is-good{background:#F0F6E5}
+.mission-speech-percent{float:right;color:#16834A;font-weight:800}
+.mission-typing-fallback{margin-top:16px;color:#604B3D}
+.mission-typing-fallback summary{cursor:pointer;font-weight:700}
+.mission-typing-fallback label{display:block;margin:12px 0 6px}
+.mission-typing-fallback input{width:100%;min-height:44px;padding:10px 12px;border:1px solid rgba(96,75,61,.25);border-radius:10px;font:inherit}
+.mission-typing-fallback .secondary-button{margin-top:8px}
+.mission-complete-card{width:min(100%,700px);margin:24px auto;text-align:center}
+.mission-complete-art{max-width:440px;margin:0 auto 18px;overflow:hidden;border-radius:18px}
+.mission-complete-art svg{display:block;width:100%}
+.mission-complete-card h1{color:#604B3D}
+.mission-complete-card h2{color:#2457D6}
+.mission-complete-card .primary-button,.mission-complete-card .secondary-button{display:block;width:100%;margin-top:12px}
+@media(max-width:560px){.mission-stage-screen{padding:14px}.mission-card-playable .mission-content{padding:14px}.mission-speaking-heading{align-items:flex-start}}
