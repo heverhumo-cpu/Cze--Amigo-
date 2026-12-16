@@ -7423,7 +7423,7 @@ function renderA1Dashboard() {
     '<div class="progress-bar"><div class="progress-fill" style="width:' + lessonPercent + '%"></div></div>' +
     '<p>Evaluaciones superadas: ' + completedEvaluations + ' de ' + availableUnits + ' disponibles.</p>' +
     (isLevelComplete ? '<p class="a1-level-earned">✓ Has completado el nivel A1 en Cześć Amigo.</p>' :
-      '<p class="a1-level-pending">El reconocimiento A1 se activará cuando estén desarrolladas y superadas las seis unidades del programa.</p>') +
+      '<p class="a1-level-pending">Completa las seis unidades y sus evaluaciones para conseguir el reconocimiento interno A1.</p>') +
     '</section>' +
     renderA1Roadmap(true);
 }
