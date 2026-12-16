@@ -5488,3 +5488,23 @@ textarea:focus-visible {
 .mission-complete-card h2{color:#2457D6}
 .mission-complete-card .primary-button,.mission-complete-card .secondary-button{display:block;width:100%;margin-top:12px}
 @media(max-width:560px){.mission-stage-screen{padding:14px}.mission-card-playable .mission-content{padding:14px}.mission-speaking-heading{align-items:flex-start}}
+
+/* PROGRESO ACADÉMICO Y RECONOCIMIENTO INTERNO DE NIVELES */
+.academic-levels-section { margin-top: 24px; }
+.academic-levels-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:12px; }
+.academic-level-card { min-width:0; padding:17px; border:1px solid rgba(96,75,61,.15); border-top:4px solid #B5C94A; border-radius:16px; background:#FFFFFF; box-shadow:var(--shadow); }
+.academic-level-card.is-earned { border-top-color:#16834A; }
+.academic-level-card.is-planned { border-top-color:#E5B323; }
+.academic-level-card h3 { margin:0 0 5px; color:#604B3D; font-size:19px; }
+.academic-level-card p { margin:7px 0; color:#604B3D; font-size:12px; line-height:1.5; }
+.academic-level-status { display:inline-flex; margin:5px 0 9px; padding:5px 9px; border-radius:999px; background:#F4F0E7; color:#604B3D; font-size:10px; font-weight:850; letter-spacing:.04em; text-transform:uppercase; }
+.academic-level-card.is-earned .academic-level-status { background:#E5F4E9; color:#245A3A; }
+.academic-level-card.is-planned .academic-level-status { background:#FFF4D5; }
+.academic-level-track { height:8px; margin:12px 0 7px; overflow:hidden; border-radius:99px; background:#E9DDC9; }
+.academic-level-track span { display:block; height:100%; border-radius:inherit; background:#B5C94A; }
+.academic-level-card.is-earned .academic-level-track span { background:#16834A; }
+.academic-level-card button { width:100%; min-height:40px; margin-top:9px; }
+.academic-levels-note { margin-top:12px; color:var(--muted); font-size:11px; line-height:1.5; }
+.a1-level-earned,.a1-level-pending { margin-top:12px!important; padding:12px; border-radius:11px; background:#E5F4E9; color:#245A3A!important; font-weight:750; }
+.a1-level-pending { background:#FFF4D5; color:#604B3D!important; }
+@media(max-width:520px){.academic-levels-grid{grid-template-columns:1fr}}
