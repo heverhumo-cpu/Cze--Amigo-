@@ -5373,3 +5373,23 @@ textarea:focus-visible {
   .placement-score-grid { gap:5px; }
   .placement-score { padding:10px 3px; }
 }
+
+
+/* RETOS DE ASOCIACIÓN DE VOCABULARIO */
+.vocabulary-match-section { padding:18px; border:1px solid var(--border); border-radius:18px; background:#FFFFFF; box-shadow:var(--shadow); }
+.match-board { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.match-column { display:grid; align-content:start; gap:9px; }
+.match-column-title { padding:4px 8px; color:var(--course-blue); font-size:11px; font-weight:900; letter-spacing:.08em; }
+.match-choice { display:flex; min-height:54px; align-items:center; gap:8px; padding:10px; border:1px solid var(--border); border-radius:12px; background:#FFF9ED; color:var(--brown); font-size:13px; font-weight:750; text-align:left; cursor:pointer; transition:background .15s ease,border-color .15s ease,transform .15s ease; }
+.match-choice > span:first-child { display:grid; flex:0 0 24px; width:24px; height:24px; place-items:center; border-radius:8px; background:#E9F0FF; color:var(--course-blue); font-size:11px; }
+.match-choice strong { flex:1; }
+.match-choice .match-audio { font-size:14px; }
+.match-choice.selected { border:2px solid var(--course-blue); background:#EEF2FF; }
+.match-choice.matched { border-color:#16834A; background:#E8F4E9; color:#315B3A; cursor:default; opacity:.72; }
+.match-choice.wrong { border-color:#C62845; background:#FCE8EC; }
+.match-choice:disabled { cursor:default; }
+.match-feedback { min-height:24px; margin:14px 0 8px; color:var(--brown); font-size:13px; font-weight:750; }
+.match-feedback.complete { color:#16834A; }
+.match-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-top:10px; border-top:1px solid var(--border); }
+.match-progress { color:var(--muted); font-size:12px; font-weight:800; }
+@media (max-width:480px) { .vocabulary-match-section { padding:13px; } .match-board { gap:8px; } .match-choice { min-height:58px; padding:8px 6px; font-size:12px; overflow-wrap:anywhere; } }

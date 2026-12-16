@@ -3900,6 +3900,114 @@ function getVisualWordIcon(word) {
   const match = rules.find(([pattern]) => pattern.test(text));
   return match ? match[1] : "✨";
 }
+
+const vocabularyMatchSessions = Object.create(null);
+function renderVocabularyMatchGame(vocabulary, gameId) {
+  if (!Array.isArray(vocabulary) || vocabulary.length < 3) return "";
+  const pairs = vocabulary.slice(0, Math.min(4, vocabulary.length));
+  const key = escapeVisualWord(gameId);
+  const left = pairs.map((word,index) =>
+    '<button type="button" class="match-choice match-polish" data-match-side="polish" data-match-index="' + index + '" data-match-game="' + key + '">' +
+    '<span>' + (index + 1) + '</span><strong>' + escapeVisualWord(word.word) + '</strong></button>'
+  ).join("");
+  const right = pairs.map((word,index) => ({word,index})).reverse().map(({word,index}) =>
+    '<button type="button" class="match-choice match-meaning" data-match-side="meaning" data-match-index="' + index + '" data-match-game="' + key + '">' +
+    escapeVisualWord(word.meaning) + '</button>'
+  ).join("");
+  return '<section class="section-block vocabulary-match-section" data-match-container="' + key + '">' +
+    '<div class="section-heading"><span class="eyebrow">RETO RÁPIDO</span><h2>Une las parejas</h2><p>Elige una palabra en polaco y después su significado en español. La pronunciación está disponible en las tarjetas de vocabulario de esta lección.</p></div>' +
+    '<div class="match-board"><div class="match-column"><span class="match-column-title">POLACO</span>' + left + '</div>' +
+    '<div class="match-column"><span class="match-column-title">ESPAÑOL</span>' + right + '</div></div>' +
+    '<p class="match-feedback" data-match-feedback aria-live="polite">Encuentra las ' + pairs.length + ' parejas.</p>' +
+    '<div class="match-footer"><span class="match-progress" data-match-progress>0 / ' + pairs.length + ' parejas</span>' +
+    '<button type="button" class="text-button" data-match-reset="' + key + '">Volver a empezar</button></div></section>';
+}
+document.addEventListener("click", event => {
+  const reset = event.target.closest("[data-match-reset]");
+  if (reset) {
+    const key = reset.dataset.matchReset;
+    vocabularyMatchSessions[key] = {polish:null,meaning:null,matched:new Set(),locked:false};
+    const container = document.querySelector('[data-match-container="' + key + '"]');
+    if (container) {
+      const count = container.querySelectorAll(".match-polish").length;
+      container.querySelectorAll(".match-choice").forEach(button => {
+        button.classList.remove("selected","matched","wrong");
+        button.disabled = false;
+      });
+      const feedback = container.querySelector("[data-match-feedback]");
+      const progress = container.querySelector("[data-match-progress]");
+      if (feedback) {
+        feedback.textContent = "Encuentra las " + count + " parejas.";
+        feedback.classList.remove("complete");
+      }
+      if (progress) progress.textContent = "0 / " + count + " parejas";
+    }
+    return;
+  }
+  const choice = event.target.closest("[data-match-game]");
+  if (!choice || choice.disabled) return;
+  const key = choice.dataset.matchGame;
+  const state = vocabularyMatchSessions[key] || (vocabularyMatchSessions[key] = {polish:null,meaning:null,matched:new Set(),locked:false});
+  if (state.locked) return;
+  const side = choice.dataset.matchSide;
+  const index = Number(choice.dataset.matchIndex);
+  if (!Number.isInteger(index)) return;
+  if (state[side] === index) {
+    state[side] = null;
+    choice.classList.remove("selected");
+    choice.setAttribute("aria-pressed","false");
+    return;
+  }
+  const container = choice.closest("[data-match-container]");
+  if (!container) return;
+  if (state[side] !== null) {
+    const previous = container.querySelector('[data-match-side="' + side + '"][data-match-index="' + state[side] + '"]');
+    if (previous) { previous.classList.remove("selected"); previous.setAttribute("aria-pressed","false"); }
+  }
+  state[side] = index;
+  choice.classList.add("selected");
+  choice.setAttribute("aria-pressed","true");
+  if (side === "polish") {
+    const word = choice.querySelector("strong")?.textContent;
+  }
+  if (state.polish === null || state.meaning === null) return;
+  const first = container.querySelector('[data-match-side="polish"][data-match-index="' + state.polish + '"]');
+  const second = container.querySelector('[data-match-side="meaning"][data-match-index="' + state.meaning + '"]');
+  const feedback = container.querySelector("[data-match-feedback]");
+  if (state.polish === state.meaning) {
+    state.matched.add(state.polish);
+    [first,second].forEach(button => {
+      if (!button) return;
+      button.classList.remove("selected");
+      button.setAttribute("aria-pressed","false");
+      button.classList.add("matched");
+      button.disabled = true;
+    });
+    if (feedback) feedback.textContent = "¡Pareja encontrada! Sigue con la siguiente.";
+  } else {
+    [first,second].forEach(button => {
+      if (!button) return;
+      button.classList.remove("selected");
+      button.setAttribute("aria-pressed","false");
+      button.classList.add("wrong");
+    });
+    if (feedback) feedback.textContent = "No coinciden. Prueba otra combinación.";
+    state.locked = true;
+    window.setTimeout(() => {
+      [first,second].forEach(button => button?.classList.remove("wrong"));
+      state.locked = false;
+    }, 650);
+  }
+  state.polish = null;
+  state.meaning = null;
+  const progress = container.querySelector("[data-match-progress]");
+  if (progress) progress.textContent = state.matched.size + " / " + container.querySelectorAll(".match-polish").length + " parejas";
+  if (state.matched.size === container.querySelectorAll(".match-polish").length && feedback) {
+    feedback.textContent = "¡Reto completado! Has relacionado todas las palabras.";
+    feedback.classList.add("complete");
+  }
+});
+
 function renderInteractiveVocabularyScene(vocabulary, sceneLabel) {
   if (!Array.isArray(vocabulary) || !vocabulary.length) return "";
   return '<section class="section-block visual-vocabulary-section"><div class="section-heading"><span class="eyebrow">DESCUBRE TOCANDO</span><h2>Explora las palabras</h2><p>Toca cada ilustración para descubrir su significado y escuchar cómo se pronuncia.</p></div><div class="visual-word-grid">' +
@@ -5634,6 +5742,7 @@ function renderA0Lesson(lessonId) {
     </section>
 
     ${renderInteractiveVocabularyScene(lesson.vocabulary, "a0-" + lesson.id)}
+    ${renderVocabularyMatchGame(lesson.vocabulary, "a0-match-" + lesson.id)}
 
     <section class="section-block">
       <div class="section-heading">
@@ -7397,6 +7506,7 @@ function renderA1Lesson(lessonId) {
     '<section class="a1-explanation"><span class="eyebrow">APRENDE</span><h2>La idea principal</h2><p>' +
     escapeA1(lesson.explanation).replace(/\n/g, "<br>") + '</p></section>' +
     renderInteractiveVocabularyScene(lesson.vocabulary, "a1-" + lesson.id) +
+    renderVocabularyMatchGame(lesson.vocabulary, "a1-match-" + lesson.id) +
     '<section class="section-block"><div class="section-heading"><h2>Vocabulario</h2>' +
     '<p>Escucha cada expresión y añádela a tu colección personal.</p></div><div class="a1-word-grid">';
 
