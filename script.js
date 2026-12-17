@@ -6425,16 +6425,18 @@ function registerA0Word(button) {
 // -------------------------------------------------------
 
 a0Container.addEventListener("click", event => {
-  event.preventDefault();
-  event.stopPropagation();
   const target = event.target;
 
   if (!(target instanceof Element)) return;
 
   const button = target.closest("[data-a0-action]");
 
+  // Solo interceptamos acciones propias del motor A0. Los demás clics
+  // deben seguir propagándose a los módulos interactivos delegados
+  // en document (explicaciones, escenas visuales y juegos de parejas).
   if (!button || !a0Container.contains(button)) return;
 
+  event.preventDefault();
   const action = button.dataset.a0Action;
 
   switch (action) {
