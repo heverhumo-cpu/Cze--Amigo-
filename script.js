@@ -6219,7 +6219,7 @@ function findGrowthQuestionWord(question, units) {
     (unit.lessons || []).flatMap(lesson => lesson.vocabulary || [])
   ).filter(word => word && typeof word.id === "string" && typeof word.word === "string")
     .map(word => ({ ...word, key: normalizeMatch(word.word) }))
-    .filter(word => word.key.length >= 3 && searchable.includes(word.key))
+    .filter(word => word.key.length >= 3 && (" " + searchable + " ").includes(" " + word.key + " "))
     .sort((a, b) => b.key.length - a.key.length);
   if (!candidates.length) return null;
   const best = candidates[0];
