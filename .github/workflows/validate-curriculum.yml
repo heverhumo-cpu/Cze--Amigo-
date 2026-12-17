@@ -35,6 +35,7 @@ on:
       - "b1-b2-courses.js"
       - "poland-world.js"
       - "scripts/test_world_dialogues.mjs"
+      - "scripts/validate_world_dialogues.mjs"
       - "academic-levels.js"
       - "experience.js"
       - "learning-expansion.js"
