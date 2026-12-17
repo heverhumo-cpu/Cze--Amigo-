@@ -3902,7 +3902,7 @@ function renderInteractiveVocabularyScene(vocabulary, sceneLabel) {
       const pronunciation = escapeVisualWord(word.pronunciation || "");
       return '<article class="visual-word-card"><button type="button" class="visual-word-trigger" data-visual-toggle="' + id + '" aria-expanded="false" aria-controls="visual-detail-' + id + '">' +
         '<span class="visual-word-illustration" aria-hidden="true">' + getVisualWordIcon(word) + '</span><span class="visual-word-polish">' + polish + '</span><span class="visual-word-hint">Toca para descubrir</span></button>' +
-        '<div class="visual-word-detail" id="visual-detail-' + id + '" hidden><strong>' + meaning + '</strong><span>Pronunciación: ' + pronunciation + '</span><button type="button" class="polish-audio-button" data-polish-audio="' + polish + '">🔊 Escuchar</button></div></article>';
+        '<div class="visual-word-detail" id="visual-detail-' + id + '" hidden><strong>' + meaning + '</strong><span>Pronunciación: ' + pronunciation + '</span><button type="button" class="polish-audio-button" data-polish-audio="' + polish + '" aria-label="Escuchar en polaco" title="Reproducir audio en polaco">▶</button></div></article>';
     }).join("") + '</div></section>';
 }
 document.addEventListener("click", event => {
@@ -5685,7 +5685,7 @@ function renderA0Lesson(lessonId) {
       <article class="lesson-card">
         <div class="unit-content">
           <h3 class="polish-language"><em>${escapeA0(word.word)}</em></h3><span class="language-label">POLACO</span>
-          <button type="button" class="polish-audio-button" data-polish-audio="${escapeA0(word.word)}">🔊 Escuchar en polaco</button>
+          <button type="button" class="polish-audio-button" data-polish-audio="${escapeA0(word.word)}" aria-label="Escuchar en polaco" title="Reproducir audio en polaco">▶</button>
           <p class="spanish-language">${escapeA0(word.meaning)}</p><span class="language-label">ESPAÑOL</span>
 
           <p class="pronunciation">
@@ -5724,7 +5724,7 @@ function renderA0Lesson(lessonId) {
       <article class="feature-card">
         <div class="feature-content">
           <h3 class="polish-language"><em>${escapeA0(example.polish)}</em></h3><span class="language-label">POLACO</span>
-          <button type="button" class="polish-audio-button" data-polish-audio="${escapeA0(example.polish)}">🔊 Escuchar en polaco</button>
+          <button type="button" class="polish-audio-button" data-polish-audio="${escapeA0(example.polish)}" aria-label="Escuchar en polaco" title="Reproducir audio en polaco">▶</button>
           <p class="spanish-language">${escapeA0(example.translation)}</p><span class="language-label">ESPAÑOL</span>
 
           <p class="pronunciation">
@@ -6820,8 +6820,8 @@ function renderVocabularyLibraryList() {
       '<div class="vocab-card-heading"><div><span class="vocab-unit">' +
       escapeVocabulary(item.unitTitle) + '</span><h3>' + escapeVocabulary(item.word) +
       '</h3></div><button type="button" class="polish-audio-button" data-polish-audio="' +
-      escapeVocabulary(item.word) + '" aria-label="Escuchar ' + escapeVocabulary(item.word) +
-      '">🔊 Escuchar</button></div>' +
+      escapeVocabulary(item.word) + '" aria-label="Escuchar en polaco" title="Reproducir audio en polaco" aria-label="Escuchar ' + escapeVocabulary(item.word) +
+      '">▶</button></div>' +
       '<p class="vocab-meaning">' + escapeVocabulary(item.meaning) + '</p>' +
       '<p class="vocab-pronunciation">Pronunciación: <strong>' +
       escapeVocabulary(item.pronunciation) + '</strong></p>' +
@@ -6885,7 +6885,7 @@ function renderVocabularyReview() {
       (vocabularyAnswerVisible
         ? '<div class="vocab-answer"><h3>' + escapeVocabulary(item.word) +
           '</h3><button type="button" class="polish-audio-button" data-polish-audio="' +
-          escapeVocabulary(item.word) + '">🔊 Escuchar</button><p>Pronunciación: <strong>' +
+          escapeVocabulary(item.word) + '" aria-label="Escuchar en polaco" title="Reproducir audio en polaco">▶</button><p>Pronunciación: <strong>' +
           escapeVocabulary(item.pronunciation) + '</strong></p></div>' +
           '<p class="vocab-grade-label">¿Qué tan fácil fue recordarla?</p>' +
           '<div class="vocab-grade-actions"><button type="button" class="vocab-grade again" data-vocab-action="again">Otra vez</button>' +
@@ -7510,7 +7510,7 @@ function renderA1Lesson(lessonId) {
     const saved = learned.has(word.id);
     html += '<article class="a1-word-card"><h3 class="polish-language"><em>' + escapeA1(word.word) + '</em></h3><span class="language-label">POLACO</span>' +
       '<button type="button" class="polish-audio-button" data-polish-audio="' +
-      escapeA1(word.word) + '">🔊 Escuchar</button><p>' + '<span class="spanish-language">' + escapeA1(word.meaning) + '</span></p><span class="language-label">ESPAÑOL</span><p class="pronunciation">Pronunciación: ' + escapeA1(word.pronunciation) + '</p>' +
+      escapeA1(word.word) + '" aria-label="Escuchar en polaco" title="Reproducir audio en polaco">▶</button><p>' + '<span class="spanish-language">' + escapeA1(word.meaning) + '</span></p><span class="language-label">ESPAÑOL</span><p class="pronunciation">Pronunciación: ' + escapeA1(word.pronunciation) + '</p>' +
       '<button type="button" class="text-button" data-a1-action="register-word" data-lesson-id="' + lesson.id + '" data-word-id="' +
       word.id + '" data-word="' + escapeA1(word.word) + '"' + (saved ? " disabled" : "") + '>' +
       (saved ? "✓ En mi colección" : "＋ Añadir a mis palabras") + '</button></article>';
@@ -7522,7 +7522,7 @@ function renderA1Lesson(lessonId) {
   lesson.examples.forEach(example => {
     html += '<article class="a1-example-card"><h3 class="polish-language"><em>' + escapeA1(example.polish) +
       '</em></h3><span class="language-label">POLACO</span><button type="button" class="polish-audio-button" data-polish-audio="' +
-      escapeA1(example.polish) + '">🔊 Escuchar</button><p>' + '<span class="spanish-language">' + escapeA1(example.translation) + '</span></p><span class="language-label">ESPAÑOL</span><p class="pronunciation">Pronunciación: ' + escapeA1(example.pronunciation) + '</p></article>';
+      escapeA1(example.polish) + '" aria-label="Escuchar en polaco" title="Reproducir audio en polaco">▶</button><p>' + '<span class="spanish-language">' + escapeA1(example.translation) + '</span></p><span class="language-label">ESPAÑOL</span><p class="pronunciation">Pronunciación: ' + escapeA1(example.pronunciation) + '</p></article>';
   });
 
   html += '</div></section><section class="a1-evaluation-panel"><div><span class="eyebrow">PRACTICA</span>' +
