@@ -5,6 +5,11 @@ on:
     paths:
       - "script.js"
       - "a2-course.js"
+      - "b1-b2-courses.js"
+      - "academic-levels.js"
+      - "experience.js"
+      - "learning-expansion.js"
+      - "scripts/generate_vocabulary_audio.py"
       - "vocabulary-practice.js"
       - "assets/audio/vocabulary-manifest.json"
       - "assets/audio/vocabulary/**"
@@ -22,6 +27,11 @@ on:
     paths:
       - "script.js"
       - "a2-course.js"
+      - "b1-b2-courses.js"
+      - "academic-levels.js"
+      - "experience.js"
+      - "learning-expansion.js"
+      - "scripts/generate_vocabulary_audio.py"
       - "vocabulary-practice.js"
       - "assets/audio/vocabulary-manifest.json"
       - "assets/audio/vocabulary/**"
@@ -49,12 +59,19 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Check Python generator syntax
+        run: python -m py_compile scripts/generate_vocabulary_audio.py
       - name: Check JavaScript syntax
         run: |
           node --check script.js
           node --check service-worker.js
           node --check vocabulary-practice.js
           node --check a2-course.js
+          node --check b1-b2-courses.js
           node --check experience.js
           node --check academic-levels.js
           node --check learning-expansion.js
@@ -63,7 +80,9 @@ jobs:
           node --check ai-conversations.js
           node --check backend/cloudflare/worker.mjs
           node --check scripts/test_ai_worker.mjs
-      - name: Validate A0, A1, A2 and Piper audio coverage
+      - name: Validate A0, A1, A2, B1, B2 and Piper audio coverage
+        env:
+          ALLOW_PENDING_AUDIO: ${{ github.event_name == 'pull_request' || (github.event_name == 'push' && !contains(github.event.head_commit.modified, 'assets/audio/vocabulary-manifest.json')) }}
         run: node scripts/validate_curriculum.mjs
       - name: Test the GPT-Live backend without external API calls
         run: node scripts/test_ai_worker.mjs

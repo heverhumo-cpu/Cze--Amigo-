@@ -62,6 +62,18 @@
         detail:available+" de "+total+" unidades disponibles. "+(Number(snapshot.completedLessonCount)||0)+" de "+(Number(snapshot.totalLessons)||18)+" lecciones completadas."
       };
     }
+    if(level==="B1"||level==="B2"){
+      const snapshot=safeSnapshot(window["CzeAmigo"+level]);
+      if(!snapshot)return{available:false,completed:0,total:TOTAL_UNITS,percent:0,status:"En preparación",detail:"El curso "+level+" todavía se está cargando."};
+      const completed=Number(snapshot.completedUnits)||0,total=Number(snapshot.totalUnits)||TOTAL_UNITS;
+      const available=Number(snapshot.availableUnits)||0;
+      const earned=snapshot.isComplete===true;
+      return{
+        available:available>0,completed,total,percent:Math.round(completed/total*100),earned,
+        status:earned?"Nivel completado":(available===total?"En curso":"En desarrollo"),
+        detail:available+" de "+total+" unidades disponibles. "+(Number(snapshot.completedLessonCount)||0)+" de "+(Number(snapshot.totalLessons)||18)+" lecciones completadas."
+      };
+    }
     return{
       available:false,completed:0,total:TOTAL_UNITS,percent:0,status:"En preparación",
       detail:"El itinerario está definido, pero las lecciones y evaluaciones todavía no están disponibles."

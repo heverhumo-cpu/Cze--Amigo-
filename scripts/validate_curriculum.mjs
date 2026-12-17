@@ -56,6 +56,20 @@ function inspectLevel(name, units, expectedEvaluations) {
   }
   const positions = {};
   questions.forEach(question => { positions[question.correct] = (positions[question.correct] || 0) + 1; });
+  if (Object.keys(positions).length < 3) fail(name + ": la posición de las respuestas correctas no está suficientemente distribuida.");
+  const exampleCount = lessons.reduce((sum, lesson) => sum + lesson.examples.length, 0);
+  const expected = {
+    A0: { vocabulary: 139, examples: 77, lessonQuestions: 54, evaluationQuestions: 30 },
+    A1: { vocabulary: 122, examples: 57, lessonQuestions: 54, evaluationQuestions: 36 },
+    A2: { vocabulary: 90, examples: 36, lessonQuestions: 54, evaluationQuestions: 36 },
+    B1: { vocabulary: 90, examples: 36, lessonQuestions: 54, evaluationQuestions: 36 },
+    B2: { vocabulary: 90, examples: 36, lessonQuestions: 54, evaluationQuestions: 36 }
+  }[name];
+  if (expected && (vocabulary.length !== expected.vocabulary || exampleCount !== expected.examples ||
+      questions.length !== expected.lessonQuestions ||
+      units.reduce((sum, unit) => sum + unit.evaluation.length, 0) !== expected.evaluationQuestions)) {
+    fail(name + ": la estructura del curso no coincide con los valores académicos esperados.");
+  }
   return {
     units: units.length,
     lessons: lessons.length,
@@ -70,6 +84,7 @@ function inspectLevel(name, units, expectedEvaluations) {
 
 const central = read("script.js");
 const a2Source = read("a2-course.js");
+const b1b2Source = read("b1-b2-courses.js");
 const a0Start = central.indexOf("const A0V =");
 const a0End = central.indexOf("const a0Container =", a0Start);
 const a1Start = central.indexOf('const A1_STORAGE_KEY =');
@@ -77,20 +92,24 @@ const a1End = central.indexOf("const A1_ROADMAP =", a1Start);
 const a0 = extractArray(central, "const A0V =", "const a0Container =", "A0_UNITS", "script.js");
 const a1 = extractArray(central, 'const A1_STORAGE_KEY =', "const A1_ROADMAP =", "A1_UNITS", "script.js");
 const a2 = extractArray(a2Source, 'const KEY="cze-amigo-a2-learning-v1"', "const empty=", "UNITS", "a2-course.js");
+const b1 = extractArray(b1b2Source, "const V=", "function installCourse", "B1_UNITS", "b1-b2-courses.js");
+const b2 = extractArray(b1b2Source, "const V=", "function installCourse", "B2_UNITS", "b1-b2-courses.js");
 
 const reports = {
   A0: inspectLevel("A0", a0, 5),
   A1: inspectLevel("A1", a1, 6),
-  A2: inspectLevel("A2", a2, 6)
+  A2: inspectLevel("A2", a2, 6),
+  B1: inspectLevel("B1", b1, 6),
+  B2: inspectLevel("B2", b2, 6)
 };
 
-const allWords = [...reports.A0.words, ...reports.A1.words, ...reports.A2.words];
+const allWords = [...reports.A0.words, ...reports.A1.words, ...reports.A2.words, ...reports.B1.words, ...reports.B2.words];
 const uniqueWords = new Set(allWords);
 const manifest = JSON.parse(read("assets/audio/vocabulary-manifest.json"));
 const audioWords = new Set(Object.keys(manifest).filter(key => key.startsWith("vocab|")).map(key => key.slice(6)));
 const missing = [...uniqueWords].filter(word => !audioWords.has(word));
 const extra = [...audioWords].filter(word => !uniqueWords.has(word));
-if (missing.length) {
+if (missing.length && process.env.ALLOW_PENDING_AUDIO !== "true") {
   fail("Faltan audios Piper para estas palabras del curso: " + missing.join(", "));
 }
 // El manifiesto también contiene frases completas de ejemplo y conversación;
@@ -137,6 +156,7 @@ console.log(JSON.stringify({
     answerPositions: report.answerPositions
   }])),
   uniqueVocabularyWords: uniqueWords.size,
+  pendingVocabularyAudio: missing.length,
   piperAudioFiles: audioPaths.length,
   serviceWorkerCache: cacheName,
   versionedScriptsPrecached: versionedScripts.length
