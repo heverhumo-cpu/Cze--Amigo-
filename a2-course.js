@@ -6,16 +6,26 @@ const KEY="cze-amigo-a2-learning-v1",XP={lesson:20,evaluation:25},$=(s,r=documen
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
 const V=(word,meaning,pronunciation)=>({word,meaning,pronunciation});
 const E=(polish,translation,pronunciation)=>({polish,translation,pronunciation});
+const orderOptions=(options,correctIndex,seed)=>{
+ const entries=options.map((value,index)=>({value,correct:index===correctIndex}));
+ let state=Array.from(seed).reduce((hash,char)=>((hash*31)+char.charCodeAt(0))>>>0,2166136261);
+ for(let i=entries.length-1;i>0;i--){
+  state=(Math.imul(state,1664525)+1013904223)>>>0;
+  const j=state%(i+1);
+  [entries[i],entries[j]]=[entries[j],entries[i]];
+ }
+ return{options:entries.map(entry=>entry.value),correct:entries.findIndex(entry=>entry.correct)};
+};
 const makeLesson=(id,title,objective,explanation,words,examples)=>{
  const vocabulary=words.map((w,i)=>({id:id+"-v"+(i+1),...V(...w)}));
  const first=vocabulary[0],second=vocabulary[1];
- const meaningOptions=[first.meaning,vocabulary[2].meaning,vocabulary[3].meaning].sort((a,b)=>((a.length*7+b.length*3)%11)-5);
- const reverseOptions=[vocabulary[2].word,second.word,vocabulary[3].word];
- const phraseOptions=[examples[1][0],examples[0][0],"Ninguna de las dos frases."];
+ const meaning=orderOptions([first.meaning,vocabulary[2].meaning,vocabulary[3].meaning],0,id+"-meaning");
+ const reverse=orderOptions([vocabulary[2].word,second.word,vocabulary[3].word],1,id+"-reverse");
+ const phrase=orderOptions([examples[1][0],examples[0][0],"Ninguna de las dos frases."],1,id+"-phrase");
  const questions=[
-  {question:"¿Qué significa «"+first.word+"»?",options:meaningOptions,correct:meaningOptions.indexOf(first.meaning),explanation:"«"+first.word+"» significa «"+first.meaning+"». Escucha su pronunciación y observa cómo se usa en contexto."},
-  {question:"¿Qué expresión significa «"+second.meaning+"»?",options:reverseOptions,correct:1,explanation:"La expresión correcta es «"+second.word+"»: "+second.meaning+"."},
-  {question:"¿Qué frase expresa «"+examples[0][1]+"»?",options:phraseOptions,correct:1,explanation:"La frase correcta es «"+examples[0][0]+"». Compara su estructura con la traducción."}
+  {question:"¿Qué significa «"+first.word+"»?",options:meaning.options,correct:meaning.correct,explanation:"«"+first.word+"» significa «"+first.meaning+"». Escucha su pronunciación y observa cómo se usa en contexto."},
+  {question:"¿Qué expresión significa «"+second.meaning+"»?",options:reverse.options,correct:reverse.correct,explanation:"La expresión correcta es «"+second.word+"»: "+second.meaning+"."},
+  {question:"¿Qué frase expresa «"+examples[0][1]+"»?",options:phrase.options,correct:phrase.correct,explanation:"La frase correcta es «"+examples[0][0]+"». Compara su estructura con la traducción."}
  ];
  return{id,title,objective,explanation,vocabulary,examples:examples.map(x=>E(...x)),questions};
 };
