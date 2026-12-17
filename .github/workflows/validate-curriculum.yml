@@ -55,6 +55,9 @@ on:
       - "ai-config.js"
       - "ai-conversations.js"
       - "ai-conversations.css"
+      - "learning-communication.js"
+      - "learning-communication.css"
+      - "scripts/test_communication_lab.mjs"
       - "backend/cloudflare/**"
       - ".github/workflows/validate-curriculum.yml"
   workflow_dispatch:
