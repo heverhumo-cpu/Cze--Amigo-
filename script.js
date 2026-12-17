@@ -6775,7 +6775,7 @@ function saveVocabularyReviewState() {
 }
 
 function getVocabularyCatalog() {
-  const sources = [window.CzeAmigoA0, window.CzeAmigoA1];
+  const sources = [window.CzeAmigoA0, window.CzeAmigoA1, window.CzeAmigoA2];
   const catalog = [];
   const seen = new Set();
 
