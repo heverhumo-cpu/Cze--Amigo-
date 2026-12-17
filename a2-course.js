@@ -8,11 +8,15 @@ const V=(word,meaning,pronunciation)=>({word,meaning,pronunciation});
 const E=(polish,translation,pronunciation)=>({polish,translation,pronunciation});
 const makeLesson=(id,title,objective,explanation,words,examples)=>{
  const vocabulary=words.map((w,i)=>({id:id+"-v"+(i+1),...V(...w)}));
- const questions=vocabulary.slice(0,3).map((w,i)=>{
-  const distractors=vocabulary.filter(x=>x!==w).slice(i,i+2).map(x=>x.meaning);
-  const options=[w.meaning,...distractors].sort((a,b)=>((a.length*7+b.length*3+i)%11)-5);
-  return{question:"¿Qué significa «"+w.word+"»?",options,correct:options.indexOf(w.meaning),explanation:"«"+w.word+"» significa «"+w.meaning+"». Escucha su pronunciación y observa cómo se usa en los ejemplos."};
- });
+ const first=vocabulary[0],second=vocabulary[1];
+ const meaningOptions=[first.meaning,vocabulary[2].meaning,vocabulary[3].meaning].sort((a,b)=>((a.length*7+b.length*3)%11)-5);
+ const reverseOptions=[vocabulary[2].word,second.word,vocabulary[3].word];
+ const phraseOptions=[examples[1][0],examples[0][0],"Ninguna de las dos frases."];
+ const questions=[
+  {question:"¿Qué significa «"+first.word+"»?",options:meaningOptions,correct:meaningOptions.indexOf(first.meaning),explanation:"«"+first.word+"» significa «"+first.meaning+"». Escucha su pronunciación y observa cómo se usa en contexto."},
+  {question:"¿Qué expresión significa «"+second.meaning+"»?",options:reverseOptions,correct:1,explanation:"La expresión correcta es «"+second.word+"»: "+second.meaning+"."},
+  {question:"¿Qué frase expresa «"+examples[0][1]+"»?",options:phraseOptions,correct:1,explanation:"La frase correcta es «"+examples[0][0]+"». Compara su estructura con la traducción."}
+ ];
  return{id,title,objective,explanation,vocabulary,examples:examples.map(x=>E(...x)),questions};
 };
 const makeUnit=(id,n,title,description,objective,lessons)=>({id,number:String(n).padStart(2,"0"),title,description,objective,lessons,evaluation:[lessons[0].questions[0],lessons[0].questions[1],lessons[1].questions[0],lessons[1].questions[1],lessons[2].questions[0],lessons[2].questions[1]]});
