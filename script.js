@@ -17,7 +17,7 @@ const STORAGE_KEYS = {
 };
 
 const XP_REWARDS = {
-  mission: 50,
+  mission: 25,
   lesson: 20,
   challenge: 10,
   dailyReview: 5,
@@ -3564,28 +3564,28 @@ if (passportApp) {
 // MOTOR DE MISIONES · PANTALLA PERSISTENTE Y CONTROL DELEGADO
 // ==================================================
 const MISSION_DATA = {
- "cafe-01": {id:"cafe-01",title:"Un café en Polonia",level:"A0",setting:"Cafetería",scene:"cafe",intro:"Entra en una cafetería, saluda, pide tu bebida y paga.",steps:[
+ "cafe-01": {id:"cafe-01",reward:25,title:"Un café en Polonia",level:"A0",setting:"Cafetería",scene:"cafe",intro:"Entra en una cafetería, saluda, pide tu bebida y paga.",steps:[
  {speaker:"Camarera",polish:"Dzień dobry!",translation:"¡Buenos días!",pronunciation:"DYEN DO-brɨ",question:"La camarera te saluda. ¿Qué respondes?",options:["Dzień dobry!","Dobranoc!","Do widzenia!"],correct:0,explanation:"Dzień dobry es un saludo educado durante el día."},
  {speaker:"Camarera",polish:"Co podać?",translation:"¿Qué le sirvo?",pronunciation:"tso PÓ-dach",question:"Quieres pedir un café. ¿Qué dices?",options:["Poproszę kawę.","Mam kawę.","Gdzie jest kawa?"],correct:0,explanation:"Poproszę kawę significa «Un café, por favor»."},
  {speaker:"Camarera",polish:"Z mlekiem czy bez?",translation:"¿Con leche o sin ella?",pronunciation:"z MLE-kyem CHɨ BES",question:"Quieres el café con leche. ¿Qué respondes?",options:["Z mlekiem, proszę.","Bez cukru.","Na wynos."],correct:0,explanation:"Z mlekiem significa «con leche»."},
  {speaker:"Camarera",polish:"Płatność kartą czy gotówką?",translation:"¿Pago con tarjeta o en efectivo?",pronunciation:"PUAT-noshch KAR-tong CHɨ go-TÚF-kong",question:"Vas a pagar con tarjeta. ¿Qué dices?",options:["Kartą, proszę.","Jestem z Kolumbii.","Poproszę herbatę."],correct:0,explanation:"Kartą significa «con tarjeta»."},
  {speaker:"Tú",polish:"Dziękuję, do widzenia!",translation:"¡Gracias, hasta luego!",pronunciation:"djen-KÚ-ye do vi-DZE-nya",question:"¿Cómo terminas la conversación?",options:["Dziękuję, do widzenia!","Dobranoc, dzień dobry!","Ile to kosztuje?"],correct:0,explanation:"Dziękuję, do widzenia es una despedida educada."}
  ]},
- "home-01": {id:"home-01",title:"Buscando vivienda",level:"A1",setting:"Agencia inmobiliaria",scene:"home",intro:"Pregunta por el alquiler, los gastos y visita un apartamento.",steps:[
+ "home-01": {id:"home-01",reward:20,title:"Buscando vivienda",level:"A1",setting:"Agencia inmobiliaria",scene:"home",intro:"Pregunta por el alquiler, los gastos y visita un apartamento.",steps:[
  {speaker:"Agente",polish:"Dzień dobry. W czym mogę pomóc?",translation:"Buenos días. ¿En qué puedo ayudarle?",pronunciation:"DYEN DO-brɨ. f CHɨM MÓ-ge PÓ-muts",question:"Buscas un apartamento. ¿Qué dices?",options:["Szukam mieszkania.","Mam pociąg.","Jestem głodny."],correct:0,explanation:"Szukam mieszkania significa «Busco un apartamento»."},
  {speaker:"Agente",polish:"Ile osób będzie mieszkać?",translation:"¿Cuántas personas vivirán allí?",pronunciation:"Í-le Ó-sup BEN-dje MYESH-kach",question:"Vivirás con otra persona. ¿Qué respondes?",options:["Dwie osoby.","Dwa bilety.","Dwie kawy."],correct:0,explanation:"Dwie osoby significa «dos personas»."},
  {speaker:"Agente",polish:"Czynsz wynosi dwa tysiące złotych.",translation:"El alquiler es de dos mil zlotys.",pronunciation:"CHɨNSH vi-NÓ-shi dva tɨ-SHON-tse ZUÓ-tɨh",question:"Quieres preguntar si los gastos están incluidos. ¿Qué dices?",options:["Czy opłaty są wliczone?","Gdzie jest przystanek?","O której zaczynam pracę?"],correct:0,explanation:"Czy opłaty są wliczone? pregunta si los gastos están incluidos."},
  {speaker:"Agente",polish:"Czy możemy obejrzeć mieszkanie?",translation:"¿Podemos ver el apartamento?",pronunciation:"CHɨ mo-ZHE-mi o-BEY-zhetch MYESH-ka-nye",question:"Aceptas la visita. ¿Qué respondes?",options:["Tak, chętnie.","Nie mam biletu.","Poproszę rachunek."],correct:0,explanation:"Tak, chętnie significa «Sí, con mucho gusto»."},
  {speaker:"Tú",polish:"Dziękuję za pomoc. Do zobaczenia!",translation:"Gracias por la ayuda. ¡Hasta la vista!",pronunciation:"djen-KÚ-ye za PÓ-mots do zo-ba-CHÉ-nya",question:"¿Cómo te despides del agente?",options:["Dziękuję za pomoc. Do zobaczenia!","Ile to kosztuje?","Nie rozumiem adresu."],correct:0,explanation:"Dziękuję za pomoc es una forma cortés de agradecer."}
  ]},
- "transport-01": {id:"transport-01",title:"Un viaje en tren",level:"A1",setting:"Estación de tren",scene:"transport",intro:"Compra un billete, encuentra el andén y confirma tu destino.",steps:[
+ "transport-01": {id:"transport-01",reward:20,title:"Un viaje en tren",level:"A1",setting:"Estación de tren",scene:"transport",intro:"Compra un billete, encuentra el andén y confirma tu destino.",steps:[
  {speaker:"Taquilla",polish:"Dzień dobry. Dokąd?",translation:"Buenos días. ¿Adónde?",pronunciation:"DYEN DO-brɨ DÓ-kont",question:"Quieres viajar a Gdańsk. ¿Qué pides?",options:["Poproszę bilet do Gdańska.","Poproszę kawę z mlekiem.","Szukam mieszkania."],correct:0,explanation:"Poproszę bilet do Gdańska significa «Un billete a Gdańsk, por favor»."},
  {speaker:"Taquilla",polish:"W jedną stronę czy w obie strony?",translation:"¿Solo ida o ida y vuelta?",pronunciation:"f YED-nong STRÓ-ne CHɨ f Ó-bye STRÓ-ni",question:"Necesitas un billete de ida y vuelta. ¿Qué dices?",options:["W obie strony, proszę.","Na peronie.","O siódmej rano."],correct:0,explanation:"W obie strony significa «ida y vuelta»."},
  {speaker:"Viajero",polish:"Z którego peronu odjeżdża pociąg?",translation:"¿De qué andén sale el tren?",pronunciation:"z KTÚ-re-go pe-RÓ-nu od-YEZH-zha PÓ-chong",question:"Quieres preguntar por el andén. ¿Qué dices?",options:["Z którego peronu?","Ile kosztuje mieszkanie?","Gdzie pracujesz?"],correct:0,explanation:"Z którego peronu? pregunta por el número de andén."},
  {speaker:"Información",polish:"Pociąg odjeżdża o dziesiątej.",translation:"El tren sale a las diez.",pronunciation:"PÓ-chong od-YEZH-zha o dje-SHON-tey",question:"¿Cómo confirmas que has entendido?",options:["Dobrze, dziękuję.","Nie mam domu.","Poproszę wodę."],correct:0,explanation:"Dobrze, dziękuję significa «De acuerdo, gracias»."},
  {speaker:"Tú",polish:"Przepraszam, gdzie jest peron drugi?",translation:"Disculpe, ¿dónde está el andén dos?",pronunciation:"pshe-PRA-sham gde yest PÉ-ron DRÚ-gi",question:"Necesitas encontrar el andén dos. ¿Qué dices?",options:["Przepraszam, gdzie jest peron drugi?","Mam dwadzieścia lat.","Jestem studentem."],correct:0,explanation:"Przepraszam es una forma educada de pedir ayuda."}
  ]},
- "work-01": {id:"work-01",title:"Tu primer día de trabajo",level:"A1",setting:"Lugar de trabajo",scene:"work",intro:"Habla con tus compañeros, pregunta por tus tareas y pide ayuda.",steps:[
+ "work-01": {id:"work-01",reward:20,title:"Tu primer día de trabajo",level:"A1",setting:"Lugar de trabajo",scene:"work",intro:"Habla con tus compañeros, pregunta por tus tareas y pide ayuda.",steps:[
  {speaker:"Compañero",polish:"Czy to twój pierwszy dzień?",translation:"¿Es tu primer día?",pronunciation:"CHɨ to tvuy PYER-fshɨ DYEN",question:"Es tu primer día. ¿Qué respondes?",options:["Tak, to mój pierwszy dzień.","Poproszę bilet.","Szukam mieszkania."],correct:0,explanation:"Tak, to mój pierwszy dzień significa «Sí, es mi primer día»."},
  {speaker:"Compañero",polish:"Gdzie była twoja poprzednia praca?",translation:"¿Dónde estaba tu trabajo anterior?",pronunciation:"GDYE Bɨ-ua TVÓ-ya po-PSHED-nya PRA-tsa",question:"Quieres decir que tu trabajo anterior estaba en Colombia. ¿Qué dices?",options:["Moja poprzednia praca była w Kolumbii.","Mieszkam na dworcu.","Jadę do Gdańska."],correct:0,explanation:"Moja poprzednia praca była w Kolumbii significa «Mi trabajo anterior estaba en Colombia». La frase evita cambiar la forma verbal según el género."},
  {speaker:"Supervisor",polish:"Proszę zacząć od pakowania.",translation:"Por favor, empieza por el empaquetado.",pronunciation:"PRÓ-she ZA-chonch ot pa-ko-VA-nya",question:"Quieres preguntar dónde está tu puesto. ¿Qué dices?",options:["Gdzie mam pracować?","Ile kosztuje bilet?","Czy jest wolny pokój?"],correct:0,explanation:"Gdzie mam pracować? significa «¿Dónde debo trabajar?»."},
@@ -3613,8 +3613,8 @@ function updateMissionCardsDisplay(){
  Object.values(MISSION_DATA).forEach(function(m){
   const button=document.querySelector('[data-mission-start="'+m.id+'"]');
   const status=document.querySelector('[data-mission-status="'+m.id+'"]');
-  if(button){button.textContent=completed.has(m.id)?"Practicar de nuevo →":"Comenzar misión →";button.setAttribute("aria-label",(completed.has(m.id)?"Volver a practicar ":"Comenzar ")+m.title+". Recompensa única de 50 XP.");}
-  if(status)status.textContent=completed.has(m.id)?"Completada · práctica libre":"Disponible · 50 XP al completar por primera vez";
+  if(button){button.textContent=completed.has(m.id)?"Practicar de nuevo →":"Comenzar misión →";button.setAttribute("aria-label",(completed.has(m.id)?"Volver a practicar ":"Comenzar ")+m.title+". Recompensa única de "+m.reward+" XP.");}
+  if(status)status.textContent=completed.has(m.id)?"Completada · práctica libre":"Disponible · "+m.reward+" XP al completar por primera vez";
  });
  const count=document.getElementById("daily-missions-status");
  if(count){const done=Object.keys(MISSION_DATA).filter(id=>completed.has(id)).length;count.textContent=done+" de "+Object.keys(MISSION_DATA).length+" misiones completadas";}
@@ -3688,7 +3688,7 @@ function advanceMission(){const m=MISSION_DATA[activeMissionId];if(!m)return;act
 
 function finishMission(){
  const m=MISSION_DATA[activeMissionId];if(!m)return;stopMissionRecognition();
- const reward=completeMission(m.id,m.title,XP_REWARDS.mission),stage=document.getElementById("mission-stage");if(!stage)return;
+ const reward=completeMission(m.id,m.title,m.reward),stage=document.getElementById("mission-stage");if(!stage)return;
  if(!reward.saved){stage.innerHTML='<div class="mission-complete-card"><h1>No se pudo guardar el progreso</h1><p>Tu práctica ha terminado, pero no se han añadido puntos. Comprueba el almacenamiento del navegador y vuelve a intentarlo.</p><button type="button" class="primary-button" data-mission-action="save">Intentar guardar de nuevo</button><button type="button" class="secondary-button" data-mission-action="exit">Volver a misiones</button></div>';return;}
  renderProgress();const msg=reward.awarded?"¡Has ganado "+reward.amount+" XP!":"La recompensa de esta misión ya estaba conseguida. Puedes practicar todas las veces que quieras.";
  stage.innerHTML='<div class="mission-complete-card"><div class="mission-complete-art">'+missionIllustration(m.scene,m.setting)+'</div><p class="eyebrow">MISIÓN COMPLETADA</p><h1>¡Gratulacje!</h1><h2>'+escapeMissionText(m.title)+'</h2><p>'+escapeMissionText(msg)+'</p><button type="button" class="primary-button" data-mission-action="replay">Practicar esta misión otra vez →</button><button type="button" class="secondary-button" data-mission-action="exit">Volver a misiones</button></div>';
