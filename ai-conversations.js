@@ -34,7 +34,7 @@ function render(){
   '<div class="ai-voice-actions"><button type="button" class="primary-button" data-ai-action="start" '+(!endpoint||active||starting?"disabled":"")+'>▶ Iniciar conversación</button><button type="button" class="secondary-button" data-ai-action="mute" disabled>Silenciar micrófono</button><button type="button" class="secondary-button" data-ai-action="stop" disabled>Terminar</button></div>'+
   '<div id="ai-voice-transcript" class="ai-voice-transcript" aria-live="polite"><p class="ai-transcript-placeholder">Aquí aparecerá la transcripción mientras habláis.</p></div>'+
   '<audio id="ai-voice-output" autoplay playsinline></audio>'+
-  '<p class="ai-voice-note">La conversación tiene un límite inicial de cinco minutos por sesión. La voz se factura por uso de API, aparte de ChatGPT; no se iniciará ninguna sesión mientras el servidor no esté configurado.</p>'+
+  '<p class="ai-voice-note">La sesión tiene un límite inicial de cinco minutos. GPT-Live 1.1 cuesta actualmente 0,05 USD por minuto activo y 0,02 USD por minuto en espera. La API se factura aparte de ChatGPT. No se inicia ninguna sesión mientras el servidor no esté configurado.</p>'+
  '</section>';
  audioElement=host.querySelector("#ai-voice-output");
 }
@@ -44,7 +44,7 @@ function setControls(){
  const stop=host.querySelector('[data-ai-action="stop"]');
  if(start)start.disabled=!endpoint||!!active||starting;
  if(mute)mute.disabled=!active;
- if(stop)stop.disabled=!active;
+ if(stop)stop.disabled=!active||!!active.closing;
  host.querySelectorAll("[data-ai-character]").forEach(button=>{
   button.disabled=!!active||starting;
   button.classList.toggle("is-selected",button.dataset.aiCharacter===selected);
@@ -170,6 +170,8 @@ async function stopSession(message="Conversación terminada."){
  if(timer){clearTimeout(timer);timer=null;}
  const current=active;
  if(current){
+  if(current.closing)return;
+  current.closing=true;setControls();
   status("Cerrando la sesión de voz…","info");
   let finalUsage=null;
   if(current.channel?.readyState==="open"){
