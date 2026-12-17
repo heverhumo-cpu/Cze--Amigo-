@@ -24,7 +24,7 @@
     {id:"clinic",icon:"🏥",name:"Centro médico",pl:"Przychodnia",goal:"Dar datos básicos y describir cómo te encuentras.",line:"Źle się czuję.",es:"Me encuentro mal.",pron:"ZHLE she CHÚ-ye",tag:"Salud"},
     {id:"work",icon:"🧰",name:"Trabajo",pl:"Praca",goal:"Pedir que repitan una instrucción y confirmar tareas.",line:"Czy możesz powtórzyć?",es:"¿Puedes repetir?",pron:"chi MÓ-zhesh pov-TÚ-zhich",tag:"Trabajo"},
     {id:"office",icon:"🏢",name:"Oficina pública",pl:"Urząd",goal:"Preguntar dónde presentar un documento.",line:"Gdzie mam złożyć dokumenty?",es:"¿Dónde debo presentar los documentos?",pron:"GDYE mam ZWÓ-zhich do-ku-MÉN-ti",tag:"Trámites"},
-    {id:"city",icon:"🧭",name:"Ciudad",pl:"Miasto",goal:"Pedir indicaciones y orientarte.",line:"Gdzie jest przystanek?",es:"¿Dónde está la parada?",pron:"GDYE yest PSHI-sta-nek",tag:"Orientación"},
+    {id:"city",icon:"🧭",name:"Ciudad",pl:"Miasto",goal:"Pedir indicaciones y orientarte.",line:"Gdzie jest przystanek?",es:"¿Dónde está la parada?",pron:"GDYE yest PSHɨ-sta-nek",tag:"Orientación"},
     {id:"park",icon:"🌳",name:"Parque",pl:"Park",goal:"Hablar del tiempo libre y hacer planes.",line:"Czy masz czas na spacer?",es:"¿Tienes tiempo para dar un paseo?",pron:"chi MASH chas na SPÁ-tser",tag:"Tiempo libre"}
   ];
   const conversations={
@@ -75,9 +75,9 @@
     ["personas","👩","kobieta","mujer","ko-BYÉ-ta"],["personas","👨","mężczyzna","hombre","men-CHÍZ-na"],["personas","👧","dziecko","niño/a","DZHÉTS-ko"],["personas","👨‍👩‍👧","rodzina","familia","ro-DZÍ-na"],
     ["acciones","🚌","jechać","ir en vehículo","YÉ-hach"],["acciones","🚶","iść","ir a pie","ISHCH"],["acciones","🛍️","kupować","comprar","ku-po-VACH"],["acciones","🗣️","mówić","hablar","MÚ-vich"],
     ["comida","🍓","truskawka","fresa","trus-KÁF-ka"],["comida","🍌","banan","plátano","BÁ-nan"],["comida","🍅","pomidor","tomate","po-MÍ-dor"],["comida","🥕","marchewka","zanahoria","mar-JÉF-ka"],["comida","🍚","ryż","arroz","RISH"],["comida","🍲","zupa","sopa","ZÚ-pa"],
-    ["lugares","🏫","szkoła","escuela","SHKÓ-ua"],["lugares","🏦","bank","banco","BANK"],["lugares","📮","poczta","correo","PÓCH-ta"],["lugares","🏬","centrum handlowe","centro comercial","TSÉN-trum jan-DLÓ-ve"],["lugares","🚏","przystanek","parada","PSHI-sta-nek"],
-    ["personas","👶","niemowlę","bebé","nye-MÓV-le"],["personas","👩‍⚕️","lekarka","médica","le-KÁR-ka"],["personas","👨‍🏫","nauczyciel","profesor","nau-CHI-tsyel"],["personas","👵","babcia","abuela","BÁP-cha"],
-    ["acciones","🧹","sprzątać","limpiar","SPSHON-tach"],["acciones","🍳","gotować","cocinar","go-to-VACH"],["acciones","📖","czytać","leer","CHI-tach"],["acciones","✍️","pisać","escribir","PÍ-sach"],["acciones","😴","spać","dormir","SPACH"]
+    ["lugares","🏫","szkoła","escuela","SHKÓ-ua"],["lugares","🏦","bank","banco","BANK"],["lugares","📮","poczta","correo","PÓCH-ta"],["lugares","🏬","centrum handlowe","centro comercial","TSÉN-trum jan-DLÓ-ve"],["lugares","🚏","przystanek","parada","PSHɨ-sta-nek"],
+    ["personas","👶","niemowlę","bebé","nye-MÓV-le"],["personas","👩‍⚕️","lekarka","médica","le-KÁR-ka"],["personas","👨‍🏫","nauczyciel","profesor","nau-CHɨ-tsyel"],["personas","👵","babcia","abuela","BÁP-cha"],
+    ["acciones","🧹","sprzątać","limpiar","SPSHON-tach"],["acciones","🍳","gotować","cocinar","go-to-VACH"],["acciones","📖","czytać","leer","CHɨ-tach"],["acciones","✍️","pisać","escribir","PÍ-sach"],["acciones","😴","spać","dormir","SPACH"]
   ];
   const cases=[
     ["mianownik","Nominativo","Identifica quién o qué es, está o realiza la acción. Es la forma que suele aparecer en los diccionarios.","To jest moja siostra.","Esta es mi hermana.","To jest…","siostra · dziecko · nowy dom","Sujeto de la oración y construcciones como «to jest…».","No lo confundas con el acusativo: la forma depende de la función de la palabra."],
