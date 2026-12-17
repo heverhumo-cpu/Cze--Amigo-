@@ -52,3 +52,6 @@
 .pw-certificate.is-earned>span{background:#B5C94A}
 .pw-receipt{margin-top:12px;padding:12px;border-radius:11px;background:#fff;border:1px dashed rgba(96,75,61,.25)}
 .pw-receipt p{margin:5px 0;font-size:.82rem}
+
+.pw-story-pronunciation{display:block;margin:8px 0 12px;color:#806D5B;font-size:.78rem}
+.pw-certificate .pw-secondary{margin-top:5px}
