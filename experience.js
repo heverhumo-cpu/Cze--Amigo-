@@ -74,8 +74,11 @@
     baseWords.forEach(w=>{if(!map.has(w.id))map.set(w.id,{id:w.id,word:w.pl,meaning:w.es,pronunciation:w.say});});
     return [...map.values()].map(w=>({id:w.id,pl:w.word,es:w.meaning,say:w.pronunciation||""}));
   }
+  function alexCharacterMarkup(extra=""){
+    return '<span class="alex-character '+extra+'" role="img" aria-label="Álex, el águila de Cześć Amigo"><img class="alex-body" src="assets/mascot/alex-character.webp" alt=""><img class="alex-wing" src="assets/mascot/alex-wing.webp" alt=""><span class="alex-blink" aria-hidden="true"></span></span>';
+  }
   function mascot(mood="idle",message="¡Vamos paso a paso! Cada intento te enseña algo."){
-    return '<div class="eagle-mascot is-'+esc(mood)+'"><img src="alex-mascot.svg" alt="Águila de Cześć Amigo"></div><div class="eagle-speech" aria-live="polite">'+esc(message)+'</div>';
+    return '<div class="eagle-mascot is-'+esc(mood)+'">'+alexCharacterMarkup("alex-character--experience")+'</div><div class="eagle-speech" aria-live="polite">'+esc(message)+'</div>';
   }
   function panelButton(text,action,extra=""){return '<button type="button" class="experience-action '+extra+'" data-exp-action="'+action+'">'+text+'</button>';}
   function speak(text,rate=.86){
@@ -351,7 +354,7 @@
   render();
   const companion=document.createElement("aside");
   companion.className="eagle-companion";
-  companion.innerHTML='<button type="button" class="eagle-companion-toggle" aria-label="Abrir el asistente Álex" aria-expanded="false"><img src="alex-mascot.svg" alt="Álex, mascota de Cześć Amigo"><span class="alex-companion-dot" aria-hidden="true"></span></button><section class="eagle-companion-bubble" aria-label="Asistente Álex" hidden><div class="alex-bubble-heading"><strong>¡Cześć! Soy Álex</strong><button type="button" data-alex-action="close" aria-label="Cerrar">×</button></div><p class="alex-message" aria-live="polite">Estoy contigo en toda tu aventura. ¿Qué hacemos?</p><div class="alex-actions"><button type="button" data-alex-action="hint">💡 Pista</button><button type="button" data-alex-action="cheer">⭐ Ánimo</button><button type="button" data-alex-action="phrase">🔊 Frase polaca</button><button type="button" data-alex-action="quiz">🎯 Mini reto</button></div><div class="alex-quiz" hidden><strong>¿Qué significa esta expresión?</strong><p class="alex-quiz-word"></p><div class="alex-quiz-options"></div><small class="alex-quiz-feedback" aria-live="polite"></small></div><a class="alex-practice-link" href="#laboratorio">Practicar con Álex →</a></section>';
+  companion.innerHTML='<button type="button" class="eagle-companion-toggle" aria-label="Abrir el asistente Álex" aria-expanded="false">'+alexCharacterMarkup("alex-character--compact")+'<span class="alex-companion-dot" aria-hidden="true"></span></button><section class="eagle-companion-bubble" aria-label="Asistente Álex" hidden><div class="alex-bubble-heading"><strong>¡Cześć! Soy Álex</strong><button type="button" data-alex-action="close" aria-label="Cerrar">×</button></div><p class="alex-message" aria-live="polite">Estoy contigo en toda tu aventura. ¿Qué hacemos?</p><div class="alex-actions"><button type="button" data-alex-action="hint">💡 Pista</button><button type="button" data-alex-action="cheer">⭐ Ánimo</button><button type="button" data-alex-action="phrase">🔊 Frase polaca</button><button type="button" data-alex-action="quiz">🎯 Mini reto</button></div><div class="alex-quiz" hidden><strong>¿Qué significa esta expresión?</strong><p class="alex-quiz-word"></p><div class="alex-quiz-options"></div><small class="alex-quiz-feedback" aria-live="polite"></small></div><a class="alex-practice-link" href="#laboratorio">Practicar con Álex →</a></section>';
   document.body.appendChild(companion);
   const companionToggle=$(".eagle-companion-toggle",companion),companionBubble=$(".eagle-companion-bubble",companion);
   const alexMessage=$(".alex-message",companion),alexQuiz=$(".alex-quiz",companion);
@@ -363,7 +366,7 @@
   ];
   let alexQuizIndex=0;
   const alexSay=(message)=>{if(alexMessage)alexMessage.textContent=message;};
-  const alexReact=(mood="excited")=>{companionToggle.classList.remove("is-excited","is-thinking","is-proud");companionToggle.classList.add("is-"+mood);};
+  const alexReact=(mood="excited")=>{companionToggle.classList.remove("is-excited","is-thinking","is-proud","is-idle");companionToggle.classList.add("is-"+mood);const hero=document.querySelector("#inicio .welcome-mascot");if(hero){hero.classList.remove("is-excited","is-thinking","is-proud");hero.classList.add("is-"+mood);}};
   const alexCurrentScreen=()=>{const visible=[...document.querySelectorAll("[data-screen]")].find(node=>!node.hidden&&getComputedStyle(node).display!=="none");return visible?.getAttribute("data-screen")||"inicio";};
   const alexHint=()=>{const screen=alexCurrentScreen();const hints={inicio:"¡Buen comienzo! Elige una unidad corta y practica un poco cada día. La constancia vale más que correr.",cursos:"Consejo: escucha primero la frase, repítela en voz alta y después intenta recordarla sin mirar la traducción.",misiones:"En las misiones, piensa qué dirías en una situación real. No pasa nada si te equivocas: puedes volver a intentarlo.",pasaporte:"Tu pasaporte recoge lo que vas descubriendo. Cada lugar nuevo es una oportunidad para aprender palabras y cultura.",perfil:"Mira tu progreso con calma. Los errores también forman parte del aprendizaje.",laboratorio:"Escucha la frase completa, fíjate en el acento y repítela intentando mantener el ritmo del polaco."};return hints[screen]||"Divide la actividad en pasos pequeños: comprende, escucha, repite y luego responde."};
   const renderAlexQuiz=()=>{const item=alexQuizData[alexQuizIndex%alexQuizData.length];$(".alex-quiz-word",companion).textContent="«"+item.pl+"»";$(".alex-quiz-options",companion).innerHTML=item.options.map(option=>'<button type="button" data-alex-choice="'+esc(option)+'">'+esc(option)+'</button>').join("");$(".alex-quiz-feedback",companion).textContent="";};
@@ -376,7 +379,7 @@
   });
   companion.addEventListener("click",event=>{
     const action=event.target.closest("[data-alex-action]")?.dataset.alexAction;
-    if(action==="close"){companionBubble.hidden=true;companionToggle.setAttribute("aria-expanded","false");return;}
+    if(action==="close"){companionBubble.hidden=true;companionToggle.setAttribute("aria-expanded","false");alexReact("idle");return;}
     if(action==="hint"){alexQuiz.hidden=true;alexSay(alexHint());alexReact("thinking");return;}
     if(action==="cheer"){alexQuiz.hidden=true;alexSay("¡Tú puedes! No necesitas hablar perfecto hoy. Una frase nueva cada día ya es un avance.");alexReact("proud");return;}
     if(action==="phrase"){alexQuiz.hidden=true;alexSay("«Powoli, ale do przodu» significa «Despacio, pero hacia delante». ¡Vamos paso a paso!");speak("Powoli, ale do przodu.");alexReact("excited");return;}
