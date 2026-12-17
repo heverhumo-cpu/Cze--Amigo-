@@ -29,7 +29,7 @@ function render(){
   '<div class="ai-voice-intro"><span class="eyebrow">CONVERSACIÓN ORAL CON IA</span><h2>Habla con personajes polacos</h2><p>Elige a una persona, selecciona tu nivel y conversa con voz y micrófono en tiempo real. No son diálogos cerrados: el personaje escucha y responde a lo que dices.</p></div>'+
   '<div class="ai-character-grid">'+characters.map(item=>'<button type="button" class="ai-character-card '+(item.id===selected?"is-selected":"")+'" data-ai-character="'+item.id+'" aria-pressed="'+(item.id===selected)+'" '+(active||starting?"disabled":"")+'><span class="ai-character-avatar ai-photo-'+item.photo+'" role="img" aria-label="Retrato ilustrado de '+item.name+'"></span><span class="ai-character-name">'+item.name+'</span><span class="ai-character-role">'+item.role+'</span><span class="ai-character-description">'+item.description+'</span></button>').join("")+'</div>'+
   '<div class="ai-voice-controls"><label for="ai-voice-level">Nivel de polaco</label><select id="ai-voice-level" '+(active||starting?"disabled":"")+'><option value="A0">A0 · Desde cero</option><option value="A1">A1 · Principiante</option><option value="A2">A2 · Elemental</option></select><p class="ai-voice-selected">Conversarás con <strong>'+selectedCharacter.name+'</strong>. El personaje adaptará el vocabulario y la longitud de sus frases a tu nivel.</p></div>'+
-  '<div class="ai-voice-consent"><strong>Antes de empezar</strong><p>Necesitarás permitir el micrófono. Tu voz se transmite a OpenAI para generar la conversación. Cześć Amigo no guarda el audio ni las transcripciones en este dispositivo. El almacenamiento de la sesión en el servicio está desactivado.</p></div>'+
+  '<div class="ai-voice-consent"><strong>Antes de empezar</strong><p>Tu voz se transmite a OpenAI para generar la conversación. Cześć Amigo no guarda el audio ni las transcripciones en este dispositivo. El almacenamiento de la sesión en el servicio está desactivado.</p><label class="ai-voice-consent-check"><input id="ai-voice-consent-check" type="checkbox"> Acepto usar el micrófono y enviar mi audio a OpenAI durante esta conversación.</label></div>'+
   '<div id="ai-voice-status" class="ai-voice-status" role="status" aria-live="polite" data-kind="info">'+(endpoint?"Selecciona un personaje y comienza cuando quieras.":"La conexión segura con el servidor de voz todavía no está configurada.")+'</div>'+
   '<div class="ai-voice-actions"><button type="button" class="primary-button" data-ai-action="start" '+(!endpoint||active||starting?"disabled":"")+'>▶ Iniciar conversación</button><button type="button" class="secondary-button" data-ai-action="mute" disabled>Silenciar micrófono</button><button type="button" class="secondary-button" data-ai-action="stop" disabled>Terminar</button></div>'+
   '<div id="ai-voice-transcript" class="ai-voice-transcript" aria-live="polite"><p class="ai-transcript-placeholder">Aquí aparecerá la transcripción mientras habláis.</p></div>'+
@@ -42,7 +42,7 @@ function setControls(){
  const start=host.querySelector('[data-ai-action="start"]');
  const mute=host.querySelector('[data-ai-action="mute"]');
  const stop=host.querySelector('[data-ai-action="stop"]');
- if(start)start.disabled=!endpoint||!!active||starting;
+ if(start)start.disabled=!endpoint||!host.querySelector("#ai-voice-consent-check")?.checked||!!active||starting;
  if(mute)mute.disabled=!active;
  if(stop)stop.disabled=!active||!!active.closing;
  host.querySelectorAll("[data-ai-character]").forEach(button=>{
@@ -121,6 +121,7 @@ function waitForIce(peer,timeout=9000){
 async function startSession(){
  if(starting||active)return;
  if(!endpoint){status("El servidor de voz aún no está configurado. No se ha iniciado ninguna sesión.","error");return;}
+ if(!host.querySelector("#ai-voice-consent-check")?.checked){status("Antes de empezar, confirma que aceptas el uso del micrófono y el envío de audio a OpenAI.","error");return;}
  if(!window.RTCPeerConnection||!navigator.mediaDevices?.getUserMedia){
   status("Este navegador no permite iniciar una conversación WebRTC con micrófono. Actualiza el navegador o utiliza otro compatible.","error");return;
  }
@@ -204,6 +205,9 @@ function toggleMute(){
  const button=host.querySelector('[data-ai-action="mute"]');
  if(button)button.textContent=muted?"Silenciar micrófono":"Activar micrófono";
 }
+host.addEventListener("change",event=>{
+ if(event.target?.id==="ai-voice-consent-check")setControls();
+});
 host.addEventListener("click",event=>{
  const characterButton=event.target.closest("[data-ai-character]");
  if(characterButton&&!active&&!starting){
