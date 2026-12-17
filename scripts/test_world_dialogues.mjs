@@ -16,6 +16,10 @@ for (const [role, conversation] of Object.entries(conversations)) {
     const turns = conversation.turns.filter(turn => (turn.level || "A1") === level);
     const expected = level === "A1" ? 3 : (role === "work" || role === "office" ? 3 : 0);
     assert.equal(turns.length, expected, role + " · " + level);
+    if ((level === "B1" || level === "B2") && expected) {
+      const positions = turns.map(turn => turn.opts.findIndex(option => option[2] === 1));
+      assert.equal(new Set(positions).size, 3, role + " · " + level + " · respuestas distribuidas");
+    }
     for (const [index, turn] of turns.entries()) {
       assert.ok(turn.pl && turn.es && turn.reply && turn.next, role + " · " + level + " · turno " + index);
       assert.equal(turn.opts.length, 3, role + " · " + level + " · opciones");
