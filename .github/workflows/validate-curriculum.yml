@@ -12,7 +12,6 @@ on:
       - "experience.js"
       - "learning-expansion.js"
       - "scripts/generate_vocabulary_audio.py"
-      - "scripts/test_pronunciation.mjs"
       - "assets/audio/vocabulary-manifest.json"
       - "assets/audio/vocabulary/**"
       - "index.html"
@@ -48,10 +47,8 @@ on:
       - "backend/cloudflare/**"
       - ".github/workflows/validate-curriculum.yml"
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
   curriculum:
     runs-on: ubuntu-latest
