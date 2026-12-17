@@ -5722,3 +5722,9 @@ textarea:focus-visible {
     padding: 9px !important;
   }
 }
+
+/* BOTONES DE AUDIO · morado cultural de Cześć Amigo */
+.audio-play-button,.polish-audio-button,.mission-audio-button{display:inline-grid;place-items:center;flex:0 0 42px;width:42px;height:42px;min-width:42px;min-height:42px;margin:6px 0;padding:0;border:1px solid rgba(120,61,181,.25);border-radius:13px;background:#F5EFFA;color:#783DB5;font-size:19px;font-weight:900;line-height:1;cursor:pointer;}
+.audio-play-button:hover,.polish-audio-button:hover,.mission-audio-button:hover{background:#EDE1F7;color:#783DB5;}
+.audio-play-button:disabled,.polish-audio-button:disabled,.mission-audio-button:disabled{opacity:.7;cursor:wait;}
+.audio-play-button:focus-visible,.polish-audio-button:focus-visible,.mission-audio-button:focus-visible{outline:3px solid rgba(120,61,181,.35);outline-offset:3px;}

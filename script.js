@@ -2480,10 +2480,8 @@ function normalizePolishAudioText(value) {
     .trim();
 }
 
-function polishAudioIdleLabel(text) {
-  return POLISH_AUDIO_RECORDINGS[normalizePolishAudioText(text)]
-    ? "🔊 Escuchar"
-    : "🔊 Voz del dispositivo";
+function polishAudioIdleLabel() {
+  return "▶";
 }
 
 function polishAudioButton(text, extraClass = "") {
@@ -2493,7 +2491,7 @@ function polishAudioButton(text, extraClass = "") {
   button.dataset.polishAudio = text;
   button.setAttribute("aria-label", "Escuchar en polaco: " + text);
   const recording = POLISH_AUDIO_RECORDINGS[normalizePolishAudioText(text)];
-  button.textContent = polishAudioIdleLabel(text);
+  button.textContent = "▶";
   button.title = recording
     ? "Grabación humana en polaco · " + recording.author + " · " + recording.license
     : "Usa una voz polaca instalada en el dispositivo; esta alternativa es voz sintética, no una grabación humana.";
@@ -2529,129 +2527,45 @@ if ("speechSynthesis" in window && typeof window.speechSynthesis.addEventListene
   });
 }
 
-function playPolishAudio(text, button) {
-  const recording = POLISH_AUDIO_RECORDINGS[normalizePolishAudioText(text)];
-
-  if (pendingPolishVoiceTimer !== null) {
-    window.clearTimeout(pendingPolishVoiceTimer);
-    pendingPolishVoiceTimer = null;
-  }
-  waitingForPolishVoice = false;
-
-  if (activePolishAudio) {
-    activePolishAudio.pause();
-    if (activePolishAudioButton) {
-      activePolishAudioButton.disabled = false;
-      activePolishAudioButton.textContent = polishAudioIdleLabel(activePolishAudioButton.dataset.polishAudio);
-    }
-    activePolishAudio = null;
-    activePolishAudioButton = null;
-  }
-
-  if (activePolishSpeechButton) {
-    activePolishSpeechButton.disabled = false;
-    activePolishSpeechButton.textContent = polishAudioIdleLabel(activePolishSpeechButton.dataset.polishAudio);
-    activePolishSpeechButton = null;
-  }
-
-  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-
-  if (recording) {
-    const audioUrl = "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(recording.file);
-    const audio = new Audio(audioUrl);
-    activePolishAudio = audio;
-    activePolishAudioButton = button;
-    button.setAttribute("aria-live", "polite");
-    button.disabled = true;
-    button.textContent = "▶ Reproduciendo";
-
-    audio.addEventListener("ended", () => {
-      button.disabled = false;
-      button.textContent = polishAudioIdleLabel(text);
-      activePolishAudio = null;
-      activePolishAudioButton = null;
-    }, { once: true });
-
-    audio.addEventListener("error", () => {
-      button.disabled = false;
-      button.textContent = "Audio no disponible";
-      activePolishAudio = null;
-      activePolishAudioButton = null;
-    }, { once: true });
-
-    audio.play().catch(() => {
-      button.disabled = false;
-      button.textContent = "Toca para volver a intentar";
-      activePolishAudio = null;
-      activePolishAudioButton = null;
-    });
-    return;
-  }
-
-  if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
-    button.disabled = false;
-    button.textContent = "Audio no disponible";
-    return;
-  }
-
-  const voices = window.speechSynthesis.getVoices();
-  const polishVoice = voices.find(voice => /^pl([_-]|$)/i.test(voice.lang));
-
-  if (!polishVoice) {
-    if (voices.length === 0 && typeof window.speechSynthesis.addEventListener === "function") {
-      activePolishSpeechButton = button;
-      waitingForPolishVoice = true;
-      button.setAttribute("aria-live", "polite");
-      button.disabled = true;
-      button.textContent = "Cargando voz polaca…";
-      button.title = "El navegador está cargando las voces disponibles.";
-
-      pendingPolishVoiceTimer = window.setTimeout(() => {
-        if (activePolishSpeechButton !== button) return;
-        activePolishSpeechButton = null;
-        pendingPolishVoiceTimer = null;
-        waitingForPolishVoice = false;
-        button.disabled = false;
-        button.textContent = "Voz polaca no disponible";
-        button.title = "No se encontró una voz polaca en este dispositivo. No se utilizará una voz de otro idioma.";
-      }, 2500);
-      return;
-    }
-
-    button.disabled = false;
-    button.textContent = "Voz polaca no instalada";
-    button.title = "Este dispositivo no ofrece una voz polaca. No se sustituirá por una voz de otro idioma.";
-    return;
-  }
-
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = "pl-PL";
-  utterance.voice = polishVoice;
-  utterance.rate = 0.88;
-  utterance.onend = () => {
-    button.disabled = false;
-    button.textContent = polishAudioIdleLabel(text);
-    if (activePolishSpeechButton === button) activePolishSpeechButton = null;
-  };
-  utterance.onerror = () => {
-    button.disabled = false;
-    button.textContent = "No se pudo reproducir";
-    if (activePolishSpeechButton === button) activePolishSpeechButton = null;
-  };
-
-  activePolishSpeechButton = button;
-  button.setAttribute("aria-live", "polite");
-  button.disabled = true;
-  button.textContent = "▶ Reproduciendo";
-  window.speechSynthesis.speak(utterance);
+function resetPolishAudioButton(button, text) {
+  if (!button) return;
+  button.disabled = false;
+  button.textContent = "▶";
+  button.setAttribute("aria-label", "Escuchar en polaco: " + text);
 }
 
-document.addEventListener("click", event => {
-  const button = event.target.closest("[data-polish-audio]");
-  if (!button) return;
-  event.preventDefault();
-  playPolishAudio(button.dataset.polishAudio || "", button);
-});
+function playPolishAudio(text, button) {
+  if (button === activePolishAudioButton && activePolishAudio) { activePolishAudio.pause(); activePolishAudio.currentTime = 0; activePolishAudio = null; activePolishAudioButton = null; resetPolishAudioButton(button, text); return; }
+  if (button === activePolishSpeechButton && window.speechSynthesis?.speaking) { window.speechSynthesis.cancel(); activePolishSpeechButton = null; resetPolishAudioButton(button, text); return; }
+  const recording = POLISH_AUDIO_RECORDINGS[normalizePolishAudioText(text)];
+  if (pendingPolishVoiceTimer !== null) { window.clearTimeout(pendingPolishVoiceTimer); pendingPolishVoiceTimer = null; }
+  waitingForPolishVoice = false;
+  if (activePolishAudio) { activePolishAudio.pause(); resetPolishAudioButton(activePolishAudioButton, activePolishAudioButton?.dataset.polishAudio || ""); activePolishAudio = null; activePolishAudioButton = null; }
+  if (activePolishSpeechButton) { resetPolishAudioButton(activePolishSpeechButton, activePolishSpeechButton.dataset.polishAudio || ""); activePolishSpeechButton = null; }
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  if (recording) {
+    const audio = new Audio("https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(recording.file)); activePolishAudio = audio; activePolishAudioButton = button;
+    button.disabled = false; button.textContent = "Ⅱ"; button.setAttribute("aria-label", "Detener audio en polaco: " + text); button.title = "Grabación humana en polaco · " + recording.author + " · " + recording.license;
+    audio.addEventListener("ended", () => { resetPolishAudioButton(button, text); activePolishAudio = null; activePolishAudioButton = null; }, { once: true });
+    audio.addEventListener("error", () => { resetPolishAudioButton(button, text); button.title = "No se pudo cargar esta grabación. Toca para volver a intentarlo."; activePolishAudio = null; activePolishAudioButton = null; }, { once: true });
+    audio.play().catch(() => { resetPolishAudioButton(button, text); button.title = "No se pudo reproducir. Toca para volver a intentarlo."; activePolishAudio = null; activePolishAudioButton = null; }); return;
+  }
+  if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") { button.title = "Este navegador no permite reproducir voz."; return; }
+  const voices = window.speechSynthesis.getVoices(), polishVoice = voices.find(voice => /^pl([_-]|$)/i.test(voice.lang));
+  if (!polishVoice) {
+    if (voices.length === 0 && typeof window.speechSynthesis.addEventListener === "function") {
+      activePolishSpeechButton = button; waitingForPolishVoice = true; button.disabled = true; button.textContent = "…"; button.setAttribute("aria-label", "Cargando voz polaca"); button.title = "El navegador está cargando las voces disponibles.";
+      pendingPolishVoiceTimer = window.setTimeout(() => { if (activePolishSpeechButton !== button) return; activePolishSpeechButton = null; pendingPolishVoiceTimer = null; waitingForPolishVoice = false; resetPolishAudioButton(button, text); button.title = "No se encontró una voz polaca en este dispositivo. No se utilizará una voz de otro idioma."; }, 2500); return;
+    }
+    button.title = "No hay una voz polaca instalada en este dispositivo. No se utilizará una voz de otro idioma."; return;
+  }
+  const utterance = new SpeechSynthesisUtterance(text); utterance.lang = "pl-PL"; utterance.voice = polishVoice; utterance.rate = 0.88;
+  utterance.onend = () => { resetPolishAudioButton(button, text); if (activePolishSpeechButton === button) activePolishSpeechButton = null; };
+  utterance.onerror = () => { resetPolishAudioButton(button, text); if (activePolishSpeechButton === button) activePolishSpeechButton = null; };
+  activePolishSpeechButton = button; button.disabled = false; button.textContent = "Ⅱ"; button.setAttribute("aria-label", "Detener audio en polaco: " + text); window.speechSynthesis.speak(utterance);
+}
+
+document.addEventListener("click", event => { const button = event.target.closest("[data-polish-audio]"); if (!button) return; event.preventDefault(); playPolishAudio(button.dataset.polishAudio || "", button); }, true);
 
 function commonsFileUrl(file, width = 900) {
   return "https://commons.wikimedia.org/wiki/Special:FilePath/" +
@@ -3729,7 +3643,7 @@ function renderMissionStage(){
  const order=s.options.map(function(_,i){return i;});
  for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
  const answers=order.map(function(i){return '<button type="button" class="mission-answer" data-mission-answer="'+i+'">'+escapeMissionText(s.options[i])+'</button>';}).join("");
- stage.innerHTML='<div class="mission-stage-wrap"><button type="button" class="mission-back-link" data-mission-action="exit">← Volver a misiones</button><header class="mission-stage-heading"><span class="eyebrow">'+m.level+' · '+escapeMissionText(m.setting)+'</span><h1>'+escapeMissionText(m.title)+'</h1><p>Etapa '+(activeMissionStep+1)+' de '+m.steps.length+'</p><div class="mission-progress-track"><span style="width:'+(((activeMissionStep+1)/m.steps.length)*100)+'%"></span></div></header><div class="mission-scene">'+missionIllustration(m.scene,m.setting)+'</div><section class="mission-dialogue-card"><span class="mission-speaker">'+escapeMissionText(s.speaker)+'</span><h2 lang="pl">'+escapeMissionText(s.polish)+'</h2><p>'+escapeMissionText(s.translation)+'</p><p class="pronunciation">Pronunciación aproximada: '+escapeMissionText(s.pronunciation)+'</p><button type="button" class="mission-audio-button" data-mission-action="listen">Escuchar diálogo</button></section><section class="mission-question"><h2>'+escapeMissionText(s.question)+'</h2><div class="mission-answer-list">'+answers+'</div><div class="mission-feedback" id="mission-feedback" aria-live="polite"></div><button type="button" class="primary-button mission-next" data-mission-action="next" hidden>Continuar →</button><button type="button" class="primary-button mission-next" data-mission-action="retry" hidden>Intentar de nuevo</button></section><section class="mission-speaking"><div class="mission-speaking-heading"><span class="mission-mic-symbol" aria-hidden="true">MIC</span><div><h2>Ahora dilo tú</h2><p>Pronuncia la frase y comprueba qué reconoce el sistema.</p></div></div><p class="mission-speech-target" lang="pl">'+escapeMissionText(getMissionExpectedReply(s))+'</p><button type="button" class="mission-mic-button" data-mission-action="microphone">Usar mi micrófono</button><p class="mission-privacy-note">El reconocimiento depende del navegador. Según el servicio disponible, el audio puede procesarse en el dispositivo o enviarse a un servicio de reconocimiento. No se guarda una grabación.</p><div class="mission-speech-result" id="mission-speech-result" aria-live="polite"></div><details class="mission-typing-fallback"><summary>¿No funciona el micrófono? Practicar escribiendo</summary><label for="mission-typed-answer">Escribe lo que dirías en polaco</label><input id="mission-typed-answer" type="text" autocomplete="off" lang="pl" placeholder="Escribe la frase en polaco"><button type="button" class="secondary-button" data-mission-action="check-typed">Comprobar texto</button></details></section></div>';
+ stage.innerHTML='<div class="mission-stage-wrap"><button type="button" class="mission-back-link" data-mission-action="exit">← Volver a misiones</button><header class="mission-stage-heading"><span class="eyebrow">'+m.level+' · '+escapeMissionText(m.setting)+'</span><h1>'+escapeMissionText(m.title)+'</h1><p>Etapa '+(activeMissionStep+1)+' de '+m.steps.length+'</p><div class="mission-progress-track"><span style="width:'+(((activeMissionStep+1)/m.steps.length)*100)+'%"></span></div></header><div class="mission-scene">'+missionIllustration(m.scene,m.setting)+'</div><section class="mission-dialogue-card"><span class="mission-speaker">'+escapeMissionText(s.speaker)+'</span><h2 lang="pl">'+escapeMissionText(s.polish)+'</h2><p>'+escapeMissionText(s.translation)+'</p><p class="pronunciation">Pronunciación aproximada: '+escapeMissionText(s.pronunciation)+'</p><button type="button" class="audio-play-button mission-audio-button" data-mission-action="listen" aria-label="Escuchar diálogo en polaco" title="Escuchar diálogo en polaco">▶</button></section><section class="mission-question"><h2>'+escapeMissionText(s.question)+'</h2><div class="mission-answer-list">'+answers+'</div><div class="mission-feedback" id="mission-feedback" aria-live="polite"></div><button type="button" class="primary-button mission-next" data-mission-action="next" hidden>Continuar →</button><button type="button" class="primary-button mission-next" data-mission-action="retry" hidden>Intentar de nuevo</button></section><section class="mission-speaking"><div class="mission-speaking-heading"><span class="mission-mic-symbol" aria-hidden="true">MIC</span><div><h2>Ahora dilo tú</h2><p>Pronuncia la frase y comprueba qué reconoce el sistema.</p></div></div><p class="mission-speech-target" lang="pl">'+escapeMissionText(getMissionExpectedReply(s))+'</p><button type="button" class="mission-mic-button" data-mission-action="microphone">Usar mi micrófono</button><p class="mission-privacy-note">El reconocimiento depende del navegador. Según el servicio disponible, el audio puede procesarse en el dispositivo o enviarse a un servicio de reconocimiento. No se guarda una grabación.</p><div class="mission-speech-result" id="mission-speech-result" aria-live="polite"></div><details class="mission-typing-fallback"><summary>¿No funciona el micrófono? Practicar escribiendo</summary><label for="mission-typed-answer">Escribe lo que dirías en polaco</label><input id="mission-typed-answer" type="text" autocomplete="off" lang="pl" placeholder="Escribe la frase en polaco"><button type="button" class="secondary-button" data-mission-action="check-typed">Comprobar texto</button></details></section></div>';
 }
 
 function normalizeMissionSpeech(value){return String(value||"").toLocaleLowerCase("pl-PL").normalize("NFC").replace(/[.,!?;:¿¡"'„”()]/g," ").replace(/\s+/g," ").trim();}
@@ -3759,9 +3673,14 @@ function startMissionMicrophone(){
  try{rec.start();}catch(error){if(out)out.textContent="No se pudo iniciar el micrófono. Comprueba los permisos del navegador.";activeSpeechRecognition=null;if(mic){mic.disabled=false;mic.textContent="Usar mi micrófono";}}
 }
 
-function listenToMissionPhrase(){
+function listenToMissionPhrase(button){
  const m=MISSION_DATA[activeMissionId],s=m&&m.steps[activeMissionStep];if(!s||!("speechSynthesis" in window))return;
- window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(s.polish);utterance.lang="pl-PL";utterance.rate=.88;window.speechSynthesis.speak(utterance);
+ if(window.speechSynthesis.speaking){window.speechSynthesis.cancel();if(button){button.textContent="▶";button.setAttribute("aria-label","Escuchar diálogo en polaco");}return;}
+ window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(s.polish);utterance.lang="pl-PL";utterance.rate=.88;
+ if(button){button.textContent="Ⅱ";button.setAttribute("aria-label","Detener audio en polaco");}
+ utterance.onend=()=>{if(button){button.textContent="▶";button.setAttribute("aria-label","Escuchar diálogo en polaco");}};
+ utterance.onerror=()=>{if(button){button.textContent="▶";button.setAttribute("aria-label","Escuchar diálogo en polaco");}};
+ window.speechSynthesis.speak(utterance);
 }
 
 function advanceMission(){const m=MISSION_DATA[activeMissionId];if(!m)return;activeMissionStep++;if(activeMissionStep>=m.steps.length){finishMission();return;}stopMissionRecognition();renderMissionStage();}
@@ -3782,7 +3701,7 @@ function handleMissionClick(event){
  if(action&&document.getElementById("mission-stage")&&document.getElementById("mission-stage").contains(action)){
   event.preventDefault();
   switch(action.dataset.missionAction){
-   case "listen":listenToMissionPhrase();break;
+   case "listen":listenToMissionPhrase(action);break;
    case "microphone":startMissionMicrophone();break;
    case "check-typed":{const input=document.getElementById("mission-typed-answer");if(input&&input.value.trim())showMissionSpeechResult(input.value,"typed");break;}
    case "next":advanceMission();break;
@@ -3983,7 +3902,7 @@ function renderInteractiveVocabularyScene(vocabulary, sceneLabel) {
       const pronunciation = escapeVisualWord(word.pronunciation || "");
       return '<article class="visual-word-card"><button type="button" class="visual-word-trigger" data-visual-toggle="' + id + '" aria-expanded="false" aria-controls="visual-detail-' + id + '">' +
         '<span class="visual-word-illustration" aria-hidden="true">' + getVisualWordIcon(word) + '</span><span class="visual-word-polish">' + polish + '</span><span class="visual-word-hint">Toca para descubrir</span></button>' +
-        '<div class="visual-word-detail" id="visual-detail-' + id + '" hidden><strong>' + meaning + '</strong><span>Pronunciación: ' + pronunciation + '</span><button type="button" class="polish-audio-button" data-polish-audio="' + polish + '">🔊 Escuchar</button></div></article>';
+        '<div class="visual-word-detail" id="visual-detail-' + id + '" hidden><strong>' + meaning + '</strong><span>Pronunciación: ' + pronunciation + '</span><button type="button" class="polish-audio-button" data-polish-audio="' + polish + '" aria-label="Escuchar en polaco" title="Reproducir audio en polaco">▶</button></div></article>';
     }).join("") + '</div></section>';
 }
 document.addEventListener("click", event => {
@@ -5766,7 +5685,7 @@ function renderA0Lesson(lessonId) {
       <article class="lesson-card">
         <div class="unit-content">
           <h3 class="polish-language"><em>${escapeA0(word.word)}</em></h3><span class="language-label">POLACO</span>
-          <button type="button" class="polish-audio-button" data-polish-audio="${escapeA0(word.word)}">🔊 Escuchar en polaco</button>
+          <button type="button" class="polish-audio-button" data-polish-audio="${escapeA0(word.word)}" aria-label="Escuchar en polaco" title="Reproducir audio en polaco">▶</button>
           <p class="spanish-language">${escapeA0(word.meaning)}</p><span class="language-label">ESPAÑOL</span>
 
           <p class="pronunciation">
@@ -5805,7 +5724,7 @@ function renderA0Lesson(lessonId) {
       <article class="feature-card">
         <div class="feature-content">
           <h3 class="polish-language"><em>${escapeA0(example.polish)}</em></h3><span class="language-label">POLACO</span>
-          <button type="button" class="polish-audio-button" data-polish-audio="${escapeA0(example.polish)}">🔊 Escuchar en polaco</button>
+          <button type="button" class="polish-audio-button" data-polish-audio="${escapeA0(example.polish)}" aria-label="Escuchar en polaco" title="Reproducir audio en polaco">▶</button>
           <p class="spanish-language">${escapeA0(example.translation)}</p><span class="language-label">ESPAÑOL</span>
 
           <p class="pronunciation">
@@ -6901,8 +6820,8 @@ function renderVocabularyLibraryList() {
       '<div class="vocab-card-heading"><div><span class="vocab-unit">' +
       escapeVocabulary(item.unitTitle) + '</span><h3>' + escapeVocabulary(item.word) +
       '</h3></div><button type="button" class="polish-audio-button" data-polish-audio="' +
-      escapeVocabulary(item.word) + '" aria-label="Escuchar ' + escapeVocabulary(item.word) +
-      '">🔊 Escuchar</button></div>' +
+      escapeVocabulary(item.word) + '" aria-label="Escuchar '+ escapeVocabulary(item.word) +
+      '" title="Reproducir audio en polaco">▶</button></div>' +
       '<p class="vocab-meaning">' + escapeVocabulary(item.meaning) + '</p>' +
       '<p class="vocab-pronunciation">Pronunciación: <strong>' +
       escapeVocabulary(item.pronunciation) + '</strong></p>' +
@@ -6966,7 +6885,7 @@ function renderVocabularyReview() {
       (vocabularyAnswerVisible
         ? '<div class="vocab-answer"><h3>' + escapeVocabulary(item.word) +
           '</h3><button type="button" class="polish-audio-button" data-polish-audio="' +
-          escapeVocabulary(item.word) + '">🔊 Escuchar</button><p>Pronunciación: <strong>' +
+          escapeVocabulary(item.word) + '" aria-label="Escuchar en polaco" title="Reproducir audio en polaco">▶</button><p>Pronunciación: <strong>' +
           escapeVocabulary(item.pronunciation) + '</strong></p></div>' +
           '<p class="vocab-grade-label">¿Qué tan fácil fue recordarla?</p>' +
           '<div class="vocab-grade-actions"><button type="button" class="vocab-grade again" data-vocab-action="again">Otra vez</button>' +
@@ -7591,7 +7510,7 @@ function renderA1Lesson(lessonId) {
     const saved = learned.has(word.id);
     html += '<article class="a1-word-card"><h3 class="polish-language"><em>' + escapeA1(word.word) + '</em></h3><span class="language-label">POLACO</span>' +
       '<button type="button" class="polish-audio-button" data-polish-audio="' +
-      escapeA1(word.word) + '">🔊 Escuchar</button><p>' + '<span class="spanish-language">' + escapeA1(word.meaning) + '</span></p><span class="language-label">ESPAÑOL</span><p class="pronunciation">Pronunciación: ' + escapeA1(word.pronunciation) + '</p>' +
+      escapeA1(word.word) + '" aria-label="Escuchar en polaco" title="Reproducir audio en polaco">▶</button><p>' + '<span class="spanish-language">' + escapeA1(word.meaning) + '</span></p><span class="language-label">ESPAÑOL</span><p class="pronunciation">Pronunciación: ' + escapeA1(word.pronunciation) + '</p>' +
       '<button type="button" class="text-button" data-a1-action="register-word" data-lesson-id="' + lesson.id + '" data-word-id="' +
       word.id + '" data-word="' + escapeA1(word.word) + '"' + (saved ? " disabled" : "") + '>' +
       (saved ? "✓ En mi colección" : "＋ Añadir a mis palabras") + '</button></article>';
@@ -7603,7 +7522,7 @@ function renderA1Lesson(lessonId) {
   lesson.examples.forEach(example => {
     html += '<article class="a1-example-card"><h3 class="polish-language"><em>' + escapeA1(example.polish) +
       '</em></h3><span class="language-label">POLACO</span><button type="button" class="polish-audio-button" data-polish-audio="' +
-      escapeA1(example.polish) + '">🔊 Escuchar</button><p>' + '<span class="spanish-language">' + escapeA1(example.translation) + '</span></p><span class="language-label">ESPAÑOL</span><p class="pronunciation">Pronunciación: ' + escapeA1(example.pronunciation) + '</p></article>';
+      escapeA1(example.polish) + '" aria-label="Escuchar en polaco" title="Reproducir audio en polaco">▶</button><p>' + '<span class="spanish-language">' + escapeA1(example.translation) + '</span></p><span class="language-label">ESPAÑOL</span><p class="pronunciation">Pronunciación: ' + escapeA1(example.pronunciation) + '</p></article>';
   });
 
   html += '</div></section><section class="a1-evaluation-panel"><div><span class="eyebrow">PRACTICA</span>' +
