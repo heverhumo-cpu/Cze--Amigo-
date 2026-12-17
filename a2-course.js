@@ -25,7 +25,7 @@ const makeLesson=(id,title,objective,explanation,words,examples)=>{
  const questions=[
   {question:"¿Qué significa «"+first.word+"»?",wordId:first.id,targetWord:first.word,options:meaning.options,correct:meaning.correct,explanation:"«"+first.word+"» significa «"+first.meaning+"». Escucha su pronunciación y observa cómo se usa en contexto."},
   {question:"¿Qué expresión significa «"+second.meaning+"»?",wordId:second.id,targetWord:second.word,options:reverse.options,correct:reverse.correct,explanation:"La expresión correcta es «"+second.word+"»: "+second.meaning+"."},
-  {question:"¿Qué frase expresa «"+examples[0][1]+"»?",wordId:first.id,targetWord:first.word,options:phrase.options,correct:phrase.correct,explanation:"La frase correcta es «"+examples[0][0]+"». Compara su estructura con la traducción."}
+  {question:"¿Qué frase expresa «"+examples[0][1]+"»?",options:phrase.options,correct:phrase.correct,explanation:"La frase correcta es «"+examples[0][0]+"». Compara su estructura con la traducción."}
  ];
  return{id,title,objective,explanation,vocabulary,examples:examples.map(x=>E(...x)),questions};
 };
