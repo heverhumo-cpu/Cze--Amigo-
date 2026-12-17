@@ -363,6 +363,7 @@
   ];
   let alexQuizIndex=0;
   const alexSay=(message)=>{if(alexMessage)alexMessage.textContent=message;};
+  const alexReact=(mood="excited")=>{companionToggle.classList.remove("is-excited","is-thinking","is-proud");companionToggle.classList.add("is-"+mood);};
   const alexCurrentScreen=()=>{const visible=[...document.querySelectorAll("[data-screen]")].find(node=>!node.hidden&&getComputedStyle(node).display!=="none");return visible?.getAttribute("data-screen")||"inicio";};
   const alexHint=()=>{const screen=alexCurrentScreen();const hints={inicio:"¡Buen comienzo! Elige una unidad corta y practica un poco cada día. La constancia vale más que correr.",cursos:"Consejo: escucha primero la frase, repítela en voz alta y después intenta recordarla sin mirar la traducción.",misiones:"En las misiones, piensa qué dirías en una situación real. No pasa nada si te equivocas: puedes volver a intentarlo.",pasaporte:"Tu pasaporte recoge lo que vas descubriendo. Cada lugar nuevo es una oportunidad para aprender palabras y cultura.",perfil:"Mira tu progreso con calma. Los errores también forman parte del aprendizaje.",laboratorio:"Escucha la frase completa, fíjate en el acento y repítela intentando mantener el ritmo del polaco."};return hints[screen]||"Divide la actividad en pasos pequeños: comprende, escucha, repite y luego responde."};
   const renderAlexQuiz=()=>{const item=alexQuizData[alexQuizIndex%alexQuizData.length];$(".alex-quiz-word",companion).textContent="«"+item.pl+"»";$(".alex-quiz-options",companion).innerHTML=item.options.map(option=>'<button type="button" data-alex-choice="'+esc(option)+'">'+esc(option)+'</button>').join("");$(".alex-quiz-feedback",companion).textContent="";};
@@ -370,18 +371,18 @@
     const open=companionBubble.hidden;
     companionBubble.hidden=!open;
     companionToggle.setAttribute("aria-expanded",String(open));
-    companionToggle.classList.toggle("is-excited",open);
+    alexReact(open?"excited":"idle");
     if(open){alexSay("¡Hola! Soy Álex. Puedo darte pistas, animarte y practicar expresiones contigo.");speak("Cześć! Zaczynamy?");}
   });
   companion.addEventListener("click",event=>{
     const action=event.target.closest("[data-alex-action]")?.dataset.alexAction;
     if(action==="close"){companionBubble.hidden=true;companionToggle.setAttribute("aria-expanded","false");return;}
-    if(action==="hint"){alexQuiz.hidden=true;alexSay(alexHint());companionToggle.classList.add("is-excited");return;}
-    if(action==="cheer"){alexQuiz.hidden=true;alexSay("¡Tú puedes! No necesitas hablar perfecto hoy. Una frase nueva cada día ya es un avance.");companionToggle.classList.add("is-excited");return;}
-    if(action==="phrase"){alexQuiz.hidden=true;alexSay("«Powoli, ale do przodu» significa «Despacio, pero hacia delante». ¡Vamos paso a paso!");speak("Powoli, ale do przodu.");companionToggle.classList.add("is-excited");return;}
+    if(action==="hint"){alexQuiz.hidden=true;alexSay(alexHint());alexReact("thinking");return;}
+    if(action==="cheer"){alexQuiz.hidden=true;alexSay("¡Tú puedes! No necesitas hablar perfecto hoy. Una frase nueva cada día ya es un avance.");alexReact("proud");return;}
+    if(action==="phrase"){alexQuiz.hidden=true;alexSay("«Powoli, ale do przodu» significa «Despacio, pero hacia delante». ¡Vamos paso a paso!");speak("Powoli, ale do przodu.");alexReact("excited");return;}
     if(action==="quiz"){alexQuiz.hidden=false;alexSay("¡Vamos con un mini reto! Elige el significado correcto.");renderAlexQuiz();return;}
     const choice=event.target.closest("[data-alex-choice]");
-    if(choice){const item=alexQuizData[alexQuizIndex%alexQuizData.length];const good=choice.dataset.alexChoice===item.es;$(".alex-quiz-feedback",companion).textContent=good?"¡Muy bien! «"+item.pl+"» significa «"+item.es+"».":"Casi. La respuesta correcta es «"+item.es+"». ¡Inténtalo otra vez!";alexSay(good?"¡Eso es! ¡Estoy orgulloso de ti!":"No pasa nada, aprender es practicar. ¡Vamos otra vez!");companionToggle.classList.toggle("is-excited",good);if(good){speak(item.pl);alexQuizIndex++;setTimeout(()=>{if(!alexQuiz.hidden)renderAlexQuiz();},1100);}return;}
+    if(choice){const item=alexQuizData[alexQuizIndex%alexQuizData.length];const good=choice.dataset.alexChoice===item.es;$(".alex-quiz-feedback",companion).textContent=good?"¡Muy bien! «"+item.pl+"» significa «"+item.es+"».":"Casi. La respuesta correcta es «"+item.es+"». ¡Inténtalo otra vez!";alexSay(good?"¡Eso es! ¡Estoy orgulloso de ti!":"No pasa nada, aprender es practicar. ¡Vamos otra vez!");alexReact(good?"proud":"thinking");if(good){speak(item.pl);alexQuizIndex++;setTimeout(()=>{if(!alexQuiz.hidden)renderAlexQuiz();},1100);}return;}
   });
   if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("./service-worker.js").catch(error=>console.info("La caché sin conexión no se pudo activar:",error));}
 })();
