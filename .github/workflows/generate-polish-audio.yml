@@ -26,8 +26,8 @@ jobs:
         run: python -m pip install --upgrade pip piper-tts
       - name: Download Polish neural voices
         run: |
-          python -m piper_tts.download_voices pl_PL-gosia-medium
-          python -m piper_tts.download_voices pl_PL-darkman-medium
+          python -m piper_tts.download_voices pl_PL-gosia-medium --data-dir voices
+          python -m piper_tts.download_voices pl_PL-darkman-medium --data-dir voices
       - name: Generate dialogue audio
         run: python scripts/generate_polish_audio.py
       - name: Commit generated audio when changed
