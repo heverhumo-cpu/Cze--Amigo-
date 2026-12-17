@@ -305,6 +305,7 @@
     if(!data||typeof data!=="object"||Array.isArray(data))data={};
     if(!data.cards||typeof data.cards!=="object"||Array.isArray(data.cards))data.cards={};
     if(!Array.isArray(data.oral))data.oral=[];
+    if(!data.mistakes||typeof data.mistakes!=="object"||Array.isArray(data.mistakes))data.mistakes={};
     const catalog=getCatalog();
     getLearned().forEach(word=>{
       if(!data.cards[word.id])data.cards[word.id]={interval:0,due:isValidDate(word.date)?word.date:today(),last:null,repetitions:0};
@@ -317,22 +318,59 @@
       const repetitions=Number.isInteger(card.repetitions)&&card.repetitions>=0&&card.repetitions<=100000?card.repetitions:0;
       data.cards[id]={interval,due:isValidDate(card.due)?card.due:today(),last:isValidDate(card.last)?card.last:null,repetitions,lastRating:["again","hard","good","easy"].includes(card.lastRating)?card.lastRating:null};
     });
+    Object.keys(data.mistakes).forEach(id=>{
+      if(!catalog.has(id)){delete data.mistakes[id];return;}
+      const saved=data.mistakes[id]&&typeof data.mistakes[id]==="object"?data.mistakes[id]:{};
+      data.mistakes[id]={
+        count:Number.isInteger(saved.count)?Math.max(0,Math.min(100000,saved.count)):0,
+        priority:Number.isInteger(saved.priority)?Math.max(0,Math.min(5,saved.priority)):0,
+        streak:Number.isInteger(saved.streak)?Math.max(0,Math.min(100000,saved.streak)):0,
+        lastWrong:isValidDate(saved.lastWrong)?saved.lastWrong:null,
+        lastCorrect:isValidDate(saved.lastCorrect)?saved.lastCorrect:null,
+        source:["exercise","pronunciation","review"].includes(saved.source)?saved.source:"exercise"
+      };
+    });
     data.oral=data.oral.filter(item=>item&&typeof item==="object"&&isValidDate(item.date)&&typeof item.phrase==="string"&&Number.isFinite(Number(item.match))).map(item=>({date:item.date,phrase:item.phrase,match:Math.max(0,Math.min(100,Math.round(Number(item.match))))})).slice(-60);
     write(KEYS.memory,data);return{data,catalog};
+  }
+  function recordMistake(wordId,word,source="exercise"){
+    if(typeof wordId!=="string"||!wordId)return false;
+    const catalog=getCatalog(),entry=catalog.get(wordId);
+    if(!entry)return false;
+    const progress=api();
+    if(typeof progress?.registerWord!=="function")return false;
+    progress.registerWord(wordId,word||entry.pl);
+    const learned=progress.getSnapshot?.()?.learnedWords?.some(item=>item.id===wordId);
+    if(!learned)return false;
+    const {data}=ensureMemory(),previous=data.mistakes[wordId]||{count:0,priority:0,streak:0,lastWrong:null,lastCorrect:null,source:"exercise"};
+    data.mistakes[wordId]={count:Math.min(100000,previous.count+1),priority:Math.min(5,previous.priority+1),streak:0,lastWrong:today(),lastCorrect:previous.lastCorrect,source:["exercise","pronunciation","review"].includes(source)?source:"exercise"};
+    const card=data.cards[wordId]||{interval:0,due:today(),last:null,repetitions:0,lastRating:null};
+    data.cards[wordId]={...card,interval:0,due:today(),lastRating:"again"};
+    return write(KEYS.memory,data);
+  }
+  function recordCorrect(wordId){
+    if(typeof wordId!=="string"||!wordId)return false;
+    const {data}=ensureMemory(),previous=data.mistakes[wordId];
+    if(!previous)return false;
+    const streak=Math.min(100000,previous.streak+1);
+    data.mistakes[wordId]={...previous,priority:streak>=2?Math.max(0,previous.priority-1):previous.priority,streak:streak>=2?0:streak,lastCorrect:today()};
+    return write(KEYS.memory,data);
   }
   function renderMemoryPage(){
     const screen=$("#memoria");
     if(!screen)return;
     const {data,catalog}=ensureMemory();
     const learned=getLearned();
-    const due=learned.filter(word=>!data.cards[word.id]||String(data.cards[word.id].due||"")<=today());
+    const due=learned.filter(word=>!data.cards[word.id]||String(data.cards[word.id].due||"")<=today()).sort((a,b)=>(data.mistakes[b.id]?.priority||0)-(data.mistakes[a.id]?.priority||0)||String(data.cards[a.id]?.due||"").localeCompare(String(data.cards[b.id]?.due||"")));
+    const focus=Object.entries(data.mistakes||{}).filter(([id,item])=>item.priority>0&&catalog.has(id)).sort((a,b)=>b[1].priority-a[1].priority||b[1].count-a[1].count).slice(0,5);
+    const focusHtml='<section class="section-block"><h2>Palabras que necesitas reforzar</h2><div class="memory-word-list">'+(focus.length?focus.map(([id,item])=>{const word=catalog.get(id);return '<article class="memory-word-row"><div><strong>'+esc(word.pl)+'</strong><p>'+esc(word.es)+'</p><small>Errores registrados: '+item.count+' · Prioridad: '+item.priority+'/5</small></div><button type="button" class="text-button audio-play-button" data-memory-speak="'+esc(word.pl)+'" aria-label="Escuchar en polaco" title="Reproducir audio en polaco">▶</button></article>';}).join(""):'<p class="growth-note">Todavía no hay palabras marcadas para reforzar. Los errores en ejercicios y micrófono aparecerán aquí.</p>')+'</div></section>';
     const oral=data.oral||[];
     const last=oral.length?oral[oral.length-1]:null;
-    screen.innerHTML='<section class="page-heading"><button type="button" class="back-button" data-growth-action="memory-back">← Volver al centro de práctica</button><span class="eyebrow">TU MEMORIA DE APRENDIZAJE</span><h1>Lo que ya estás aprendiendo</h1><p>Las palabras que guardas vuelven a aparecer según el tiempo que necesitas para recordarlas.</p></section><section class="memory-summary"><article><strong>'+learned.length+'</strong><span>Palabras guardadas</span></article><article><strong>'+due.length+'</strong><span>Pendientes hoy</span></article><article><strong>'+Object.values(data.cards).filter(c=>c.interval>=7).length+'</strong><span>Recordadas a largo plazo</span></article></section><section id="memory-session-area">'+(learned.length?'<article class="growth-card"><h2>Tu siguiente repaso</h2><p>'+(due.length?due.length+' palabras están listas para practicar. La sesión incluye hasta cinco.':'No tienes tarjetas pendientes hoy. ¡Vuelve mañana!')+'</p><button type="button" class="primary-button" data-growth-action="memory-start" '+(due.length?"":"disabled")+'>'+(due.length?"Empezar repaso →":"Todo al día")+'</button></article>':'<article class="growth-card"><h2>Tu colección está vacía</h2><p>Entra en Cursos → Vocabulario y guarda palabras que quieras aprender. Después aparecerán aquí.</p><button type="button" class="primary-button" data-growth-action="memory-open-vocab">Abrir vocabulario →</button></article>')+'</section><section class="section-block"><h2>Tu calendario de memoria</h2><div class="memory-word-list">'+learned.map(word=>{const item=catalog.get(word.id)||{pl:word.word,es:"",say:""};const card=data.cards[word.id]||{due:today(),interval:0};return '<article class="memory-word-row"><div><strong>'+esc(item.pl)+'</strong><p>'+esc(item.es)+'</p><small>Próximo repaso: '+esc(card.due)+' · Intervalo: '+Number(card.interval||0)+' días</small></div><button type="button" class="text-button audio-play-button" data-memory-speak="'+esc(item.pl)+'" aria-label="Escuchar en polaco" title="Reproducir audio en polaco">▶</button></article>';}).join("")+'</div></section><p class="growth-note">Tus datos de memoria se guardan en este dispositivo. El repaso comparte la recompensa diaria de 5 XP con el repaso del centro de práctica: no se puede cobrar dos veces el mismo día.</p>'+(last?'<p class="growth-note">Última práctica oral: '+esc(last.phrase)+' · coincidencia aproximada '+Number(last.match)+'%.</p>':"");
+    screen.innerHTML='<section class="page-heading"><button type="button" class="back-button" data-growth-action="memory-back">← Volver al centro de práctica</button><span class="eyebrow">TU MEMORIA DE APRENDIZAJE</span><h1>Lo que ya estás aprendiendo</h1><p>Las palabras que guardas vuelven a aparecer según el tiempo que necesitas para recordarlas. Si fallas una palabra en un ejercicio o con el micrófono, se añade a tu colección y tendrá prioridad en el repaso.</p></section><section class="memory-summary"><article><strong>'+learned.length+'</strong><span>Palabras guardadas</span></article><article><strong>'+due.length+'</strong><span>Pendientes hoy</span></article><article><strong>'+Object.values(data.cards).filter(c=>c.interval>=7).length+'</strong><span>Recordadas a largo plazo</span></article><article><strong>'+focus.length+'</strong><span>A reforzar</span></article></section>'+focusHtml+'<section id="memory-session-area">'+(learned.length?'<article class="growth-card"><h2>Tu siguiente repaso</h2><p>'+(due.length?due.length+' palabras están listas para practicar. Las que más te cuestan aparecen primero. La sesión incluye hasta cinco.':'No tienes tarjetas pendientes hoy. ¡Vuelve mañana!')+'</p><button type="button" class="primary-button" data-growth-action="memory-start" '+(due.length?"":"disabled")+'>'+(due.length?"Empezar repaso →":"Todo al día")+'</button></article>':'<article class="growth-card"><h2>Tu colección está vacía</h2><p>Entra en Cursos → Vocabulario y guarda palabras que quieras aprender. Después aparecerán aquí.</p><button type="button" class="primary-button" data-growth-action="memory-open-vocab">Abrir vocabulario →</button></article>')+'</section><section class="section-block"><h2>Tu calendario de memoria</h2><div class="memory-word-list">'+learned.map(word=>{const item=catalog.get(word.id)||{pl:word.word,es:"",say:""};const card=data.cards[word.id]||{due:today(),interval:0};return '<article class="memory-word-row"><div><strong>'+esc(item.pl)+'</strong><p>'+esc(item.es)+'</p><small>Próximo repaso: '+esc(card.due)+' · Intervalo: '+Number(card.interval||0)+' días</small></div><button type="button" class="text-button audio-play-button" data-memory-speak="'+esc(item.pl)+'" aria-label="Escuchar en polaco" title="Reproducir audio en polaco">▶</button></article>';}).join("")+'</div></section><p class="growth-note">Tus datos de memoria se guardan en este dispositivo. El repaso comparte la recompensa diaria de 5 XP con el repaso del centro de práctica: no se puede cobrar dos veces el mismo día.</p>'+(last?'<p class="growth-note">Última práctica oral: '+esc(last.phrase)+' · coincidencia aproximada '+Number(last.match)+'%.</p>':"");
   }
   function startMemorySession(){
     const {data,catalog}=ensureMemory();
-    const due=getLearned().filter(word=>!data.cards[word.id]||String(data.cards[word.id].due||"")<=today());
+    const due=getLearned().filter(word=>!data.cards[word.id]||String(data.cards[word.id].due||"")<=today()).sort((a,b)=>(data.mistakes[b.id]?.priority||0)-(data.mistakes[a.id]?.priority||0)||String(data.cards[a.id]?.due||"").localeCompare(String(data.cards[b.id]?.due||"")));
     memorySession={queue:due.slice(0,5).map(word=>({word,catalog:catalog.get(word.id)||{pl:word.word,es:"",say:""}})),index:0,revealed:false};
     renderMemoryCard();
   }
@@ -362,6 +400,11 @@
     };
     const card={...previous,interval:intervals[rating],due:addDays(today(),intervals[rating]),last:today(),lastRating:rating,repetitions:rating==="again"?0:(Number(previous.repetitions)||0)+1};
     data.cards[current.word.id]=card;
+    const mistake=data.mistakes[current.word.id];
+    if(mistake){
+      const priorityChange={again:1,hard:0,good:-1,easy:-2}[rating];
+      data.mistakes[current.word.id]={...mistake,count:Math.min(100000,mistake.count+(rating==="again"?1:0)),priority:Math.max(0,Math.min(5,mistake.priority+priorityChange)),streak:rating==="again"?0:Math.min(100000,mistake.streak+1),lastWrong:rating==="again"?today():mistake.lastWrong,lastCorrect:rating==="again"?mistake.lastCorrect:today(),source:"review"};
+    }
     if(!write(KEYS.memory,data)){
       memorySession.error="No se pudo guardar el calendario de repaso. Tu tarjeta no ha avanzado; comprueba el espacio disponible y vuelve a intentarlo.";
       renderMemoryCard();
@@ -537,7 +580,7 @@
     });
     window.addEventListener("hashchange",()=>{if(location.hash==="#memoria")renderMemoryPage();});
     window.addEventListener("czeamigo:academic-progress",()=>{renderCapstoneCard();});
-    window.CzeAmigoGrowth={refresh,openMemory(){location.hash="#memoria";renderMemoryPage();},getMemorySnapshot(){const {data}=ensureMemory();return{cards:Object.keys(data.cards).length,due:Object.values(data.cards).filter(c=>String(c.due||"")<=today()).length,capstonePassed:capstonePassed(),culturePassed:Boolean(read(KEYS.culture,{}).passed)};}};
+    window.CzeAmigoGrowth={refresh,openMemory(){location.hash="#memoria";renderMemoryPage();},recordMistake,recordCorrect,getMemorySnapshot(){const {data}=ensureMemory();return{cards:Object.keys(data.cards).length,due:Object.values(data.cards).filter(c=>String(c.due||"")<=today()).length,mistakes:Object.values(data.mistakes).reduce((sum,item)=>sum+item.count,0),focusWords:Object.values(data.mistakes).filter(item=>item.priority>0).length,capstonePassed:capstonePassed(),culturePassed:Boolean(read(KEYS.culture,{}).passed)};}};
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
