@@ -7,6 +7,7 @@ from piper_tts import PiperVoice
 ROOT=Path(__file__).resolve().parents[1]
 SCRIPT=(ROOT/"script.js").read_text(encoding="utf-8")
 A2=(ROOT/"a2-course.js").read_text(encoding="utf-8")
+B1B2=(ROOT/"b1-b2-courses.js").read_text(encoding="utf-8")
 OUT=ROOT/"assets/audio"
 def unescape(value):
     return json.loads('"'+value+'"')
@@ -14,8 +15,10 @@ def main():
     words=set()
     for raw in re.findall(r'A[01]V\(\s*"[^"]*"\s*,\s*"((?:\\.|[^"\\])*)"',SCRIPT):
         words.add(unescape(raw))
-    for match in re.finditer(r'\["((?:\\.|[^"\\])*)","(?:\\.|[^"\\])*","(?:\\.|[^"\\])*"\]',A2):
-        words.add(unescape(match.group(1)))
+    pattern=r'\["((?:\\.|[^"\\])*)","(?:\\.|[^"\\])*","(?:\\.|[^"\\])*"\]'
+    for source in (A2,B1B2):
+        for match in re.finditer(pattern,source):
+            words.add(unescape(match.group(1)))
     words={w.strip() for w in words if w.strip()}
     model=ROOT/"voices"/"pl_PL-gosia-medium.onnx"
     if not model.exists():
