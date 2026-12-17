@@ -122,7 +122,7 @@
    if(event.target.closest("[data-lesson], [data-a1-action], [data-course-action]"))say("¡Una lección más! Primero comprende la frase y luego intenta recordarla sin mirar.","thinking");
    if(event.target.closest(".is-correct,[data-correct='true'],.answer-correct"))say("¡Lo conseguiste! ¡Estoy muy orgulloso de ti!","proud");
    else if(event.target.closest(".is-wrong,[data-correct='false'],.answer-wrong"))say("No pasa nada. Los errores nos enseñan; inténtalo otra vez.","thinking");
-  },true);
+  });
   ["pointerdown","keydown","touchstart"].forEach(type=>document.addEventListener(type,resetIdle,{passive:true}));
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>{build();bindReactions();});
