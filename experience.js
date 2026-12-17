@@ -111,19 +111,19 @@
     const item=baseWords[day%baseWords.length];
     const options=[item.es,baseWords[(day+3)%baseWords.length].es,baseWords[(day+7)%baseWords.length].es].sort((a,b)=>((a.charCodeAt(0)+day)%7)-((b.charCodeAt(0)+day)%7));
     const completed=Boolean(state.daily[today()]);
-    return '<div class="experience-card"><span class="eyebrow">RETO DIARIO · 10 XP</span><h2>¿Qué significa «'+esc(item.pl)+'»?</h2><p>Pronunciación: <strong>'+esc(item.say)+'</strong></p><button class="experience-action secondary audio-play-button" data-exp-action="speak" data-text="'+esc(item.pl)+'" aria-label="Escuchar en polaco" title="Reproducir audio en polaco">▶</button><div class="experience-options">'+options.map(o=>'<button class="experience-option" data-exp-action="daily-answer" data-answer="'+esc(o)+'" data-correct="'+esc(item.es)+'">'+esc(o)+'</button>').join("")+'</div><div class="experience-feedback">'+(completed?"Reto de hoy completado. Mañana tendrás otro.":"Una respuesta correcta completa el reto de hoy. Si fallas, podrás volver a intentarlo.")+'</div></div><div class="experience-grid"><article class="experience-card"><h3>Tu objetivo de hoy</h3><p>Aprende una expresión, úsala en una frase y vuelve a recordarla mañana.</p></article><article class="experience-card"><h3>Una frase con Sofía</h3><p><strong>Moja córka ma na imię Sofía.</strong><br>Mi hija se llama Sofía.<br><small>MÓ-ya TSÓR-ka ma na Í-mye SO-fya</small></p><button class="experience-action secondary audio-play-button" data-exp-action="speak" data-text="Moja córka ma na imię Sofía" aria-label="Escuchar en polaco" title="Reproducir audio en polaco">▶</button></article></div>';
+    return '<div class="experience-card"><span class="eyebrow">RETO DIARIO · 10 XP</span><h2>¿Qué significa «'+esc(item.pl)+'»?</h2><button class="experience-action secondary audio-play-button" data-exp-action="speak" data-text="'+esc(item.pl)+'" aria-label="Escuchar en polaco" title="Reproducir audio en polaco">▶</button><p class="experience-pronunciation" data-daily-reveal hidden>Pronunciación: <strong>'+esc(item.say)+'</strong></p><div class="experience-options">'+options.map(o=>'<button class="experience-option" data-exp-action="daily-answer" data-answer="'+esc(o)+'" data-correct="'+esc(item.es)+'">'+esc(o)+'</button>').join("")+'</div><div class="experience-feedback">'+(completed?"Reto de hoy completado. Mañana tendrás otro.":"Una respuesta correcta completa el reto de hoy. Si fallas, podrás volver a intentarlo.")+'</div></div><div class="experience-grid"><article class="experience-card"><h3>Tu objetivo de hoy</h3><p>Aprende una expresión, úsala en una frase y vuelve a recordarla mañana.</p></article><article class="experience-card"><h3>Una frase con Sofía</h3><p><strong>Moja córka ma na imię Sofía.</strong><br>Mi hija se llama Sofía.<br><small>MÓ-ya TSÓR-ka ma na Í-mye SO-fya</small></p><button class="experience-action secondary audio-play-button" data-exp-action="speak" data-text="Moja córka ma na imię Sofía" aria-label="Escuchar en polaco" title="Reproducir audio en polaco">▶</button></article></div>';
   }
   function renderMatch(){
     const words=[baseWords[0],baseWords[2],baseWords[5],baseWords[12]];
     const translations=[...words].reverse();
     matchState={words,translations,selected:null,matched:[]};
     const art={"ex-czesc":"👋","ex-prosze":"🤲","ex-woda":"💧","ex-corka":"👧"};
-    return '<h2>Relaciona imagen y palabra</h2><p>Selecciona una palabra polaca y después la ilustración que corresponde a su significado.</p><div class="experience-grid">'+words.map(w=>'<button class="experience-option" data-exp-action="match-pl" data-id="'+w.id+'">'+esc(w.pl)+' <small>· '+esc(w.say)+'</small></button>').join("")+translations.map(w=>'<button class="experience-option" data-exp-action="match-es" data-id="'+w.id+'">'+art[w.id]+' <strong>'+esc(w.es)+'</strong></button>').join("")+'</div><div class="experience-feedback" id="match-feedback">0 de 4 parejas</div>';
+    return '<h2>Relaciona imagen y palabra</h2><p>Selecciona una palabra polaca y después la ilustración que corresponde a su significado.</p><div class="experience-grid">'+words.map(w=>'<button class="experience-option" data-exp-action="match-pl" data-id="'+w.id+'">'+esc(w.pl)+'</button>').join("")+translations.map(w=>'<button class="experience-option" data-exp-action="match-es" data-id="'+w.id+'">'+art[w.id]+' <strong>'+esc(w.es)+'</strong></button>').join("")+'</div><div class="experience-feedback" id="match-feedback">0 de 4 parejas</div>';
   }
   function renderBuilder(){
     builderState=[];
     const tokens=[...sentence.tokens].sort(()=>Math.random()-.5);
-    return '<h2>Construye la frase</h2><p>Ordena las palabras para decir: «Mi hija se llama Sofía».</p><div class="experience-card"><strong>'+esc(sentence.es)+'</strong><p class="experience-muted">'+esc(sentence.say)+'</p><div class="experience-answer-line" id="builder-answer"></div><div class="experience-word-bank">'+tokens.map((t,i)=>'<button class="experience-chip" data-exp-action="builder-token" data-token="'+esc(t)+'" data-token-id="'+i+'">'+esc(t)+'</button>').join("")+'</div><button class="experience-action secondary" data-exp-action="builder-reset">Reiniciar</button><button class="experience-action" data-exp-action="builder-check">Comprobar frase</button><div class="experience-feedback" id="builder-feedback">Toca las palabras en el orden correcto.</div></div>';
+    return '<h2>Construye la frase</h2><p>Ordena las palabras para decir: «Mi hija se llama Sofía».</p><div class="experience-card"><strong>'+esc(sentence.es)+'</strong><div class="experience-answer-line" id="builder-answer"></div><div class="experience-word-bank">'+tokens.map((t,i)=>'<button class="experience-chip" data-exp-action="builder-token" data-token="'+esc(t)+'" data-token-id="'+i+'">'+esc(t)+'</button>').join("")+'</div><button class="experience-action secondary" data-exp-action="builder-reset">Reiniciar</button><button class="experience-action" data-exp-action="builder-check">Comprobar frase</button><div class="experience-feedback" id="builder-feedback">Toca las palabras en el orden correcto.</div></div>';
   }
   function renderQuickTest(){
     const pool=[...baseWords].sort(()=>Math.random()-.5).slice(0,5);
@@ -136,7 +136,7 @@
     }
     const q=quickTest.pool[quickTest.index],index=baseWords.findIndex(w=>w.id===q.id);
     const options=[q.es,baseWords[(index+2)%baseWords.length].es,baseWords[(index+5)%baseWords.length].es].sort(()=>Math.random()-.5);
-    return '<div class="experience-card"><span class="eyebrow">PREGUNTA '+(quickTest.index+1)+' DE 5</span><h2>¿Qué significa «'+esc(q.pl)+'»?</h2><p>'+esc(q.say)+'</p><div class="experience-options">'+options.map(o=>'<button class="experience-option '+(quickTest.answered&&o===q.es?'is-correct':quickTest.answered&&o===quickTest.selected?'is-wrong':'')+'" data-exp-action="test-answer" data-answer="'+esc(o)+'" data-correct="'+esc(q.es)+'" '+(quickTest.answered?'disabled':'')+'>'+esc(o)+'</button>').join("")+'</div>'+(quickTest.answered?'<div class="experience-feedback '+(quickTest.selected===q.es?'good':'bad')+'">'+(quickTest.selected===q.es?'¡Correcto! ':'La respuesta correcta es '+esc(q.es)+'. ')+'<button class="experience-action" data-exp-action="test-next">Siguiente →</button></div>':'<div class="experience-feedback">Responde para continuar.</div>')+'</div>';
+    return '<div class="experience-card"><span class="eyebrow">PREGUNTA '+(quickTest.index+1)+' DE 5</span><h2>¿Qué significa «'+esc(q.pl)+'»?</h2><div class="experience-options">'+options.map(o=>'<button class="experience-option '+(quickTest.answered&&o===q.es?'is-correct':quickTest.answered&&o===quickTest.selected?'is-wrong':'')+'" data-exp-action="test-answer" data-answer="'+esc(o)+'" data-correct="'+esc(q.es)+'" '+(quickTest.answered?'disabled':'')+'>'+esc(o)+'</button>').join("")+'</div>'+(quickTest.answered?'<div class="experience-feedback '+(quickTest.selected===q.es?'good':'bad')+'">'+(quickTest.selected===q.es?'¡Correcto! ':'La respuesta correcta es '+esc(q.es)+'. ')+'<p>Pronunciación: <strong>'+esc(q.say)+'</strong></p><button class="experience-action" data-exp-action="test-next">Siguiente →</button></div>':'<div class="experience-feedback">Responde para continuar.</div>')+'</div>';
   }
   function renderListening(){
     const day=Math.floor(new Date(today()+"T00:00:00").getTime()/86400000);
@@ -146,7 +146,7 @@
   }
   function renderScenario(){
     const item=scenarios.find(s=>s.id===scenarioId)||scenarios[0];
-    return '<h2>Resuelve una situación cotidiana</h2><p>Lee el contexto, escucha la frase y elige qué dirías en Polonia.</p><div class="experience-scenario"><div class="experience-scenario-icon">'+item.icon+'</div><div><h3>'+esc(item.title)+'</h3><p>'+esc(item.goal)+'</p><button class="experience-action secondary audio-play-button" data-exp-action="speak" data-text="'+esc(item.line)+'" aria-label="Escuchar en polaco" title="Reproducir audio en polaco">▶</button><p><strong>'+esc(item.line)+'</strong><br><small>'+esc(item.say)+'</small><br>'+esc(item.translation)+'</p></div></div><div class="experience-options">'+item.options.map((o,i)=>'<button class="experience-option" data-exp-action="scenario-answer" data-index="'+i+'">'+esc(o[0])+'<br><small>'+esc(o[1])+'</small></button>').join("")+'</div><div class="experience-feedback" id="scenario-feedback">Elige la respuesta más adecuada.</div><div class="experience-nav-grid">'+scenarios.map(s=>'<button class="experience-nav-card" data-exp-action="scenario-open" data-id="'+s.id+'"><span>'+s.icon+'</span><span><strong>'+esc(s.title)+'</strong><small>Practicar esta situación</small></span></button>').join("")+'</div>';
+    return '<h2>Resuelve una situación cotidiana</h2><p>Lee el contexto, escucha la frase y elige qué dirías en Polonia.</p><div class="experience-scenario"><div class="experience-scenario-icon">'+item.icon+'</div><div><h3>'+esc(item.title)+'</h3><p>'+esc(item.goal)+'</p><p>Elige la frase polaca que utilizarías en esta situación.</p></div></div><div class="experience-options">'+item.options.map((o,i)=>'<button class="experience-option" data-exp-action="scenario-answer" data-index="'+i+'">'+esc(o[0])+'<br><small>'+esc(o[1])+'</small></button>').join("")+'</div><div class="experience-feedback" id="scenario-feedback">Elige la respuesta más adecuada.</div><div class="experience-nav-grid">'+scenarios.map(s=>'<button class="experience-nav-card" data-exp-action="scenario-open" data-id="'+s.id+'"><span>'+s.icon+'</span><span><strong>'+esc(s.title)+'</strong><small>Practicar esta situación</small></span></button>').join("")+'</div>';
   }
   function renderPronunciation(){
     return '<h2>Laboratorio de pronunciación</h2><p>Escucha los sonidos y observa cómo se escriben. La guía en español es aproximada: no sustituye al audio polaco.</p>'+sounds.map(s=>'<div class="experience-sound-row"><div><strong>'+esc(s[0])+' · '+esc(s[1])+'</strong><small>'+esc(s[2])+' · '+esc(s[3])+'<br>'+esc(s[4])+'</small></div><button class="experience-action secondary audio-play-button" data-exp-action="speak" data-text="'+esc(s[1])+'" aria-label="Escuchar en polaco" title="Reproducir audio en polaco">▶</button></div>').join("")+'<div class="experience-story"><strong>Escucha las diferencias</strong><p><b>kasa</b> (caja registradora) frente a <b>kasza</b> (cereal); <b>sok</b> (zumo) frente a <b>szok</b> (sorpresa fuerte).</p><button class="experience-action secondary audio-play-button" data-exp-action="speak" data-text="kasa, kasza, sok, szok" aria-label="Escuchar en polaco" title="Reproducir audio en polaco">▶</button></div><div class="experience-story"><strong>Un consejo importante</strong><p>El acento polaco suele recaer en la penúltima sílaba, aunque existen excepciones. Por eso destacamos esa sílaba en MAYÚSCULAS en las guías de pronunciación.</p></div>';
@@ -171,7 +171,7 @@
     if(!q)return reviewFinish();
     const others=getCatalog().filter(w=>w.id!==q.id).slice(0,2).map(w=>w.es);
     const opts=[q.es,...others].sort(()=>Math.random()-.5);
-    return '<h2>Repaso inteligente · '+(reviewState.index+1)+' de '+reviewState.queue.length+'</h2><p>Intenta recordar el significado antes de mirar las opciones.</p><div class="experience-card"><h3>'+esc(q.pl)+'</h3><p>'+esc(q.say)+'</p><button class="experience-action secondary audio-play-button" data-exp-action="speak" data-text="'+esc(q.pl)+'" aria-label="Escuchar en polaco" title="Reproducir audio en polaco">▶</button><div class="experience-options">'+opts.map(o=>'<button class="experience-option" data-exp-action="review-answer" data-answer="'+esc(o)+'" data-correct="'+esc(q.es)+'" data-id="'+esc(q.id)+'">'+esc(o)+'</button>').join("")+'</div><div class="experience-feedback">Las palabras con más errores aparecerán antes en futuros repasos.</div></div>';
+    return '<h2>Repaso inteligente · '+(reviewState.index+1)+' de '+reviewState.queue.length+'</h2><p>Intenta recordar el significado antes de mirar las opciones.</p><div class="experience-card"><h3>'+esc(q.pl)+'</h3><button class="experience-action secondary audio-play-button" data-exp-action="speak" data-text="'+esc(q.pl)+'" aria-label="Escuchar en polaco" title="Reproducir audio en polaco">▶</button><div class="experience-options">'+opts.map(o=>'<button class="experience-option" data-exp-action="review-answer" data-answer="'+esc(o)+'" data-correct="'+esc(q.es)+'" data-id="'+esc(q.id)+'">'+esc(o)+'</button>').join("")+'</div><div class="experience-feedback">Las palabras con más errores aparecerán antes en futuros repasos.</div></div>';
   }
   function reviewFinish(){
     reviewState.done=true;
@@ -240,6 +240,7 @@
     if(action==="daily-answer"){
       if(state.daily[today()]){announce("El reto diario ya está completado. ¡Vuelve mañana!");return;}
       const correct=button.dataset.answer===button.dataset.correct;
+      const pronunciation=root.querySelector("[data-daily-reveal]");if(pronunciation)pronunciation.hidden=false;
       if(correct){const earned=awardDaily();saveSession(true);announce(earned?"¡Correcto! El águila celebra contigo. Has ganado 10 XP.":"¡Correcto! El reto se ha resuelto; la recompensa diaria ya estaba registrada o no se pudo guardar.","good");button.classList.add("is-correct");$(".eagle-speech",root).textContent="¡Eso es! ¡Buen trabajo!";$(".eagle-mascot",root).classList.add("is-proud");}
       else{addMistake("daily-"+today());saveSession(false);announce("Casi. Vuelve a intentarlo; equivocarse también forma parte del aprendizaje.","bad");button.classList.add("is-wrong");}
       return;
@@ -256,7 +257,7 @@
     if(action==="match-es"){
       if(!matchState||!matchState.selected)return;
       const id=button.dataset.id,correct=id===matchState.selected;
-      if(correct&&!matchState.matched.includes(id)){matchState.matched.push(id);button.disabled=true;button.classList.add("is-correct");const matchedWord=root.querySelector('[data-exp-action="match-pl"][data-id="'+CSS.escape(id)+'"]');if(matchedWord){matchedWord.disabled=true;matchedWord.classList.remove("is-selected");matchedWord.classList.add("is-correct");}}
+      if(correct&&!matchState.matched.includes(id)){matchState.matched.push(id);button.disabled=true;button.classList.add("is-correct");const matchedWord=root.querySelector('[data-exp-action="match-pl"][data-id="'+CSS.escape(id)+'"]');if(matchedWord){matchedWord.disabled=true;matchedWord.classList.remove("is-selected");matchedWord.classList.add("is-correct");const word=matchState.words.find(item=>item.id===id);if(word)matchedWord.innerHTML=esc(word.pl)+' <small>· '+esc(word.say)+'</small>';}}
       else if(!correct){button.classList.add("is-wrong");addMistake(matchState.selected);saveSession(false);}
       const fb=$("#match-feedback",root);if(fb)fb.textContent=correct?matchState.matched.length+" de 4 parejas":"No coincide. Prueba con otra ilustración.";
       if(matchState.matched.length===4){if(fb)fb.textContent="¡Todas las parejas correctas!";saveSession(true);}
@@ -275,15 +276,20 @@
     if(action==="builder-check"){
       const answer=builderState.map(x=>x.token).join(" ");
       const correct=answer===sentence.tokens.join(" ");
-      const fb=$("#builder-feedback",root);if(fb)fb.textContent=correct?"¡Muy bien! Has construido una frase correcta.":"El orden todavía no es correcto. Revisa el sujeto, el verbo y la expresión «ma na imię».";
-      if(fb)fb.className="experience-feedback "+(correct?"good":"bad");
+      const fb=$("#builder-feedback",root);if(fb){fb.className="experience-feedback "+(correct?"good":"bad");fb.innerHTML=(correct?"¡Muy bien! Has construido una frase correcta.":"El orden todavía no es correcto. Esta es la construcción correcta:")+'<p lang="pl"><strong>'+esc(sentence.pl)+'</strong></p><p>Pronunciación: '+esc(sentence.say)+'</p><button type="button" class="experience-action secondary audio-play-button" data-exp-action="speak" data-text="'+esc(sentence.pl)+'" aria-label="Escuchar frase en polaco">▶ Escuchar</button>';}
       saveSession(correct);if(!correct)addMistake("sentence-family");return;
     }
     if(action==="listen-answer"||action==="scenario-answer"||action==="story-answer"){
       let correct=false,feedback="";
       if(action==="scenario-answer"){
         const item=scenarios.find(s=>s.id===scenarioId)||scenarios[0],choice=item.options[Number(button.dataset.index)];
-        correct=Boolean(choice&&choice[2]);feedback=correct?"¡Buena respuesta! "+item.explain:"No es la opción adecuada para esta situación. "+item.explain;
+        correct=Boolean(choice&&choice[2]);feedback=correct?"¡Buena respuesta! "+item.explain:"Vamos a corregirlo. "+item.explain;
+        const panel=button.closest(".experience-panel");
+        if(panel){
+          panel.querySelectorAll('[data-exp-action="scenario-answer"]').forEach(option=>{option.disabled=true;if(Number(option.dataset.index)===item.options.findIndex(o=>o[2]))option.classList.add("is-correct");else if(option===button)option.classList.add("is-wrong");});
+          const detail=panel.querySelector(".experience-feedback");
+          if(detail)detail.innerHTML='<strong>'+(correct?"¡Correcto!":"Respuesta correcta:")+'</strong><p lang="pl"><b>'+esc(item.line)+'</b></p><p>'+esc(item.translation)+'</p><p>Pronunciación: '+esc(item.say)+'</p><p>'+esc(item.explain)+'</p><button type="button" class="experience-action secondary audio-play-button" data-exp-action="speak" data-text="'+esc(item.line)+'" aria-label="Escuchar en polaco">▶ Escuchar</button>';
+        }
       }else{correct=button.dataset.answer===button.dataset.correct;feedback=correct?"¡Exactamente! Has comprendido la frase.":"No es esa. Vuelve a escuchar y compara el significado.";if(action==="listen-answer")feedback+=" Frase: "+button.dataset.polish+" · "+button.dataset.pron+" · "+button.dataset.correct;}
       const fb=button.closest(".experience-panel")?.querySelector(".experience-feedback");if(fb){fb.textContent=feedback;fb.className="experience-feedback "+(correct?"good":"bad");}
       saveSession(correct);if(!correct)addMistake(action+"-"+(scenarioId||"item"));button.classList.add(correct?"is-correct":"is-wrong");return;
@@ -292,10 +298,16 @@
     if(action==="story-open"){storyId=button.dataset.id;setTab("story");return;}
     if(action==="review-start"){setTab("review");return;}
     if(action==="review-answer"){
-      const correct=button.dataset.answer===button.dataset.correct;
+      const q=reviewState.queue[reviewState.index],correct=button.dataset.answer===button.dataset.correct;
       if(correct){reviewState.score++;delete state.mistakes[button.dataset.id];}
       else addMistake(button.dataset.id);
-      saveSession(correct);reviewState.index++;const panel=$('[data-exp-panel="review"]',root);if(panel)panel.innerHTML=reviewState.index>=reviewState.queue.length?reviewFinish():reviewQuestion();return;
+      saveSession(correct);
+      const panel=$('[data-exp-panel="review"]',root);
+      if(panel)panel.innerHTML='<div class="experience-card"><span class="eyebrow">'+(correct?"RESPUESTA CORRECTA":"REPASEMOS")+'</span><h3>'+esc(q.pl)+'</h3><p><strong>'+esc(q.es)+'</strong></p><p>Pronunciación: '+esc(q.say)+'</p><button class="experience-action secondary audio-play-button" data-exp-action="speak" data-text="'+esc(q.pl)+'" aria-label="Escuchar en polaco">▶</button><div class="experience-feedback">'+(correct?"¡Bien recordado!":"Esta es la respuesta correcta. Vuelve a intentarlo en el próximo repaso.")+'</div><button class="experience-action" data-exp-action="review-next">Siguiente →</button></div>';
+      return;
+    }
+    if(action==="review-next"){
+      reviewState.index++;const panel=$('[data-exp-panel="review"]',root);if(panel)panel.innerHTML=reviewState.index>=reviewState.queue.length?reviewFinish():reviewQuestion();return;
     }
     if(action==="note-add"){
       const pl=$("#exp-note-pl",root)?.value.trim(),es=$("#exp-note-es",root)?.value.trim(),say=$("#exp-note-say",root)?.value.trim();
