@@ -8,9 +8,14 @@ const V=(word,meaning,pronunciation)=>({word,meaning,pronunciation});
 const E=(polish,translation,pronunciation)=>({polish,translation,pronunciation});
 const orderOptions=(options,correctIndex,seed)=>{
  const entries=options.map((value,index)=>({value,correct:index===correctIndex}));
- let state=Array.from(seed).reduce((hash,char)=>((Math.imul(hash,31)+char.charCodeAt(0))>>>0),2166136261);
- for(let i=entries.length-1;i>0;i--){state=(Math.imul(state,1664525)+1013904223)>>>0;const j=state%(i+1);[entries[i],entries[j]]=[entries[j],entries[i]];}
- return{options:entries.map(x=>x.value),correct:entries.findIndex(x=>x.correct)};
+ let state=Array.from(seed).reduce((hash,char)=>(Math.imul(hash,33)+char.charCodeAt(0))>>>0,5381);
+ const correct=entries.find(entry=>entry.correct);
+ const distractors=entries.filter(entry=>!entry.correct);
+ const position=state%entries.length;
+ state=(Math.imul(state,1664525)+1013904223)>>>0;
+ if(distractors.length>1&&state%2)[distractors[0],distractors[1]]=[distractors[1],distractors[0]];
+ distractors.splice(position,0,correct);
+ return{options:distractors.map(x=>x.value),correct:position};
 };
 const L=(id,title,objective,explanation,words,examples)=>{
  const vocabulary=words.map((w,i)=>({id:id+"-v"+(i+1),...V(...w)}));
