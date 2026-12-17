@@ -8,6 +8,7 @@ on:
       - "b1-b2-courses.js"
       - "poland-world.js"
       - "scripts/test_world_dialogues.mjs"
+      - "scripts/validate_world_dialogues.mjs"
       - "vocabulary-practice.js"
       - "scripts/test_pronunciation.mjs"
       - "scripts/test_adaptive_memory.mjs"
@@ -79,6 +80,7 @@ jobs:
           node --check a2-course.js
           node --check b1-b2-courses.js
           node --check scripts/test_world_dialogues.mjs
+          node --check scripts/validate_world_dialogues.mjs
           node --check scripts/test_pronunciation.mjs
           node --check scripts/test_adaptive_memory.mjs
           node --check experience.js
