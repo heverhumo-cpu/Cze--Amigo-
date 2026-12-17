@@ -8,6 +8,10 @@
 .eagle-mascot.is-excited img{animation:eagle-hop .65s ease-in-out 2}
 .eagle-mascot.is-thinking img{animation:eagle-think 1.6s ease-in-out infinite}
 .eagle-mascot.is-proud img{animation:eagle-proud .9s ease-in-out 2}
+/* Los estados enviados por mascot-life.js usan el prefijo mood-. */
+.eagle-mascot.mood-excited img{animation:eagle-hop .65s ease-in-out 2}
+.eagle-mascot.mood-thinking img{animation:eagle-think 1.6s ease-in-out infinite}
+.eagle-mascot.mood-proud img{animation:eagle-proud .9s ease-in-out 2}
 .eagle-mascot.is-sad img{filter:grayscale(.25) drop-shadow(0 7px 6px rgba(96,75,61,.1))}
 @keyframes eagle-float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
 @keyframes eagle-hop{0%,100%{transform:translateY(0) scale(1)}45%{transform:translateY(-16px) scale(1.04)}}
