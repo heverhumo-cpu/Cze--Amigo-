@@ -2553,7 +2553,7 @@ function playPiperVocabularyAudio(text, button) {
   }).catch(error => { resetPolishAudioButton(button, text); button.title = error.message || "Audio Piper no disponible."; });
 }
 
-function playPolishAudio(text, button) {
+function playPolishAudioLegacy(text, button) {
   if (button === activePolishAudioButton && activePolishAudio) { activePolishAudio.pause(); activePolishAudio.currentTime = 0; activePolishAudio = null; activePolishAudioButton = null; resetPolishAudioButton(button, text); return; }
   if (button === activePolishSpeechButton && window.speechSynthesis?.speaking) { window.speechSynthesis.cancel(); activePolishSpeechButton = null; resetPolishAudioButton(button, text); return; }
   const recording = POLISH_AUDIO_RECORDINGS[normalizePolishAudioText(text)];
@@ -2582,6 +2582,41 @@ function playPolishAudio(text, button) {
   utterance.onend = () => { resetPolishAudioButton(button, text); if (activePolishSpeechButton === button) activePolishSpeechButton = null; };
   utterance.onerror = () => { resetPolishAudioButton(button, text); if (activePolishSpeechButton === button) activePolishSpeechButton = null; };
   activePolishSpeechButton = button; button.disabled = false; button.textContent = "Ⅱ"; button.setAttribute("aria-label", "Detener audio en polaco: " + text); window.speechSynthesis.speak(utterance);
+}
+
+function playPolishAudio(text, button) {
+  const requirePiper = button?.dataset?.requirePiper === "true";
+  if (!vocabularyPiperManifestPromise) {
+    vocabularyPiperManifestPromise = fetch("./assets/audio/vocabulary-manifest.json")
+      .then(response => { if (!response.ok) throw new Error("No se pudo cargar el catálogo Piper."); return response.json(); });
+  }
+  if (button.dataset.audioRoutePending === "true") return;
+  button.dataset.audioRoutePending = "true";
+  button.disabled = true;
+  button.textContent = "…";
+  vocabularyPiperManifestPromise.then(manifest => {
+    delete button.dataset.audioRoutePending;
+    if (manifest["vocab|" + text]) {
+      playPiperVocabularyAudio(text, button);
+      return;
+    }
+    button.disabled = false;
+    button.textContent = "▶";
+    if (requirePiper) {
+      button.title = "Esta palabra todavía no tiene una grabación Piper. No se usará la voz del teléfono.";
+      return;
+    }
+    playPolishAudioLegacy(text, button);
+  }).catch(() => {
+    delete button.dataset.audioRoutePending;
+    button.disabled = false;
+    button.textContent = "▶";
+    if (requirePiper) {
+      button.title = "No se pudo cargar el audio Piper. Comprueba la conexión e inténtalo de nuevo.";
+      return;
+    }
+    playPolishAudioLegacy(text, button);
+  });
 }
 
 document.addEventListener("click", event => { const button = event.target.closest("[data-polish-audio]"); if (!button) return; event.preventDefault(); playPolishAudio(button.dataset.polishAudio || "", button); }, true);
