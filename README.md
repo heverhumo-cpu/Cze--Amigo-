@@ -10,31 +10,29 @@ Aplicación web progresiva para aprender polaco desde el español y practicar si
 - Pasaporte, ciudades y cultura polaca.
 - Progreso local, XP e insignias con protección contra recompensas duplicadas.
 
-## Polonia interactiva
+## Polonia interactiva: diez experiencias
 
-El módulo `poland-world.js` y su hoja `poland-world.css` añaden diez experiencias conectadas:
+El módulo `poland-world.js` y su hoja `poland-world.css` reúnen diez experiencias conectadas:
 
-1. Exploración de diez lugares cotidianos.
-2. Conversaciones ramificadas con dependientes, baristas, personal de estación, compañeros, vecinos, personal sanitario y funcionarios.
-3. Constructor de frases.
-4. Simulador de compras con precios didácticos ficticios.
-5. Laboratorio de escucha con velocidades de voz ajustables.
-6. Álbum visual de vocabulario.
-7. Laboratorio contextual de los siete casos polacos.
-8. Logros y reconocimientos académicos internos.
-9. Historias breves con comprensión lectora.
-10. Reto diario integrado con el identificador de recompensa diaria existente para evitar XP duplicados.
+1. **Explora Polonia:** diez escenarios cotidianos: supermercado, cafetería, estación, vivienda, farmacia, centro médico, trabajo, oficina pública, ciudad y parque.
+2. **Conversaciones:** ocho interlocutores con diálogos de tres turnos y respuestas contextualizadas.
+3. **Constructor de frases:** tres expresiones ordenables, con reinicio, corrección y repetición.
+4. **Compras:** cesta con diez productos, cantidades, precios ficticios, total y recibo didáctico.
+5. **Escucha:** diez frases con reproducción lenta, normal y rápida. La disponibilidad de voz depende del dispositivo.
+6. **Álbum visual:** cuarenta palabras agrupadas por tema, con ilustración, traducción y pronunciación. Las ilustraciones emoji son apoyos visuales, no fotografías.
+7. **Gramática:** siete casos polacos, explicación de función, formas frecuentes y 21 preguntas de práctica (tres por caso).
+8. **Logros y certificados:** nueve logros de práctica y reconocimientos imprimibles de A0/A1 únicamente cuando los motores académicos confirman que el nivel está completado. Se pueden imprimir o guardar como PDF desde el navegador. No son titulaciones oficiales.
+9. **Historias:** siete textos breves con traducción, pronunciación y preguntas de comprensión.
+10. **Reto diario:** comprensión breve con el mismo identificador de recompensa del reto del águila para impedir XP duplicados.
 
-El módulo guarda su propio avance en `localStorage` bajo `cze-amigo-poland-world-v1`. No modifica los registros académicos A0/A1. La recompensa del reto diario reutiliza `eagle-daily-AAAA-MM-DD`, compartida con el reto diario del águila.
+## Progreso y privacidad
 
-## Imágenes y licencias
+El módulo guarda su avance en `localStorage` bajo `cze-amigo-poland-world-v1`. No modifica los registros académicos A0/A1. La recompensa del reto diario reutiliza `eagle-daily-AAAA-MM-DD`. El progreso se conserva en el dispositivo y no se sincroniza entre dispositivos.
 
-La fotografía del encabezado de Polonia interactiva procede de Wikimedia Commons: **View of Gdańsk, towards Old Town**, de Gerda Arendt, licencia CC0 1.0. El crédito aparece sobre la fotografía y enlaza al archivo original. Los iconos del álbum son símbolos visuales, no fotografías de los objetos.
+## Imágenes, audio y limitaciones
 
-## Limitaciones conocidas
+La fotografía del encabezado de Polonia interactiva procede de Wikimedia Commons: **View of Gdańsk, towards Old Town**, de Gerda Arendt, licencia CC0 1.0. El crédito aparece sobre la fotografía y enlaza al archivo original. Las tarjetas del álbum utilizan ilustraciones emoji, no fotografías de los objetos.
 
-- La voz polaca depende de las voces instaladas en el navegador o dispositivo.
-- El simulador de precios es didáctico; no representa precios actuales de tiendas.
-- Los reconocimientos internos no son certificados oficiales de competencia lingüística.
-- El progreso de este módulo se almacena localmente en el dispositivo y no se sincroniza entre dispositivos.
-- La revisión de código no sustituye pruebas en navegadores y teléfonos reales.
+La voz polaca depende de las voces instaladas en el navegador o dispositivo. Los precios de la tienda son ficticios y no representan precios actuales. Los reconocimientos son internos de Cześć Amigo y no acreditan oficialmente un nivel lingüístico.
+
+La revisión estática del código no sustituye pruebas manuales en navegadores y teléfonos reales.
