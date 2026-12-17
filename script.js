@@ -2537,20 +2537,177 @@ function resetPolishAudioButton(button, text) {
 }
 
 let vocabularyPiperManifestPromise = null;
+function getVocabularyPiperManifest() {
+  if (!vocabularyPiperManifestPromise) {
+    vocabularyPiperManifestPromise = fetch("./assets/audio/vocabulary-manifest.json")
+      .then(response => {
+        if (!response.ok) throw new Error("No se pudo cargar el catálogo Piper.");
+        return response.json();
+      })
+      .catch(error => {
+        vocabularyPiperManifestPromise = null;
+        throw error;
+      });
+  }
+  return vocabularyPiperManifestPromise;
+}
+
+function stopActivePiperAudio() {
+  if (!activePolishAudio) return;
+  const audio = activePolishAudio;
+  const button = activePolishAudioButton;
+  activePolishAudio = null;
+  activePolishAudioButton = null;
+  audio.pause();
+  audio.removeAttribute("src");
+  try { audio.load(); } catch {}
+  resetPolishAudioButton(button, button?.dataset.polishAudio || "");
+}
+
 function playPiperVocabularyAudio(text, button) {
-  if (activePolishAudio) { activePolishAudio.pause(); resetPolishAudioButton(activePolishAudioButton, activePolishAudioButton?.dataset.polishAudio || ""); activePolishAudio = null; activePolishAudioButton = null; }
-  if (activePolishSpeechButton) { resetPolishAudioButton(activePolishSpeechButton, activePolishSpeechButton.dataset.polishAudio || ""); activePolishSpeechButton = null; }
+  if (!button || button.dataset.audioRoutePending === "true") return;
+  if (activePolishAudioButton === button && activePolishAudio) {
+    if (activePolishAudio.paused) {
+      activePolishAudio.play().then(() => {
+        button.textContent = "Ⅱ";
+        button.setAttribute("aria-label", "Pausar audio en polaco: " + text);
+      }).catch(() => {
+        resetPolishAudioButton(button, text);
+        button.title = "No se pudo reanudar el audio. Toca para intentarlo de nuevo.";
+      });
+    } else {
+      activePolishAudio.pause();
+      button.textContent = "▶";
+      button.setAttribute("aria-label", "Reanudar audio en polaco: " + text);
+    }
+    return;
+  }
+
+  stopActivePiperAudio();
+  if (activePolishSpeechButton) {
+    resetPolishAudioButton(activePolishSpeechButton, activePolishSpeechButton.dataset.polishAudio || "");
+    activePolishSpeechButton = null;
+  }
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-  if (!vocabularyPiperManifestPromise) vocabularyPiperManifestPromise = fetch("./assets/audio/vocabulary-manifest.json").then(r => { if (!r.ok) throw new Error("No se pudo cargar el catálogo de audio."); return r.json(); });
-  button.disabled = true; button.textContent = "…";
-  vocabularyPiperManifestPromise.then(manifest => {
-    const src = manifest["vocab|" + text]; if (!src) throw new Error("Todavía no hay audio Piper para esta palabra.");
-    const audio = new Audio(src); activePolishAudio = audio; activePolishAudioButton = button; button.disabled = false; button.textContent = "Ⅱ";
+
+  button.dataset.audioRoutePending = "true";
+  button.disabled = true;
+  button.textContent = "…";
+  button.setAttribute("aria-label", "Cargando audio en polaco: " + text);
+
+  getVocabularyPiperManifest().then(manifest => {
+    const src = manifest["vocab|" + text];
+    if (!src) throw new Error("Todavía no hay audio Piper para esta palabra.");
+    const audio = new Audio();
+    audio.preload = "auto";
+    audio.src = src;
+    activePolishAudio = audio;
+    activePolishAudioButton = button;
     button.title = "Audio polaco generado con Piper";
-    audio.addEventListener("ended", () => { resetPolishAudioButton(button, text); activePolishAudio = null; activePolishAudioButton = null; }, { once: true });
-    audio.addEventListener("error", () => { resetPolishAudioButton(button, text); button.title = "No se pudo cargar el audio Piper. Comprueba la conexión."; activePolishAudio = null; activePolishAudioButton = null; }, { once: true });
-    audio.play().catch(() => { resetPolishAudioButton(button, text); button.title = "No se pudo reproducir el audio. Vuelve a intentarlo."; activePolishAudio = null; activePolishAudioButton = null; });
-  }).catch(error => { resetPolishAudioButton(button, text); button.title = error.message || "Audio Piper no disponible."; });
+
+    const clear = (message) => {
+      if (activePolishAudio === audio) {
+        activePolishAudio = null;
+        activePolishAudioButton = null;
+      }
+      delete button.dataset.audioRoutePending;
+      resetPolishAudioButton(button, text);
+      if (message) button.title = message;
+    };
+    audio.addEventListener("canplay", () => {
+      if (activePolishAudio !== audio) return;
+      button.disabled = false;
+      button.textContent = audio.paused ? "▶" : "Ⅱ";
+      button.setAttribute("aria-label", (audio.paused ? "Reanudar" : "Pausar") + " audio en polaco: " + text);
+    }, { once: true });
+    audio.addEventListener("playing", () => {
+      if (activePolishAudio !== audio) return;
+      delete button.dataset.audioRoutePending;
+      button.disabled = false;
+      button.textContent = "Ⅱ";
+      button.setAttribute("aria-label", "Pausar audio en polaco: " + text);
+    });
+    audio.addEventListener("waiting", () => {
+      if (activePolishAudio === audio) {
+        button.textContent = "…";
+        button.title = "Cargando audio…";
+      }
+    });
+    audio.addEventListener("pause", () => {
+      if (activePolishAudio === audio && !audio.ended) {
+        button.textContent = "▶";
+        button.setAttribute("aria-label", "Reanudar audio en polaco: " + text);
+      }
+    });
+    audio.addEventListener("ended", () => clear());
+    audio.addEventListener("error", () => clear("No se pudo cargar el audio Piper. Comprueba la conexión e inténtalo de nuevo."));
+    audio.load();
+    audio.play().then(() => {
+      if (activePolishAudio === audio) {
+        delete button.dataset.audioRoutePending;
+        button.disabled = false;
+        button.textContent = "Ⅱ";
+      }
+    }).catch(() => {
+      clear("El navegador bloqueó la reproducción o no pudo cargar el audio. Toca para volver a intentarlo.");
+    });
+  }).catch(error => {
+    delete button.dataset.audioRoutePending;
+    resetPolishAudioButton(button, text);
+    button.title = error.message || "Audio Piper no disponible.";
+  });
+}
+
+/* Precarga solo las palabras que entran en la zona visible de la lección.
+   El service worker guarda los WAV al recibir estos fetch; no se descarga
+   el catálogo completo al abrir la aplicación. */
+const piperPrefetchState = { observer: null, seen: new WeakSet(), queue: [], active: 0, cached: new Set() };
+function queuePiperPrefetch(button) {
+  if (!button || piperPrefetchState.seen.has(button)) return;
+  piperPrefetchState.seen.add(button);
+  if (!("IntersectionObserver" in window)) return;
+  if (navigator.connection?.saveData || /(^|-)2g$/.test(navigator.connection?.effectiveType || "")) return;
+  if (!piperPrefetchState.observer) {
+    piperPrefetchState.observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        piperPrefetchState.observer.unobserve(entry.target);
+        piperPrefetchState.queue.push(entry.target.dataset.polishAudio || "");
+        drainPiperPrefetchQueue();
+      });
+    }, { rootMargin: "180px 0px", threshold: 0.01 });
+  }
+  piperPrefetchState.observer.observe(button);
+}
+function drainPiperPrefetchQueue() {
+  if (piperPrefetchState.active >= 2 || !piperPrefetchState.queue.length) return;
+  const text = piperPrefetchState.queue.shift();
+  if (!text || piperPrefetchState.cached.has(text)) { drainPiperPrefetchQueue(); return; }
+  piperPrefetchState.active++;
+  getVocabularyPiperManifest().then(manifest => {
+    const src = manifest["vocab|" + text];
+    if (!src) return;
+    return fetch(src, { credentials: "same-origin" }).then(response => {
+      if (response.ok) piperPrefetchState.cached.add(text);
+    });
+  }).catch(() => {}).finally(() => {
+    piperPrefetchState.active--;
+    drainPiperPrefetchQueue();
+  });
+}
+function observePiperVocabularyButtons(root = document) {
+  root.querySelectorAll?.("[data-polish-audio]").forEach(queuePiperPrefetch);
+}
+if ("IntersectionObserver" in window) {
+  observePiperVocabularyButtons();
+  const piperButtonObserver = new MutationObserver(records => {
+    records.forEach(record => record.addedNodes.forEach(node => {
+      if (node.nodeType !== 1) return;
+      if (node.matches?.("[data-polish-audio]")) queuePiperPrefetch(node);
+      observePiperVocabularyButtons(node);
+    }));
+  });
+  if (document.body) piperButtonObserver.observe(document.body, { childList: true, subtree: true });
 }
 
 function playPolishAudioLegacy(text, button) {
@@ -2586,15 +2743,15 @@ function playPolishAudioLegacy(text, button) {
 
 function playPolishAudio(text, button) {
   const requirePiper = button?.dataset?.requirePiper === "true";
-  if (!vocabularyPiperManifestPromise) {
-    vocabularyPiperManifestPromise = fetch("./assets/audio/vocabulary-manifest.json")
-      .then(response => { if (!response.ok) throw new Error("No se pudo cargar el catálogo Piper."); return response.json(); });
+  if (!button || button.dataset.audioRoutePending === "true") return;
+  if (activePolishAudioButton === button && activePolishAudio) {
+    playPiperVocabularyAudio(text, button);
+    return;
   }
-  if (button.dataset.audioRoutePending === "true") return;
   button.dataset.audioRoutePending = "true";
   button.disabled = true;
   button.textContent = "…";
-  vocabularyPiperManifestPromise.then(manifest => {
+  getVocabularyPiperManifest().then(manifest => {
     delete button.dataset.audioRoutePending;
     if (manifest["vocab|" + text]) {
       playPiperVocabularyAudio(text, button);
