@@ -3988,6 +3988,17 @@ document.addEventListener("click",event=>{
     evaluation: 25
   };
 
+  const A0_ALPHABET = [
+    ["A","auto","coche"],["Ą","są","son / están"],["B","brat","hermano"],["C","co","qué"],
+    ["Ć","pięć","cinco"],["D","dom","casa"],["E","ekran","pantalla"],["Ę","ręka","mano"],
+    ["F","film","película"],["G","góra","montaña"],["H","herbata","té"],["I","imię","nombre"],
+    ["J","jabłko","manzana"],["K","kot","gato"],["L","lato","verano"],["Ł","łóżko","cama"],
+    ["M","mama","mamá"],["N","noc","noche"],["Ń","koń","caballo"],["O","okno","ventana"],
+    ["Ó","ósmy","octavo"],["P","pies","perro"],["R","ryba","pescado"],["S","sok","zumo"],
+    ["Ś","środa","miércoles"],["T","tata","papá"],["U","ulica","calle"],["W","woda","agua"],
+    ["Y","syn","hijo"],["Z","zupa","sopa"],["Ź","źle","mal"],["Ż","żaba","rana"]
+  ];
+
   function createA0State() {
     return {
       version: 1,
@@ -5354,6 +5365,25 @@ function saveA0State() {
   }
 }
 
+
+function renderA0AlphabetGrid() {
+  const cards = A0_ALPHABET.map(([letter, example, meaning]) =>
+    '<article class="a0-alphabet-card">' +
+      '<strong class="a0-alphabet-letter">' + escapeA0(letter) + '</strong>' +
+      '<span class="a0-alphabet-word" lang="pl">' + escapeA0(example) + '</span>' +
+      '<span class="a0-alphabet-meaning">' + escapeA0(meaning) + '</span>' +
+      '<button type="button" class="polish-audio-button" data-polish-audio="' + escapeA0(example) +
+      '" aria-label="Escuchar ' + escapeA0(example) + ' en polaco">▶</button>' +
+    '</article>'
+  ).join("");
+  return '<section class="section-block a0-alphabet-section">' +
+    '<div class="section-heading"><h2>Las 32 letras del alfabeto</h2>' +
+    '<p>Escucha una palabra de ejemplo para reconocer cada letra dentro de una palabra real.</p></div>' +
+    '<div class="a0-alphabet-grid">' + cards + '</div>' +
+    '<p class="a0-alphabet-note">Q, V y X no forman parte de las 32 letras tradicionales; aparecen sobre todo en nombres y palabras extranjeras.</p>' +
+    '</section>';
+}
+
 function renderA0Header(title, subtitle = "") {
   return `
     <div class="section-block">
@@ -5683,6 +5713,7 @@ function renderA0Lesson(lessonId) {
 
   html += `
     ${renderLessonExplanationCards(lesson.explanation, "A0")}
+    ${lesson.id === "a0-u1-l1" ? renderA0AlphabetGrid() : ""}
 
     ${renderInteractiveVocabularyScene(lesson.vocabulary, "a0-" + lesson.id)}
     ${renderVocabularyMatchGame(lesson.vocabulary, "a0-match-" + lesson.id)}
