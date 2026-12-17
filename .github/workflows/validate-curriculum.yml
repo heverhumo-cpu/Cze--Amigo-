@@ -1,0 +1,52 @@
+name: Validate curriculum and audio
+on:
+  push:
+    branches: [main]
+    paths:
+      - "script.js"
+      - "a2-course.js"
+      - "vocabulary-practice.js"
+      - "assets/audio/vocabulary-manifest.json"
+      - "assets/audio/vocabulary/**"
+      - "index.html"
+      - "service-worker.js"
+      - "scripts/validate_curriculum.mjs"
+      - ".github/workflows/validate-curriculum.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "script.js"
+      - "a2-course.js"
+      - "vocabulary-practice.js"
+      - "assets/audio/vocabulary-manifest.json"
+      - "assets/audio/vocabulary/**"
+      - "index.html"
+      - "service-worker.js"
+      - "scripts/validate_curriculum.mjs"
+      - ".github/workflows/validate-curriculum.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  curriculum:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check script.js
+          node --check vocabulary-practice.js
+          node --check a2-course.js
+          node --check experience.js
+          node --check academic-levels.js
+          node --check learning-expansion.js
+          node --check poland-world.js
+      - name: Validate A0, A1, A2 and Piper audio coverage
+        run: node scripts/validate_curriculum.mjs
