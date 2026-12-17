@@ -10,6 +10,15 @@ const window={addEventListener(){}};
 vm.runInNewContext(source,{window,document,console,fetch:()=>{},Map,Set,Math,String,Array,Object,Number,RegExp});
 const api=window.CzeAmigoCommunicationLab;
 assert.ok(api,"El motor de comunicación debe exponer su API de prueba.");
+assert.equal(typeof api.getDailyChallenge,"function","Debe ofrecer retos diarios deterministas.");
+assert.equal(typeof api.countConsecutiveDays,"function","Debe calcular rachas de práctica.");
+const fixedDate=new Date(2026,11,18,12,0,0);
+const challengeA=api.getDailyChallenge("A0",fixedDate);
+assert.equal(challengeA.date,"2026-12-18");
+assert.equal(challengeA.prompt,api.getDailyChallenge("A0",fixedDate).prompt,"El reto debe mantenerse estable durante el día.");
+assert.ok(api.getDailyChallenge("B2",fixedDate).prompt,"B2 debe tener un reto oral diario.");
+assert.equal(api.countConsecutiveDays(["2026-12-16","2026-12-17","2026-12-18"],"2026-12-18"),3);
+assert.equal(api.countConsecutiveDays(["2026-12-16","2026-12-18"],"2026-12-18"),1);
 const levels=["A0","A1","A2","B1","B2"];
 for(const level of levels){
  const data=api.levels[level];
