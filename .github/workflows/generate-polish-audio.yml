@@ -36,6 +36,12 @@ jobs:
         run: python scripts/generate_polish_audio.py
       - name: Generate course vocabulary audio
         run: python scripts/generate_vocabulary_audio.py
+      - name: Set up Node for curriculum validation
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate all course content and generated Piper files
+        run: node scripts/validate_curriculum.mjs
       - name: Commit generated audio when changed
         run: |
           if [[ -n "$(git status --porcelain assets/audio)" ]]; then
