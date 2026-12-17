@@ -19,7 +19,7 @@ PL_RE = re.compile(r'\bpl:"((?:\\.|[^"\\])*)"')
 OPT_RE = re.compile(r'opts:\[(.*?)\]', re.S)
 STRING_RE = re.compile(r'\["((?:\\.|[^"\\])*)","')
 def unescape(value):
-    return bytes(value, "utf-8").decode("unicode_escape")
+    return json.loads('"' + value + '"')
 def main():
     source = SOURCE.read_text(encoding="utf-8")
     voices = {}
