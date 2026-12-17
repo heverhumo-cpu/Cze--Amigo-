@@ -32,6 +32,8 @@ on:
       - "script.js"
       - "a2-course.js"
       - "b1-b2-courses.js"
+      - "poland-world.js"
+      - "scripts/test_world_dialogues.mjs"
       - "academic-levels.js"
       - "experience.js"
       - "learning-expansion.js"
