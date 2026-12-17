@@ -19,7 +19,7 @@ for(const level of levels){
  for(const item of data.listen){
   const audio=manifest["vocab|"+item.pl];
   assert.ok(audio,level+" no tiene audio para: "+item.pl);
-  assert.ok(fs.existsSync(path.join(root,audio.replace(/^\\.\\//,""))),"No existe el archivo de audio de "+item.pl);
+  assert.ok(fs.existsSync(path.join(root,audio.replace("./",""))),"No existe el archivo de audio de "+item.pl);
   assert.equal(item.options.length,3,level+" debe ofrecer tres opciones por audio.");
   assert.ok(item.options.includes(item.es),"La respuesta correcta debe estar entre las opciones.");
  }
