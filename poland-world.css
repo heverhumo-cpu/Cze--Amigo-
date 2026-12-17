@@ -36,3 +36,22 @@
 .pw-certificate strong{color:#604B3D}
 .pw-certificate p{margin:4px 0;color:#806D5B;font-size:.78rem;line-height:1.4}
 .pw-certificate small{color:#16834A;font-size:.72rem;font-weight:800}
+
+/* Ampliación funcional: gramática y reconocimientos imprimibles */
+.pw-case-usage,.pw-case-forms{margin:12px 0;padding:13px;border-radius:12px;background:#F7F4EC}
+.pw-case-usage strong,.pw-case-forms strong{display:block;color:#604B3D}
+.pw-case-usage p,.pw-case-forms p{margin:5px 0 0;color:#604B3D;line-height:1.55}
+.pw-case-note{padding:10px 12px;border-left:3px solid #E5B323;background:#FFF8E5;color:#604B3D;font-size:.84rem;line-height:1.5}
+.pw-certificates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:10px;margin:12px 0 20px}
+.pw-certificate{display:grid;grid-template-columns:55px 1fr;gap:12px;align-items:start;padding:15px;border:1px solid rgba(96,75,61,.14);border-radius:14px;background:#FFFCF5}
+.pw-certificate>span{display:grid;place-items:center;min-height:48px;border-radius:12px;background:#F2F6DD;color:#604B3D;font-weight:900}
+.pw-certificate strong{color:#604B3D}
+.pw-certificate p{margin:5px 0;color:#806D5B;font-size:.82rem;line-height:1.45}
+.pw-certificate small{display:block;margin:5px 0 9px;color:#806D5B}
+.pw-certificate.is-earned{border-color:#B5C94A;background:#F7F9EC}
+.pw-certificate.is-earned>span{background:#B5C94A}
+.pw-receipt{margin-top:12px;padding:12px;border-radius:11px;background:#fff;border:1px dashed rgba(96,75,61,.25)}
+.pw-receipt p{margin:5px 0;font-size:.82rem}
+
+.pw-story-pronunciation{display:block;margin:8px 0 12px;color:#806D5B;font-size:.78rem}
+.pw-certificate .pw-secondary{margin-top:5px}
