@@ -4,11 +4,15 @@ Aplicación web progresiva para aprender polaco desde el español y practicar si
 
 ## Módulos existentes
 
-- Cursos A0, A1 y A2, evaluaciones y progreso académico independiente por nivel.
+- Cursos A0, A1, A2, B1 y B2, evaluaciones y progreso académico independiente por nivel.
 - Misiones guiadas con audio y práctica oral cuando el navegador lo permite.
 - Vocabulario, memoria espaciada, gramática y centro de práctica.
 - Pasaporte, ciudades y cultura polaca.
 - Progreso local, XP e insignias con protección contra recompensas duplicadas.
+
+## Cursos B1 y B2
+
+Los niveles B1 y B2 amplían el itinerario con seis unidades y dieciocho lecciones por nivel, vocabulario contextualizado, comprensión, producción de frases y evaluaciones de unidad. Cada nivel conserva su propio progreso y conecta sus palabras con el catálogo general y la memoria espaciada.
 
 ## Curso A2
 
@@ -19,7 +23,7 @@ El nivel A2 incorpora seis unidades y dieciocho lecciones con vocabulario contex
 El módulo `poland-world.js` y su hoja `poland-world.css` reúnen diez experiencias conectadas:
 
 1. **Explora Polonia:** diez escenarios cotidianos: supermercado, cafetería, estación, vivienda, farmacia, centro médico, trabajo, oficina pública, ciudad y parque.
-2. **Conversaciones:** ocho interlocutores con diálogos de tres turnos y respuestas contextualizadas.
+2. **Conversaciones:** ocho interlocutores con diálogos A1; las conversaciones B1 y B2 añaden situaciones laborales y administrativas con Marek y Zofia.
 3. **Constructor de frases:** tres expresiones ordenables, con reinicio, corrección y repetición.
 4. **Compras:** cesta con diez productos, cantidades, precios ficticios, total y recibo didáctico.
 5. **Escucha:** diez frases con reproducción lenta, normal y rápida. La disponibilidad de voz depende del dispositivo.
@@ -29,9 +33,20 @@ El módulo `poland-world.js` y su hoja `poland-world.css` reúnen diez experienc
 9. **Historias:** siete textos breves con traducción, pronunciación y preguntas de comprensión.
 10. **Reto diario:** comprensión breve con el mismo identificador de recompensa del reto del águila para impedir XP duplicados.
 
+## Conversaciones de voz con IA
+
+El módulo `ai-conversations.js` permite preparar conversaciones libres con seis personajes y niveles A0–B2 mediante GPT-Live 1.1 y WebRTC. El backend `backend/cloudflare/worker.mjs` está preparado para Cloudflare Workers y requiere:
+
+- El secreto `OPENAI_API_KEY` configurado en el entorno de Cloudflare; nunca debe guardarse en el repositorio ni en el navegador.
+- La variable `ALLOWED_ORIGIN` con el origen exacto de GitHub Pages.
+- Una vinculación KV llamada `AI_LIMITS` para los límites iniciales de uso.
+- La URL del Worker configurada en `ai-config.js`.
+
+La interfaz limita cada sesión a cinco minutos y solicita consentimiento antes de transmitir el micrófono. El Worker aplica límites por IP y desactiva el almacenamiento de la sesión en el servicio. La función permanece inactiva hasta desplegar y configurar el backend. El uso de la API se factura por separado de ChatGPT; no se inicia ninguna sesión ni se incurre en ese coste mientras el endpoint siga sin configurar.
+
 ## Progreso y privacidad
 
-El módulo guarda su avance en `localStorage` bajo `cze-amigo-poland-world-v1`. No modifica los registros académicos A0/A1. La recompensa del reto diario reutiliza `eagle-daily-AAAA-MM-DD`. El progreso se conserva en el dispositivo y no se sincroniza entre dispositivos.
+El módulo guarda su avance en `localStorage` bajo `cze-amigo-poland-world-v1`. No modifica los registros académicos de los cursos. La recompensa del reto diario reutiliza `eagle-daily-AAAA-MM-DD`. El progreso se conserva en el dispositivo y no se sincroniza entre dispositivos.
 
 ## Imágenes, audio y limitaciones
 
