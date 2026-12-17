@@ -11,6 +11,7 @@ const characters=[
  {id:"tomek",name:"Tomek",role:"Dependiente de supermercado",description:"Compras, precios, productos y cantidades.",photo:"tomek"}
 ];
 let selected="anna";
+let selectedLevel="A0";
 let active=null;
 let starting=false;
 let timer=null;
@@ -29,7 +30,7 @@ function render(){
  host.innerHTML='<section class="ai-voice-lab">'+
   '<div class="ai-voice-intro"><span class="eyebrow">CONVERSACIÓN ORAL CON IA</span><h2>Habla con personajes polacos</h2><p>Elige a una persona, selecciona tu nivel y conversa con voz y micrófono en tiempo real. No son diálogos cerrados: el personaje escucha y responde a lo que dices.</p></div>'+
   '<div class="ai-character-grid">'+characters.map(item=>'<button type="button" class="ai-character-card '+(item.id===selected?"is-selected":"")+'" data-ai-character="'+item.id+'" aria-pressed="'+(item.id===selected)+'" '+(active||starting?"disabled":"")+'><span class="ai-character-avatar ai-photo-'+item.photo+'" role="img" aria-label="Retrato ilustrado de '+item.name+'"></span><span class="ai-character-name">'+item.name+'</span><span class="ai-character-role">'+item.role+'</span><span class="ai-character-description">'+item.description+'</span></button>').join("")+'</div>'+
-  '<div class="ai-voice-controls"><label for="ai-voice-level">Nivel de polaco</label><select id="ai-voice-level" '+(active||starting?"disabled":"")+'><option value="A0">A0 · Desde cero</option><option value="A1">A1 · Principiante</option><option value="A2">A2 · Elemental</option></select><p class="ai-voice-selected">Conversarás con <strong>'+selectedCharacter.name+'</strong>. El personaje adaptará el vocabulario y la longitud de sus frases a tu nivel.</p></div>'+
+  '<div class="ai-voice-controls"><label for="ai-voice-level">Nivel de polaco</label><select id="ai-voice-level" '+(active||starting?"disabled":"")+'><option value="A0" '+(selectedLevel==="A0"?"selected":"")+'>A0 · Desde cero</option><option value="A1" '+(selectedLevel==="A1"?"selected":"")+'>A1 · Principiante</option><option value="A2" '+(selectedLevel==="A2"?"selected":"")+'>A2 · Elemental</option><option value="B1" '+(selectedLevel==="B1"?"selected":"")+'>B1 · Intermedio</option><option value="B2" '+(selectedLevel==="B2"?"selected":"")+'>B2 · Intermedio alto</option></select><p class="ai-voice-selected">Conversarás con <strong>'+selectedCharacter.name+'</strong>. El personaje adaptará el vocabulario y la longitud de sus frases a tu nivel.</p></div>'+
   '<div class="ai-voice-consent"><strong>Antes de empezar</strong><p>Tu voz se transmite a OpenAI para generar la conversación. Cześć Amigo no guarda el audio ni las transcripciones en este dispositivo. El almacenamiento de la sesión en el servicio está desactivado.</p><label class="ai-voice-consent-check"><input id="ai-voice-consent-check" type="checkbox"> Acepto usar el micrófono y enviar mi audio a OpenAI durante esta conversación.</label></div>'+
   '<div id="ai-voice-status" class="ai-voice-status" role="status" aria-live="polite" data-kind="info">'+(endpoint?"Selecciona un personaje y comienza cuando quieras.":"La conexión segura con el servidor de voz todavía no está configurada.")+'</div>'+
   '<div class="ai-voice-actions"><button type="button" class="primary-button" data-ai-action="start" '+(!endpoint||active||starting?"disabled":"")+'>▶ Iniciar conversación</button><button type="button" class="secondary-button" data-ai-action="mute" disabled>Silenciar micrófono</button><button type="button" class="secondary-button" data-ai-action="stop" disabled>Terminar</button></div>'+
@@ -159,7 +160,7 @@ async function startSession(){
   const response=await fetch(endpoint+"/api/live",{
    method:"POST",
    headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({character:selected,level:host.querySelector("#ai-voice-level")?.value||"A0",sdp:peer.localDescription?.sdp||""})
+   body:JSON.stringify({character:selected,level:selectedLevel,sdp:peer.localDescription?.sdp||""})
   });
   let data={};
   try{data=await response.json();}catch{}
@@ -220,6 +221,7 @@ function toggleMute(){
 }
 host.addEventListener("change",event=>{
  if(event.target?.id==="ai-voice-consent-check")setControls();
+ if(event.target?.id==="ai-voice-level")selectedLevel=event.target.value;
 });
 host.addEventListener("click",event=>{
  const characterButton=event.target.closest("[data-ai-character]");
