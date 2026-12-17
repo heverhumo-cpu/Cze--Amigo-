@@ -165,7 +165,7 @@
     {pl:"Pracuję na drugiej zmianie.",es:"Trabajo en el segundo turno.",say:"pra-TSÚ-ye na DRÚ-ghey ZMYÁ-nye"},
     {pl:"Poproszę kawę z mlekiem.",es:"Un café con leche, por favor.",say:"po-PRÓ-she KÁ-ve s MLE-kyem"},
     {pl:"Gdzie jest dworzec?",es:"¿Dónde está la estación?",say:"GDYE yest DVÓ-zhets"},
-    {pl:"Lubię czytać książki.",es:"Me gusta leer libros.",say:"LÚ-bye CHÍ-tach KSHONSH-ki"}
+    {pl:"Lubię czytać książki.",es:"Me gusta leer libros.",say:"LÚ-bye CHɨ-tach KSHONSH-ki"}
   ];
   let oralIndex=0;
   function oralPanel(){
