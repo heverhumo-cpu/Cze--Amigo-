@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""Synthesize every course vocabulary item with the free Polish Piper voice."""
+import hashlib, json, re, wave
+from pathlib import Path
+from piper_tts import PiperVoice
+
+ROOT=Path(__file__).resolve().parents[1]
+SCRIPT=(ROOT/"script.js").read_text(encoding="utf-8")
+A2=(ROOT/"a2-course.js").read_text(encoding="utf-8")
+OUT=ROOT/"assets/audio"
+def unescape(value):
+    return json.loads('"'+value+'"')
+def main():
+    words=set()
+    for raw in re.findall(r'A[01]V\(\s*"[^"]*"\s*,\s*"((?:\\.|[^"\\])*)"',SCRIPT):
+        words.add(unescape(raw))
+    for match in re.finditer(r'\["((?:\\.|[^"\\])*)","(?:\\.|[^"\\])*","(?:\\.|[^"\\])*"\]',A2):
+        words.add(unescape(match.group(1)))
+    words={w.strip() for w in words if w.strip()}
+    model=ROOT/"voices"/"pl_PL-gosia-medium.onnx"
+    if not model.exists():
+        raise FileNotFoundError(f"Missing Piper model: {model}")
+    voice=PiperVoice.load(str(model))
+    OUT.mkdir(parents=True,exist_ok=True)
+    manifest={}
+    for text in sorted(words):
+        digest=hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
+        relative=f"assets/audio/vocabulary/{digest}.wav"
+        target=ROOT/relative
+        target.parent.mkdir(parents=True,exist_ok=True)
+        if not target.exists():
+            with wave.open(str(target),"wb") as wav:
+                voice.synthesize_wav(text,wav)
+        manifest["vocab|"+text]="./"+relative
+    (OUT/"vocabulary-manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding="utf-8")
+    print(f"Generated {len(manifest)} Piper vocabulary recordings.")
+if __name__=="__main__":
+    main()
