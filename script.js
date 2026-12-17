@@ -2293,7 +2293,7 @@ const PASSPORT_DESTINATIONS = [
     culture: "El piernik es uno de sus productos tradicionales más conocidos.",
     phrase: "Czy to jest daleko?",
     translation: "¿Está lejos?",
-    pronunciation: "CHI to yest da-LE-ko",
+    pronunciation: "CHɨ to yest da-LE-ko",
     question: "¿Por qué dulce tradicional es conocida Toruń?",
     options: ["Pierogi", "Piernik", "Sernik"],
     correct: 1,
@@ -2405,7 +2405,7 @@ const PASSPORT_DESTINATIONS = [
     culture: "La zona es conocida por sus lagos, bosques y actividades al aire libre.",
     phrase: "Czy jest jezioro?",
     translation: "¿Hay un lago?",
-    pronunciation: "CHI yest ye-ZHÓ-ro",
+    pronunciation: "CHɨ yest ye-ZHÓ-ro",
     question: "¿Por qué paisaje es conocida Masuria?",
     options: ["Desiertos", "Lagos", "Volcanes"],
     correct: 1,
@@ -2416,7 +2416,7 @@ const PASSPORT_DESTINATIONS = [
 ];
 
 const PASSPORT_PHRASES = [
-  ["Dzień dobry", "Buenos días", "DYEN DO-bri"],
+  ["Dzień dobry", "Buenos días", "DYEN DO-brɨ"],
   ["Poproszę bilet.", "Un billete, por favor.", "po-PRÓ-she BÍ-let"],
   ["Gdzie jest dworzec?", "¿Dónde está la estación?", "GDYE yest DVÓ-zhets"],
   ["Ile to kosztuje?", "¿Cuánto cuesta?", "Í-le to kosh-TÚ-ye"],
@@ -2780,7 +2780,7 @@ const PASSPORT_CITY_EXTRAS = {
     tip: "Si tienes más tiempo, Sopot y Gdynia son excursiones sencillas desde Gdańsk.",
     phrases: [
       ["Gdzie jest Długi Targ?", "¿Dónde está Długi Targ?", "GDYE yest DÚ-gui TARK"],
-      ["Czy to jest bursztyn?", "¿Esto es ámbar?", "CHI to yest BÚR-shtin"]
+      ["Czy to jest bursztyn?", "¿Esto es ámbar?", "CHɨ to yest BÚR-shtin"]
     ]
   },
   wroclaw: {
@@ -3173,7 +3173,7 @@ const PASSPORT_CULTURE_DETAILS = {
       { name:"Traje tradicional de Łowicz", note:"Un ejemplo de indumentaria regional, con franjas y colores característicos.", file:"Strój łowicki.jpg", author:"Brouilloute", license:"CC BY-SA 4.0" },
       { name:"La mesa familiar de Wigilia", note:"Una imagen de la preparación de la cena de Nochebuena.", file:"Wigilia potrawy 554.jpg", author:"Przykuta", license:"CC BY-SA 3.0" }
     ],
-    words: [["Dzień dobry","Buenos días","DYEN DO-bri"],["Proszę","Por favor / adelante","PRÓ-she"],["Dziękuję","Gracias","djen-KÚ-ye"],["Gość","Invitado","GÓSHCH"],["Zwyczaj","Costumbre","ZVÍ-chai"]]
+    words: [["Dzień dobry","Buenos días","DYEN DO-brɨ"],["Proszę","Por favor / adelante","PRÓ-she"],["Dziękuję","Gracias","djen-KÚ-ye"],["Gość","Invitado","GÓSHCH"],["Zwyczaj","Costumbre","ZVÍ-chai"]]
   },
   symbols: {
     title: "Símbolos de Polonia",
@@ -3565,28 +3565,28 @@ if (passportApp) {
 // ==================================================
 const MISSION_DATA = {
  "cafe-01": {id:"cafe-01",title:"Un café en Polonia",level:"A0",setting:"Cafetería",scene:"cafe",intro:"Entra en una cafetería, saluda, pide tu bebida y paga.",steps:[
- {speaker:"Camarera",polish:"Dzień dobry!",translation:"¡Buenos días!",pronunciation:"DYEN DO-bri",question:"La camarera te saluda. ¿Qué respondes?",options:["Dzień dobry!","Dobranoc!","Do widzenia!"],correct:0,explanation:"Dzień dobry es un saludo educado durante el día."},
+ {speaker:"Camarera",polish:"Dzień dobry!",translation:"¡Buenos días!",pronunciation:"DYEN DO-brɨ",question:"La camarera te saluda. ¿Qué respondes?",options:["Dzień dobry!","Dobranoc!","Do widzenia!"],correct:0,explanation:"Dzień dobry es un saludo educado durante el día."},
  {speaker:"Camarera",polish:"Co podać?",translation:"¿Qué le sirvo?",pronunciation:"tso PÓ-dach",question:"Quieres pedir un café. ¿Qué dices?",options:["Poproszę kawę.","Mam kawę.","Gdzie jest kawa?"],correct:0,explanation:"Poproszę kawę significa «Un café, por favor»."},
  {speaker:"Camarera",polish:"Z mlekiem czy bez?",translation:"¿Con leche o sin ella?",pronunciation:"z MLE-kyem chi BES",question:"Quieres el café con leche. ¿Qué respondes?",options:["Z mlekiem, proszę.","Bez cukru.","Na wynos."],correct:0,explanation:"Z mlekiem significa «con leche»."},
  {speaker:"Camarera",polish:"Płatność kartą czy gotówką?",translation:"¿Pago con tarjeta o en efectivo?",pronunciation:"PWAT-noshch KAR-tong chi go-TÚF-kong",question:"Vas a pagar con tarjeta. ¿Qué dices?",options:["Kartą, proszę.","Jestem z Kolumbii.","Poproszę herbatę."],correct:0,explanation:"Kartą significa «con tarjeta»."},
  {speaker:"Tú",polish:"Dziękuję, do widzenia!",translation:"¡Gracias, hasta luego!",pronunciation:"djen-KÚ-ye do vi-DZE-nya",question:"¿Cómo terminas la conversación?",options:["Dziękuję, do widzenia!","Dobranoc, dzień dobry!","Ile to kosztuje?"],correct:0,explanation:"Dziękuję, do widzenia es una despedida educada."}
  ]},
  "home-01": {id:"home-01",title:"Buscando vivienda",level:"A1",setting:"Agencia inmobiliaria",scene:"home",intro:"Pregunta por el alquiler, los gastos y visita un apartamento.",steps:[
- {speaker:"Agente",polish:"Dzień dobry. W czym mogę pomóc?",translation:"Buenos días. ¿En qué puedo ayudarle?",pronunciation:"DYEN DO-bri. f CHIM MÓ-ge PÓ-muts",question:"Buscas un apartamento. ¿Qué dices?",options:["Szukam mieszkania.","Mam pociąg.","Jestem głodny."],correct:0,explanation:"Szukam mieszkania significa «Busco un apartamento»."},
+ {speaker:"Agente",polish:"Dzień dobry. W czym mogę pomóc?",translation:"Buenos días. ¿En qué puedo ayudarle?",pronunciation:"DYEN DO-brɨ. f CHIM MÓ-ge PÓ-muts",question:"Buscas un apartamento. ¿Qué dices?",options:["Szukam mieszkania.","Mam pociąg.","Jestem głodny."],correct:0,explanation:"Szukam mieszkania significa «Busco un apartamento»."},
  {speaker:"Agente",polish:"Ile osób będzie mieszkać?",translation:"¿Cuántas personas vivirán allí?",pronunciation:"Í-le Ó-sup BEN-dje MYESH-kach",question:"Vivirás con otra persona. ¿Qué respondes?",options:["Dwie osoby.","Dwa bilety.","Dwie kawy."],correct:0,explanation:"Dwie osoby significa «dos personas»."},
  {speaker:"Agente",polish:"Czynsz wynosi dwa tysiące złotych.",translation:"El alquiler es de dos mil zlotys.",pronunciation:"CHINSH vi-NÓ-shi dva ti-SHON-tse ZWÓ-tih",question:"Quieres preguntar si los gastos están incluidos. ¿Qué dices?",options:["Czy opłaty są wliczone?","Gdzie jest przystanek?","O której zaczynam pracę?"],correct:0,explanation:"Czy opłaty są wliczone? pregunta si los gastos están incluidos."},
  {speaker:"Agente",polish:"Czy możemy obejrzeć mieszkanie?",translation:"¿Podemos ver el apartamento?",pronunciation:"chi mo-ZHE-mi o-BEY-zhetch MYESH-ka-nye",question:"Aceptas la visita. ¿Qué respondes?",options:["Tak, chętnie.","Nie mam biletu.","Poproszę rachunek."],correct:0,explanation:"Tak, chętnie significa «Sí, con mucho gusto»."},
  {speaker:"Tú",polish:"Dziękuję za pomoc. Do zobaczenia!",translation:"Gracias por la ayuda. ¡Hasta la vista!",pronunciation:"djen-KÚ-ye za PÓ-mots do zo-ba-CHÉ-nya",question:"¿Cómo te despides del agente?",options:["Dziękuję za pomoc. Do zobaczenia!","Ile to kosztuje?","Nie rozumiem adresu."],correct:0,explanation:"Dziękuję za pomoc es una forma cortés de agradecer."}
  ]},
  "transport-01": {id:"transport-01",title:"Un viaje en tren",level:"A1",setting:"Estación de tren",scene:"transport",intro:"Compra un billete, encuentra el andén y confirma tu destino.",steps:[
- {speaker:"Taquilla",polish:"Dzień dobry. Dokąd?",translation:"Buenos días. ¿Adónde?",pronunciation:"DYEN DO-bri DÓ-kont",question:"Quieres viajar a Gdańsk. ¿Qué pides?",options:["Poproszę bilet do Gdańska.","Poproszę kawę z mlekiem.","Szukam mieszkania."],correct:0,explanation:"Poproszę bilet do Gdańska significa «Un billete a Gdańsk, por favor»."},
+ {speaker:"Taquilla",polish:"Dzień dobry. Dokąd?",translation:"Buenos días. ¿Adónde?",pronunciation:"DYEN DO-brɨ DÓ-kont",question:"Quieres viajar a Gdańsk. ¿Qué pides?",options:["Poproszę bilet do Gdańska.","Poproszę kawę z mlekiem.","Szukam mieszkania."],correct:0,explanation:"Poproszę bilet do Gdańska significa «Un billete a Gdańsk, por favor»."},
  {speaker:"Taquilla",polish:"W jedną stronę czy w obie strony?",translation:"¿Solo ida o ida y vuelta?",pronunciation:"f YED-nong STRÓ-ne chi f Ó-bye STRÓ-ni",question:"Necesitas un billete de ida y vuelta. ¿Qué dices?",options:["W obie strony, proszę.","Na peronie.","O siódmej rano."],correct:0,explanation:"W obie strony significa «ida y vuelta»."},
  {speaker:"Viajero",polish:"Z którego peronu odjeżdża pociąg?",translation:"¿De qué andén sale el tren?",pronunciation:"z KTÚ-re-go pe-RÓ-nu od-YEZH-zha PÓ-chong",question:"Quieres preguntar por el andén. ¿Qué dices?",options:["Z którego peronu?","Ile kosztuje mieszkanie?","Gdzie pracujesz?"],correct:0,explanation:"Z którego peronu? pregunta por el número de andén."},
  {speaker:"Información",polish:"Pociąg odjeżdża o dziesiątej.",translation:"El tren sale a las diez.",pronunciation:"PÓ-chong od-YEZH-zha o dje-SHON-tey",question:"¿Cómo confirmas que has entendido?",options:["Dobrze, dziękuję.","Nie mam domu.","Poproszę wodę."],correct:0,explanation:"Dobrze, dziękuję significa «De acuerdo, gracias»."},
  {speaker:"Tú",polish:"Przepraszam, gdzie jest peron drugi?",translation:"Disculpe, ¿dónde está el andén dos?",pronunciation:"pshe-PRA-sham gde yest PÉ-ron DRÚ-gi",question:"Necesitas encontrar el andén dos. ¿Qué dices?",options:["Przepraszam, gdzie jest peron drugi?","Mam dwadzieścia lat.","Jestem studentem."],correct:0,explanation:"Przepraszam es una forma educada de pedir ayuda."}
  ]},
  "work-01": {id:"work-01",title:"Tu primer día de trabajo",level:"A1",setting:"Lugar de trabajo",scene:"work",intro:"Habla con tus compañeros, pregunta por tus tareas y pide ayuda.",steps:[
- {speaker:"Compañero",polish:"Czy to twój pierwszy dzień?",translation:"¿Es tu primer día?",pronunciation:"chi to tvuy PYER-fshi DYEN",question:"Es tu primer día. ¿Qué respondes?",options:["Tak, to mój pierwszy dzień.","Poproszę bilet.","Szukam mieszkania."],correct:0,explanation:"Tak, to mój pierwszy dzień significa «Sí, es mi primer día»."},
+ {speaker:"Compañero",polish:"Czy to twój pierwszy dzień?",translation:"¿Es tu primer día?",pronunciation:"CHɨ to tvuy PYER-fshi DYEN",question:"Es tu primer día. ¿Qué respondes?",options:["Tak, to mój pierwszy dzień.","Poproszę bilet.","Szukam mieszkania."],correct:0,explanation:"Tak, to mój pierwszy dzień significa «Sí, es mi primer día»."},
  {speaker:"Compañero",polish:"Gdzie była twoja poprzednia praca?",translation:"¿Dónde estaba tu trabajo anterior?",pronunciation:"gde BI-wa TVÓ-ya po-PSHED-nya PRA-tsa",question:"Quieres decir que tu trabajo anterior estaba en Colombia. ¿Qué dices?",options:["Moja poprzednia praca była w Kolumbii.","Mieszkam na dworcu.","Jadę do Gdańska."],correct:0,explanation:"Moja poprzednia praca była w Kolumbii significa «Mi trabajo anterior estaba en Colombia». La frase evita cambiar la forma verbal según el género."},
  {speaker:"Supervisor",polish:"Proszę zacząć od pakowania.",translation:"Por favor, empieza por el empaquetado.",pronunciation:"PRÓ-she ZA-chonch ot pa-ko-VA-nya",question:"Quieres preguntar dónde está tu puesto. ¿Qué dices?",options:["Gdzie mam pracować?","Ile kosztuje bilet?","Czy jest wolny pokój?"],correct:0,explanation:"Gdzie mam pracować? significa «¿Dónde debo trabajar?»."},
  {speaker:"Compañero",polish:"Czy wszystko jasne?",translation:"¿Está todo claro?",pronunciation:"chi FSHIST-ko YAS-ne",question:"Necesitas pedir que te lo muestren. ¿Qué dices?",options:["Czy możesz mi pokazać?","Dziękuję za kawę.","Jestem z Gdańska."],correct:0,explanation:"Czy możesz mi pokazać? significa «¿Puedes mostrármelo?»."},
@@ -4311,7 +4311,7 @@ sílaba.
 Ejemplos:
 KAWA → KA-wa.
 KOBIETA → ko-BIE-ta.
-DZIEŃ DOBRY → DYEN DO-bri.
+DZIEŃ DOBRY → DYEN DO-brɨ.
 DZIĘKUJĘ → dyen-KÚ-ye.
 
 En palabras de una sola sílaba, como DOM o KOT,
@@ -4405,7 +4405,7 @@ Con amigos o personas cercanas puedes utilizar Cześć.`,
             A0V("a0-u2-l1-dobranoc", "Dobranoc", "buenas noches antes de dormir", "do-BRA-nots")
           ],
           [
-            A0E("Dzień dobry!", "¡Buenos días!", "DYEN DO-bri"),
+            A0E("Dzień dobry!", "¡Buenos días!", "DYEN DO-brɨ"),
             A0E("Cześć!", "¡Hola!", "CHÉSHCH"),
             A0E("Do widzenia!", "¡Hasta luego!", "do vi-DZE-nya"),
             A0E("Dobranoc!", "¡Buenas noches!", "do-BRA-nots")
@@ -7194,8 +7194,8 @@ const A1_UNITS = [
         [A1Q("¿Cómo se dice «mi familia»?",["mój rodzina","moja rodzina","moje rodzina"],1,"Rodzina es femenino; por eso usamos moja."),A1Q("¿Qué significa «córka»?",["madre","hermana","hija"],2,"Córka significa hija."),A1Q("¿Qué significa «Mam brata»?",["Tengo un hermano.","Soy un hermano.","Veo a mi hermano."],0,"Mam es la forma de primera persona del verbo mieć: tener.")]),
       A1L("a1-u1-l3","Edad, profesión y datos personales","Preguntar la edad y hablar de tu ocupación con expresiones sencillas.",
         "Para preguntar la edad decimos Ile masz lat? (¿Cuántos años tienes?). La respuesta habitual es Mam … lat, literalmente «tengo … años».\n\nCon profesiones aparece una forma del instrumental después de być:\n\n• Jestem studentem. = Soy estudiante (masculino).\n• Jestem studentką. = Soy estudiante (femenino).\n\nTambién puedes decir Pracuję jako… (Trabajo como…). Aprende primero las expresiones completas; más adelante ampliaremos las terminaciones de los casos.",
-        [A1V("a1-word-ile-masz-lat","Ile masz lat?","¿Cuántos años tienes?","Í-le mash LAT"),A1V("a1-word-mam-lat","Mam ... lat","Tengo ... años","mam ... LAT"),A1V("a1-word-pracuje","Pracuję","Trabajo","pra-TSÚ-ye"),A1V("a1-word-nauczyciel","nauczyciel","profesor / maestro","na-u-CHÍ-chyel"),A1V("a1-word-student","student / studentka","estudiante (masculino / femenino)","stu-DENT / stu-DENT-ka"),A1V("a1-word-jako","jako","como (profesión)","YÁ-ko")],
-        [A1E("Ile masz lat? Mam dwadzieścia lat.","¿Cuántos años tienes? Tengo veinte años.","Í-le mash LAT? mam dva-JYESH-cha LAT"),A1E("Jestem studentem. / Jestem studentką.","Soy estudiante (masculino / femenino).","YES-tem stu-DEN-tem / YES-tem stu-DENT-kong"),A1E("Pracuję jako nauczyciel.","Trabajo como profesor.","pra-TSÚ-ye YÁ-ko na-u-CHÍ-chyel")],
+        [A1V("a1-word-ile-masz-lat","Ile masz lat?","¿Cuántos años tienes?","Í-le mash LAT"),A1V("a1-word-mam-lat","Mam ... lat","Tengo ... años","mam ... LAT"),A1V("a1-word-pracuje","Pracuję","Trabajo","pra-TSÚ-ye"),A1V("a1-word-nauczyciel","nauczyciel","profesor / maestro","na-u-CHɨ-chyel"),A1V("a1-word-student","student / studentka","estudiante (masculino / femenino)","stu-DENT / stu-DENT-ka"),A1V("a1-word-jako","jako","como (profesión)","YÁ-ko")],
+        [A1E("Ile masz lat? Mam dwadzieścia lat.","¿Cuántos años tienes? Tengo veinte años.","Í-le mash LAT? mam dva-JYESH-cha LAT"),A1E("Jestem studentem. / Jestem studentką.","Soy estudiante (masculino / femenino).","YES-tem stu-DEN-tem / YES-tem stu-DENT-kong"),A1E("Pracuję jako nauczyciel.","Trabajo como profesor.","pra-TSÚ-ye YÁ-ko na-u-CHɨ-chyel")],
         [A1Q("¿Cómo preguntas «¿Cuántos años tienes?»?",["Ile masz lat?","Jak masz na imię?","Gdzie mieszkasz?"],0,"Ile masz lat? es la pregunta habitual para saber la edad."),A1Q("¿Qué significa «Mam dwadzieścia lat»?",["Tengo veinte años.","Vivo veinte años.","Trabajo veinte días."],0,"En polaco se utiliza el verbo tener para expresar la edad."),A1Q("¿Qué forma completa «Jestem…» para un hombre que dice que es estudiante?",["studentką","studentem","studenta"],1,"Después de Jestem, studentem es la forma masculina del instrumental.")])
     ]
   ),
@@ -7206,18 +7206,18 @@ const A1_UNITS = [
     [
       A1L("a1-u2-l1","Mi rutina diaria","Contar qué haces por la mañana, durante el día y por la noche.",
         "Para describir una rutina utilizamos verbos en presente y expresiones de tiempo:\n\n• rano = por la mañana\n• wieczorem = por la noche\n• wstaję = me levanto\n• jem śniadanie = desayuno\n• odpoczywam = descanso\n\nEn primera persona, muchas formas terminan en -ę o -am. El pronombre ja normalmente no hace falta: Rano wstaję… (Por la mañana me levanto…).",
-        [A1V("a1-u2-rano","rano","por la mañana","RÁ-no"),A1V("a1-u2-wstaje","wstaję","me levanto","FSTÁ-ye"),A1V("a1-u2-sniadanie","śniadanie","desayuno","shnya-DÁ-nye"),A1V("a1-u2-jem","jem","como","YEM"),A1V("a1-u2-wieczorem","wieczorem","por la noche","vye-CHÓ-rem"),A1V("a1-u2-odpoczywam","odpoczywam","descanso","ot-po-chi-VAM")],
-        [A1E("Rano wstaję o siódmej.","Por la mañana me levanto a las siete.","RÁ-no FSTÁ-ye o SHÚD-mey"),A1E("Jem śniadanie o ósmej.","Desayuno a las ocho.","YEM shnya-DÁ-nye o ÚS-mey"),A1E("Wieczorem odpoczywam.","Por la noche descanso.","vye-CHÓ-rem ot-po-chi-VAM")],
+        [A1V("a1-u2-rano","rano","por la mañana","RÁ-no"),A1V("a1-u2-wstaje","wstaję","me levanto","FSTÁ-ye"),A1V("a1-u2-sniadanie","śniadanie","desayuno","shnya-DÁ-nye"),A1V("a1-u2-jem","jem","como","YEM"),A1V("a1-u2-wieczorem","wieczorem","por la noche","vye-CHÓ-rem"),A1V("a1-u2-odpoczywam","odpoczywam","descanso","ot-po-CHɨ-VAM")],
+        [A1E("Rano wstaję o siódmej.","Por la mañana me levanto a las siete.","RÁ-no FSTÁ-ye o SHÚD-mey"),A1E("Jem śniadanie o ósmej.","Desayuno a las ocho.","YEM shnya-DÁ-nye o ÚS-mey"),A1E("Wieczorem odpoczywam.","Por la noche descanso.","vye-CHÓ-rem ot-po-CHɨ-VAM")],
         [A1Q("¿Qué significa «rano»?",["por la mañana","por la noche","mañana (día siguiente)"],0,"Rano significa por la mañana."),A1Q("¿Cómo dices «me levanto»?",["jem","wstaję","odpoczywam"],1,"Wstaję es la primera persona de wstawać: levantarse."),A1Q("¿Qué significa «Jem śniadanie»?",["Preparo la cena.","Desayuno.","Voy al trabajo."],1,"Jem es como y śniadanie es desayuno.")]),
       A1L("a1-u2-l2","Los días y los horarios","Nombrar los días de la semana y situar actividades en el calendario.",
         "Los días de la semana se escriben con minúscula. Para decir que algo ocurre un día concreto usamos expresiones como w poniedziałek (el lunes), w sobotę (el sábado) y w niedzielę (el domingo).\n\n• Dzisiaj jest… = Hoy es…\n• W poniedziałek pracuję. = El lunes trabajo.\n• W weekend odpoczywam. = El fin de semana descanso.\n\nMemoriza las expresiones completas; las terminaciones de los días pueden cambiar después de w.",
-        [A1V("a1-u2-poniedzialek","poniedziałek","lunes","po-nye-DZYA-wek"),A1V("a1-u2-wtorek","wtorek","martes","FTÓ-rek"),A1V("a1-u2-sroda","środa","miércoles","SHRÓ-da"),A1V("a1-u2-czwartek","czwartek","jueves","CHVÁR-tek"),A1V("a1-u2-piatek","piątek","viernes","PYÓN-tek"),A1V("a1-u2-sobote","w sobotę","el sábado","f so-BÓ-te"),A1V("a1-u2-niedziele","w niedzielę","el domingo","f nye-DZYE-le")],
-        [A1E("Dzisiaj jest środa.","Hoy es miércoles.","DZÍ-shay yest SHRÓ-da"),A1E("W poniedziałek pracuję.","El lunes trabajo.","f po-nye-DZYA-wek pra-TSÚ-ye"),A1E("W sobotę odpoczywam.","El sábado descanso.","f so-BÓ-te ot-po-chi-VAM")],
+        [A1V("a1-u2-poniedzialek","poniedziałek","lunes","po-nye-DZYA-uek"),A1V("a1-u2-wtorek","wtorek","martes","FTÓ-rek"),A1V("a1-u2-sroda","środa","miércoles","SHRÓ-da"),A1V("a1-u2-czwartek","czwartek","jueves","CHVÁR-tek"),A1V("a1-u2-piatek","piątek","viernes","PYÓN-tek"),A1V("a1-u2-sobote","w sobotę","el sábado","f so-BÓ-te"),A1V("a1-u2-niedziele","w niedzielę","el domingo","f nye-DZYE-le")],
+        [A1E("Dzisiaj jest środa.","Hoy es miércoles.","DZÍ-shay yest SHRÓ-da"),A1E("W poniedziałek pracuję.","El lunes trabajo.","f po-nye-DZYA-uek pra-TSÚ-ye"),A1E("W sobotę odpoczywam.","El sábado descanso.","f so-BÓ-te ot-po-CHɨ-VAM")],
         [A1Q("¿Qué día significa «środa»?",["lunes","miércoles","viernes"],1,"Środa significa miércoles."),A1Q("¿Cómo dices «El lunes trabajo»?",["W poniedziałek pracuję.","W sobotę pracuję.","Dzisiaj jest poniedziałek."],0,"W poniedziałek sitúa la actividad en el lunes."),A1Q("¿Qué significa «w niedzielę»?",["el domingo","el martes","el jueves"],0,"Niedziela es domingo; w niedzielę es el domingo.")]),
       A1L("a1-u2-l3","Hablar del trabajo","Describir turnos, tareas y pedir ayuda a un compañero.",
         "En el trabajo necesitas nombrar tu turno y pedir que repitan una instrucción.\n\n• pracuję na drugiej zmianie = trabajo en el segundo turno\n• moja zmiana = mi turno\n• zadanie = tarea\n• kolega / koleżanka = compañero / compañera\n• Czy możesz mi pomóc? = ¿Puedes ayudarme?\n\nCzy puedes iniciar una pregunta y możesz es la forma de «puedes». Para pedir ayuda, la frase completa es más natural que traducir palabra por palabra.",
-        [A1V("a1-u2-praca","praca","trabajo","PRÁ-tsa"),A1V("a1-u2-zmiana","zmiana","turno / cambio","ZMYÁ-na"),A1V("a1-u2-zadanie","zadanie","tarea","za-DÁ-nye"),A1V("a1-u2-kolega","kolega","compañero","ko-LÉ-ga"),A1V("a1-u2-pomoc","pomóc","ayudar","PÚ-muts"),A1V("a1-u2-zaczyna","zaczyna się","empieza","za-CHI-na shye"),A1V("a1-u2-konczy","kończy się","termina","KÓN-chi shye")],
-        [A1E("Pracuję na drugiej zmianie.","Trabajo en el segundo turno.","pra-TSÚ-ye na DRÚ-ghey ZMYÁ-nye"),A1E("Moja zmiana zaczyna się o dwunastej.","Mi turno empieza a las doce.","MÓ-ya ZMYÁ-na za-CHI-na shye o dvu-NÁS-tey"),A1E("Czy możesz mi pomóc?","¿Puedes ayudarme?","chi MÓ-zhesh mi PÓ-muts")],
+        [A1V("a1-u2-praca","praca","trabajo","PRÁ-tsa"),A1V("a1-u2-zmiana","zmiana","turno / cambio","ZMYÁ-na"),A1V("a1-u2-zadanie","zadanie","tarea","za-DÁ-nye"),A1V("a1-u2-kolega","kolega","compañero","ko-LÉ-ga"),A1V("a1-u2-pomoc","pomóc","ayudar","PÚ-muts"),A1V("a1-u2-zaczyna","zaczyna się","empieza","za-CHɨ-na shye"),A1V("a1-u2-konczy","kończy się","termina","KÓN-CHɨ shye")],
+        [A1E("Pracuję na drugiej zmianie.","Trabajo en el segundo turno.","pra-TSÚ-ye na DRÚ-ghey ZMYÁ-nye"),A1E("Moja zmiana zaczyna się o dwunastej.","Mi turno empieza a las doce.","MÓ-ya ZMYÁ-na za-CHɨ-na shye o dvu-NÁS-tey"),A1E("Czy możesz mi pomóc?","¿Puedes ayudarme?","CHɨ MÓ-zhesh mi PÓ-muts")],
         [A1Q("¿Qué significa «zmiana» en el trabajo?",["turno","comida","descanso"],0,"Zmiana puede significar cambio o turno."),A1Q("¿Cómo dices «Trabajo en el segundo turno»?",["Pracuję na drugiej zmianie.","Jem na drugiej zmianie.","Mieszkam na drugiej zmianie."],0,"Pracuję na drugiej zmianie es la expresión habitual."),A1Q("¿Qué significa «Czy możesz mi pomóc?»",["¿Puedes ayudarme?","¿Puedes esperar?","¿Puedes repetir?"],0,"Pomóc significa ayudar.")])
     ]
   ),
@@ -7250,17 +7250,17 @@ const A1_UNITS = [
     [
       A1L("a1-u4-l1","Las habitaciones de la casa","Nombrar las habitaciones y describir dónde está cada espacio.",
         "Para hablar de una vivienda usamos dom (casa) o mieszkanie (apartamento). Con w (en) el nombre puede cambiar: w kuchni (en la cocina), w łazience (en el baño), w pokoju (en la habitación).\n\n• To jest mój pokój. = Esta es mi habitación.\n• Mieszkam w małym mieszkaniu. = Vivo en un apartamento pequeño.\n\nPor ahora aprende las expresiones completas con w; más adelante estudiaremos el caso locativo.",
-        [A1V("a1-u4-dom","dom","casa","DOM"),A1V("a1-u4-mieszkanie","mieszkanie","apartamento","myesh-KÁ-nye"),A1V("a1-u4-pokoj","pokój","habitación","PÚ-kuy"),A1V("a1-u4-kuchnia","kuchnia","cocina","KÚJ-nya"),A1V("a1-u4-lazienka","łazienka","baño","ua-ZYEN-ka"),A1V("a1-u4-sypialnia","sypialnia","dormitorio","si-PYÁL-nya"),A1V("a1-u4-salon","salon","salón","SÁ-lon")],
+        [A1V("a1-u4-dom","dom","casa","DOM"),A1V("a1-u4-mieszkanie","mieszkanie","apartamento","myesh-KÁ-nye"),A1V("a1-u4-pokoj","pokój","habitación","PÚ-kuy"),A1V("a1-u4-kuchnia","kuchnia","cocina","KÚJ-nya"),A1V("a1-u4-lazienka","łazienka","baño","ua-ZYEN-ka"),A1V("a1-u4-sypialnia","sypialnia","dormitorio","sɨ-PYÁL-nya"),A1V("a1-u4-salon","salon","salón","SÁ-lon")],
         [A1E("To jest mój pokój.","Esta es mi habitación.","to yest muy PÓ-kuy"),A1E("Mieszkam w małym mieszkaniu.","Vivo en un apartamento pequeño.","MYESH-kam f MÁ-uim myesh-KÁ-nyu"),A1E("Kuchnia jest w domu.","La cocina está en la casa.","KÚJ-nya yest f DÓ-mu")],
         [A1Q("¿Qué significa «kuchnia»?",["cocina","habitación","baño"],0,"Kuchnia significa cocina."),A1Q("¿Cómo dices «Vivo en un apartamento»?",["Mieszkam w mieszkaniu.","Jem w mieszkaniu.","Pracuję w mieszkaniu."],0,"Mieszkam w mieszkaniu significa vivo en un apartamento."),A1Q("¿Qué significa «łazienka»?",["salón","baño","dormitorio"],1,"Łazienka significa baño.")]),
       A1L("a1-u4-l2","Muebles y objetos","Nombrar muebles y decir dónde están los objetos.",
         "En casa utilizamos palabras como stół (mesa), krzesło (silla) y łóżko (cama). Para decir dónde está algo puedes usar:\n\n• na stole = sobre la mesa\n• przy stole = junto a la mesa\n• w sypialni = en el dormitorio\n\nEstas expresiones aparecen con el locativo después de ciertas preposiciones. Aprende primero cada combinación en una frase.",
-        [A1V("a1-u4-stol","stół","mesa","STUU"),A1V("a1-u4-krzeslo","krzesło","silla","KSHÉ-swo"),A1V("a1-u4-lozko","łóżko","cama","WÚSH-ko"),A1V("a1-u4-sofa","sofa","sofá","SÓ-fa"),A1V("a1-u4-szafa","szafa","armario","SHÁ-fa"),A1V("a1-u4-okno","okno","ventana","ÓK-no"),A1V("a1-u4-drzwi","drzwi","puerta","DZHVI")],
-        [A1E("Książka jest na stole.","El libro está sobre la mesa.","KSHONSH-ka yest na STÓ-le"),A1E("Krzesło stoi przy stole.","La silla está junto a la mesa.","KSHÉ-swo STO-i pshi STÓ-le"),A1E("Łóżko jest w sypialni.","La cama está en el dormitorio.","WÚSH-ko yest f si-PYÁL-nyi")],
+        [A1V("a1-u4-stol","stół","mesa","STÚU"),A1V("a1-u4-krzeslo","krzesło","silla","KSHÉ-suo"),A1V("a1-u4-lozko","łóżko","cama","UÚSH-ko"),A1V("a1-u4-sofa","sofa","sofá","SÓ-fa"),A1V("a1-u4-szafa","szafa","armario","SHÁ-fa"),A1V("a1-u4-okno","okno","ventana","ÓK-no"),A1V("a1-u4-drzwi","drzwi","puerta","DZHVI")],
+        [A1E("Książka jest na stole.","El libro está sobre la mesa.","KSHONSH-ka yest na STÓ-le"),A1E("Krzesło stoi przy stole.","La silla está junto a la mesa.","KSHÉ-suo STO-i pshi STÓ-le"),A1E("Łóżko jest w sypialni.","La cama está en el dormitorio.","UÚSH-ko yest f si-PYÁL-nyi")],
         [A1Q("¿Qué significa «okno»?",["puerta","ventana","armario"],1,"Okno significa ventana."),A1Q("¿Cómo dices «sobre la mesa»?",["na stole","w łazience","przy łóżku"],0,"Na stole significa sobre la mesa."),A1Q("¿Qué significa «łóżko»?",["cama","silla","mesa"],0,"Łóżko significa cama.")]),
       A1L("a1-u4-l3","Colores y descripciones","Describir el tamaño, el aspecto y el estado de objetos y habitaciones.",
         "Los adjetivos cambian para concordar con el género del sustantivo:\n\n• mały pokój = habitación pequeña (masculino)\n• duża kuchnia = cocina grande (femenino)\n• nowe mieszkanie = apartamento nuevo (neutro)\n\nObserva cómo cambia mały / duża / nowe. En esta lección aprenderás a reconocer esas formas dentro de frases útiles.",
-        [A1V("a1-u4-duzy","duży","grande (masculino)","DÚ-zhí"),A1V("a1-u4-maly","mały","pequeño (masculino)","MÁ-ui"),A1V("a1-u4-nowy","nowy","nuevo (masculino)","NÓ-vi"),A1V("a1-u4-stary","stary","viejo (masculino)","STÁ-ri"),A1V("a1-u4-bialy","biały","blanco (masculino)","BYÁ-ui"),A1V("a1-u4-czarny","czarny","negro (masculino)","CHÁR-ni"),A1V("a1-u4-ladny","ładny","bonito","WÁD-ni")],
+        [A1V("a1-u4-duzy","duży","grande (masculino)","DÚ-zhɨ"),A1V("a1-u4-maly","mały","pequeño (masculino)","MÁ-ui"),A1V("a1-u4-nowy","nowy","nuevo (masculino)","NÓ-vɨ"),A1V("a1-u4-stary","stary","viejo (masculino)","STÁ-rɨ"),A1V("a1-u4-bialy","biały","blanco (masculino)","BYÁ-ui"),A1V("a1-u4-czarny","czarny","negro (masculino)","CHÁR-nɨ"),A1V("a1-u4-ladny","ładny","bonito","UÁD-nɨ")],
         [A1E("Mam mały pokój.","Tengo una habitación pequeña.","mam MÁ-ui PÓ-kuy"),A1E("Kuchnia jest duża.","La cocina es grande.","KÚJ-nya yest DÚ-zha"),A1E("To jest nowe mieszkanie.","Este es un apartamento nuevo.","to yest NÓ-ve myesh-KÁ-nye")],
         [A1Q("¿Qué forma acompaña a «kuchnia»?",["duży","duża","duże"],1,"Kuchnia es femenino; usamos duża."),A1Q("¿Qué significa «nowy»?",["nuevo","viejo","pequeño"],0,"Nowy significa nuevo."),A1Q("¿Cómo dices «Este es un apartamento nuevo»?",["To jest nowe mieszkanie.","To jest nowy kuchnia.","To jest nowa pokój."],0,"Mieszkanie es neutro y utiliza nowe.")])
     ]
@@ -7272,18 +7272,18 @@ const A1_UNITS = [
     [
       A1L("a1-u5-l1","Lugares de la ciudad","Identificar servicios y preguntar dónde se encuentran.",
         "Para preguntar por un lugar puedes usar Gdzie jest…? (¿Dónde está…?).\n\n• apteka = farmacia\n• dworzec = estación\n• przystanek = parada\n• poczta = oficina de correos\n\nPara indicar una ubicación puedes aprender frases completas como Dworzec jest blisko (La estación está cerca) o Sklep jest obok (La tienda está al lado).",
-        [A1V("a1-u5-apteka","apteka","farmacia","ap-TÉ-ka"),A1V("a1-u5-dworzec","dworzec","estación","DVÓ-zhets"),A1V("a1-u5-przystanek","przystanek","parada","pshi-STÁ-nek"),A1V("a1-u5-poczta","poczta","oficina de correos","PÓCH-ta"),A1V("a1-u5-szpital","szpital","hospital","SHPI-tal"),A1V("a1-u5-centrum","centrum","centro","TSÉN-trum"),A1V("a1-u5-blisko","blisko","cerca","BLÍS-ko")],
+        [A1V("a1-u5-apteka","apteka","farmacia","ap-TÉ-ka"),A1V("a1-u5-dworzec","dworzec","estación","DVÓ-zhets"),A1V("a1-u5-przystanek","przystanek","parada","PSHɨ-STÁ-nek"),A1V("a1-u5-poczta","poczta","oficina de correos","PÓCH-ta"),A1V("a1-u5-szpital","szpital","hospital","SHPI-tal"),A1V("a1-u5-centrum","centrum","centro","TSÉN-trum"),A1V("a1-u5-blisko","blisko","cerca","BLÍS-ko")],
         [A1E("Gdzie jest apteka?","¿Dónde está la farmacia?","GDYE yest ap-TÉ-ka"),A1E("Dworzec jest blisko.","La estación está cerca.","DVÓ-zhets yest BLÍS-ko"),A1E("Gdzie jest centrum?","¿Dónde está el centro?","GDYE yest TSÉN-trum")],
         [A1Q("¿Qué significa «apteka»?",["farmacia","estación","hospital"],0,"Apteka significa farmacia."),A1Q("¿Cómo preguntas «¿Dónde está la estación?»?",["Gdzie jest dworzec?","Ile kosztuje dworzec?","Kiedy jest dworzec?"],0,"Gdzie jest…? pregunta dónde se encuentra un lugar."),A1Q("¿Qué significa «blisko»?",["lejos","cerca","a la derecha"],1,"Blisko significa cerca.")]),
       A1L("a1-u5-l2","Autobús, tranvía y tren","Hablar de billetes, andenes y desplazamientos.",
         "Para hablar de desplazamientos puedes usar jadę (voy en un vehículo) y pociąg odjeżdża (el tren sale).\n\n• autobus = autobús\n• tramwaj = tranvía\n• pociąg = tren\n• bilet = billete\n• peron = andén\n• rozkład jazdy = horario\n\nEjemplo: Jadę autobusem do centrum. (Voy en autobús al centro). Autobusem es una forma instrumental que aparece después de jadę.",
-        [A1V("a1-u5-autobus","autobus","autobús","ÁU-to-bus"),A1V("a1-u5-tramwaj","tramwaj","tranvía","TRÁM-vay"),A1V("a1-u5-pociag","pociąg","tren","PÓ-chong"),A1V("a1-u5-bilet","bilet","billete","BÍ-let"),A1V("a1-u5-peron","peron","andén","PÉ-ron"),A1V("a1-u5-rozklad","rozkład jazdy","horario de transporte","RÓZ-kwat YÁS-di"),A1V("a1-u5-jade","jadę","voy (en transporte)","YÁ-de")],
+        [A1V("a1-u5-autobus","autobus","autobús","ÁU-to-bus"),A1V("a1-u5-tramwaj","tramwaj","tranvía","TRÁM-vay"),A1V("a1-u5-pociag","pociąg","tren","PÓ-chong"),A1V("a1-u5-bilet","bilet","billete","BÍ-let"),A1V("a1-u5-peron","peron","andén","PÉ-ron"),A1V("a1-u5-rozklad","rozkład jazdy","horario de transporte","RÓZ-kwat YÁS-dɨ"),A1V("a1-u5-jade","jadę","voy (en transporte)","YÁ-de")],
         [A1E("Jadę autobusem do centrum.","Voy en autobús al centro.","YÁ-de áu-to-BÚ-sem do TSÉN-trum"),A1E("Pociąg odjeżdża o ósmej.","El tren sale a las ocho.","PÓ-chong od-YÉZH-dzha o ÚS-mey"),A1E("Na którym peronie?","¿En qué andén?","na KTÚ-rim PÉ-ro-nye")],
         [A1Q("¿Qué significa «pociąg»?",["tranvía","tren","autobús"],1,"Pociąg significa tren."),A1Q("¿Cómo dices «Voy en autobús al centro»?",["Jadę autobusem do centrum.","Idę pociągiem do domu.","Mam autobus centrum."],0,"Jadę autobusem expresa que vas en autobús."),A1Q("¿Qué significa «peron»?",["billete","horario","andén"],2,"Peron significa andén.")]),
       A1L("a1-u5-l3","Pedir y entender indicaciones","Comprender instrucciones sencillas para llegar a un lugar.",
         "Cuando alguien te explica cómo llegar, puedes escuchar estas expresiones:\n\n• prosto = recto\n• w lewo = a la izquierda\n• w prawo = a la derecha\n• skręcić = girar\n• iść = ir caminando\n\nLa fórmula Proszę iść… es una indicación cortés: «Por favor, vaya…». Proszę skręcić w lewo significa «Gire a la izquierda, por favor».",
         [A1V("a1-u5-prosto","prosto","recto","PRÓS-to"),A1V("a1-u5-lewo","w lewo","a la izquierda","f LÉ-vo"),A1V("a1-u5-prawo","w prawo","a la derecha","f PRÁ-vo"),A1V("a1-u5-skrecic","skręcić","girar","SKRÉ-chich"),A1V("a1-u5-isc","iść","ir caminando","ISHCH"),A1V("a1-u5-daleko","daleko","lejos","da-LÉ-ko"),A1V("a1-u5-obok","obok","al lado de","Ó-bok")],
-        [A1E("Proszę iść prosto.","Siga recto, por favor.","PRÓ-she ishch PRÓS-to"),A1E("Proszę skręcić w lewo.","Gire a la izquierda, por favor.","PRÓ-she SKRÉ-chich f LÉ-vo"),A1E("Czy to daleko?","¿Está lejos?","chi to da-LÉ-ko")],
+        [A1E("Proszę iść prosto.","Siga recto, por favor.","PRÓ-she ishch PRÓS-to"),A1E("Proszę skręcić w lewo.","Gire a la izquierda, por favor.","PRÓ-she SKRÉ-chich f LÉ-vo"),A1E("Czy to daleko?","¿Está lejos?","CHɨ to da-LÉ-ko")],
         [A1Q("¿Qué significa «w prawo»?",["a la izquierda","a la derecha","recto"],1,"W prawo significa a la derecha."),A1Q("¿Cómo dices «Siga recto, por favor»?",["Proszę iść prosto.","Proszę iść w lewo.","Proszę jechać daleko."],0,"Proszę iść prosto es una indicación cortés."),A1Q("¿Qué significa «Czy to daleko?»",["¿Está cerca?","¿Está lejos?","¿Dónde está?"],1,"Daleko significa lejos.")])
     ]
   ),
@@ -7294,17 +7294,17 @@ const A1_UNITS = [
     [
       A1L("a1-u6-l1","Aficiones y gustos","Decir qué te gusta hacer en tu tiempo libre.",
         "Para expresar gustos usamos lubię + infinitivo:\n\n• Lubię czytać. = Me gusta leer.\n• Lubię słuchać muzyki. = Me gusta escuchar música.\n• Lubię gotować. = Me gusta cocinar.\n\nEl verbo que sigue a lubię suele aparecer en infinitivo. Aprende la estructura como una unidad para hablar de tus aficiones.",
-        [A1V("a1-u6-lubie","lubię","me gusta","LÚ-bye"),A1V("a1-u6-czytac","czytać","leer","CHÍ-tach"),A1V("a1-u6-sluchac","słuchać muzyki","escuchar música","SWÚ-jach MÚ-zi-ki"),A1V("a1-u6-ogladac","oglądać","ver / mirar","o-GLÓN-dach"),A1V("a1-u6-gotowac","gotować","cocinar","go-to-VACH"),A1V("a1-u6-spacer","spacer","paseo","SPÁ-tser"),A1V("a1-u6-sport","sport","deporte","SPORT")],
-        [A1E("Lubię czytać książki.","Me gusta leer libros.","LÚ-bye CHÍ-tach KSHONSH-ki"),A1E("Sofía lubi czytać.","A Sofía le gusta leer.","SO-fya LÚ-bi CHÍ-tach"),A1E("Lubię słuchać muzyki.","Me gusta escuchar música.","LÚ-bye SWÚ-jach MÚ-zi-ki"),A1E("W weekend gotuję.","El fin de semana cocino.","f VÍ-kent go-TÚ-ye")],
+        [A1V("a1-u6-lubie","lubię","me gusta","LÚ-bye"),A1V("a1-u6-czytac","czytać","leer","CHɨ-tach"),A1V("a1-u6-sluchac","słuchać muzyki","escuchar música","SUÚ-jach MÚ-zi-ki"),A1V("a1-u6-ogladac","oglądać","ver / mirar","o-GLÓN-dach"),A1V("a1-u6-gotowac","gotować","cocinar","go-to-VACH"),A1V("a1-u6-spacer","spacer","paseo","SPÁ-tser"),A1V("a1-u6-sport","sport","deporte","SPORT")],
+        [A1E("Lubię czytać książki.","Me gusta leer libros.","LÚ-bye CHɨ-tach KSHONSH-ki"),A1E("Sofía lubi czytać.","A Sofía le gusta leer.","SO-fya LÚ-bi CHɨ-tach"),A1E("Lubię słuchać muzyki.","Me gusta escuchar música.","LÚ-bye SUÚ-jach MÚ-zi-ki"),A1E("W weekend gotuję.","El fin de semana cocino.","f VÍ-kent go-TÚ-ye")],
         [A1Q("¿Qué significa «lubię»?",["me gusta","trabajo","escucho"],0,"Lubię expresa que algo te gusta."),A1Q("¿Cómo dices «Me gusta leer»?",["Lubię czytać.","Czytam lubię.","Jestem czytać."],0,"Después de lubię usamos el infinitivo czytać."),A1Q("¿Qué significa «spacer»?",["trabajo","paseo","deporte"],1,"Spacer significa paseo.")]),
       A1L("a1-u6-l2","Invitar y quedar","Proponer actividades, preguntar si alguien tiene tiempo y responder a una invitación.",
         "Para organizar un plan puedes preguntar:\n\n• Czy masz czas w sobotę? = ¿Tienes tiempo el sábado?\n• Chcesz iść do kina? = ¿Quieres ir al cine?\n• Chodźmy razem. = Vamos juntos.\n• Tak, chętnie. = Sí, con gusto.\n\nChcesz es una forma de «quieres». Chętnie es una respuesta positiva y natural a una invitación.",
-        [A1V("a1-u6-czas","czas","tiempo","CHAS"),A1V("a1-u6-chcesz","chcesz","quieres","JSHCHESH"),A1V("a1-u6-kino","kino","cine","KÍ-no"),A1V("a1-u6-razem","razem","juntos","RÁ-zem"),A1V("a1-u6-chetnie","chętnie","con gusto","JHÉNT-nye"),A1V("a1-u6-chodzmy","chodźmy","vamos","JÓDZH-mi"),A1V("a1-u6-spotkanie","spotkanie","encuentro / cita","spot-KÁ-nye")],
-        [A1E("Czy masz czas w sobotę?","¿Tienes tiempo el sábado?","chi mash CHAS f so-BÓ-te"),A1E("Chcesz iść do kina?","¿Quieres ir al cine?","JSHCHESH ishch do KÍ-na"),A1E("Tak, chętnie!","¡Sí, con gusto!","TAK JHÉNT-nye")],
+        [A1V("a1-u6-czas","czas","tiempo","CHAS"),A1V("a1-u6-chcesz","chcesz","quieres","JSHCHESH"),A1V("a1-u6-kino","kino","cine","KÍ-no"),A1V("a1-u6-razem","razem","juntos","RÁ-zem"),A1V("a1-u6-chetnie","chętnie","con gusto","JHÉNT-nye"),A1V("a1-u6-chodzmy","chodźmy","vamos","JÓDZH-mɨ"),A1V("a1-u6-spotkanie","spotkanie","encuentro / cita","spot-KÁ-nye")],
+        [A1E("Czy masz czas w sobotę?","¿Tienes tiempo el sábado?","CHɨ mash CHAS f so-BÓ-te"),A1E("Chcesz iść do kina?","¿Quieres ir al cine?","JSHCHESH ishch do KÍ-na"),A1E("Tak, chętnie!","¡Sí, con gusto!","TAK JHÉNT-nye")],
         [A1Q("¿Qué significa «Chcesz iść do kina?»",["¿Quieres ir al cine?","¿Dónde está el cine?","¿Te gusta cocinar?"],0,"Chcesz significa quieres e iść do kina es ir al cine."),A1Q("¿Cómo respondes «Sí, con gusto»?",["Nie, dziękuję.","Tak, chętnie.","Nie mam czasu."],1,"Tak, chętnie es una respuesta afirmativa y amable."),A1Q("¿Qué significa «razem»?",["mañana","solo","juntos"],2,"Razem significa juntos.")]),
       A1L("a1-u6-l3","Hablar de planes","Contar qué harás hoy, mañana o durante el fin de semana.",
         "En conversaciones cotidianas el presente también puede expresar un plan futuro cercano cuando aparece una referencia de tiempo:\n\n• Jutro idę do kina. = Mañana voy al cine.\n• Dzisiaj pada deszcz. = Hoy llueve.\n• W weekend spotykam się z przyjaciółmi. = El fin de semana quedo con amigos.\n\nJutro significa mañana y dzisiaj significa hoy. Aprende a combinar estas expresiones con actividades conocidas.",
-        [A1V("a1-u6-jutro","jutro","mañana","YÚ-tro"),A1V("a1-u6-dzisiaj","dzisiaj","hoy","DZÍ-shay"),A1V("a1-u6-weekend","w weekend","el fin de semana","f VÍ-kent"),A1V("a1-u6-pogoda","pogoda","tiempo atmosférico","po-GÓ-da"),A1V("a1-u6-deszcz","deszcz","lluvia","DESHCH"),A1V("a1-u6-slonecznie","słonecznie","soleado","swo-NÉCH-nye"),A1V("a1-u6-spotykam","spotykam się","quedo / me encuentro","spo-TÍ-kam shye")],
+        [A1V("a1-u6-jutro","jutro","mañana","YÚ-tro"),A1V("a1-u6-dzisiaj","dzisiaj","hoy","DZÍ-shay"),A1V("a1-u6-weekend","w weekend","el fin de semana","f VÍ-kent"),A1V("a1-u6-pogoda","pogoda","tiempo atmosférico","po-GÓ-da"),A1V("a1-u6-deszcz","deszcz","lluvia","DESHCH"),A1V("a1-u6-slonecznie","słonecznie","soleado","suó-NÉCH-nye"),A1V("a1-u6-spotykam","spotykam się","quedo / me encuentro","spo-TÍ-kam shye")],
         [A1E("Jutro idę do kina.","Mañana voy al cine.","YÚ-tro Í-de do KÍ-na"),A1E("Dzisiaj pada deszcz.","Hoy llueve.","DZÍ-shay PÁ-da DESHCH"),A1E("W weekend spotykam się z przyjaciółmi.","El fin de semana quedo con amigos.","f VÍ-kent spo-TÍ-kam shye s pshi-ya-CHÚL-mi")],
         [A1Q("¿Qué significa «jutro»?",["ayer","hoy","mañana"],2,"Jutro significa mañana."),A1Q("¿Cómo dices «Hoy llueve»?",["Jutro idę do kina.","Dzisiaj pada deszcz.","W weekend gotuję."],1,"Dzisiaj es hoy y pada deszcz significa llueve."),A1Q("¿Qué significa «W weekend»?",["el fin de semana","por la mañana","el lunes"],0,"W weekend significa el fin de semana.")])
     ]
