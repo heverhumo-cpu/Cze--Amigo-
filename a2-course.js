@@ -19,7 +19,7 @@ const makeLesson=(id,title,objective,explanation,words,examples)=>{
  ];
  return{id,title,objective,explanation,vocabulary,examples:examples.map(x=>E(...x)),questions};
 };
-const makeUnit=(id,n,title,description,objective,lessons)=>({id,number:String(n).padStart(2,"0"),title,description,objective,lessons,evaluation:[lessons[0].questions[0],lessons[0].questions[1],lessons[1].questions[0],lessons[1].questions[1],lessons[2].questions[0],lessons[2].questions[1]]});
+const makeUnit=(id,n,title,description,objective,lessons)=>({id,number:String(n).padStart(2,"0"),title,description,objective,lessons,evaluation:[lessons[0].questions[0],lessons[0].questions[2],lessons[1].questions[0],lessons[1].questions[2],lessons[2].questions[0],lessons[2].questions[2]]});
 const UNITS=[
 makeUnit("a2-u1",1,"Mi vida cotidiana","Rutinas, frecuencia, tareas domésticas y organización del tiempo.","Describir hábitos, explicar horarios y hablar de lo que haces normalmente.",[
 makeLesson("a2-u1-l1","Describir tu rutina","Contar cómo transcurre un día habitual y ordenar actividades.","Para hablar de rutinas usamos el presente y expresiones de tiempo. Los verbos reflexivos llevan się: budzę się (me despierto), ubieram się (me visto). Para ordenar: najpierw (primero), potem (después), na końcu (al final).",[["zwykle","normalmente","ZVɨ-kle"],["budzić się","despertarse","BÚ-dzhich shye"],["wstawać","levantarse","FSTÁ-vach"],["śniadanie","desayuno","shnya-DÁ-nye"],["najpierw","primero","NÁY-pyerv"]],[["Zwykle wstaję o szóstej.","Normalmente me levanto a las seis.","ZVɨ-kle FSTÁ-ye o SHÚS-tey"],["Najpierw biorę prysznic, potem jem śniadanie.","Primero me ducho y después desayuno.","NÁY-pyerv BYÓ-re PRɨ-shnits PÓ-tem yem shnya-DÁ-nye"]]),
