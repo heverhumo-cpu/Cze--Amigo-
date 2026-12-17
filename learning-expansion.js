@@ -305,6 +305,7 @@
     if(!data||typeof data!=="object"||Array.isArray(data))data={};
     if(!data.cards||typeof data.cards!=="object"||Array.isArray(data.cards))data.cards={};
     if(!Array.isArray(data.oral))data.oral=[];
+    if(!data.mistakes||typeof data.mistakes!=="object"||Array.isArray(data.mistakes))data.mistakes={};
     const catalog=getCatalog();
     getLearned().forEach(word=>{
       if(!data.cards[word.id])data.cards[word.id]={interval:0,due:isValidDate(word.date)?word.date:today(),last:null,repetitions:0};
@@ -317,8 +318,42 @@
       const repetitions=Number.isInteger(card.repetitions)&&card.repetitions>=0&&card.repetitions<=100000?card.repetitions:0;
       data.cards[id]={interval,due:isValidDate(card.due)?card.due:today(),last:isValidDate(card.last)?card.last:null,repetitions,lastRating:["again","hard","good","easy"].includes(card.lastRating)?card.lastRating:null};
     });
+    Object.keys(data.mistakes).forEach(id=>{
+      if(!catalog.has(id)){delete data.mistakes[id];return;}
+      const saved=data.mistakes[id]&&typeof data.mistakes[id]==="object"?data.mistakes[id]:{};
+      data.mistakes[id]={
+        count:Number.isInteger(saved.count)?Math.max(0,Math.min(100000,saved.count)):0,
+        priority:Number.isInteger(saved.priority)?Math.max(0,Math.min(5,saved.priority)):0,
+        streak:Number.isInteger(saved.streak)?Math.max(0,Math.min(100000,saved.streak)):0,
+        lastWrong:isValidDate(saved.lastWrong)?saved.lastWrong:null,
+        lastCorrect:isValidDate(saved.lastCorrect)?saved.lastCorrect:null,
+        source:["exercise","pronunciation","review"].includes(saved.source)?saved.source:"exercise"
+      };
+    });
     data.oral=data.oral.filter(item=>item&&typeof item==="object"&&isValidDate(item.date)&&typeof item.phrase==="string"&&Number.isFinite(Number(item.match))).map(item=>({date:item.date,phrase:item.phrase,match:Math.max(0,Math.min(100,Math.round(Number(item.match))))})).slice(-60);
     write(KEYS.memory,data);return{data,catalog};
+  }
+  function recordMistake(wordId,word,source="exercise"){
+    if(typeof wordId!=="string"||!wordId)return false;
+    const catalog=getCatalog(),entry=catalog.get(wordId);
+    if(!entry)return false;
+    const progress=api();
+    if(typeof progress?.registerWord!=="function")return false;
+    progress.registerWord(wordId,word||entry.pl);
+    const learned=progress.getSnapshot?.()?.learnedWords?.some(item=>item.id===wordId);
+    if(!learned)return false;
+    const {data}=ensureMemory(),previous=data.mistakes[wordId]||{count:0,priority:0,streak:0,lastWrong:null,lastCorrect:null,source:"exercise"};
+    data.mistakes[wordId]={count:Math.min(100000,previous.count+1),priority:Math.min(5,previous.priority+1),streak:0,lastWrong:today(),lastCorrect:previous.lastCorrect,source:["exercise","pronunciation","review"].includes(source)?source:"exercise"};
+    const card=data.cards[wordId]||{interval:0,due:today(),last:null,repetitions:0,lastRating:null};
+    data.cards[wordId]={...card,interval:0,due:today(),lastRating:"again"};
+    return write(KEYS.memory,data);
+  }
+  function recordCorrect(wordId){
+    if(typeof wordId!=="string"||!wordId)return false;
+    const {data}=ensureMemory(),previous=data.mistakes[wordId];
+    if(!previous)return false;
+    data.mistakes[wordId]={...previous,priority:Math.max(0,previous.priority-1),streak:Math.min(100000,previous.streak+1),lastCorrect:today()};
+    return write(KEYS.memory,data);
   }
   function renderMemoryPage(){
     const screen=$("#memoria");
