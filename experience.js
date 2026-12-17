@@ -26,7 +26,15 @@
     {id:"ex-mleko",pl:"Mleko",es:"Leche",say:"MLE-ko",kind:"comida"},
     {id:"ex-mam",pl:"Mam",es:"Tengo",say:"MAM",kind:"verbos"}
   ];
-  const sentence={pl:"Moja córka ma na imię Sofía.",es:"Mi hija se llama Sofía.",say:"MÓ-ya TSÓR-ka ma na Í-mye SO-fya",tokens:["Moja","córka","ma","na","imię","Sofía."]};
+  const builderSentences=[
+    {pl:"Moja córka ma na imię Sofía.",es:"Mi hija se llama Sofía.",say:"MÓ-ya TSÓR-ka ma na Í-mye SO-fya",tokens:["Moja","córka","ma","na","imię","Sofía."]},
+    {pl:"Mam na imię Sofía.",es:"Me llamo Sofía.",say:"MAM na Í-mye SO-fya",tokens:["Mam","na","imię","Sofía."]},
+    {pl:"Jestem z Kolumbii.",es:"Soy de Colombia.",say:"YES-tem s ko-LUM-byi",tokens:["Jestem","z","Kolumbii."]},
+    {pl:"Mieszkam w Polsce.",es:"Vivo en Polonia.",say:"MYÉSH-kam f POL-she",tokens:["Mieszkam","w","Polsce."]},
+    {pl:"Lubię kawę.",es:"Me gusta el café.",say:"LÚ-bye KA-ve",tokens:["Lubię","kawę."]},
+    {pl:"Gdzie jest przystanek?",es:"¿Dónde está la parada?",say:"GDYE yest PSHɨ-STA-nek",tokens:["Gdzie","jest","przystanek?"]},
+    {pl:"Poproszę kawę.",es:"Un café, por favor.",say:"po-PRÓ-she KA-ve",tokens:["Poproszę","kawę."]}
+  ];
   const phrases=[
     {pl:"Poproszę bilet do Gdańska.",es:"Un billete a Gdańsk, por favor.",say:"po-PRÓ-she BÍ-let do GDAÑ-ska"},
     {pl:"Gdzie jest najbliższy przystanek?",es:"¿Dónde está la parada más cercana?",say:"GDYE yest nay-BLÍZH-shi PSHI-sta-nek"},
@@ -52,7 +60,7 @@
   const state=read(STORE,{daily:{},mistakes:{},sessions:[],answers:0,correct:0,lastVisit:null});
   state.daily=state.daily||{};state.mistakes=state.mistakes||{};state.sessions=Array.isArray(state.sessions)?state.sessions:[];
   const notebook=read(NOTEBOOK,[]);
-  let activeTab="daily",matchState=null,builderState=[],scenarioId="shop",reviewState=null,quickTest=null,storyId="family";
+  let activeTab="daily",matchState=null,builderState=[],builderIndex=0,builderChecked=false,scenarioId="shop",reviewState=null,quickTest=null,storyId="family";
   let sessionStarted=Date.now(),sessionRecorded=false;
   const root=document.getElementById("learning-experience");
   if(!root)return;
@@ -121,9 +129,11 @@
     return '<h2>Relaciona imagen y palabra</h2><p>Selecciona una palabra polaca y después la ilustración que corresponde a su significado.</p><div class="experience-grid">'+words.map(w=>'<button class="experience-option" data-exp-action="match-pl" data-id="'+w.id+'">'+esc(w.pl)+'</button>').join("")+translations.map(w=>'<button class="experience-option" data-exp-action="match-es" data-id="'+w.id+'">'+art[w.id]+' <strong>'+esc(w.es)+'</strong></button>').join("")+'</div><div class="experience-feedback" id="match-feedback">0 de 4 parejas</div>';
   }
   function renderBuilder(){
-    builderState=[];
-    const tokens=[...sentence.tokens].sort(()=>Math.random()-.5);
-    return '<h2>Construye la frase</h2><p>Ordena las palabras para decir: «Mi hija se llama Sofía».</p><div class="experience-card"><strong>'+esc(sentence.es)+'</strong><div class="experience-answer-line" id="builder-answer"></div><div class="experience-word-bank">'+tokens.map((t,i)=>'<button class="experience-chip" data-exp-action="builder-token" data-token="'+esc(t)+'" data-token-id="'+i+'">'+esc(t)+'</button>').join("")+'</div><button class="experience-action secondary" data-exp-action="builder-reset">Reiniciar</button><button class="experience-action" data-exp-action="builder-check">Comprobar frase</button><div class="experience-feedback" id="builder-feedback">Toca las palabras en el orden correcto.</div></div>';
+    builderState=[];builderChecked=false;
+    const item=builderSentences[builderIndex];
+    if(!item)return '<div class="experience-card"><span class="eyebrow">CONSTRUCCIÓN DE FRASES</span><h2>¡Has completado las frases!</h2><p>Has practicado siete estructuras útiles del nivel inicial. Repite la actividad para construirlas con más rapidez.</p><button class="experience-action" data-exp-action="builder-restart">Practicar de nuevo</button></div>';
+    const tokens=[...item.tokens].sort(()=>Math.random()-.5);
+    return '<h2>Construye la frase</h2><p>Frase '+(builderIndex+1)+' de '+builderSentences.length+'. Ordena las palabras para expresar esta idea:</p><div class="experience-card"><strong>'+esc(item.es)+'</strong><div class="experience-answer-line" id="builder-answer"></div><div class="experience-word-bank">'+tokens.map((t,i)=>'<button class="experience-chip" data-exp-action="builder-token" data-token="'+esc(t)+'" data-token-id="'+i+'">'+esc(t)+'</button>').join("")+'</div><button class="experience-action secondary" data-exp-action="builder-reset">Reiniciar frase</button><button class="experience-action" data-exp-action="builder-check">Comprobar frase</button><div class="experience-feedback" id="builder-feedback">Toca las palabras en el orden correcto.</div></div>';
   }
   function renderQuickTest(){
     const pool=[...baseWords].sort(()=>Math.random()-.5).slice(0,5);
@@ -246,7 +256,7 @@
       return;
     }
     if(action==="open-match"){setTask(renderMatch());return;}
-    if(action==="open-builder"){setTask(renderBuilder());return;}
+    if(action==="open-builder"){builderIndex=0;setTask(renderBuilder());return;}
     if(action==="open-listening"){setTask(renderListening());return;}
     if(action==="open-test"){setTask(renderQuickTest());return;}
     if(action==="test-answer"){if(quickTest.answered)return;const correct=button.dataset.answer===button.dataset.correct;quickTest.answered=true;quickTest.selected=button.dataset.answer;if(correct)quickTest.score++;saveSession(correct);setTask(quickTestQuestion());return;}
@@ -264,21 +274,29 @@
       matchState.selected=null;return;
     }
     if(action==="builder-token"){
+      if(builderChecked)return;
       builderState.push({token:button.dataset.token,id:button.dataset.tokenId});button.disabled=true;
       const line=$("#builder-answer",root);if(line)line.innerHTML=builderState.map(x=>'<button class="experience-chip" data-exp-action="builder-remove" data-token-id="'+x.id+'">'+esc(x.token)+' ×</button>').join("");return;
     }
     if(action==="builder-remove"){
+      if(builderChecked)return;
       builderState=builderState.filter(x=>x.id!==button.dataset.tokenId);
       const token=root.querySelector('[data-exp-action="builder-token"][data-token-id="'+CSS.escape(button.dataset.tokenId)+'"]');if(token)token.disabled=false;
       const line=$("#builder-answer",root);if(line)line.innerHTML=builderState.map(x=>'<button class="experience-chip" data-exp-action="builder-remove" data-token-id="'+x.id+'">'+esc(x.token)+' ×</button>').join("");return;
     }
-    if(action==="builder-reset"){builderState=[];setTask(renderBuilder());return;}
+    if(action==="builder-reset"){builderState=[];builderChecked=false;setTask(renderBuilder());return;}
     if(action==="builder-check"){
+      if(builderChecked)return;
+      const item=builderSentences[builderIndex];if(!item)return;
+      builderChecked=true;
       const answer=builderState.map(x=>x.token).join(" ");
-      const correct=answer===sentence.tokens.join(" ");
-      const fb=$("#builder-feedback",root);if(fb){fb.className="experience-feedback "+(correct?"good":"bad");fb.innerHTML=(correct?"¡Muy bien! Has construido una frase correcta.":"El orden todavía no es correcto. Esta es la construcción correcta:")+'<p lang="pl"><strong>'+esc(sentence.pl)+'</strong></p><p>Pronunciación: '+esc(sentence.say)+'</p><button type="button" class="experience-action secondary audio-play-button" data-exp-action="speak" data-text="'+esc(sentence.pl)+'" aria-label="Escuchar frase en polaco">▶ Escuchar</button>';}
-      saveSession(correct);if(!correct)addMistake("sentence-family");return;
+      const correct=answer===item.tokens.join(" ");
+      const fb=$("#builder-feedback",root);if(fb){fb.className="experience-feedback "+(correct?"good":"bad");fb.innerHTML=(correct?"¡Muy bien! Has construido una frase correcta.":"El orden todavía no es correcto. Esta es la construcción correcta:")+'<p lang="pl"><strong>'+esc(item.pl)+'</strong></p><p>Pronunciación: '+esc(item.say)+'</p><button type="button" class="experience-action secondary audio-play-button" data-exp-action="speak" data-text="'+esc(item.pl)+'" aria-label="Escuchar frase en polaco">▶ Escuchar</button><button type="button" class="experience-action" data-exp-action="builder-next">Siguiente frase →</button>';}
+      root.querySelectorAll('[data-exp-action="builder-token"],[data-exp-action="builder-check"]').forEach(control=>control.disabled=true);
+      saveSession(correct);if(!correct)addMistake("sentence-"+builderIndex);return;
     }
+    if(action==="builder-next"){builderIndex++;setTask(renderBuilder());return;}
+    if(action==="builder-restart"){builderIndex=0;setTask(renderBuilder());return;}
     if(action==="listen-answer"||action==="scenario-answer"||action==="story-answer"){
       let correct=false,feedback="";
       if(action==="scenario-answer"){
