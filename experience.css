@@ -143,3 +143,36 @@
 @keyframes alex-proud{0%,100%{transform:scale(1)}45%{transform:scale(1.08) translateY(-4px)}75%{transform:scale(.99)}}
 @media(max-width:600px){.eagle-companion-toggle{width:70px;height:90px;border-radius:20px}}
 @media(prefers-reduced-motion:reduce){.eagle-companion-toggle img,.eagle-mascot img{animation:none!important}.eagle-companion-toggle{transition:none}}
+
+
+/* ÁLEX · COMPAÑERO INTERACTIVO */
+.eagle-companion{position:fixed;right:16px;bottom:18px;z-index:60;display:grid;justify-items:end;gap:9px;pointer-events:none}
+.eagle-companion-toggle{pointer-events:auto;position:relative;display:grid;place-items:center;width:92px;height:112px;padding:2px;border:0;border-radius:20px;background:transparent;box-shadow:none;cursor:pointer;overflow:visible;transition:transform .2s ease}
+.eagle-companion-toggle img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 5px rgba(65,42,24,.18));transform-origin:50% 88%;animation:alex-alive 4.2s ease-in-out infinite}
+.eagle-companion-toggle:hover{transform:translateY(-5px) scale(1.04)}
+.eagle-companion-toggle.is-excited img{animation:alex-hop .72s ease-in-out 2}
+.eagle-companion-toggle.is-thinking img{animation:alex-think 1.15s ease-in-out 1}
+.eagle-companion-toggle.is-proud img{animation:alex-proud .9s ease-in-out 1}
+.eagle-companion-toggle.is-idle img{animation:alex-alive 4.2s ease-in-out infinite}
+.alex-companion-dot{position:absolute;right:9px;bottom:13px;width:13px;height:13px;border:2px solid #fff;border-radius:50%;background:#36A66B}
+.eagle-companion-bubble{pointer-events:auto;width:min(330px,calc(100vw - 28px));padding:15px;border:1px solid rgba(133,92,54,.2);border-radius:19px;background:#FFFCF5;color:#604B3D;box-shadow:0 10px 30px rgba(53,48,36,.2);font-size:13px;animation:alex-pop .18s ease-out}
+.eagle-companion-bubble[hidden],.alex-quiz[hidden]{display:none!important}
+.alex-bubble-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#604B3D;font-size:15px}
+.alex-close{width:29px;height:29px;border:0;border-radius:50%;background:#F2F6DD;color:#604B3D;font-size:20px;cursor:pointer}
+.alex-message{margin:8px 0 12px;color:#604B3D;line-height:1.5}
+.alex-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.alex-actions button,.alex-quiz-options button{min-height:40px;padding:8px;border:1px solid rgba(96,75,61,.16);border-radius:11px;background:#F2F6DD;color:#604B3D;font:inherit;font-weight:750;cursor:pointer}
+.alex-actions button:active,.alex-quiz-options button:active{transform:scale(.97)}
+.alex-quiz{margin:10px 0;padding:11px;border-radius:13px;background:#F7F1E6}
+.alex-quiz-prompt{margin:0 0 9px;font-weight:800}
+.alex-quiz-options{display:grid;gap:6px}
+.alex-quiz-options button{text-align:left;background:#fff}
+.alex-quiz-options button.is-correct{border-color:#16834A;background:#EAF4E7}
+.alex-quiz-options button.is-wrong{border-color:#C62845;background:#FCE9EC}
+.alex-quiz-hint,.alex-companion-tip{display:block;margin-top:8px;color:#806D5B;line-height:1.4}
+@keyframes alex-alive{0%,100%{transform:translateY(0) rotate(-.8deg) scale(1)}50%{transform:translateY(-6px) rotate(.8deg) scale(1.012)}}
+@keyframes alex-hop{0%,100%{transform:translateY(0) scale(1)}45%{transform:translateY(-15px) scale(1.045)}}
+@keyframes alex-think{0%,100%{transform:rotate(0)}35%{transform:rotate(4deg) translateY(-3px)}70%{transform:rotate(-3deg)}}
+@keyframes alex-proud{0%,100%{transform:scale(1)}50%{transform:scale(1.08) rotate(2deg)}}
+@media(max-width:600px){.eagle-companion{right:8px;bottom:82px}.eagle-companion-toggle{width:74px;height:91px}.eagle-companion-bubble{width:min(310px,calc(100vw - 20px))}}
+@media(prefers-reduced-motion:reduce){.eagle-companion-toggle img,.eagle-companion-bubble{animation:none!important;transition:none!important}}
