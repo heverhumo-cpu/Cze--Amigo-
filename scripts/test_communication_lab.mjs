@@ -14,8 +14,10 @@ const levels=["A0","A1","A2","B1","B2"];
 for(const level of levels){
  const data=api.levels[level];
  assert.ok(data&&data.listen.length>=3,level+" debe tener al menos tres audios de comprensión.");
- assert.ok(data.speak.repeat&&data.speak.question,level+" debe tener práctica oral guiada y libre.");
+ assert.ok(data.speak.repeat&&manifest["vocab|"+data.speak.repeat],level+" debe tener un audio modelo para repetir.");
+ assert.ok(data.speak.question,level+" debe tener una consigna oral libre.");
  assert.ok(data.write.prompt&&data.write.minimum>0&&data.write.model,level+" debe tener una tarea de escritura completa.");
+ assert.ok(data.write.criteria.length>=3,level+" debe incluir criterios de autoevaluación.");
  for(const item of data.listen){
   const audio=manifest["vocab|"+item.pl];
   assert.ok(audio,level+" no tiene audio para: "+item.pl);
