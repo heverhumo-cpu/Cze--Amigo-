@@ -36,7 +36,7 @@ Este Worker crea sesiones WebRTC con GPT-Live 1.1. La clave de OpenAI permanece 
 ## Límites iniciales y costes
 
 - Máximo inicial: 2 inicios por minuto y 4 por día por dirección IP.
-- El navegador cierra cada sesión tras 5 minutos y también al abandonar la pantalla.
+- La interfaz cierra cada sesión tras 5 minutos y también al abandonar la pantalla. Este límite de duración está en el cliente; no es un tope de facturación impuesto por OpenAI.
 - El límite de KV es una protección básica por IP, no un tope de facturación garantizado. Para proteger el gasto, configura alertas y un límite de presupuesto en el proyecto de OpenAI.
 - GPT-Live 1.1 se factura por duración: la tarifa publicada es de 0,05 USD por minuto activo y 0,02 USD por minuto en espera. La facturación de API es independiente de la suscripción de ChatGPT. Consulta siempre la tarifa vigente: https://platform.openai.com/pricing/
 
