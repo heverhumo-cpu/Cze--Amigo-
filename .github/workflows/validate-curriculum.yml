@@ -11,6 +11,10 @@ on:
       - "index.html"
       - "service-worker.js"
       - "scripts/validate_curriculum.mjs"
+      - "ai-config.js"
+      - "ai-conversations.js"
+      - "ai-conversations.css"
+      - "backend/cloudflare/**"
       - ".github/workflows/validate-curriculum.yml"
   pull_request:
     branches: [main]
@@ -48,5 +52,8 @@ jobs:
           node --check academic-levels.js
           node --check learning-expansion.js
           node --check poland-world.js
+          node --check ai-config.js
+          node --check ai-conversations.js
+          node --check backend/cloudflare/worker.mjs
       - name: Validate A0, A1, A2 and Piper audio coverage
         run: node scripts/validate_curriculum.mjs
