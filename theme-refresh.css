@@ -114,3 +114,23 @@ button[data-action]::after,button[data-a0-action]::after{
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
  .primary-button::after,.secondary-button::after,.passport-small-button::after,.experience-action::after,.pw-audio-button::after{display:none}
 }
+
+/* Ajuste 2: navegación cian pulido + progreso esmeralda */
+:root{--navigation-cyan:#82D8E8;--navigation-cyan-light:#C5F2F7;--navigation-cyan-deep:#38AFC4;--progress-emerald:#1D984D;--progress-emerald-light:#4BC477}
+.progress-fill,.course-progress-fill,.learning-progress-fill{background:linear-gradient(90deg,#168A45 0%,#27A957 48%,#55C978 100%)!important;box-shadow:0 0 8px rgba(34,159,79,.24),inset 0 1px 1px rgba(255,255,255,.55)}
+.main-navigation button,.passport-tabs button,.back-button,.explanation-nav-button,.secondary-button{
+ position:relative;isolation:isolate;overflow:hidden;
+ background:linear-gradient(155deg,#D8FAFC 0%,#9CE5EF 34%,#64C9DA 70%,#36AFC3 100%)!important;
+ color:#174D5A!important;border:1px solid rgba(255,255,255,.82)!important;
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -2px 3px rgba(28,111,128,.18),0 4px 11px rgba(38,139,157,.16);
+ text-shadow:0 1px rgba(255,255,255,.45);transition:transform .18s ease,filter .18s ease,box-shadow .18s ease
+}
+.main-navigation button.active,.passport-tabs button.active{background:linear-gradient(150deg,#BFF5FA 0%,#78D8E6 48%,#43B9CD 100%)!important;color:#124652!important;border-color:#56BFD0!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.98),0 4px 12px rgba(31,143,163,.22)}
+.main-navigation button::after,.passport-tabs button::after,.back-button::after,.explanation-nav-button::after,.secondary-button::after{
+ content:"";position:absolute;z-index:2;top:-45%;left:-78%;width:48%;height:190%;
+ background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.14) 28%,rgba(255,255,255,.96) 50%,rgba(255,255,255,.2) 72%,transparent 100%);
+ transform:skewX(-22deg);pointer-events:none;animation:ca-metal-shine 1.15s ease-out .25s 1 both
+}
+.main-navigation button:hover,.passport-tabs button:hover,.back-button:hover,.explanation-nav-button:hover,.secondary-button:hover{filter:brightness(1.06) saturate(1.08);transform:translateY(-1px);box-shadow:inset 0 1px 1px rgba(255,255,255,.98),inset 0 -2px 3px rgba(28,111,128,.2),0 7px 16px rgba(38,139,157,.2)}
+.main-navigation button:active,.passport-tabs button:active,.back-button:active,.explanation-nav-button:active,.secondary-button:active{transform:translateY(1px) scale(.98);filter:brightness(1.1)}
+.main-navigation button:active::after,.passport-tabs button:active::after,.back-button:active::after,.explanation-nav-button:active::after,.secondary-button:active::after{animation:ca-metal-shine .55s ease-out 1}
