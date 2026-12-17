@@ -12,7 +12,7 @@ on:
       - "experience.js"
       - "learning-expansion.js"
       - "scripts/generate_vocabulary_audio.py"
-      - "vocabulary-practice.js"
+      - "scripts/test_pronunciation.mjs"
       - "assets/audio/vocabulary-manifest.json"
       - "assets/audio/vocabulary/**"
       - "index.html"
@@ -74,7 +74,6 @@ jobs:
           node --check vocabulary-practice.js
           node --check a2-course.js
           node --check b1-b2-courses.js
-          node --check vocabulary-practice.js
           node --check scripts/test_pronunciation.mjs
           node --check experience.js
           node --check academic-levels.js
