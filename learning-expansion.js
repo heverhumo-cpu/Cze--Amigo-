@@ -290,7 +290,7 @@
   /* 5. MEMORIA ESPACIADA: usa el vocabulario guardado por el motor central. */
   function getCatalog(){
     const all=[];
-    ["CzeAmigoA0","CzeAmigoA1","CzeAmigoA2"].forEach(name=>{
+    ["CzeAmigoA0","CzeAmigoA1","CzeAmigoA2","CzeAmigoB1","CzeAmigoB2"].forEach(name=>{
       const source=window[name];
       if(source&&typeof source.getVocabularyCatalog==="function"){try{all.push(...source.getVocabularyCatalog());}catch{}}
     });
