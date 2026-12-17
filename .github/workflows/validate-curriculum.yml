@@ -27,6 +27,10 @@ on:
       - "index.html"
       - "service-worker.js"
       - "scripts/validate_curriculum.mjs"
+      - "ai-config.js"
+      - "ai-conversations.js"
+      - "ai-conversations.css"
+      - "backend/cloudflare/**"
       - ".github/workflows/validate-curriculum.yml"
   workflow_dispatch:
 
@@ -46,6 +50,7 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           node --check script.js
+          node --check service-worker.js
           node --check vocabulary-practice.js
           node --check a2-course.js
           node --check experience.js
