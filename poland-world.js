@@ -105,7 +105,7 @@
     {q:"Jestem w ___. (Estoy en casa.)",opts:["domem","domu","dom"],a:1,why:"La ubicación con «w» usa locativo: «w domu»."},
     {q:"Cześć, ___! (¡Hola, Anna!)",opts:["Anna","Anny","Anno"],a:2,why:"El vocativo tradicional de «Anna» es «Anno»."},
     {q:"Panie ___! (¡Señor Marek!)",opts:["Marku","Marka","Markiem"],a:0,why:"Al dirigirse directamente a Marek se usa «Marku»."},
-    {q:"___, chodź tutaj! (¡Mamá, ven aquí!)",opts:["Mamę","Mamo","Mamy"],a:1,why:"Al llamar a mamá usamos el vocativo «Mamo»."}]
+    {q:"___, chodź tutaj! (¡Mamá, ven aquí!)",opts:["Mamę","Mamo","Mamy"],a:1,why:"Al llamar a mamá usamos el vocativo «Mamo»."}
   ];
   const stories=[
     {id:"tram",title:"Un trayecto en tranvía",pl:"Rano jadę tramwajem do centrum. Kupuję bilet w automacie. Wysiadam obok starego miasta.",es:"Por la mañana voy en tranvía al centro. Compro un billete en la máquina. Bajo cerca del casco antiguo.",say:"RÁ-no YÁ-de tram-VÁ-yem do TSÉN-trum",q:"¿Dónde compra el billete?",opts:["En la máquina","En la cafetería","En casa"],a:0},
