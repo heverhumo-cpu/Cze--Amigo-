@@ -50,7 +50,7 @@
     ]},
     neighbor:{name:"Vecina",icon:"🏡",turns:[
       {pl:"Dzień dobry! Mieszkają państwo tutaj?",es:"¡Buenos días! ¿Viven ustedes aquí?",opts:[["Tak, mieszkamy na parterze.","Sí, vivimos en la planta baja.",1],["Poproszę bilet.","Un billete, por favor.",0],["Jestem w aptece.","Estoy en la farmacia.",0]],reply:"Miło mi. Jestem Anna.",next:"Te presentas."},
-      {pl:"Jak ma pan na imię?",es:"¿Cómo se llama usted?",opts:[["Mam na imię Hever.","Me llamo Hever.",1],["Mam dwie kawy.","Tengo dos cafés.",0],["Jadę autobusem.","Voy en autobús.",0]],reply:"Miło mi pana poznać.",next:"Respondes a una presentación."},
+      {pl:"Jak ma pan na imię?",es:"¿Cómo se llama usted?",opts:[["Mam na imię Alex.","Me llamo Alex.",1],["Mam dwie kawy.","Tengo dos cafés.",0],["Jadę autobusem.","Voy en autobús.",0]],reply:"Miło mi pana poznać.",next:"Respondes a una presentación."},
       {pl:"Życzę miłego dnia!",es:"¡Que tenga un buen día!",opts:[["Dziękuję, wzajemnie!","Gracias, igualmente.",1],["Nie mam biletu.","No tengo billete.",0],["Gdzie jest lekarz?","¿Dónde está el médico?",0]],reply:"Do widzenia!",next:"Has cerrado la conversación con naturalidad."}
     ]},
     office:{name:"Funcionario",icon:"🏢",turns:[
