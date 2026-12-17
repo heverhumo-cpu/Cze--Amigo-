@@ -399,6 +399,11 @@
     };
     const card={...previous,interval:intervals[rating],due:addDays(today(),intervals[rating]),last:today(),lastRating:rating,repetitions:rating==="again"?0:(Number(previous.repetitions)||0)+1};
     data.cards[current.word.id]=card;
+    const mistake=data.mistakes[current.word.id];
+    if(mistake){
+      const priorityChange={again:1,hard:0,good:-1,easy:-2}[rating];
+      data.mistakes[current.word.id]={...mistake,count:Math.min(100000,mistake.count+(rating==="again"?1:0)),priority:Math.max(0,Math.min(5,mistake.priority+priorityChange)),streak:rating==="again"?0:Math.min(100000,mistake.streak+1),lastWrong:rating==="again"?today():mistake.lastWrong,lastCorrect:rating==="again"?mistake.lastCorrect:today(),source:"review"};
+    }
     if(!write(KEYS.memory,data)){
       memorySession.error="No se pudo guardar el calendario de repaso. Tu tarjeta no ha avanzado; comprueba el espacio disponible y vuelve a intentarlo.";
       renderMemoryCard();
@@ -574,7 +579,7 @@
     });
     window.addEventListener("hashchange",()=>{if(location.hash==="#memoria")renderMemoryPage();});
     window.addEventListener("czeamigo:academic-progress",()=>{renderCapstoneCard();});
-    window.CzeAmigoGrowth={refresh,openMemory(){location.hash="#memoria";renderMemoryPage();},getMemorySnapshot(){const {data}=ensureMemory();return{cards:Object.keys(data.cards).length,due:Object.values(data.cards).filter(c=>String(c.due||"")<=today()).length,capstonePassed:capstonePassed(),culturePassed:Boolean(read(KEYS.culture,{}).passed)};}};
+    window.CzeAmigoGrowth={refresh,openMemory(){location.hash="#memoria";renderMemoryPage();},recordMistake,recordCorrect,getMemorySnapshot(){const {data}=ensureMemory();return{cards:Object.keys(data.cards).length,due:Object.values(data.cards).filter(c=>String(c.due||"")<=today()).length,mistakes:Object.values(data.mistakes).reduce((sum,item)=>sum+item.count,0),focusWords:Object.values(data.mistakes).filter(item=>item.priority>0).length,capstonePassed:capstonePassed(),culturePassed:Boolean(read(KEYS.culture,{}).passed)};}};
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
 })();
