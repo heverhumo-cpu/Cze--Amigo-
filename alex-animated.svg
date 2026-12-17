@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 320 427" role="img" aria-labelledby="title desc">
+<title id="title">Álex animado, mascota de Cześć Amigo</title>
+<desc id="desc">Águila caricaturesca marrón con bufanda roja y blanca; mueve un ala y el pico al hablar.</desc>
+<defs>
+ <mask id="body-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="427">
+  <rect width="320" height="427" fill="#fff"/>
+  <path d="M218 149 C237 127 267 119 289 140 C306 157 307 185 297 211 C287 239 268 264 244 275 L220 252 L211 190 Z" fill="#000"/>
+  <path d="M143 147 C153 137 174 137 190 149 L198 169 L184 190 L157 189 L140 174 Z" fill="#000"/>
+ </mask>
+ <clipPath id="wing-clip"><path d="M218 149 C237 127 267 119 289 140 C306 157 307 185 297 211 C287 239 268 264 244 275 L220 252 L211 190 Z"/></clipPath>
+ <clipPath id="beak-clip"><path d="M143 147 C153 137 174 137 190 149 L198 169 L184 190 L157 189 L140 174 Z"/></clipPath>
+</defs>
+<style>
+ .body{animation:alex-body 3.8s ease-in-out infinite;transform-origin:50% 80%}
+ .wing{transform-box:view-box;transform-origin:238px 205px;animation:alex-wing 2.8s ease-in-out infinite}
+ .beak{transform-box:view-box;transform-origin:169px 170px;animation:alex-talk 1.25s ease-in-out infinite}
+ @keyframes alex-body{0%,100%{transform:translateY(0) rotate(-.5deg)}50%{transform:translateY(-7px) rotate(.7deg)}}
+ @keyframes alex-wing{0%,100%{transform:rotate(0)}22%{transform:rotate(-12deg)}48%{transform:rotate(7deg)}72%{transform:rotate(-5deg)}}
+ @keyframes alex-talk{0%,35%,100%{transform:scaleY(.88)}42%,52%{transform:scaleY(1.13)}60%,72%{transform:scaleY(.92)}}
+ @media(prefers-reduced-motion:reduce){.body,.wing,.beak{animation:none}}
+</style>
+<g class="body">
+ <image xlink:href="./alex-mascot.svg" href="./alex-mascot.svg" width="320" height="427" mask="url(#body-mask)"/>
+ <g class="wing" clip-path="url(#wing-clip)">
+  <image xlink:href="./alex-mascot.svg" href="./alex-mascot.svg" width="320" height="427"/>
+ </g>
+ <g class="beak" clip-path="url(#beak-clip)">
+  <image xlink:href="./alex-mascot.svg" href="./alex-mascot.svg" width="320" height="427"/>
+ </g>
+</g>
+</svg>
