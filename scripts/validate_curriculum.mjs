@@ -113,6 +113,15 @@ const versionedScripts = [...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map(ma
 for (const script of versionedScripts) {
   if (!assets.has(script)) fail("El service worker no precarga la versión actual: " + script);
 }
+const stylesheetTags = html.split("<link").slice(1).map(part => "<link" + part.split(">")[0] + ">");
+const stylesheets = stylesheetTags
+  .filter(tag => tag.includes('rel="stylesheet"'))
+  .map(tag => tag.match(/href="([^"]+)"/)?.[1])
+  .filter(href => href && !href.startsWith("http"))
+  .map(href => "./" + href);
+for (const stylesheet of stylesheets) {
+  if (!assets.has(stylesheet)) fail("El service worker no precarga la hoja de estilos actual: " + stylesheet);
+}
 const cacheName = worker.match(/const CACHE="([^"]+)"/)?.[1];
 if (!cacheName) fail("No se encontró el identificador de caché del service worker.");
 
