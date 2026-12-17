@@ -6,6 +6,8 @@ on:
       - "script.js"
       - "a2-course.js"
       - "b1-b2-courses.js"
+      - "poland-world.js"
+      - "scripts/test_world_dialogues.mjs"
       - "vocabulary-practice.js"
       - "scripts/test_pronunciation.mjs"
       - "scripts/test_adaptive_memory.mjs"
@@ -74,6 +76,7 @@ jobs:
           node --check vocabulary-practice.js
           node --check a2-course.js
           node --check b1-b2-courses.js
+          node --check scripts/test_world_dialogues.mjs
           node --check scripts/test_pronunciation.mjs
           node --check scripts/test_adaptive_memory.mjs
           node --check experience.js
@@ -88,6 +91,8 @@ jobs:
         env:
           ALLOW_PENDING_AUDIO: ${{ github.event_name == 'pull_request' || (github.event_name == 'push' && !contains(github.event.head_commit.modified, 'assets/audio/vocabulary-manifest.json')) }}
         run: node scripts/validate_curriculum.mjs
+      - name: Test Polish dialogue structure and levels
+        run: node scripts/test_world_dialogues.mjs
       - name: Test Polish phonetic comparison
         run: node scripts/test_pronunciation.mjs
       - name: Test adaptive memory and mistake prioritization
