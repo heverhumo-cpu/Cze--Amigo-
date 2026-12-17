@@ -16,7 +16,7 @@ VOICES = {
 }
 ROLE_RE = re.compile(r'(?m)^\s{4}([a-z]+):\{name:"[^"]*",icon:"[^"]*",turns:\[(.*?)\]\},?', re.S)
 PL_RE = re.compile(r'\bpl:"((?:\\.|[^"\\])*)"')
-OPT_RE = re.compile(r'opts:\\[(.*?)\\]\\s*,reply:', re.S)
+OPT_RE = re.compile(r'opts:\[(.*?)\]\s*,reply:', re.S)
 STRING_RE = re.compile(r'\["((?:\\.|[^"\\])*)","')
 def unescape(value):
     return json.loads('"' + value + '"')
