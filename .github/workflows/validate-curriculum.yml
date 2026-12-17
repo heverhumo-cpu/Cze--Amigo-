@@ -8,6 +8,7 @@ on:
       - "b1-b2-courses.js"
       - "vocabulary-practice.js"
       - "scripts/test_pronunciation.mjs"
+      - "scripts/test_adaptive_memory.mjs"
       - "academic-levels.js"
       - "experience.js"
       - "learning-expansion.js"
@@ -73,6 +74,7 @@ jobs:
           node --check a2-course.js
           node --check b1-b2-courses.js
           node --check scripts/test_pronunciation.mjs
+          node --check scripts/test_adaptive_memory.mjs
           node --check experience.js
           node --check academic-levels.js
           node --check learning-expansion.js
@@ -87,5 +89,7 @@ jobs:
         run: node scripts/validate_curriculum.mjs
       - name: Test Polish phonetic comparison
         run: node scripts/test_pronunciation.mjs
+      - name: Test adaptive memory and mistake prioritization
+        run: node scripts/test_adaptive_memory.mjs
       - name: Test the GPT-Live backend without external API calls
         run: node scripts/test_ai_worker.mjs
