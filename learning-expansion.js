@@ -165,7 +165,7 @@
     {pl:"Pracuję na drugiej zmianie.",es:"Trabajo en el segundo turno.",say:"pra-TSÚ-ye na DRÚ-ghey ZMYÁ-nye"},
     {pl:"Poproszę kawę z mlekiem.",es:"Un café con leche, por favor.",say:"po-PRÓ-she KÁ-ve s MLE-kyem"},
     {pl:"Gdzie jest dworzec?",es:"¿Dónde está la estación?",say:"GDYE yest DVÓ-zhets"},
-    {pl:"Lubię czytać książki.",es:"Me gusta leer libros.",say:"LÚ-bye CHÍ-tach KSHONSH-ki"}
+    {pl:"Lubię czytać książki.",es:"Me gusta leer libros.",say:"LÚ-bye CHɨ-tach KSHONSH-ki"}
   ];
   let oralIndex=0;
   function oralPanel(){
@@ -334,7 +334,7 @@
       return;
     }
     const item=current.catalog;
-    area.innerHTML='<article class="growth-card memory-flashcard"><span class="eyebrow">TARJETA '+(memorySession.index+1)+' DE '+memorySession.queue.length+'</span><h2>'+esc(item.pl)+'</h2><p class="pronunciation">Pronunciación: '+esc(item.say)+'</p><button type="button" class="experience-action secondary audio-play-button" data-memory-speak="'+esc(item.pl)+'" aria-label="Escuchar en polaco" title="Reproducir audio en polaco">▶</button>'+(memorySession.revealed?'<div class="memory-answer"><strong>'+esc(item.es)+'</strong><p>¿Con qué facilidad recordaste esta palabra?</p><div class="memory-ratings"><button type="button" data-memory-rate="again">Otra vez</button><button type="button" data-memory-rate="hard">Difícil</button><button type="button" data-memory-rate="good">Bien</button><button type="button" data-memory-rate="easy">Fácil</button></div></div>':'<button type="button" class="primary-button" data-growth-action="memory-reveal">Mostrar significado</button>')+'</article>';
+    area.innerHTML='<article class="growth-card memory-flashcard"><span class="eyebrow">TARJETA '+(memorySession.index+1)+' DE '+memorySession.queue.length+'</span><h2>'+esc(item.pl)+'</h2><button type="button" class="experience-action secondary audio-play-button" data-memory-speak="'+esc(item.pl)+'" aria-label="Escuchar en polaco" title="Reproducir audio en polaco">▶</button>'+(memorySession.revealed?'<div class="memory-answer"><strong>'+esc(item.es)+'</strong><p class="pronunciation">Pronunciación: '+esc(item.say)+'</p><p>¿Con qué facilidad recordaste esta palabra?</p><div class="memory-ratings"><button type="button" data-memory-rate="again">Otra vez</button><button type="button" data-memory-rate="hard">Difícil</button><button type="button" data-memory-rate="good">Bien</button><button type="button" data-memory-rate="easy">Fácil</button></div></div>':'<button type="button" class="primary-button" data-growth-action="memory-reveal">Mostrar significado</button>')+'</article>';
   }
   function rateMemory(rating){
     const current=memorySession&&memorySession.queue[memorySession.index];
