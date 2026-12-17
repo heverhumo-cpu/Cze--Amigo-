@@ -53,7 +53,7 @@
     ["Ś","środa","Miércoles","SHRÓ-da","Es una consonante más suave y palatal que SZ."],
     ["CZ","czas","Tiempo","CHAS","Se parece a una «ch» más firme."],
     ["Ć","ćwiczyć","Practicar","CHÍ-vich","Es una «ch» suave, con la lengua más adelantada."],
-    ["Ł","mały","Pequeño","MÁ-ui","Ł suena como una U breve o semivocal, no como la W inglesa."],
+    ["Ł","mały","Pequeño","MÁ-uɨ","Ł suena como una U breve o semivocal, no como la W inglesa."],
     ["Ą","są","Son / están","SON (nasal)","Vocal nasal; su realización cambia según el sonido siguiente."],
     ["Ę","dziękuję","Gracias","dzhyen-KÚ-ye","Vocal nasal; escucha la palabra completa, no la leas como una E española."]
   ];
