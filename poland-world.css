@@ -76,3 +76,10 @@
 .pw-mic-button:disabled{opacity:.55;cursor:not-allowed}
 .pw-mic-note{display:block;margin:0 2px 10px;color:#806D5B;font-size:.73rem;line-height:1.45}
 #pw-talk-feedback{min-height:44px}
+
+/* Controles de audio: botón morado, visible y cómodo en móvil. */
+.pw-audio-button{display:inline-grid;place-items:center;flex:0 0 42px;width:42px;height:42px;min-height:42px;padding:0;border:1px solid rgba(120,61,181,.25);border-radius:13px;background:#F5EFFA;color:#783DB5;font-size:19px;font-weight:900;line-height:1;cursor:pointer;}
+.pw-audio-button:hover{background:#EDE1F7;}
+.pw-audio-button:focus-visible,.pw-listen-speed:focus-visible{outline:3px solid rgba(120,61,181,.35);outline-offset:3px;}
+.pw-phrase .pw-audio-button{justify-self:start;background:#F5EFFA;color:#783DB5;border:1px solid rgba(120,61,181,.25);}
+.pw-listen-speed{min-height:42px;padding:9px 13px;border:1px solid rgba(120,61,181,.25);border-radius:12px;background:#F5EFFA;color:#783DB5;font:inherit;font-weight:800;cursor:pointer;}
