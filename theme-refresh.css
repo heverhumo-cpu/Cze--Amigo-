@@ -1,0 +1,116 @@
+/* CZEŚĆ AMIGO · IDENTIDAD OLIVA + METAL BRILLANTE
+   Capa visual global. No altera contenido, navegación ni progreso. */
+:root{
+ --cream:#E7ECD9; --white:#FBFCF8; --brown:#344638; --muted:#718071;
+ --brand-pistachio:#A9B987; --blue:#A9B987; --blue-dark:#607653; --blue-light:#D5E0C8; --blue-soft:#EFF3E9;
+ --orange:#F28A32; --orange-dark:#B95419; --orange-light:#FFC078; --orange-soft:#FCEBDD;
+ --green:#729B70; --green-dark:#456A4D; --green-light:#A8C6A0; --green-soft:#EAF2E6;
+ --course-blue:#A9BFDF; --mission-red:#DCA0A5; --passport-teal:#91C6B9; --culture-purple:#BBAED8;
+ --achievement-gold:#E7C982; --conversation-coral:#E5AA91; --vocabulary-pink:#D8A8C6;
+ --gold:#B98D43; --border:rgba(57,78,59,.13); --shadow:0 7px 22px rgba(48,69,51,.08); --shadow-hover:0 12px 26px rgba(48,69,51,.13);
+ --radius-small:12px; --radius-medium:18px; --radius-large:24px;
+}
+html{background:#E7ECD9}
+body{background:#E7ECD9!important;color:#344638!important}
+.header,.main-navigation,.footer{background:#F9FBF5!important;color:#344638!important;box-shadow:0 3px 16px rgba(53,76,57,.08)}
+.logo,.main-navigation button,.section-heading h2,.page-heading h1,.welcome-content h1,
+.progress-info>strong,.last-achievement strong,.feature-card,.unit-content ul{color:#344638}
+main{color:#344638}
+.app-screen{color:#344638}
+h1,h2,h3,h4,strong,label{ text-wrap:pretty }
+p,.muted,.section-heading p,.page-heading p,.section-description,.welcome-content p,
+.feature-content>span,.feature-card p,.unit-content p,.lesson-card p{color:#718071}
+.welcome,.progress,.course-introduction,.course-progress,.learning-progress,.unit-card,
+.lesson-card,.feature-card,.mission-card,.evaluation-card,.dialogue-card,.word-card,
+.badge-card,.streak-card,.passport-content,.passport-phrase-card,.passport-culture-card,
+.passport-city-card,.passport-destination-detail,.passport-culture-detail,
+.growth-card,.guided-lesson-path,.lesson-explanation-card,.a0-alphabet-card{
+ background:#FBFCF8!important;border-color:rgba(76,99,75,.14)!important;
+ box-shadow:0 7px 22px rgba(48,69,51,.07)!important;color:#344638;
+}
+.stat-card,.progress-details div,.rank-information>span,.welcome-mascot,.feature-icon,
+.lesson-icon,.mission-icon,.badge-icon,.passport-city-icon,.passport-detail-icon{
+ background:#EEF3E7!important;color:#49624A!important;
+}
+.course-introduction h2,.lesson-header h1,.unit-content h3,.lesson-card h3,
+.feature-content strong,.feature-card h3,.daily-phrase h2,.mission-content h3,
+.mission-card h3,.course-progress-header strong,.learning-progress-header strong,
+.rank-information div span{color:#526D8D}
+.eyebrow,.level-label{color:#718B69}
+.progress::before{background:#8CA77A}
+.progress-bar,.course-progress-bar,.learning-progress-bar{background:#E4EDDE}
+.progress-fill,.course-progress-fill,.learning-progress-fill{background:linear-gradient(90deg,#86A879,#B4CBA2)}
+.level-card{background:#FBFCF8;color:#526D8D}
+.level-card.selected{background:linear-gradient(145deg,#F7B15D,#E97B27 58%,#C75D20)!important;color:#fff;border-color:#B95419;box-shadow:0 5px 15px rgba(190,93,30,.24)}
+.unit-number{background:#B2C5DF;color:#344D69}
+.unit-card.current,.lesson-card.current{border-color:#E9A15E!important}
+.unit-card.completed .unit-number{background:#91B28A}
+.unit-card.locked,.lesson-card.locked,.mission-card.locked{background:#F0F2EA!important}
+.daily-phrase{background:#F8F1E5;border-color:#EADCC4}
+.passport-visual{background:linear-gradient(145deg,#D8E5D2,#B8D0C0 52%,#A8C8C0)!important;color:#345349!important;border:1px solid rgba(255,255,255,.8);box-shadow:0 12px 28px rgba(64,101,83,.16)}
+.passport-visual h2,.passport-visual p,.passport-visual small{color:#345349!important}
+.passport-stats .stat-card{background:#F1F5EC!important}
+.passport-tabs{background:#EDF2E8;border-radius:16px;padding:6px}
+.passport-tabs button{border:1px solid transparent;background:transparent;color:#536B59;border-radius:12px}
+.passport-tabs button.active{background:linear-gradient(145deg,#B8DDD2,#78B9AA)!important;color:#244C45!important;border-color:#6CA99B;box-shadow:0 3px 10px rgba(68,139,125,.18)}
+.passport-stamp,.passport-culture-cover{background:#F0F4E9!important;border-color:#D7E2D2!important}
+#poland-world{color:#344638}
+#poland-world .pw-heading h1,#poland-world .pw-metric strong{color:#344638}
+#poland-world .pw-heading>p,#poland-world .pw-kicker,#poland-world .pw-metric span{color:#718071}
+#poland-world .pw-metric,#poland-world .pw-panel,#poland-world .pw-card{background:#FBFCF8;border-color:rgba(76,99,75,.14);color:#344638}
+#poland-world .pw-tabs{background:#EEF3E7}
+#poland-world .pw-tabs button{color:#536B59}
+#poland-world .pw-tabs button.active{background:linear-gradient(145deg,#D8CFF0,#AFA0D4);color:#453B5C;border-color:#A394C8}
+#poland-world .pw-audio-button{background:linear-gradient(145deg,#D9CEF0,#AFA0D4);color:#493D67;border:1px solid #9B8ABF}
+#poland-world .pw-audio-button:hover{background:linear-gradient(145deg,#E7DFFA,#BFB2E0)}
+/* Botones: acabado lacado, reflejo metálico y destello */
+.primary-button,.secondary-button,.passport-small-button,.passport-practice-again,
+.vocab-reveal-button,.vocab-grade-actions button,.explanation-nav-button,
+.mission-mic-button,.mission-audio-button,.polish-audio-button,
+.experience-action,.pw-audio-button,.passport-answer,.passport-challenge button,
+button[data-action],button[data-a0-action]{
+ position:relative;isolation:isolate;overflow:hidden;
+ border:1px solid rgba(255,255,255,.72);
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.85),inset 0 -2px 3px rgba(93,49,20,.18),0 4px 11px rgba(58,72,48,.15);
+ transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;
+}
+.primary-button,.secondary-button,.passport-small-button,.passport-practice-again,
+.vocab-reveal-button,.vocab-grade-actions button,.explanation-nav-button,
+.mission-mic-button,.mission-audio-button,.experience-action{
+ background:linear-gradient(155deg,#FFC078 0%,#F28A32 34%,#D96B22 70%,#B95419 100%)!important;
+ color:#fff!important;text-shadow:0 1px 1px rgba(92,43,12,.28);
+}
+.polish-audio-button,.pw-audio-button{
+ background:linear-gradient(150deg,#E2D9F5 0%,#BBAED8 45%,#8F7DBB 100%)!important;color:#3F355C!important;
+}
+.primary-button::after,.secondary-button::after,.passport-small-button::after,
+.passport-practice-again::after,.vocab-reveal-button::after,.vocab-grade-actions button::after,
+.explanation-nav-button::after,.mission-mic-button::after,.mission-audio-button::after,
+.polish-audio-button::after,.experience-action::after,.pw-audio-button::after,
+.passport-answer::after,.passport-challenge button::after,
+button[data-action]::after,button[data-a0-action]::after{
+ content:"";position:absolute;z-index:2;top:-45%;left:-75%;width:48%;height:190%;
+ background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.12) 28%,rgba(255,255,255,.88) 50%,rgba(255,255,255,.18) 72%,transparent 100%);
+ transform:skewX(-22deg);pointer-events:none;animation:ca-metal-shine 1.15s ease-out .25s 1 both;
+}
+.primary-button:hover,.secondary-button:hover,.passport-small-button:hover,
+.passport-practice-again:hover,.vocab-reveal-button:hover,.vocab-grade-actions button:hover,
+.explanation-nav-button:hover,.mission-mic-button:hover,.mission-audio-button:hover,
+.polish-audio-button:hover,.experience-action:hover,.pw-audio-button:hover{
+ filter:brightness(1.07) saturate(1.08);transform:translateY(-1px);
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -2px 3px rgba(93,49,20,.2),0 7px 16px rgba(58,72,48,.2);
+}
+.primary-button:active,.secondary-button:active,.passport-small-button:active,
+.vocab-reveal-button:active,.experience-action:active,.pw-audio-button:active{transform:translateY(1px) scale(.98);filter:brightness(1.12)}
+.primary-button:active::after,.secondary-button:active::after,.experience-action:active::after,.pw-audio-button:active::after{animation:ca-metal-shine .55s ease-out 1}
+.main-navigation button.active,.passport-tabs button.active{
+ background:linear-gradient(150deg,#DCE8D0,#A9BF91 48%,#829D6C)!important;color:#344638!important;
+ border:1px solid #91A77B;box-shadow:inset 0 1px 1px rgba(255,255,255,.9),0 3px 9px rgba(75,102,67,.16)
+}
+.feature-card:hover,.unit-card:hover,.lesson-card:hover{border-color:#B5C9AE!important}
+:focus-visible{outline-color:#D77B35!important}
+@keyframes ca-metal-shine{0%{left:-78%}100%{left:145%}}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ .primary-button::after,.secondary-button::after,.passport-small-button::after,.experience-action::after,.pw-audio-button::after{display:none}
+}
