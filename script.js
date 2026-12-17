@@ -1892,14 +1892,15 @@ function renderCourseRoute(route) {
   // No volver a ejecutar showScreen si ya está visible: evita saltos al inicio.
   if (targetScreen.hidden) showScreen(route.screen);
   if (route.screen === "curso-a0") {
-    if (route.view === "lesson") renderA0Lesson(route.lessonId);
-    else if (route.view === "unit") renderA0Unit(route.unitId);
-    else renderA0Dashboard();
-  } else {
-    if (route.view === "lesson") renderA1Lesson(route.lessonId);
-    else if (route.view === "unit") renderA1Unit(route.unitId);
-    else renderA1Dashboard();
+    // A0 vive en un módulo privado; su renderizado se solicita
+    // mediante la API pública, no llamando funciones fuera de su ámbito.
+    const a0 = window.CzeAmigoA0;
+    if (!a0 || typeof a0.renderRoute !== "function") return false;
+    return a0.renderRoute(route);
   }
+  if (route.view === "lesson") renderA1Lesson(route.lessonId);
+  else if (route.view === "unit") renderA1Unit(route.unitId);
+  else renderA1Dashboard();
   return true;
 }
 function setCourseRoute(route, mode = "push") {
@@ -6555,6 +6556,14 @@ console.log(
 // -------------------------------------------------------
 
 window.CzeAmigoA0 = {
+  renderRoute(route) {
+    if (!route || route.screen !== "curso-a0") return false;
+    if (route.view === "lesson") renderA0Lesson(route.lessonId);
+    else if (route.view === "unit") renderA0Unit(route.unitId);
+    else renderA0Dashboard();
+    return true;
+  },
+
   getVocabularyCatalog() {
     const catalog = [];
     const seen = new Set();
