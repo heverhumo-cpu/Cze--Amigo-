@@ -184,6 +184,7 @@
   const normalizeSpeech=value=>String(value||"").toLocaleLowerCase("pl-PL").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ł/g,"l").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
   function stopTalkRecognition(){if(activeRecognition){try{activeRecognition.stop();}catch{}activeRecognition=null;}}
   function handleTalkAnswer(index,source="tap",transcript=""){
+    stopTalkRecognition();
     const c=conversations[role],t=c.turns[turn],o=t.opts[Number(index)],ok=Boolean(o&&o[2]),options=$("#pw-talk-options",root);
     state.answers++;if(ok)state.correct++;save();
     if(!ok){feedback("pw-talk-feedback",(source==="mic"?"He reconocido «"+transcript+"», pero no es la respuesta adecuada. ":"")+"No encaja con la pregunta. Prueba otra respuesta.",false);return;}
