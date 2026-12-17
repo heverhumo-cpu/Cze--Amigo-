@@ -4274,7 +4274,7 @@ en español.`,
             A0E("cześć", "hola / adiós informal", "CHÉSHCH"),
             A0E("żaba", "rana", "ZHÁ-ba"),
             A0E("miś", "osito", "MISH"),
-            A0E("chleb", "pan", "HLEP"),
+            A0E("chleb", "pan", "JLEP"),
             A0E("dzwon", "campana", "D-ZVON"),
             A0E("dźwięk", "sonido", "DYEVYENK"),
             A0E("dżem", "mermelada", "DYEM")
@@ -4443,14 +4443,14 @@ En polaco, el nombre propio normalmente no necesita artículo.`,
             A0V("a0-word-imie", "imię", "nombre", "Í-mye"),
             A0V("a0-word-jak", "jak", "cómo", "YAK"),
             A0V("a0-word-mam", "mam", "tengo", "MAM"),
-            A0V("a0-word-nazywam", "nazywam się", "me llamo", "na-ZÍ-vam shye"),
+            A0V("a0-word-nazywam", "nazywam się", "me llamo", "na-Zɨ-vam shye"),
             A0V("a0-u2-l2-pan", "Pan", "tratamiento formal para un hombre", "PAN"),
             A0V("a0-u2-l2-pani", "Pani", "tratamiento formal para una mujer", "PA-ñi")
           ],
           [
             A0E("Jak masz na imię?", "¿Cómo te llamas?", "YAK MASH na Í-mye"),
             A0E("Mam na imię Anna.", "Me llamo Anna.", "MAM na Í-mye AN-na"),
-            A0E("Nazywam się Anna.", "Me llamo Anna.", "na-ZÍ-vam shye AN-na")
+            A0E("Nazywam się Anna.", "Me llamo Anna.", "na-Zɨ-vam shye AN-na")
           ],
           [
             A0Q("¿Cómo preguntas informalmente el nombre de alguien?", ["Jak masz na imię?", "Ile masz lat?", "Gdzie jest?"], 0, "Jak masz na imię? significa ¿Cómo te llamas?"),
@@ -4572,7 +4572,7 @@ En dwadzieścia, el acento recae en la sílaba DZIE.`,
             A0V("a0-num-10", "dziesięć", "diez", "DZYE-shyench"),
             A0V("a0-num-11", "jedenaście", "once", "ye-de-NA-shche"),
             A0V("a0-num-12", "dwanaście", "doce", "dva-NA-shche"),
-            A0V("a0-num-13", "trzynaście", "trece", "tzhi-NA-shche"),
+            A0V("a0-num-13", "trzynaście", "trece", "CHɨ-NA-shche"),
             A0V("a0-num-14", "czternaście", "catorce", "chte-RNA-shche"),
             A0V("a0-num-15", "piętnaście", "quince", "pyent-NA-shche"),
             A0V("a0-num-16", "szesnaście", "dieciséis", "shes-NA-shche"),
@@ -4632,9 +4632,9 @@ Más adelante estudiaremos las reglas de los números y los casos.`,
           ],
           [
             A0E("Ile masz lat?", "¿Cuántos años tienes?", "Í-le MASH LAT"),
-            A0E("Mam 30 lat.", "Tengo 30 años.", "MAM TZHI-DZYESH-chi LAT"),
+            A0E("Mam 30 lat.", "Tengo 30 años.", "MAM CHɨ-DZYE-shchi LAT"),
             A0E("Mam 25 lat.", "Tengo 25 años.", "MAM dva-DZYE-shcha PYENCH LAT"),
-            A0E("Mam trzy lata.", "Tengo tres años.", "MAM TZHI LA-ta")
+            A0E("Mam trzy lata.", "Tengo tres años.", "MAM CHɨ LA-ta")
           ],
           [
             A0Q("¿Cómo preguntas la edad?", ["Ile masz lat?", "Jak masz na imię?", "Gdzie jest?"], 0, "Ile masz lat? significa ¿Cuántos años tienes?"),
@@ -4801,7 +4801,7 @@ En chleb, la B final se ensordece y suena aproximadamente
 como una P.`,
           [
             A0V("a0-food-woda", "woda", "agua", "VÓ-da"),
-            A0V("a0-food-chleb", "chleb", "pan", "HLEP"),
+            A0V("a0-food-chleb", "chleb", "pan", "JLEP"),
             A0V("a0-food-mleko", "mleko", "leche", "MLÉ-ko"),
             A0V("a0-food-kawa", "kawa", "café", "KA-va"),
             A0V("a0-food-herbata", "herbata", "té", "her-BA-ta"),
@@ -4812,7 +4812,7 @@ como una P.`,
             A0E("Poproszę kawę.", "Un café, por favor.", "po-PRO-she KA-ve"),
             A0E("Poproszę wodę.", "Agua, por favor.", "po-PRO-she VÓ-de"),
             A0E("Lubię herbatę.", "Me gusta el té.", "LÚ-bye her-BA-te"),
-            A0E("Poproszę chleb.", "Pan, por favor.", "po-PRO-she HLEP")
+            A0E("Poproszę chleb.", "Pan, por favor.", "po-PRO-she JLEP")
           ],
           [
             A0Q("¿Qué significa chleb?", ["Leche", "Pan", "Agua"], 1, "Chleb significa pan."),
@@ -4854,15 +4854,15 @@ puede ser «por favor», «aquí tiene» o una invitación a continuar.`,
             A0V("a0-shop-ile", "ile", "cuánto", "Í-le"),
             A0V("a0-shop-kosztuje", "kosztuje", "cuesta", "kosh-TÚ-ye"),
             A0V("a0-shop-prosze", "proszę", "por favor / aquí tiene", "PRO-she"),
-            A0V("a0-shop-wszystko", "wszystko", "todo", "FSHÍST-ko"),
+            A0V("a0-shop-wszystko", "wszystko", "todo", "FSHɨST-ko"),
             A0V("a0-u4-l3-karta", "karta", "tarjeta", "KAR-ta"),
             A0V("a0-u4-l3-drogi", "drogi", "caro", "DRO-gui"),
             A0V("a0-u4-l3-tani", "tani", "barato", "TA-ñi")
           ],
           [
             A0E("Ile to kosztuje?", "¿Cuánto cuesta?", "Í-le to kosh-TÚ-ye"),
-            A0E("Poproszę chleb.", "Pan, por favor.", "po-PRO-she HLEP"),
-            A0E("To wszystko, dziękuję.", "Eso es todo, gracias.", "TO FSHÍST-ko, dyen-KÚ-ye"),
+            A0E("Poproszę chleb.", "Pan, por favor.", "po-PRO-she JLEP"),
+            A0E("To wszystko, dziękuję.", "Eso es todo, gracias.", "TO FSHɨST-ko, dyen-KÚ-ye"),
             A0E("Czy mogę zapłacić kartą?", "¿Puedo pagar con tarjeta?", "CHI MÓ-ge za-PWA-chich KAR-tom")
           ],
           [
@@ -5016,7 +5016,7 @@ En autobus el acento recae en la penúltima sílaba:
 au-TO-bus.
 
 En przystanek también se acentúa la penúltima:
-PSHI-STA-nek.
+PSHɨ-STA-nek.
 
 Puedes preguntar:
 Gdzie jest przystanek?
@@ -5028,13 +5028,13 @@ Gdzie jest przystanek?
             A0V("a0-transport-autobus", "autobus", "autobús", "au-TO-bus"),
             A0V("a0-transport-pociag", "pociąg", "tren", "PÓ-chong"),
             A0V("a0-transport-tramwaj", "tramwaj", "tranvía", "TRAM-vay"),
-            A0V("a0-u5-l3-przystanek", "przystanek", "parada", "PSHI-STA-nek")
+            A0V("a0-u5-l3-przystanek", "przystanek", "parada", "PSHɨ-STA-nek")
           ],
           [
             A0E("Prosto.", "Recto.", "PRO-sto"),
             A0E("W lewo.", "A la izquierda.", "v LE-vo"),
             A0E("W prawo.", "A la derecha.", "f PRA-vo"),
-            A0E("Gdzie jest przystanek?", "¿Dónde está la parada?", "GDYE YES PSHI-STA-nek")
+            A0E("Gdzie jest przystanek?", "¿Dónde está la parada?", "GDYE YES PSHɨ-STA-nek")
           ],
           [
             A0Q("¿Qué significa w prawo?", ["A la izquierda", "A la derecha", "Recto"], 1, "W prawo significa a la derecha."),
@@ -5097,11 +5097,11 @@ Soy de Colombia.
 No necesitas decir siempre ja jestem.`,
           [
             A0V("a0-pron-ja", "ja", "yo", "YA"),
-            A0V("a0-pron-ty", "ty", "tú", "T + Y polaca"),
+            A0V("a0-pron-ty", "ty", "tú", "Tɨ"),
             A0V("a0-pron-on", "on", "él", "ON"),
             A0V("a0-pron-ona", "ona", "ella", "Ó-na"),
             A0V("a0-pron-my", "my", "nosotros", "Mɨ"),
-            A0V("a0-pron-wy", "wy", "vosotros / ustedes", "V + Y polaca"),
+            A0V("a0-pron-wy", "wy", "vosotros / ustedes", "Vɨ"),
             A0V("a0-u6-l1-jestem", "jestem", "soy / estoy", "YES-tem"),
             A0V("a0-u6-l1-sa", "są", "son / están", "SON")
           ],
@@ -5221,7 +5221,7 @@ I española normal.`,
             A0V("a0-sentence-kto", "kto", "quién", "KTO"),
             A0V("a0-sentence-polska", "w Polsce", "en Polonia", "f POL-she"),
             A0V("a0-u6-l3-samochod", "samochód", "coche", "sa-MÓ-hut"),
-            A0V("a0-u6-l3-czy", "czy", "partícula para preguntas de sí o no", "CHI")
+            A0V("a0-u6-l3-czy", "czy", "partícula para preguntas de sí o no", "CHɨ")
           ],
           [
             A0E("Mieszkam w Polsce.", "Vivo en Polonia.", "MYÉSH-kam f POL-she"),
@@ -7184,7 +7184,7 @@ const A1_UNITS = [
     [
       A1L("a1-u1-l1","Decir quién eres","Presentarte, decir de dónde eres, dónde vives y qué idiomas hablas.",
         "En A1 empezamos a unir las expresiones que ya conoces para construir una presentación breve.\n\n• Mam na imię… = Me llamo…\n• Nazywam się… = Me llamo… / Mi nombre es…\n• Jestem z… = Soy de…\n• Mieszkam w… = Vivo en…\n• Mówię po… = Hablo en…\n\nEn polaco suele omitirse el pronombre ja (yo), porque la forma del verbo ya indica quién habla.",
-        [A1V("a1-word-mam-na-imie","Mam na imię","Me llamo","mam na Í-mye"),A1V("a1-word-nazywam-sie","Nazywam się","Me llamo / Mi nombre es","na-ZÍ-vam shye"),A1V("a1-word-jestem-z","Jestem z","Soy de","YES-tem s"),A1V("a1-word-mieszkam-w","Mieszkam w","Vivo en","MYESH-kam f"),A1V("a1-word-mowie-po","Mówię po","Hablo en","MÚ-vye po")],
+        [A1V("a1-word-mam-na-imie","Mam na imię","Me llamo","mam na Í-mye"),A1V("a1-word-nazywam-sie","Nazywam się","Me llamo / Mi nombre es","na-Zɨ-vam shye"),A1V("a1-word-jestem-z","Jestem z","Soy de","YES-tem s"),A1V("a1-word-mieszkam-w","Mieszkam w","Vivo en","MYESH-kam f"),A1V("a1-word-mowie-po","Mówię po","Hablo en","MÚ-vye po")],
         [A1E("Mam na imię Sofía.","Me llamo Sofía.","mam na Í-mye SO-fya"),A1E("Jestem z Kolumbii.","Soy de Colombia.","YES-tem s ko-LUM-byi"),A1E("Mieszkam w Polsce i mówię po hiszpańsku.","Vivo en Polonia y hablo español.","MYESH-kam f PÓL-she i MÚ-vye po hisz-PÁN-sku")],
         [A1Q("¿Cómo dices «Me llamo Sofía»?",["Jestem Sofía.","Mam na imię Sofía.","Mieszkam Sofía."],1,"Mam na imię… es una forma habitual de decir tu nombre."),A1Q("¿Qué significa «Mieszkam w Polsce»?",["Trabajo en Polonia.","Soy de Polonia.","Vivo en Polonia."],2,"Mieszkam significa vivo y w Polsce significa en Polonia."),A1Q("¿Qué expresión significa «Hablo español»?",["Mówię po hiszpańsku.","Jestem z Hiszpanii.","Uczę się polskiego."],0,"Mówię po hiszpańsku significa hablo español.")]),
       A1L("a1-u1-l2","Tu familia y las personas","Hablar de familiares y utilizar posesivos sencillos.",
