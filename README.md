@@ -4,11 +4,15 @@ Aplicación web progresiva para aprender polaco desde el español y practicar si
 
 ## Módulos existentes
 
-- Cursos A0 y A1, evaluaciones y progreso académico.
+- Cursos A0, A1 y A2, evaluaciones y progreso académico independiente por nivel.
 - Misiones guiadas con audio y práctica oral cuando el navegador lo permite.
 - Vocabulario, memoria espaciada, gramática y centro de práctica.
 - Pasaporte, ciudades y cultura polaca.
 - Progreso local, XP e insignias con protección contra recompensas duplicadas.
+
+## Curso A2
+
+El nivel A2 incorpora seis unidades y dieciocho lecciones con vocabulario contextualizado, pronunciación orientativa, ejemplos traducidos, ejercicios por lección y evaluaciones de unidad. Los temas incluyen rutinas, pasado y futuro, salud, trabajo, viajes y servicios, opiniones y relaciones. El progreso A2 se guarda por separado y sus palabras se integran en el vocabulario general y la memoria espaciada.
 
 ## Polonia interactiva: diez experiencias
 
