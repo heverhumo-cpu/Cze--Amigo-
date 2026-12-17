@@ -4332,9 +4332,28 @@ document.addEventListener("click",event=>{
     polish, translation, pronunciation
   });
 
-  const A0Q = (question, options, correct, explanation) => ({
-    question, options, correct, explanation
-  });
+  const orderA0QuestionOptions = (question, options, correct) => {
+    const entries = options.map((value, index) => ({ value, correct: index === correct }));
+    const seed = question + "|" + options.join("|");
+    let state = Array.from(seed.normalize("NFC")).reduce(
+      (hash, char) => (Math.imul(hash, 31) + char.charCodeAt(0)) >>> 0,
+      2166136261
+    );
+    for (let i = entries.length - 1; i > 0; i--) {
+      state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+      const j = state % (i + 1);
+      [entries[i], entries[j]] = [entries[j], entries[i]];
+    }
+    return {
+      options: entries.map(entry => entry.value),
+      correct: entries.findIndex(entry => entry.correct)
+    };
+  };
+
+  const A0Q = (question, options, correct, explanation) => {
+    const ordered = orderA0QuestionOptions(question, options, correct);
+    return { question, options: ordered.options, correct: ordered.correct, explanation };
+  };
 
   const A0L = (
     id, title, objective, explanation,
@@ -7364,7 +7383,27 @@ const A1_XP = { lesson: 20, evaluation: 25 };
 
 const A1V = (id, word, meaning, pronunciation) => ({ id, word, meaning, pronunciation });
 const A1E = (polish, translation, pronunciation) => ({ polish, translation, pronunciation });
-const A1Q = (question, options, correct, explanation) => ({ question, options, correct, explanation });
+const orderA1QuestionOptions = (question, options, correct) => {
+  const entries = options.map((value, index) => ({ value, correct: index === correct }));
+  const seed = question + "|" + options.join("|");
+  let state = Array.from(seed.normalize("NFC")).reduce(
+    (hash, char) => (Math.imul(hash, 31) + char.charCodeAt(0)) >>> 0,
+    2166136261
+  );
+  for (let i = entries.length - 1; i > 0; i--) {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    const j = state % (i + 1);
+    [entries[i], entries[j]] = [entries[j], entries[i]];
+  }
+  return {
+    options: entries.map(entry => entry.value),
+    correct: entries.findIndex(entry => entry.correct)
+  };
+};
+const A1Q = (question, options, correct, explanation) => {
+  const ordered = orderA1QuestionOptions(question, options, correct);
+  return { question, options: ordered.options, correct: ordered.correct, explanation };
+};
 const A1L = (id, title, objective, explanation, vocabulary, examples, questions) => ({
   id, title, objective, explanation, vocabulary, examples, questions
 });
