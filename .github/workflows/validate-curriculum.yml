@@ -28,6 +28,7 @@ on:
       - "index.html"
       - "service-worker.js"
       - "scripts/validate_curriculum.mjs"
+      - "scripts/test_ai_worker.mjs"
       - "ai-config.js"
       - "ai-conversations.js"
       - "ai-conversations.css"
