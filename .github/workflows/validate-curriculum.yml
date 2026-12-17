@@ -11,6 +11,7 @@ on:
       - "index.html"
       - "service-worker.js"
       - "scripts/validate_curriculum.mjs"
+      - "scripts/test_ai_worker.mjs"
       - "ai-config.js"
       - "ai-conversations.js"
       - "ai-conversations.css"
@@ -60,5 +61,8 @@ jobs:
           node --check ai-config.js
           node --check ai-conversations.js
           node --check backend/cloudflare/worker.mjs
+          node --check scripts/test_ai_worker.mjs
       - name: Validate A0, A1, A2 and Piper audio coverage
         run: node scripts/validate_curriculum.mjs
+      - name: Test the GPT-Live backend without external API calls
+        run: node scripts/test_ai_worker.mjs
