@@ -1,0 +1,32 @@
+/* Biblioteca de historias · lectura larga y audio único por relato */
+.story-library{display:grid;gap:16px;margin-top:22px}
+.story-library-head,.story-reading,.story-vocabulary,.story-quiz{background:#FFF9EC;border:1px solid #E5E8D5;border-radius:18px;padding:18px}
+.story-library-head h2,.story-reading h3,.story-vocabulary h3,.story-quiz h3{margin:5px 0 8px;color:#354638}
+.story-library-head>p,.story-vocabulary>p,.story-quiz>p{color:#667365;line-height:1.55}
+.story-levels{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.story-level{border:1px solid #D5DDBD;border-radius:999px;background:#F2F5E5;color:#42513A;padding:9px 16px;font-weight:800;cursor:pointer}
+.story-level.active{background:#B5C94A;border-color:#8FA52D;color:#26351F}
+.story-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#75806F;font-size:.85rem}
+.story-level-tag{font-weight:800;color:#526C25}
+.story-reading h3{font-size:1.45rem;margin-top:12px}
+.story-topic{color:#8A704C;font-style:italic}
+.story-text{max-width:850px;margin:18px auto;color:#26372D;font-size:1.04rem;line-height:1.9}
+.story-text p{margin:0 0 1em}
+.story-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.story-audio-button,.story-check-button{border:0;border-radius:12px;background:#16834A;color:#fff;padding:12px 17px;font-weight:800;cursor:pointer}
+.story-translation-button{border:1px solid #D9DFC9;border-radius:12px;background:#fff;color:#42513A;padding:11px 15px;font-weight:700;cursor:pointer}
+.story-audio-status{font-size:.86rem;color:#6D796B;margin:9px 0 0}
+.story-translation{border-top:1px solid #E6E7D8;margin-top:16px;padding-top:12px;color:#566354;line-height:1.7}
+.story-translation h4{margin:0 0 8px}
+.story-vocab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.story-vocab-grid article{display:grid;gap:5px;padding:12px;border-radius:12px;background:#F1F5E5}
+.story-vocab-grid strong{color:#344A2F}
+.story-vocab-grid span{color:#5C6959}
+.story-vocab-grid small{color:#8A5C25;line-height:1.4}
+.story-question{border:1px solid #E0E5D4;border-radius:12px;padding:12px;margin:12px 0}
+.story-question legend{font-weight:800;color:#364638;padding:0 5px}
+.story-question label{display:flex;gap:8px;align-items:flex-start;padding:7px 3px;color:#465449;line-height:1.4;cursor:pointer}
+.story-question input{margin-top:4px;accent-color:#16834A}
+.story-feedback{font-size:.9rem;color:#526B39;margin:4px 0 0;min-height:1.2em}
+.story-score{font-weight:800;color:#38542E;margin-top:12px}
+@media(max-width:620px){.story-reading,.story-library-head,.story-vocabulary,.story-quiz{padding:14px}.story-text{font-size:1rem;line-height:1.8}.story-actions>*{width:100%}.story-meta{font-size:.8rem}}
