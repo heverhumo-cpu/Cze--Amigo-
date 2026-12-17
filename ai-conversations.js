@@ -86,6 +86,18 @@ function handleEvent(raw){
   appendTranscript("user",event.delta,event.start_ms);
  }else if(event.type==="session.output_transcript.delta"){
   appendTranscript("assistant",event.delta,event.start_ms);
+ }else if(event.type==="session.usage.updated"&&active){
+  active.usageSeconds=Number(event.usage?.seconds)||active.usageSeconds||0;
+ }else if(event.type==="session.closed"){
+  if(active?.closeResolve){active.closeResolve({confirmed:true,usageSeconds:Number(event.usage?.seconds)||active.usageSeconds||0});}
+  else if(active){
+   const ended=active;active=null;
+   if(timer){clearTimeout(timer);timer=null;}
+   ended.stream?.getTracks().forEach(track=>track.stop());
+   try{ended.peer?.close();}catch{}
+   if(audioElement){audioElement.pause();audioElement.srcObject=null;}
+   setControls();status("La sesión de voz ha finalizado.","info");
+  }
  }else if(event.type==="error"||event.type==="session.error"){
   status("La sesión de voz ha comunicado un error. Puedes terminarla e intentarlo de nuevo.","error");
  }
@@ -154,13 +166,28 @@ async function startSession(){
   starting=false;setControls();
  }
 }
-function stopSession(message="Conversación terminada."){
+async function stopSession(message="Conversación terminada."){
  if(timer){clearTimeout(timer);timer=null;}
- if(active){
-  try{active.channel?.close();}catch{}
-  active.stream?.getTracks().forEach(track=>track.stop());
-  try{active.peer?.close();}catch{}
-  active=null;
+ const current=active;
+ if(current){
+  status("Cerrando la sesión de voz…","info");
+  let finalUsage=null;
+  if(current.channel?.readyState==="open"){
+   finalUsage=await new Promise(resolve=>{
+    let settled=false;
+    const finish=result=>{if(settled)return;settled=true;clearTimeout(closeTimer);current.closeResolve=null;resolve(result);};
+    current.closeResolve=finish;
+    const closeTimer=setTimeout(()=>finish({confirmed:false,usageSeconds:current.usageSeconds||0}),5000);
+    try{current.channel.send(JSON.stringify({type:"session.close"}));}
+    catch{finish({confirmed:false,usageSeconds:current.usageSeconds||0});}
+   });
+  }
+  if(active===current)active=null;
+  try{current.channel?.close();}catch{}
+  current.stream?.getTracks().forEach(track=>track.stop());
+  try{current.peer?.close();}catch{}
+  if(finalUsage&&!finalUsage.confirmed)message+=" No se confirmó el cierre final del servicio.";
+  if(finalUsage?.confirmed&&finalUsage.usageSeconds)message+=" Duración facturada informada: "+finalUsage.usageSeconds+" segundos.";
  }
  if(audioElement){audioElement.pause();audioElement.srcObject=null;}
  lastTranscript={role:null,time:0,node:null};
