@@ -70,6 +70,7 @@ function inspectLevel(name, units, expectedEvaluations) {
 
 const central = read("script.js");
 const a2Source = read("a2-course.js");
+const b1b2Source = read("b1-b2-courses.js");
 const a0Start = central.indexOf("const A0V =");
 const a0End = central.indexOf("const a0Container =", a0Start);
 const a1Start = central.indexOf('const A1_STORAGE_KEY =');
@@ -77,20 +78,24 @@ const a1End = central.indexOf("const A1_ROADMAP =", a1Start);
 const a0 = extractArray(central, "const A0V =", "const a0Container =", "A0_UNITS", "script.js");
 const a1 = extractArray(central, 'const A1_STORAGE_KEY =', "const A1_ROADMAP =", "A1_UNITS", "script.js");
 const a2 = extractArray(a2Source, 'const KEY="cze-amigo-a2-learning-v1"', "const empty=", "UNITS", "a2-course.js");
+const b1 = extractArray(b1b2Source, "const V=", "function installCourse", "B1_UNITS", "b1-b2-courses.js");
+const b2 = extractArray(b1b2Source, "const V=", "function installCourse", "B2_UNITS", "b1-b2-courses.js");
 
 const reports = {
   A0: inspectLevel("A0", a0, 5),
   A1: inspectLevel("A1", a1, 6),
-  A2: inspectLevel("A2", a2, 6)
+  A2: inspectLevel("A2", a2, 6),
+  B1: inspectLevel("B1", b1, 6),
+  B2: inspectLevel("B2", b2, 6)
 };
 
-const allWords = [...reports.A0.words, ...reports.A1.words, ...reports.A2.words];
+const allWords = [...reports.A0.words, ...reports.A1.words, ...reports.A2.words, ...reports.B1.words, ...reports.B2.words];
 const uniqueWords = new Set(allWords);
 const manifest = JSON.parse(read("assets/audio/vocabulary-manifest.json"));
 const audioWords = new Set(Object.keys(manifest).filter(key => key.startsWith("vocab|")).map(key => key.slice(6)));
 const missing = [...uniqueWords].filter(word => !audioWords.has(word));
 const extra = [...audioWords].filter(word => !uniqueWords.has(word));
-if (missing.length) {
+if (missing.length && process.env.ALLOW_PENDING_AUDIO !== "true") {
   fail("Faltan audios Piper para estas palabras del curso: " + missing.join(", "));
 }
 // El manifiesto también contiene frases completas de ejemplo y conversación;
@@ -137,6 +142,7 @@ console.log(JSON.stringify({
     answerPositions: report.answerPositions
   }])),
   uniqueVocabularyWords: uniqueWords.size,
+  pendingVocabularyAudio: missing.length,
   piperAudioFiles: audioPaths.length,
   serviceWorkerCache: cacheName,
   versionedScriptsPrecached: versionedScripts.length
