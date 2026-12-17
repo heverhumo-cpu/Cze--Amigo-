@@ -61,3 +61,12 @@
 .pw-character-avatar{display:grid;place-items:center;width:54px;height:54px;flex:0 0 54px;border-radius:50%;background:#F2F6DD;color:#604B3D;font-size:1.35rem;font-weight:900}
 .pw-character-heading strong,.pw-character-heading small{display:block}
 .pw-character-heading small{margin-top:3px;color:#806D5B;font-size:.8rem}
+
+/* Retratos fotorrealistas de los personajes: una sola hoja optimizada para seis avatares. */
+.pw-character-avatar.pw-photo{background-image:url("./assets/characters/portraits.webp");background-repeat:no-repeat;background-size:300% 200%;background-color:#F2F6DD;overflow:hidden}
+.pw-photo-anna{background-position:0 0}
+.pw-photo-marek{background-position:50% 0}
+.pw-photo-zofia{background-position:100% 0}
+.pw-photo-piotr{background-position:0 100%}
+.pw-photo-kasia{background-position:50% 100%}
+.pw-photo-tomek{background-position:100% 100%}
