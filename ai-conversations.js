@@ -37,6 +37,7 @@ function render(){
   '<p class="ai-voice-note">La sesión tiene un límite inicial de cinco minutos. GPT-Live 1.1 cuesta actualmente 0,05 USD por minuto activo y 0,02 USD por minuto en espera. La API se factura aparte de ChatGPT. No se inicia ninguna sesión mientras el servidor no esté configurado.</p>'+
  '</section>';
  audioElement=host.querySelector("#ai-voice-output");
+ setControls();
 }
 function setControls(){
  const start=host.querySelector('[data-ai-action="start"]');
