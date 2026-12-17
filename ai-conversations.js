@@ -16,6 +16,7 @@ let starting=false;
 let timer=null;
 let lastTranscript={role:null,time:0,node:null};
 let audioElement=null;
+let liveStarted=false;
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));}
 function status(message,kind="info"){
  const node=host.querySelector("#ai-voice-status");
@@ -80,6 +81,7 @@ function handleEvent(raw){
  let event;
  try{event=JSON.parse(raw);}catch{return;}
  if(event.type==="session.started"){
+  liveStarted=true;
   status("Conexión establecida. "+(characters.find(item=>item.id===selected)?.name||"Tu personaje")+" está escuchando.","success");
   const placeholder=host.querySelector(".ai-transcript-placeholder");
   if(placeholder)placeholder.remove();
@@ -97,6 +99,7 @@ function handleEvent(raw){
    ended.stream?.getTracks().forEach(track=>track.stop());
    try{ended.peer?.close();}catch{}
    if(audioElement){audioElement.pause();audioElement.srcObject=null;}
+   liveStarted=false;
    setControls();status("La sesión de voz ha finalizado.","info");
   }
  }else if(event.type==="error"||event.type==="session.error"){
@@ -126,7 +129,7 @@ async function startSession(){
  if(!window.RTCPeerConnection||!navigator.mediaDevices?.getUserMedia){
   status("Este navegador no permite iniciar una conversación WebRTC con micrófono. Actualiza el navegador o utiliza otro compatible.","error");return;
  }
- starting=true;setControls();status("Solicitando permiso para el micrófono…");
+ starting=true;liveStarted=false;setControls();status("Solicitando permiso para el micrófono…");
  let peer=null,stream=null,channel=null;
  try{
   stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
@@ -158,7 +161,7 @@ async function startSession(){
   active={peer,stream,channel,sessionId:data.sessionId||null,startedAt:Date.now()};
   lastTranscript={role:null,time:0,node:null};
   timer=setTimeout(()=>stopSession("La sesión ha terminado al alcanzar el límite de cinco minutos."),300000);
-  status("Conectando con "+(characters.find(item=>item.id===selected)?.name||"el personaje")+"…","info");
+  status(liveStarted?"Conexión establecida. "+(characters.find(item=>item.id===selected)?.name||"Tu personaje")+" está escuchando.":"Conectando con "+(characters.find(item=>item.id===selected)?.name||"el personaje")+"…",liveStarted?"success":"info");
  }catch(error){
   if(channel)try{channel.close();}catch{}
   if(peer)try{peer.close();}catch{}
@@ -194,6 +197,7 @@ async function stopSession(message="Conversación terminada."){
   if(finalUsage?.confirmed&&finalUsage.usageSeconds)message+=" Duración facturada informada: "+finalUsage.usageSeconds+" segundos.";
  }
  if(audioElement){audioElement.pause();audioElement.srcObject=null;}
+ liveStarted=false;
  lastTranscript={role:null,time:0,node:null};
  setControls();
  status(message,"info");
