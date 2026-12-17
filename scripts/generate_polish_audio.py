@@ -28,7 +28,7 @@ def main():
     for role, block in ROLE_RE.findall(source):
         voice_name = VOICES.get(role, "pl_PL-gosia-medium")
         if voice_name not in voices:
-            model = ROOT / voice_name / (voice_name + ".onnx")
+            model = ROOT / "voices" / (voice_name + ".onnx")
             if not model.exists():
                 raise FileNotFoundError(f"Missing Piper model: {model}")
             voices[voice_name] = PiperVoice.load(str(model))
