@@ -27,7 +27,7 @@ function compare(target,heard){
  const longest=Math.max(Array.from(a).length,Array.from(b).length);
  const edits=distance(a,b),similarity=Math.max(0,1-edits/Math.max(1,longest));
  let correct=false;
- if(longest<=4)correct=false;
+ if(longest<=6)correct=false;
  else if(longest<=8)correct=edits===1;
  else correct=similarity>=0.9;
  return{correct,similarity};
