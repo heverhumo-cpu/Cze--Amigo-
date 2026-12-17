@@ -186,7 +186,8 @@
     const b=event.target.closest("[data-pw]");if(!b)return;const a=b.dataset.pw;
     if(a==="place"){place=b.dataset.id;render();return;}
     if(a==="visit"){if(!state.visited.includes(place))state.visited.push(place);mark("visit-"+place);const routes={market:["shop","talk"],cafe:["cafe","talk"],station:["station","talk"],home:["neighbor","talk"],pharmacy:["pharmacy","talk"],clinic:["clinic","talk"],work:["work","talk"],office:["office","talk"],city:["tram","stories"],park:["tram","stories"]};const route=routes[place]||["shop","talk"];if(route[1]==="talk"){role=route[0];turn=0;}else{story=route[0];}setTab(route[1]);return;}
-    if(a==="speak"){say(b.dataset.text);return;}\n    if(a==="speak-character"){sayCharacter(b.dataset.text,b.dataset.role);return;}
+    if(a==="speak"){say(b.dataset.text);return;}
+    if(a==="speak-character"){sayCharacter(b.dataset.text,b.dataset.role);return;}
     if(a==="role"){role=b.dataset.id;turn=0;render();return;}
     if(a==="talk-answer"){const c=conversations[role],t=c.turns[turn],o=t.opts[Number(b.dataset.index)],ok=Boolean(o&&o[2]);state.answers++;if(ok)state.correct++;save();if(!ok){feedback("pw-talk-feedback","No encaja con la pregunta. Prueba otra respuesta.",false);return;}feedback("pw-talk-feedback",t.reply+" "+t.next,true);if(turn<c.turns.length-1){b.parentElement.insertAdjacentHTML("afterend",'<button class="pw-primary pw-next-turn" data-pw="talk-next">Continuar diálogo →</button>');b.parentElement.querySelectorAll("button").forEach(x=>x.disabled=true);}else{mark("talk-"+role);b.parentElement.insertAdjacentHTML("afterend",'<p class="pw-complete">Conversación completada.</p>');b.parentElement.querySelectorAll("button").forEach(x=>x.disabled=true);}return;}
     if(a==="talk-next"){turn=Math.min(turn+1,conversations[role].turns.length-1);render();return;}
