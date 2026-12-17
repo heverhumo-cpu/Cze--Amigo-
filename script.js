@@ -3568,7 +3568,7 @@ const MISSION_DATA = {
  {speaker:"Camarera",polish:"Dzień dobry!",translation:"¡Buenos días!",pronunciation:"DYEN DO-brɨ",question:"La camarera te saluda. ¿Qué respondes?",options:["Dzień dobry!","Dobranoc!","Do widzenia!"],correct:0,explanation:"Dzień dobry es un saludo educado durante el día."},
  {speaker:"Camarera",polish:"Co podać?",translation:"¿Qué le sirvo?",pronunciation:"tso PÓ-dach",question:"Quieres pedir un café. ¿Qué dices?",options:["Poproszę kawę.","Mam kawę.","Gdzie jest kawa?"],correct:0,explanation:"Poproszę kawę significa «Un café, por favor»."},
  {speaker:"Camarera",polish:"Z mlekiem czy bez?",translation:"¿Con leche o sin ella?",pronunciation:"z MLE-kyem chi BES",question:"Quieres el café con leche. ¿Qué respondes?",options:["Z mlekiem, proszę.","Bez cukru.","Na wynos."],correct:0,explanation:"Z mlekiem significa «con leche»."},
- {speaker:"Camarera",polish:"Płatność kartą czy gotówką?",translation:"¿Pago con tarjeta o en efectivo?",pronunciation:"PWAT-noshch KAR-tong chi go-TÚF-kong",question:"Vas a pagar con tarjeta. ¿Qué dices?",options:["Kartą, proszę.","Jestem z Kolumbii.","Poproszę herbatę."],correct:0,explanation:"Kartą significa «con tarjeta»."},
+ {speaker:"Camarera",polish:"Płatność kartą czy gotówką?",translation:"¿Pago con tarjeta o en efectivo?",pronunciation:"PUAT-noshch KAR-tong chi go-TÚF-kong",question:"Vas a pagar con tarjeta. ¿Qué dices?",options:["Kartą, proszę.","Jestem z Kolumbii.","Poproszę herbatę."],correct:0,explanation:"Kartą significa «con tarjeta»."},
  {speaker:"Tú",polish:"Dziękuję, do widzenia!",translation:"¡Gracias, hasta luego!",pronunciation:"djen-KÚ-ye do vi-DZE-nya",question:"¿Cómo terminas la conversación?",options:["Dziękuję, do widzenia!","Dobranoc, dzień dobry!","Ile to kosztuje?"],correct:0,explanation:"Dziękuję, do widzenia es una despedida educada."}
  ]},
  "home-01": {id:"home-01",title:"Buscando vivienda",level:"A1",setting:"Agencia inmobiliaria",scene:"home",intro:"Pregunta por el alquiler, los gastos y visita un apartamento.",steps:[
@@ -4863,7 +4863,7 @@ puede ser «por favor», «aquí tiene» o una invitación a continuar.`,
             A0E("Ile to kosztuje?", "¿Cuánto cuesta?", "Í-le to kosh-TÚ-ye"),
             A0E("Poproszę chleb.", "Pan, por favor.", "po-PRO-she JLEP"),
             A0E("To wszystko, dziękuję.", "Eso es todo, gracias.", "TO FSHɨST-ko, dyen-KÚ-ye"),
-            A0E("Czy mogę zapłacić kartą?", "¿Puedo pagar con tarjeta?", "CHɨ MÓ-ge za-PWA-chich KAR-tom")
+            A0E("Czy mogę zapłacić kartą?", "¿Puedo pagar con tarjeta?", "CHɨ MÓ-ge za-PUA-chich KAR-tom")
           ],
           [
             A0Q("¿Cómo preguntas cuánto cuesta algo?", ["Ile to kosztuje?", "Jak się masz?", "Gdzie mieszkasz?"], 0, "Ile to kosztuje? significa ¿Cuánto cuesta?"),
@@ -7239,7 +7239,7 @@ const A1_UNITS = [
       A1L("a1-u3-l3","Precios y cantidades","Preguntar cuánto cuesta algo y comprar cantidades sencillas.",
         "Para preguntar el precio usamos Ile kosztuje…? (¿Cuánto cuesta…?). Para cantidades puedes memorizar expresiones frecuentes:\n\n• kilogram = kilogramo\n• pół kilo = medio kilo\n• Poproszę pół kilo sera. = Medio kilo de queso, por favor.\n• Czy mogę zapłacić kartą? = ¿Puedo pagar con tarjeta?\n\nEn las preguntas de precio algunas palabras cambian de forma, por ejemplo jabłka en kilogram jabłek. Aprende la frase completa antes de estudiar la regla con más detalle.",
         [A1V("a1-u3-sklep","sklep","tienda","SKLEP"),A1V("a1-u3-ile-kosztuje","Ile kosztuje?","¿Cuánto cuesta?","Í-le kosh-TÚ-ye"),A1V("a1-u3-kilogram","kilogram","kilogramo","KÍ-lo-gram"),A1V("a1-u3-pol-kilo","pół kilo","medio kilo","PÚU KÍ-lo"),A1V("a1-u3-drogi","drogi","caro","DRÓ-gui"),A1V("a1-u3-tani","tani","barato","TÁ-ni"),A1V("a1-u3-karta","karta","tarjeta","KÁR-ta")],
-        [A1E("Ile kosztuje kilogram jabłek?","¿Cuánto cuesta un kilo de manzanas?","Í-le kosh-TÚ-ye KÍ-lo-gram YÁP-uek"),A1E("Poproszę pół kilo sera.","Medio kilo de queso, por favor.","po-PRÓ-she PÚU KÍ-lo SÉ-ra"),A1E("Czy mogę zapłacić kartą?","¿Puedo pagar con tarjeta?","CHɨ MÓ-ge za-PWÁ-chich KÁR-tong")],
+        [A1E("Ile kosztuje kilogram jabłek?","¿Cuánto cuesta un kilo de manzanas?","Í-le kosh-TÚ-ye KÍ-lo-gram YÁP-uek"),A1E("Poproszę pół kilo sera.","Medio kilo de queso, por favor.","po-PRÓ-she PÚU KÍ-lo SÉ-ra"),A1E("Czy mogę zapłacić kartą?","¿Puedo pagar con tarjeta?","CHɨ MÓ-ge za-PUÁ-chich KÁR-tong")],
         [A1Q("¿Cómo preguntas «¿Cuánto cuesta?»?",["Ile kosztuje?","Gdzie mieszkasz?","Co robisz?"],0,"Ile kosztuje? sirve para preguntar el precio."),A1Q("¿Qué significa «pół kilo»?",["un kilo","medio kilo","dos kilos"],1,"Pół significa medio."),A1Q("¿Cómo preguntas si puedes pagar con tarjeta?",["Czy mogę zapłacić kartą?","Czy mogę kawę?","Ile masz lat?"],0,"Zapłacić significa pagar y kartą es con tarjeta.")])
     ]
   ),
