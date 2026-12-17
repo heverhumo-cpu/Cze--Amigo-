@@ -3797,11 +3797,11 @@ function renderVocabularyMatchGame(vocabulary, gameId) {
   const pairs = vocabulary.slice(0, Math.min(4, vocabulary.length));
   const key = escapeVisualWord(gameId);
   const left = pairs.map((word,index) =>
-    '<button type="button" class="match-choice match-polish" data-match-side="polish" data-match-index="' + index + '" data-match-game="' + key + '">' +
+    '<button type="button" class="match-choice match-polish" data-match-side="polish" data-match-index="' + index + '" data-match-game="' + key + '" aria-pressed="false">' +
     '<span>' + (index + 1) + '</span><strong>' + escapeVisualWord(word.word) + '</strong></button>'
   ).join("");
   const right = pairs.map((word,index) => ({word,index})).reverse().map(({word,index}) =>
-    '<button type="button" class="match-choice match-meaning" data-match-side="meaning" data-match-index="' + index + '" data-match-game="' + key + '">' +
+    '<button type="button" class="match-choice match-meaning" data-match-side="meaning" data-match-index="' + index + '" data-match-game="' + key + '" aria-pressed="false">' +
     escapeVisualWord(word.meaning) + '</button>'
   ).join("");
   return '<section class="section-block vocabulary-match-section" data-match-container="' + key + '">' +
@@ -3822,6 +3822,7 @@ document.addEventListener("click", event => {
       const count = container.querySelectorAll(".match-polish").length;
       container.querySelectorAll(".match-choice").forEach(button => {
         button.classList.remove("selected","matched","wrong");
+        button.setAttribute("aria-pressed","false");
         button.disabled = false;
       });
       const feedback = container.querySelector("[data-match-feedback]");
