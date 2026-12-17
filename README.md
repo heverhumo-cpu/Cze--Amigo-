@@ -33,6 +33,6 @@ El módulo guarda su avance en `localStorage` bajo `cze-amigo-poland-world-v1`. 
 
 La fotografía del encabezado de Polonia interactiva procede de Wikimedia Commons: **View of Gdańsk, towards Old Town**, de Gerda Arendt, licencia CC0 1.0. El crédito aparece sobre la fotografía y enlaza al archivo original. Las tarjetas del álbum utilizan ilustraciones emoji, no fotografías de los objetos.
 
-La voz polaca depende de las voces instaladas en el navegador o dispositivo. Los precios de la tienda son ficticios y no representan precios actuales. Los reconocimientos son internos de Cześć Amigo y no acreditan oficialmente un nivel lingüístico.
+Las conversaciones incorporan un flujo de generación de audio local con Piper TTS. El workflow de GitHub Actions descarga las voces polacas `pl_PL-gosia-medium` y `pl_PL-darkman-medium` y genera archivos WAV reutilizables para las frases de los interlocutores. Si el manifiesto de audio aún no está disponible, se mantiene como alternativa la voz polaca instalada en el navegador. Las voces se seleccionan por personaje. La generación se ejecuta en GitHub Actions y no consume créditos de OpenAI. Los precios de la tienda son ficticios y no representan precios actuales. Los reconocimientos son internos de Cześć Amigo y no acreditan oficialmente un nivel lingüístico.
 
 La revisión estática del código no sustituye pruebas manuales en navegadores y teléfonos reales.
