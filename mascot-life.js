@@ -1,64 +1,130 @@
-/* CZEŚĆ AMIGO · ÁLEX COBRA VIDA
-   Reacciones contextuales, animación amable y accesibilidad.
-   No modifica el motor de XP ni bloquea actividades. */
+/* CZEŚĆ AMIGO · ÁLEX, COMPAÑERO INTERACTIVO */
 (() => {
-  "use strict";
-  const $=(s,r=document)=>r.querySelector(s);
-  const companion=$(".eagle-companion");
-  if(!companion)return;
-  const toggle=$(".eagle-companion-toggle",companion);
-  const bubble=$(".eagle-companion-bubble",companion);
-  const message=$(".alex-message",companion);
-  const setMessage=(text,mood="excited")=>{
-    if(message)message.textContent=text;
-    toggle?.classList.remove("is-excited","is-thinking","is-proud","is-idle");
-    toggle?.classList.add("is-"+mood);
-    document.querySelectorAll(".eagle-mascot").forEach(el=>{
-      el.classList.remove("mood-excited","mood-thinking","mood-proud","mood-calm");
-      el.classList.add("mood-"+(mood==="idle"?"calm":mood));
-    });
-  };
-  const contextual={
-    "inicio":"¡Qué bueno verte! Elige una aventura y vamos paso a paso.",
-    "misiones":"¡A la aventura! Piensa cómo usarías estas frases en la vida real.",
-    "cursos":"Estoy aquí. Escucha, observa la pronunciación y prueba por tu cuenta.",
-    "pasaporte":"¡Vamos a descubrir Polonia! Cada ciudad tiene algo nuevo que enseñarte.",
-    "perfil":"Mira cuánto has avanzado. El progreso también está en lo que ya recuerdas.",
-    "laboratorio":"¡Hora de practicar! Equivocarse es parte de aprender."
-  };
-  document.addEventListener("click",event=>{
-    const view=event.target.closest("[data-view]");
-    if(view){
-      const key=view.dataset.view;
-      if(contextual[key])setMessage(contextual[key],key==="misiones"?"excited":"calm");
-    }
-    const level=event.target.closest("[data-level]");
-    if(level)setMessage("¡Buena elección! Puedes empezar por este nivel y avanzar a tu ritmo.","proud");
-    const mission=event.target.closest("[data-mission-start]");
-    if(mission)setMessage("¡Misión aceptada! Lee la situación con calma; te acompaño.","excited");
-    const lesson=event.target.closest("[data-lesson], [data-a1-action], [data-course-action]");
-    if(lesson)setMessage("¡Una lección más! Primero comprende la frase y luego intenta recordarla sin mirar.","thinking");
-    const action=event.target.closest("[data-alex-action]");
-    if(action==="quiz")setMessage("¡Me encantan los retos cortos! Elige la respuesta que tenga sentido.","excited");
-    if(action==="cheer")setMessage("¡Tú puedes! No hace falta hacerlo perfecto a la primera.","proud");
-  },true);
-
-  // La mascota saluda de nuevo tras un rato sin interacción, sin interrumpir.
-  let idleTimer;
-  const scheduleIdle=()=>{
-    clearTimeout(idleTimer);
-    idleTimer=setTimeout(()=>{
-      if(bubble?.hidden)setMessage("Psst… ¿practicamos una palabra nueva? 🦅","idle");
-    },90000);
-  };
-  ["pointerdown","keydown","touchstart"].forEach(type=>document.addEventListener(type,scheduleIdle,{passive:true}));
-  scheduleIdle();
-
-  // La burbuja acompaña al estudiante y anuncia cambios sin robar el foco.
-  if(toggle){
-    toggle.setAttribute("aria-controls","alex-companion-panel");
-    bubble?.setAttribute("id","alex-companion-panel");
-    toggle.addEventListener("mouseenter",()=>toggle.classList.add("is-hovered"));
-    toggle.addEventListener("mouseleave",()=>toggle.classList.remove("is-hovered"));
+ "use strict";
+ const $=(s,r=document)=>r.querySelector(s);
+ const phrases=[
+  {pl:"Cześć!",es:"¡Hola!",pron:"CHÉSHCH"},
+  {pl:"Dzień dobry!",es:"¡Buenos días!",pron:"DYÉÑ DÓ-bri"},
+  {pl:"Dziękuję!",es:"Gracias.",pron:"dyén-KÚ-ye"},
+  {pl:"Proszę.",es:"Por favor / De nada.",pron:"PRÓ-she"}
+ ];
+ const contextual={
+  inicio:"¡Qué bueno verte! Soy Álex. ¿Qué aventura vamos a explorar hoy?",
+  misiones:"¡A la aventura! Lee la situación y piensa cómo responderías en Polonia.",
+  cursos:"Estoy aquí para acompañarte. Escucha, observa la pronunciación y prueba.",
+  pasaporte:"¡Vamos a descubrir Polonia! Cada ciudad tiene algo nuevo que enseñarte.",
+  perfil:"¡Buen trabajo! Mira todo lo que has avanzado. Cada paso cuenta.",
+  laboratorio:"¡Hora de practicar! Equivocarse también forma parte del aprendizaje.",
+  polonia:"¡Explorador en marcha! Vamos a conocer Polonia palabra por palabra."
+ };
+ let toggle,bubble,message,quizArea,quizIndex=0,currentQuiz=phrases[0],idleTimer;
+ function mood(value="calm"){
+  if(!toggle)return;
+  toggle.classList.remove("is-excited","is-thinking","is-proud","is-idle");
+  toggle.classList.add("is-"+value);
+  document.querySelectorAll(".eagle-mascot").forEach(el=>{
+   el.classList.remove("mood-excited","mood-thinking","mood-proud","mood-calm");
+   el.classList.add("mood-"+(value==="idle"?"calm":value));
+  });
+ }
+ function say(text,value="calm",open=true){
+  if(message)message.textContent=text;
+  mood(value);
+  if(open&&bubble){bubble.hidden=false;toggle.setAttribute("aria-expanded","true");}
+  resetIdle();
+ }
+ function resetIdle(){
+  clearTimeout(idleTimer);
+  idleTimer=setTimeout(()=>{if(bubble?.hidden)mood("idle");},90000);
+ }
+ function speak(text){
+  if(!("speechSynthesis" in window)||!("SpeechSynthesisUtterance" in window)){
+   say("Este navegador no tiene voz disponible. Puedes leer la pronunciación en pantalla.","thinking");return;
   }
+  const voice=window.speechSynthesis.getVoices().find(v=>/^pl([-_]|$)/i.test(v.lang));
+  if(!voice){say("No encuentro una voz polaca instalada. Puedes activar una voz polaca en los ajustes de lectura del teléfono.","thinking");return;}
+  window.speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(text);
+  utterance.lang="pl-PL";utterance.voice=voice;utterance.rate=.88;utterance.pitch=1.08;
+  utterance.onstart=()=>mood("excited");utterance.onend=()=>mood("proud");
+  window.speechSynthesis.speak(utterance);
+ }
+ function renderQuiz(){
+  currentQuiz=phrases[quizIndex++%phrases.length];
+  quizArea.replaceChildren();
+  const prompt=document.createElement("p");prompt.className="alex-quiz-prompt";
+  prompt.textContent="¿Qué significa «"+currentQuiz.pl+"»?";
+  const choices=document.createElement("div");choices.className="alex-quiz-options";
+  const distractors=phrases.filter(x=>x!==currentQuiz).slice(0,2).map(x=>x.es);
+  [currentQuiz.es,...distractors].sort(()=>Math.random()-.5).forEach(option=>{
+   const b=document.createElement("button");b.type="button";b.textContent=option;b.dataset.alexAnswer=option;choices.append(b);
+  });
+  const hint=document.createElement("small");hint.className="alex-quiz-hint";hint.textContent="Pronunciación: "+currentQuiz.pron;
+  quizArea.append(prompt,choices,hint);
+ }
+ function build(){
+  if($(".eagle-companion"))return;
+  const root=document.createElement("aside");root.className="eagle-companion";root.setAttribute("aria-label","Álex, tu compañero de polaco");
+  root.innerHTML=`
+   <section class="eagle-companion-bubble" id="alex-companion-panel" hidden aria-live="polite">
+    <div class="alex-bubble-heading"><strong>Álex · Tu compañero</strong><button type="button" class="alex-close" aria-label="Cerrar">×</button></div>
+    <p class="alex-message">¡Hola! Soy Álex. Estoy aquí para aprender polaco contigo. 🦅</p>
+    <div class="alex-quiz" hidden></div>
+    <div class="alex-actions">
+     <button type="button" data-alex-action="phrase">🇵🇱 Una palabra</button>
+     <button type="button" data-alex-action="quiz">🧠 Mini reto</button>
+     <button type="button" data-alex-action="voice">🔊 Escuchar saludo</button>
+     <button type="button" data-alex-action="cheer">💚 Dame ánimo</button>
+    </div>
+    <small class="alex-companion-tip">Tócame cuando quieras para practicar.</small>
+   </section>
+   <button type="button" class="eagle-companion-toggle is-idle" aria-controls="alex-companion-panel" aria-expanded="false" aria-label="Hablar con Álex">
+    <img src="alex-mascot.svg" alt="" draggable="false"><span class="alex-companion-dot" aria-hidden="true"></span>
+   </button>`;
+  document.body.append(root);
+  toggle=$(".eagle-companion-toggle",root);bubble=$(".eagle-companion-bubble",root);
+  message=$(".alex-message",root);quizArea=$(".alex-quiz",root);
+  toggle.addEventListener("click",()=>{
+   const opening=bubble.hidden;bubble.hidden=!opening;toggle.setAttribute("aria-expanded",String(opening));
+   if(opening)say(contextual[activeView()]||contextual.inicio,"excited");else mood("idle");
+  });
+  $(".alex-close",root).addEventListener("click",()=>{bubble.hidden=true;toggle.setAttribute("aria-expanded","false");mood("idle");});
+  root.addEventListener("click",event=>{
+   const action=event.target.closest("[data-alex-action]");
+   if(action){
+    if(action.dataset.alexAction==="phrase"){
+     const item=phrases[quizIndex++%phrases.length];say(item.pl+" — "+item.es+" Pronunciación: "+item.pron+".","proud");
+    }else if(action.dataset.alexAction==="quiz"){
+     quizArea.hidden=false;renderQuiz();say("¡Vamos con un reto! ¿Qué significa esta expresión?","thinking");
+    }else if(action.dataset.alexAction==="voice"){
+     say("¡Escucha cómo suena mi saludo!","excited");speak("Cześć! Gotowy na polską przygodę?");
+    }else if(action.dataset.alexAction==="cheer"){
+     say("¡Tú puedes! No necesitas hacerlo perfecto. Un pequeño paso cada día te acerca a hablar polaco.","proud");
+    }
+   }
+   const answer=event.target.closest("[data-alex-answer]");
+   if(answer){
+    if(answer.dataset.alexAnswer===currentQuiz.es){
+     answer.classList.add("is-correct");say("¡Exacto! "+currentQuiz.pl+" significa «"+currentQuiz.es+"». ¡Muy bien!","proud");quizArea.hidden=true;
+    }else{answer.classList.add("is-wrong");say("Casi. No pasa nada: vuelve a mirar la pista y prueba otra vez.","thinking");}
+   }
+  });
+  resetIdle();
+ }
+ function activeView(){return document.querySelector(".app-screen:not([hidden])")?.dataset.screen||"inicio";}
+ function bindReactions(){
+  document.addEventListener("click",event=>{
+   if(event.target.closest(".eagle-companion"))return;
+   const view=event.target.closest("[data-view]");
+   if(view&&contextual[view.dataset.view])say(contextual[view.dataset.view],view.dataset.view==="misiones"?"excited":"calm");
+   if(event.target.closest("[data-level]"))say("¡Buena elección! Puedes empezar por este nivel y avanzar a tu ritmo.","proud");
+   if(event.target.closest("[data-mission-start]"))say("¡Misión aceptada! Lee la situación con calma; te acompaño.","excited");
+   if(event.target.closest("[data-lesson], [data-a1-action], [data-course-action]"))say("¡Una lección más! Primero comprende la frase y luego intenta recordarla sin mirar.","thinking");
+   if(event.target.closest(".is-correct,[data-correct='true'],.answer-correct"))say("¡Lo conseguiste! ¡Estoy muy orgulloso de ti!","proud");
+   else if(event.target.closest(".is-wrong,[data-correct='false'],.answer-wrong"))say("No pasa nada. Los errores nos enseñan; inténtalo otra vez.","thinking");
+  },true);
+  ["pointerdown","keydown","touchstart"].forEach(type=>document.addEventListener(type,resetIdle,{passive:true}));
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>{build();bindReactions();});
+ else{build();bindReactions();}
 })();
