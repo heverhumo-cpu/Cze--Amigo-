@@ -180,3 +180,26 @@
 @keyframes alex-proud{0%,100%{transform:scale(1)}50%{transform:scale(1.08) rotate(2deg)}}
 @media(max-width:600px){.eagle-companion{right:8px;bottom:82px}.eagle-companion-toggle{width:74px;height:91px}.eagle-companion-bubble{width:min(310px,calc(100vw - 20px))}}
 @media(prefers-reduced-motion:reduce){.eagle-companion-toggle img,.eagle-companion-bubble{animation:none!important;transition:none!important}}
+
+/* Mascota visible y ligera en todos los navegadores móviles */
+.welcome-mascot img{
+ display:block;
+ width:100%;
+ height:auto;
+ object-fit:contain;
+ animation:alex-hero-float 3.8s ease-in-out infinite;
+}
+.logo-icon img{
+ display:block;
+ width:100%;
+ height:100%;
+ object-fit:contain;
+ background:transparent;
+}
+@keyframes alex-hero-float{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-7px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .welcome-mascot img{animation:none}
+}
