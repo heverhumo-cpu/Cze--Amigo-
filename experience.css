@@ -122,3 +122,24 @@
 @keyframes alex-think{0%,100%{transform:rotate(0) translateY(0)}30%{transform:rotate(3deg) translateY(-2px)}65%{transform:rotate(-2deg) translateY(1px)}}
 @keyframes alex-celebrate{0%,100%{transform:translateY(0) scale(1) rotate(0)}45%{transform:translateY(-13px) scale(1.07) rotate(2deg)}70%{transform:translateY(-3px) scale(1.025) rotate(-1deg)}}
 @media(prefers-reduced-motion:reduce){.eagle-mascot img,.eagle-companion-toggle img{animation:none!important;transform:none!important;will-change:auto}}
+
+
+/* ÁLEX · PERSONAJE VIVO Y PRESENTE */
+.eagle-companion-toggle{width:88px;height:112px;border-radius:24px;background:rgba(255,248,232,.88);border:1px solid rgba(133,92,54,.18);box-shadow:0 8px 24px rgba(67,48,31,.2);overflow:visible;transition:transform .22s ease,box-shadow .22s ease}
+.eagle-companion-toggle img{width:100%;height:100%;object-fit:contain;object-position:center;border-radius:18px;animation:alex-alive 4.2s ease-in-out infinite;filter:drop-shadow(0 5px 5px rgba(65,42,24,.13))}
+.eagle-companion-toggle:hover,.eagle-companion-toggle.is-hovered{transform:translateY(-4px) scale(1.035);box-shadow:0 12px 28px rgba(67,48,31,.25)}
+.eagle-companion-toggle.is-excited img{animation:alex-hop .72s ease-in-out 2}
+.eagle-companion-toggle.is-thinking img{animation:alex-think 1.15s ease-in-out 1}
+.eagle-companion-toggle.is-proud img{animation:alex-proud .9s ease-in-out 1}
+.eagle-companion-toggle.is-idle img{animation:alex-alive 4.2s ease-in-out infinite}
+.eagle-mascot img{animation:alex-hero 5s ease-in-out infinite;transform-origin:50% 85%}
+.eagle-mascot.mood-excited img{animation:alex-hop .72s ease-in-out 2}
+.eagle-mascot.mood-thinking img{animation:alex-think 1.15s ease-in-out 1}
+.eagle-mascot.mood-proud img{animation:alex-proud .9s ease-in-out 1}
+@keyframes alex-alive{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-3px) rotate(-1deg)}55%{transform:translateY(1px) rotate(1deg)}80%{transform:translateY(-2px) rotate(0)}}
+@keyframes alex-hero{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(-1deg)}}
+@keyframes alex-hop{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-13px) rotate(-5deg)}70%{transform:translateY(1px) rotate(3deg)}}
+@keyframes alex-think{0%,100%{transform:rotate(0)}35%{transform:rotate(-5deg) translateY(-2px)}70%{transform:rotate(4deg)}}
+@keyframes alex-proud{0%,100%{transform:scale(1)}45%{transform:scale(1.08) translateY(-4px)}75%{transform:scale(.99)}}
+@media(max-width:600px){.eagle-companion-toggle{width:70px;height:90px;border-radius:20px}}
+@media(prefers-reduced-motion:reduce){.eagle-companion-toggle img,.eagle-mascot img{animation:none!important}.eagle-companion-toggle{transition:none}}
