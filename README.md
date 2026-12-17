@@ -59,3 +59,9 @@ La revisión estática del código no sustituye pruebas manuales en navegadores 
  
 ### Respuestas por micrófono
 Las conversaciones incluyen reconocimiento de voz del navegador (SpeechRecognition / webkitSpeechRecognition) configurado en pl-PL. El navegador puede requerir conexión y permiso de micrófono; según el proveedor, el audio puede procesarse fuera del dispositivo. La respuesta se compara con las opciones del ejercicio mediante coincidencia textual normalizada; no constituye una evaluación fonética ni una puntuación profesional de pronunciación. Si el navegador no lo admite, siguen disponibles las respuestas táctiles.
+
+## Laboratorio de comunicación por niveles
+
+El módulo `learning-communication.js` se integra en las pantallas A0–B2 y añade cinco prácticas: comprensión auditiva con selección, dictado, construcción de frases, expresión oral con micrófono y producción escrita con modelo y criterios de revisión. Cada nivel tiene consignas y frases adecuadas a su dificultad. Los audios se resuelven desde `assets/audio/vocabulary-manifest.json`; el validador comprueba que cada frase tenga su archivo local.
+
+La comparación de voz del navegador evalúa únicamente coincidencia aproximada de transcripción. No es una evaluación fonética, de acento ni de fluidez certificada. La disponibilidad de `SpeechRecognition` depende del navegador y algunos motores envían el audio a un servicio remoto; la interfaz lo advierte. Las prácticas del laboratorio no otorgan XP para evitar duplicar recompensas. La conversación libre con IA sigue siendo un módulo separado y requiere consentimiento y backend configurado.
