@@ -2538,6 +2538,9 @@ function resetPolishAudioButton(button, text) {
 
 let vocabularyPiperManifestPromise = null;
 function playPiperVocabularyAudio(text, button) {
+  if (activePolishAudio) { activePolishAudio.pause(); resetPolishAudioButton(activePolishAudioButton, activePolishAudioButton?.dataset.polishAudio || ""); activePolishAudio = null; activePolishAudioButton = null; }
+  if (activePolishSpeechButton) { resetPolishAudioButton(activePolishSpeechButton, activePolishSpeechButton.dataset.polishAudio || ""); activePolishSpeechButton = null; }
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   if (!vocabularyPiperManifestPromise) vocabularyPiperManifestPromise = fetch("./assets/audio/vocabulary-manifest.json").then(r => { if (!r.ok) throw new Error("No se pudo cargar el catálogo de audio."); return r.json(); });
   button.disabled = true; button.textContent = "…";
   vocabularyPiperManifestPromise.then(manifest => {
