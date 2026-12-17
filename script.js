@@ -3173,7 +3173,7 @@ const PASSPORT_CULTURE_DETAILS = {
       { name:"Traje tradicional de Łowicz", note:"Un ejemplo de indumentaria regional, con franjas y colores característicos.", file:"Strój łowicki.jpg", author:"Brouilloute", license:"CC BY-SA 4.0" },
       { name:"La mesa familiar de Wigilia", note:"Una imagen de la preparación de la cena de Nochebuena.", file:"Wigilia potrawy 554.jpg", author:"Przykuta", license:"CC BY-SA 3.0" }
     ],
-    words: [["Dzień dobry","Buenos días","DYEN DO-brɨ"],["Proszę","Por favor / adelante","PRÓ-she"],["Dziękuję","Gracias","djen-KÚ-ye"],["Gość","Invitado","GÓSHCH"],["Zwyczaj","Costumbre","ZVÍ-chai"]]
+    words: [["Dzień dobry","Buenos días","DYEN DO-brɨ"],["Proszę","Por favor / adelante","PRÓ-she"],["Dziękuję","Gracias","djen-KÚ-ye"],["Gość","Invitado","GÓSHCH"],["Zwyczaj","Costumbre","ZVɨ-CHAY"]]
   },
   symbols: {
     title: "Símbolos de Polonia",
@@ -3572,9 +3572,9 @@ const MISSION_DATA = {
  {speaker:"Tú",polish:"Dziękuję, do widzenia!",translation:"¡Gracias, hasta luego!",pronunciation:"djen-KÚ-ye do vi-DZE-nya",question:"¿Cómo terminas la conversación?",options:["Dziękuję, do widzenia!","Dobranoc, dzień dobry!","Ile to kosztuje?"],correct:0,explanation:"Dziękuję, do widzenia es una despedida educada."}
  ]},
  "home-01": {id:"home-01",title:"Buscando vivienda",level:"A1",setting:"Agencia inmobiliaria",scene:"home",intro:"Pregunta por el alquiler, los gastos y visita un apartamento.",steps:[
- {speaker:"Agente",polish:"Dzień dobry. W czym mogę pomóc?",translation:"Buenos días. ¿En qué puedo ayudarle?",pronunciation:"DYEN DO-brɨ. f CHIM MÓ-ge PÓ-muts",question:"Buscas un apartamento. ¿Qué dices?",options:["Szukam mieszkania.","Mam pociąg.","Jestem głodny."],correct:0,explanation:"Szukam mieszkania significa «Busco un apartamento»."},
+ {speaker:"Agente",polish:"Dzień dobry. W czym mogę pomóc?",translation:"Buenos días. ¿En qué puedo ayudarle?",pronunciation:"DYEN DO-brɨ. f CHɨM MÓ-ge PÓ-muts",question:"Buscas un apartamento. ¿Qué dices?",options:["Szukam mieszkania.","Mam pociąg.","Jestem głodny."],correct:0,explanation:"Szukam mieszkania significa «Busco un apartamento»."},
  {speaker:"Agente",polish:"Ile osób będzie mieszkać?",translation:"¿Cuántas personas vivirán allí?",pronunciation:"Í-le Ó-sup BEN-dje MYESH-kach",question:"Vivirás con otra persona. ¿Qué respondes?",options:["Dwie osoby.","Dwa bilety.","Dwie kawy."],correct:0,explanation:"Dwie osoby significa «dos personas»."},
- {speaker:"Agente",polish:"Czynsz wynosi dwa tysiące złotych.",translation:"El alquiler es de dos mil zlotys.",pronunciation:"CHINSH vi-NÓ-shi dva ti-SHON-tse ZWÓ-tih",question:"Quieres preguntar si los gastos están incluidos. ¿Qué dices?",options:["Czy opłaty są wliczone?","Gdzie jest przystanek?","O której zaczynam pracę?"],correct:0,explanation:"Czy opłaty są wliczone? pregunta si los gastos están incluidos."},
+ {speaker:"Agente",polish:"Czynsz wynosi dwa tysiące złotych.",translation:"El alquiler es de dos mil zlotys.",pronunciation:"CHɨNSH vi-NÓ-shi dva ti-SHON-tse ZUÓ-tɨh",question:"Quieres preguntar si los gastos están incluidos. ¿Qué dices?",options:["Czy opłaty są wliczone?","Gdzie jest przystanek?","O której zaczynam pracę?"],correct:0,explanation:"Czy opłaty są wliczone? pregunta si los gastos están incluidos."},
  {speaker:"Agente",polish:"Czy możemy obejrzeć mieszkanie?",translation:"¿Podemos ver el apartamento?",pronunciation:"chi mo-ZHE-mi o-BEY-zhetch MYESH-ka-nye",question:"Aceptas la visita. ¿Qué respondes?",options:["Tak, chętnie.","Nie mam biletu.","Poproszę rachunek."],correct:0,explanation:"Tak, chętnie significa «Sí, con mucho gusto»."},
  {speaker:"Tú",polish:"Dziękuję za pomoc. Do zobaczenia!",translation:"Gracias por la ayuda. ¡Hasta la vista!",pronunciation:"djen-KÚ-ye za PÓ-mots do zo-ba-CHÉ-nya",question:"¿Cómo te despides del agente?",options:["Dziękuję za pomoc. Do zobaczenia!","Ile to kosztuje?","Nie rozumiem adresu."],correct:0,explanation:"Dziękuję za pomoc es una forma cortés de agradecer."}
  ]},
