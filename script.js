@@ -2491,6 +2491,7 @@ function polishAudioButton(text, extraClass = "") {
   button.className = ("polish-audio-button " + extraClass).trim();
   button.dataset.polishAudio = text;
   button.setAttribute("aria-label", "Escuchar en polaco: " + text);
+  if (button?.dataset?.requirePiper === "true") { playPiperVocabularyAudio(text, button); return; }
   const recording = POLISH_AUDIO_RECORDINGS[normalizePolishAudioText(text)];
   button.textContent = "▶";
   button.title = recording
@@ -2533,6 +2534,20 @@ function resetPolishAudioButton(button, text) {
   button.disabled = false;
   button.textContent = "▶";
   button.setAttribute("aria-label", "Escuchar en polaco: " + text);
+}
+
+let vocabularyPiperManifestPromise = null;
+function playPiperVocabularyAudio(text, button) {
+  if (!vocabularyPiperManifestPromise) vocabularyPiperManifestPromise = fetch("./assets/audio/vocabulary-manifest.json").then(r => { if (!r.ok) throw new Error("No se pudo cargar el catálogo de audio."); return r.json(); });
+  button.disabled = true; button.textContent = "…";
+  vocabularyPiperManifestPromise.then(manifest => {
+    const src = manifest["vocab|" + text]; if (!src) throw new Error("Todavía no hay audio Piper para esta palabra.");
+    const audio = new Audio(src); activePolishAudio = audio; activePolishAudioButton = button; button.disabled = false; button.textContent = "Ⅱ";
+    button.title = "Audio polaco generado con Piper";
+    audio.addEventListener("ended", () => { resetPolishAudioButton(button, text); activePolishAudio = null; activePolishAudioButton = null; }, { once: true });
+    audio.addEventListener("error", () => { resetPolishAudioButton(button, text); button.title = "No se pudo cargar el audio Piper. Comprueba la conexión."; activePolishAudio = null; activePolishAudioButton = null; }, { once: true });
+    audio.play().catch(() => { resetPolishAudioButton(button, text); button.title = "No se pudo reproducir el audio. Vuelve a intentarlo."; activePolishAudio = null; activePolishAudioButton = null; });
+  }).catch(error => { resetPolishAudioButton(button, text); button.title = error.message || "Audio Piper no disponible."; });
 }
 
 function playPolishAudio(text, button) {
@@ -5737,7 +5752,7 @@ function renderA0Lesson(lessonId) {
       <article class="lesson-card">
         <div class="unit-content">
           <h3 class="polish-language"><em>${escapeA0(word.word)}</em></h3><span class="language-label">POLACO</span>
-          <button type="button" class="polish-audio-button" data-polish-audio="${escapeA0(word.word)}" aria-label="Escuchar en polaco" title="Reproducir audio en polaco">▶</button>
+          <div class="word-practice-controls"><button type="button" class="polish-audio-button" data-polish-audio="${escapeA0(word.word)}" data-require-piper="true" aria-label="Escuchar audio Piper en polaco" title="Audio polaco generado con Piper">▶</button><button type="button" class="word-mic-button" data-practice-pronunciation="${escapeA0(word.word)}" aria-label="Practicar pronunciación de ${escapeA0(word.word)}" title="Pronuncia esta palabra">🎙️</button></div><p class="pronunciation-feedback" aria-live="polite"></p>
           <p class="spanish-language">${escapeA0(word.meaning)}</p><span class="language-label">ESPAÑOL</span>
 
           <p class="pronunciation">
@@ -7583,8 +7598,8 @@ function renderA1Lesson(lessonId) {
   lesson.vocabulary.forEach(word => {
     const saved = learned.has(word.id);
     html += '<article class="a1-word-card"><h3 class="polish-language"><em>' + escapeA1(word.word) + '</em></h3><span class="language-label">POLACO</span>' +
-      '<button type="button" class="polish-audio-button" data-polish-audio="' +
-      escapeA1(word.word) + '" aria-label="Escuchar en polaco" title="Reproducir audio en polaco">▶</button><p>' + '<span class="spanish-language">' + escapeA1(word.meaning) + '</span></p><span class="language-label">ESPAÑOL</span><p class="pronunciation">Pronunciación: ' + escapeA1(word.pronunciation) + '</p>' +
+      '<div class="word-practice-controls"><button type="button" class="polish-audio-button" data-polish-audio="' +
+      escapeA1(word.word) + '" data-require-piper="true" aria-label="Escuchar audio Piper en polaco" title="Audio polaco generado con Piper">▶</button><button type="button" class="word-mic-button" data-practice-pronunciation="' + escapeA1(word.word) + '" aria-label="Practicar pronunciación de ' + escapeA1(word.word) + '" title="Pronuncia esta palabra">🎙️</button></div><p class="pronunciation-feedback" aria-live="polite"></p><p>' + '<span class="spanish-language">' + escapeA1(word.meaning) + '</span></p><span class="language-label">ESPAÑOL</span><p class="pronunciation">Pronunciación: ' + escapeA1(word.pronunciation) + '</p>' +
       '<button type="button" class="text-button" data-a1-action="register-word" data-lesson-id="' + lesson.id + '" data-word-id="' +
       word.id + '" data-word="' + escapeA1(word.word) + '"' + (saved ? " disabled" : "") + '>' +
       (saved ? "✓ En mi colección" : "＋ Añadir a mis palabras") + '</button></article>';
