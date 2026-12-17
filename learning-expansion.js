@@ -14,7 +14,8 @@
   const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}};
   const write=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true;}catch{return false;}};
   const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
-  const parseDate=s=>{const p=String(s||"").split("-").map(Number);return p.length===3?new Date(p[0],p[1]-1,p[2]):new Date();};
+  const isValidDate=s=>{if(typeof s!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const [y,m,d]=s.split("-").map(Number);const date=new Date(y,m-1,d);return date.getFullYear()===y&&date.getMonth()===m-1&&date.getDate()===d;};
+  const parseDate=s=>{if(!isValidDate(s))return new Date();const p=s.split("-").map(Number);return new Date(p[0],p[1]-1,p[2]);};
   const addDays=(date,n)=>{const d=parseDate(date);d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
   const normalize=s=>String(s||"").toLocaleLowerCase("pl-PL").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[łŁ]/g,"l").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
   const api=()=>window.CzeAmigoProgress;
@@ -300,12 +301,23 @@
     return snapshot&&Array.isArray(snapshot.learnedWords)?snapshot.learnedWords:[];
   }
   function ensureMemory(){
-    const data=read(KEYS.memory,{cards:{},oral:[]});data.cards=data.cards||{};
+    let data=read(KEYS.memory,{});
+    if(!data||typeof data!=="object"||Array.isArray(data))data={};
+    if(!data.cards||typeof data.cards!=="object"||Array.isArray(data.cards))data.cards={};
+    if(!Array.isArray(data.oral))data.oral=[];
     const catalog=getCatalog();
     getLearned().forEach(word=>{
-      if(!data.cards[word.id])data.cards[word.id]={interval:0,due:word.date||today(),last:null,repetitions:0};
+      if(!data.cards[word.id])data.cards[word.id]={interval:0,due:isValidDate(word.date)?word.date:today(),last:null,repetitions:0};
     });
-    Object.keys(data.cards).forEach(id=>{if(!catalog.has(id))delete data.cards[id];});
+    Object.keys(data.cards).forEach(id=>{
+      if(!catalog.has(id)){delete data.cards[id];return;}
+      const saved=data.cards[id];
+      const card=saved&&typeof saved==="object"&&!Array.isArray(saved)?saved:{};
+      const interval=Number.isInteger(card.interval)&&card.interval>=0&&card.interval<=90?card.interval:0;
+      const repetitions=Number.isInteger(card.repetitions)&&card.repetitions>=0&&card.repetitions<=100000?card.repetitions:0;
+      data.cards[id]={interval,due:isValidDate(card.due)?card.due:today(),last:isValidDate(card.last)?card.last:null,repetitions,lastRating:["again","hard","good","easy"].includes(card.lastRating)?card.lastRating:null};
+    });
+    data.oral=data.oral.filter(item=>item&&typeof item==="object"&&isValidDate(item.date)&&typeof item.phrase==="string"&&Number.isFinite(Number(item.match))).map(item=>({date:item.date,phrase:item.phrase,match:Math.max(0,Math.min(100,Math.round(Number(item.match))))})).slice(-60);
     write(KEYS.memory,data);return{data,catalog};
   }
   function renderMemoryPage(){
@@ -334,16 +346,28 @@
       return;
     }
     const item=current.catalog;
-    area.innerHTML='<article class="growth-card memory-flashcard"><span class="eyebrow">TARJETA '+(memorySession.index+1)+' DE '+memorySession.queue.length+'</span><h2>'+esc(item.pl)+'</h2><button type="button" class="experience-action secondary audio-play-button" data-memory-speak="'+esc(item.pl)+'" aria-label="Escuchar en polaco" title="Reproducir audio en polaco">▶</button>'+(memorySession.revealed?'<div class="memory-answer"><strong>'+esc(item.es)+'</strong><p class="pronunciation">Pronunciación: '+esc(item.say)+'</p><p>¿Con qué facilidad recordaste esta palabra?</p><div class="memory-ratings"><button type="button" data-memory-rate="again">Otra vez</button><button type="button" data-memory-rate="hard">Difícil</button><button type="button" data-memory-rate="good">Bien</button><button type="button" data-memory-rate="easy">Fácil</button></div></div>':'<button type="button" class="primary-button" data-growth-action="memory-reveal">Mostrar significado</button>')+'</article>';
+    area.innerHTML='<article class="growth-card memory-flashcard"><span class="eyebrow">TARJETA '+(memorySession.index+1)+' DE '+memorySession.queue.length+'</span><h2>'+esc(item.pl)+'</h2><button type="button" class="experience-action secondary audio-play-button" data-memory-speak="'+esc(item.pl)+'" aria-label="Escuchar en polaco" title="Reproducir audio en polaco">▶</button>'+(memorySession.error?'<p class="growth-note" role="alert">'+esc(memorySession.error)+'</p>':"")+(memorySession.revealed?'<div class="memory-answer"><strong>'+esc(item.es)+'</strong><p class="pronunciation">Pronunciación: '+esc(item.say)+'</p><p>¿Con qué facilidad recordaste esta palabra?</p><div class="memory-ratings"><button type="button" data-memory-rate="again">Otra vez</button><button type="button" data-memory-rate="hard">Difícil</button><button type="button" data-memory-rate="good">Bien</button><button type="button" data-memory-rate="easy">Fácil</button></div></div>':'<button type="button" class="primary-button" data-growth-action="memory-reveal">Mostrar significado</button>')+'</article>';
   }
   function rateMemory(rating){
     const current=memorySession&&memorySession.queue[memorySession.index];
-    if(!current)return;
+    if(!current||!["again","hard","good","easy"].includes(rating))return;
     const {data}=ensureMemory();
-    const card=data.cards[current.word.id]||{interval:0,due:today(),repetitions:0};
-    const intervals={again:1,hard:1,good:card.interval?Math.min(60,Math.max(3,card.interval*2)):3,easy:card.interval?Math.min(90,Math.max(7,card.interval*3)):7};
-    card.interval=intervals[rating];card.due=addDays(today(),card.interval);card.last=today();card.repetitions=(card.repetitions||0)+1;
-    data.cards[current.word.id]=card;write(KEYS.memory,data);
+    const previous=data.cards[current.word.id]||{interval:0,due:today(),last:null,repetitions:0};
+    const base=Math.max(1,Number(previous.interval)||1);
+    const intervals={
+      again:1,
+      hard:Math.min(30,Math.max(2,Math.round(base*1.3))),
+      good:previous.interval?Math.min(60,Math.max(3,Math.round(previous.interval*2))):3,
+      easy:previous.interval?Math.min(90,Math.max(7,Math.round(previous.interval*3))):7
+    };
+    const card={...previous,interval:intervals[rating],due:addDays(today(),intervals[rating]),last:today(),lastRating:rating,repetitions:rating==="again"?0:(Number(previous.repetitions)||0)+1};
+    data.cards[current.word.id]=card;
+    if(!write(KEYS.memory,data)){
+      memorySession.error="No se pudo guardar el calendario de repaso. Tu tarjeta no ha avanzado; comprueba el espacio disponible y vuelve a intentarlo.";
+      renderMemoryCard();
+      return;
+    }
+    memorySession.error=null;
     memorySession.index++;memorySession.revealed=false;renderMemoryCard();
   }
 
