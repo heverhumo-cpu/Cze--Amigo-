@@ -174,3 +174,39 @@ button[data-action]::after,button[data-a0-action]::after{
 @media(prefers-reduced-motion:reduce){
  .main-navigation button::after,.passport-tabs button::after,.back-button::after,.explanation-nav-button::after{display:none}
 }
+
+
+/* Ajuste 4: navegación oliva principal + cian intenso secundario, sin reflejos */
+.main-navigation button{
+ background:linear-gradient(155deg,#E7F0D3 0%,#C2D99A 34%,#9FBE6B 70%,#789B48 100%)!important;
+ color:#34472A!important;border:1px solid rgba(255,255,255,.9)!important;
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.98),inset 0 -2px 3px rgba(73,98,42,.22),0 4px 11px rgba(85,112,54,.2);
+ text-shadow:0 1px rgba(255,255,255,.55);
+}
+.main-navigation button.active{
+ background:linear-gradient(150deg,#D8EBAF 0%,#B2D47B 48%,#83AB4F 100%)!important;
+ color:#2E4324!important;border-color:#8EAD5E!important;
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.98),inset 0 -2px 3px rgba(73,98,42,.18),0 4px 12px rgba(85,112,54,.25);
+}
+.passport-tabs button,.back-button,.explanation-nav-button,.secondary-button{
+ background:linear-gradient(155deg,#D5FBFF 0%,#91E5F0 34%,#48C5D9 70%,#168FA9 100%)!important;
+ color:#104B5B!important;border:1px solid rgba(255,255,255,.9)!important;
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.98),inset 0 -2px 3px rgba(16,91,112,.22),0 4px 11px rgba(24,139,161,.2);
+ text-shadow:0 1px rgba(255,255,255,.5);
+}
+.passport-tabs button.active{
+ background:linear-gradient(150deg,#BDF5FA 0%,#69D6E5 48%,#168FA9 100%)!important;
+ color:#0D4352!important;border-color:#36B6CB!important;
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.98),inset 0 -2px 3px rgba(16,91,112,.2),0 4px 12px rgba(24,139,161,.25);
+}
+.passport-tabs button:hover,.back-button:hover,.explanation-nav-button:hover,.secondary-button:hover,.main-navigation button:hover{
+ filter:brightness(1.06) saturate(1.08);transform:translateY(-1px);
+}
+.passport-tabs button:active,.back-button:active,.explanation-nav-button:active,.secondary-button:active,.main-navigation button:active{
+ transform:translateY(1px) scale(.98);filter:brightness(1.1);
+}
+/* Los destellos quedan reservados a los botones de acción naranja. */
+.main-navigation button::after,.passport-tabs button::after,.back-button::after,
+.explanation-nav-button::after,.secondary-button::after{
+ content:none!important;display:none!important;animation:none!important;
+}
