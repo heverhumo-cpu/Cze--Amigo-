@@ -143,7 +143,14 @@ async function startSession(){
    audioElement.play().catch(()=>status("La sesión está conectada. Toca la pantalla si el navegador bloquea el audio.","info"));
   });
   peer.addEventListener("connectionstatechange",()=>{
-   if(peer.connectionState==="failed")stopSession("Se perdió la conexión de voz. La sesión se ha cerrado; puedes volver a intentarlo.");
+   if(peer.connectionState==="failed"){
+    if(active?.peer===peer)stopSession("Se perdió la conexión de voz. La sesión se ha cerrado; puedes volver a intentarlo.");
+    else{
+     try{peer.close();}catch{}
+     if(stream)stream.getTracks().forEach(track=>track.stop());
+     status("No se pudo establecer la conexión de voz. Comprueba tu conexión e inténtalo otra vez.","error");
+    }
+   }
   });
   status("Preparando la conexión de voz…");
   const offer=await peer.createOffer();
@@ -163,6 +170,7 @@ async function startSession(){
   timer=setTimeout(()=>stopSession("La sesión ha terminado al alcanzar el límite de cinco minutos."),300000);
   status(liveStarted?"Conexión establecida. "+(characters.find(item=>item.id===selected)?.name||"Tu personaje")+" está escuchando.":"Conectando con "+(characters.find(item=>item.id===selected)?.name||"el personaje")+"…",liveStarted?"success":"info");
  }catch(error){
+  liveStarted=false;
   if(channel)try{channel.close();}catch{}
   if(peer)try{peer.close();}catch{}
   if(stream)stream.getTracks().forEach(track=>track.stop());
