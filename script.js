@@ -6196,6 +6196,39 @@ function renderA0Question() {
   a0Session.answered = false;
 }
 
+function findGrowthQuestionWord(question, units) {
+  if (!question || !Array.isArray(units)) return null;
+  const normalizeMatch = value => String(value || "")
+    .toLocaleLowerCase("pl-PL")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/ł/g, "l")
+    .replace(/[^a-z0-9 ]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  const correctOption = Array.isArray(question.options)
+    ? question.options[question.correct] || ""
+    : "";
+  const searchable = normalizeMatch([
+    question.question,
+    correctOption,
+    question.explanation
+  ].join(" "));
+  if (!searchable) return null;
+  const candidates = units.flatMap(unit =>
+    (unit.lessons || []).flatMap(lesson => lesson.vocabulary || [])
+  ).filter(word => word && typeof word.id === "string" && typeof word.word === "string")
+    .map(word => ({ ...word, key: normalizeMatch(word.word) }))
+    .filter(word => word.key.length >= 3 && (" " + searchable + " ").includes(" " + word.key + " "))
+    .sort((a, b) => b.key.length - a.key.length);
+  if (!candidates.length) return null;
+  const best = candidates[0];
+  if (candidates.length > 1 && candidates[1].key.length === best.key.length &&
+      candidates[1].id !== best.id) return null;
+  return best;
+}
+
+
 function answerA0Question(selectedIndex) {
   if (!a0Session || a0Session.answered) return;
 
@@ -6213,6 +6246,11 @@ function answerA0Question(selectedIndex) {
   a0Session.answered = true;
 
   const correct = selectedIndex === question.correct;
+  const growthWord = findGrowthQuestionWord(question, A0_UNITS);
+  if (growthWord) {
+    if (correct) window.CzeAmigoGrowth?.recordCorrect?.(growthWord.id);
+    else window.CzeAmigoGrowth?.recordMistake?.(growthWord.id, growthWord.word, "exercise");
+  }
 
   if (correct) {
     a0Session.firstTryCorrect++;
@@ -7940,6 +7978,11 @@ function answerA1Question(index) {
   a1Session.selectedAnswer = index;
   a1Session.answered = true;
   a1Session.lastCorrect = index === question.correct;
+  const growthWord = findGrowthQuestionWord(question, A1_UNITS);
+  if (growthWord) {
+    if (a1Session.lastCorrect) window.CzeAmigoGrowth?.recordCorrect?.(growthWord.id);
+    else window.CzeAmigoGrowth?.recordMistake?.(growthWord.id, growthWord.word, "exercise");
+  }
   if (a1Session.lastCorrect) a1Session.firstTryCorrect++;
   renderA1Question();
 }
