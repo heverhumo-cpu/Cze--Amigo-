@@ -56,6 +56,20 @@ function inspectLevel(name, units, expectedEvaluations) {
   }
   const positions = {};
   questions.forEach(question => { positions[question.correct] = (positions[question.correct] || 0) + 1; });
+  if (Object.keys(positions).length < 3) fail(name + ": la posición de las respuestas correctas no está suficientemente distribuida.");
+  const exampleCount = lessons.reduce((sum, lesson) => sum + lesson.examples.length, 0);
+  const expected = {
+    A0: { vocabulary: 139, examples: 77, lessonQuestions: 54, evaluationQuestions: 30 },
+    A1: { vocabulary: 122, examples: 57, lessonQuestions: 54, evaluationQuestions: 36 },
+    A2: { vocabulary: 90, examples: 36, lessonQuestions: 54, evaluationQuestions: 36 },
+    B1: { vocabulary: 90, examples: 36, lessonQuestions: 54, evaluationQuestions: 36 },
+    B2: { vocabulary: 90, examples: 36, lessonQuestions: 54, evaluationQuestions: 36 }
+  }[name];
+  if (expected && (vocabulary.length !== expected.vocabulary || exampleCount !== expected.examples ||
+      questions.length !== expected.lessonQuestions ||
+      units.reduce((sum, unit) => sum + unit.evaluation.length, 0) !== expected.evaluationQuestions)) {
+    fail(name + ": la estructura del curso no coincide con los valores académicos esperados.");
+  }
   return {
     units: units.length,
     lessons: lessons.length,
