@@ -9,6 +9,7 @@ on:
       - "b1-b2-courses.js"
       - "scripts/generate_vocabulary_audio.py"
       - "scripts/generate_polish_audio.py"
+      - "scripts/validate_world_dialogues.mjs"
       - ".github/workflows/generate-polish-audio.yml"
     branches: [main]
 permissions:
@@ -42,6 +43,8 @@ jobs:
           node-version: 22
       - name: Validate all course content and generated Piper files
         run: node scripts/validate_curriculum.mjs
+      - name: Validate dialogue audio coverage
+        run: node scripts/validate_world_dialogues.mjs
       - name: Commit generated audio when changed
         run: |
           if [[ -n "$(git status --porcelain assets/audio)" ]]; then
