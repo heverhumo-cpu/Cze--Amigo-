@@ -122,3 +122,41 @@
 @keyframes alex-think{0%,100%{transform:rotate(0) translateY(0)}30%{transform:rotate(3deg) translateY(-2px)}65%{transform:rotate(-2deg) translateY(1px)}}
 @keyframes alex-celebrate{0%,100%{transform:translateY(0) scale(1) rotate(0)}45%{transform:translateY(-13px) scale(1.07) rotate(2deg)}70%{transform:translateY(-3px) scale(1.025) rotate(-1deg)}}
 @media(prefers-reduced-motion:reduce){.eagle-mascot img,.eagle-companion-toggle img{animation:none!important;transform:none!important;will-change:auto}}
+
+/* ÁLEX · personaje recortado y animado por capas */
+.welcome-mascot{flex:0 0 176px;width:176px;min-width:176px!important;min-height:0!important;height:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0!important;background:transparent!important;overflow:visible}
+.alex-character{position:relative;display:block;width:100%;aspect-ratio:450/502;isolation:isolate;overflow:visible}
+.alex-character .alex-body,.alex-character .alex-wing{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 7px rgba(53,68,56,.12));pointer-events:none}
+.alex-character .alex-body{z-index:1;transform-origin:50% 88%;animation:alex-body-breathe 4s ease-in-out infinite}
+.alex-character .alex-wing{z-index:2;transform-origin:77% 49%;animation:alex-wing-idle 3.8s ease-in-out infinite}
+.alex-blink{position:absolute;z-index:3;left:32%;top:18%;width:34%;height:10%;border-radius:50%;background:linear-gradient(180deg,#6e3d25,#9a5c35);transform:scaleY(0);transform-origin:center;animation:alex-blink 5.2s infinite;pointer-events:none}
+.alex-hello{display:block;max-width:210px;padding:6px 10px;border-radius:12px;background:#FBFCF8;color:#536653;font-size:12px;font-weight:750;text-align:center;box-shadow:0 3px 12px rgba(53,68,56,.1)}
+.eagle-mascot.is-excited .alex-body,.eagle-companion-toggle.is-excited .alex-body{animation:alex-body-hop .72s ease-in-out 2}
+.eagle-mascot.is-thinking .alex-body,.eagle-companion-toggle.is-thinking .alex-body{animation:alex-head-think 1.4s ease-in-out infinite}
+.eagle-mascot.is-proud .alex-body,.eagle-companion-toggle.is-proud .alex-body{animation:alex-body-hop .65s ease-in-out 2}
+.eagle-mascot.is-excited .alex-wing,.eagle-companion-toggle.is-excited .alex-wing{animation:alex-wing-wave .48s ease-in-out 4}
+.eagle-mascot.is-thinking .alex-wing,.eagle-companion-toggle.is-thinking .alex-wing{animation:alex-wing-curious 1.6s ease-in-out infinite}
+.eagle-mascot.is-proud .alex-wing,.eagle-companion-toggle.is-proud .alex-wing{animation:alex-wing-wave .55s ease-in-out 3}
+.alex-character--hero{width:100%;max-width:176px}
+.alex-character--experience{width:min(100%,185px);margin:auto}
+.alex-character--compact{width:100%;height:100%;aspect-ratio:450/502}
+.eagle-companion-toggle{background:transparent!important;border:0!important;overflow:visible!important;padding:0!important}
+.eagle-companion-toggle .alex-character{width:100%;height:100%;border-radius:50%;overflow:visible}
+.eagle-companion-toggle .alex-body,.eagle-companion-toggle .alex-wing{filter:drop-shadow(0 3px 3px rgba(53,68,56,.2))}
+.eagle-companion-toggle .alex-blink{top:18%;left:32%;width:34%;height:10%}
+.eagle-companion-toggle .alex-character--compact{transform:scale(1.05)}
+.eagle-companion-toggle.is-excited .alex-character{animation:alex-body-hop .72s ease-in-out 2}
+.eagle-companion-toggle.is-thinking .alex-character{animation:alex-head-think 1.4s ease-in-out infinite}
+.eagle-companion-toggle.is-proud .alex-character{animation:alex-body-hop .65s ease-in-out 2}
+.eagle-companion-toggle.is-excited .alex-wing,.eagle-companion-toggle.is-proud .alex-wing{animation:alex-wing-wave .48s ease-in-out 4}
+.eagle-companion-toggle.is-thinking .alex-wing{animation:alex-wing-curious 1.6s ease-in-out infinite}
+.eagle-mascot.is-idle .alex-wing{animation:alex-wing-idle 3.8s ease-in-out infinite}
+@keyframes alex-body-breathe{0%,100%{transform:translateY(0) rotate(-.6deg) scale(1)}50%{transform:translateY(-4px) rotate(.6deg) scale(1.012)}}
+@keyframes alex-body-hop{0%,100%{transform:translateY(0) scale(1)}38%{transform:translateY(-9px) scale(1.035)}72%{transform:translateY(-2px) scale(1.01)}}
+@keyframes alex-head-think{0%,100%{transform:rotate(0)}35%{transform:rotate(2.2deg) translateY(-2px)}70%{transform:rotate(-1.6deg)}}
+@keyframes alex-wing-idle{0%,100%{transform:rotate(0)}50%{transform:rotate(-1.2deg)}}
+@keyframes alex-wing-wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-5deg) translateY(-2px)}}
+@keyframes alex-wing-curious{0%,100%{transform:rotate(0)}45%{transform:rotate(2deg)}}
+@keyframes alex-blink{0%,91%,100%{transform:scaleY(0)}93%,96%{transform:scaleY(1)}}
+@media(max-width:600px){.welcome-mascot{flex:0 0 150px;width:150px;min-width:150px!important}.alex-character--hero{max-width:150px}.alex-hello{font-size:11px}.eagle-companion{right:10px;bottom:84px}.eagle-companion-toggle{width:66px;height:66px}}
+@media(prefers-reduced-motion:reduce){.alex-character *,.alex-character .alex-body,.alex-character .alex-wing,.alex-blink{animation:none!important;transition:none!important}}
