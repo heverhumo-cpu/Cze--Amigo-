@@ -4321,7 +4321,7 @@ Existen excepciones a la regla general, por ejemplo en algunas
 formas verbales, numerales y palabras de origen extranjero.
 Las estudiaremos cuando aparezcan.
 
-En este curso, la sílaba acentuada aparece en MAYÚSCULAS. Cuando una guía muestra Y mayúscula, representa el sonido polaco /ɨ/, no una i española.
+En este curso, la sílaba acentuada aparece en MAYÚSCULAS. El símbolo ɨ en una guía representa el sonido de la letra polaca Y; no es una i española.
 La pronunciación escrita es una aproximación para hispanohablantes,
 no una transcripción fonética exacta.`,
           [
@@ -4329,7 +4329,7 @@ no una transcripción fonética exacta.`,
             A0V("a0-word-kobieta", "kobieta", "mujer", "ko-BIE-ta"),
             A0V("a0-word-dziekuje", "dziękuję", "gracias", "dyen-KÚ-ye"),
             A0V("a0-word-dzien", "dzień", "día", "DYEN"),
-            A0V("a0-u1-l3-good", "dobry", "bueno", "DO-brY"),
+            A0V("a0-u1-l3-good", "dobry", "bueno", "DO-brɨ"),
             A0V("a0-u1-l3-woda", "woda", "agua", "VÓ-da")
           ],
           [
@@ -4397,7 +4397,7 @@ Dzień dobry y Do widzenia.
 
 Con amigos o personas cercanas puedes utilizar Cześć.`,
           [
-            A0V("a0-word-dzien-dobry", "Dzień dobry", "buenos días / buenas tardes", "DYEN DO-brY"),
+            A0V("a0-word-dzien-dobry", "Dzień dobry", "buenos días / buenas tardes", "DYEN DO-brɨ"),
             A0V("a0-word-dobry-wieczor", "Dobry wieczór", "buenas tardes / noches", "DO-bri VYE-chur"),
             A0V("a0-u2-l1-czesc", "Cześć", "hola / adiós informal", "CHÉSHCH"),
             A0V("a0-word-do-widzenia", "Do widzenia", "hasta luego / adiós formal", "do vi-DZE-nya"),
@@ -4562,8 +4562,8 @@ En dwadzieścia, el acento recae en la sílaba DZIE.`,
             A0V("a0-num-0", "zero", "cero", "ZE-ro"),
             A0V("a0-num-1", "jeden", "uno", "YE-den"),
             A0V("a0-num-2", "dwa", "dos", "DVA"),
-            A0V("a0-num-3", "trzy", "tres", "CHY"),
-            A0V("a0-num-4", "cztery", "cuatro", "CHTE-rY"),
+            A0V("a0-num-3", "trzy", "tres", "CHɨ"),
+            A0V("a0-num-4", "cztery", "cuatro", "CHTE-rɨ"),
             A0V("a0-num-5", "pięć", "cinco", "PYENCH"),
             A0V("a0-num-6", "sześć", "seis", "SHÉSHCH"),
             A0V("a0-num-7", "siedem", "siete", "SHYE-dem"),
@@ -5100,7 +5100,7 @@ No necesitas decir siempre ja jestem.`,
             A0V("a0-pron-ty", "ty", "tú", "T + Y polaca"),
             A0V("a0-pron-on", "on", "él", "ON"),
             A0V("a0-pron-ona", "ona", "ella", "Ó-na"),
-            A0V("a0-pron-my", "my", "nosotros", "M + Y polaca"),
+            A0V("a0-pron-my", "my", "nosotros", "Mɨ"),
             A0V("a0-pron-wy", "wy", "vosotros / ustedes", "V + Y polaca"),
             A0V("a0-u6-l1-jestem", "jestem", "soy / estoy", "YES-tem"),
             A0V("a0-u6-l1-sa", "są", "son / están", "SON")
