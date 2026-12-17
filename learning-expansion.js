@@ -352,7 +352,8 @@
     if(typeof wordId!=="string"||!wordId)return false;
     const {data}=ensureMemory(),previous=data.mistakes[wordId];
     if(!previous)return false;
-    data.mistakes[wordId]={...previous,priority:Math.max(0,previous.priority-1),streak:Math.min(100000,previous.streak+1),lastCorrect:today()};
+    const streak=Math.min(100000,previous.streak+1);
+    data.mistakes[wordId]={...previous,priority:streak>=2?Math.max(0,previous.priority-1):previous.priority,streak:streak>=2?0:streak,lastCorrect:today()};
     return write(KEYS.memory,data);
   }
   function renderMemoryPage(){
