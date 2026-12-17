@@ -4398,7 +4398,7 @@ Dzień dobry y Do widzenia.
 Con amigos o personas cercanas puedes utilizar Cześć.`,
           [
             A0V("a0-word-dzien-dobry", "Dzień dobry", "buenos días / buenas tardes", "DYEN DO-brɨ"),
-            A0V("a0-word-dobry-wieczor", "Dobry wieczór", "buenas tardes / noches", "DO-bri VYE-chur"),
+            A0V("a0-word-dobry-wieczor", "Dobry wieczór", "buenas tardes / noches", "DO-brɨ VYE-chur"),
             A0V("a0-u2-l1-czesc", "Cześć", "hola / adiós informal", "CHÉSHCH"),
             A0V("a0-word-do-widzenia", "Do widzenia", "hasta luego / adiós formal", "do vi-DZE-nya"),
             A0V("a0-u2-l1-pa", "Pa", "chao / adiós informal", "PA"),
