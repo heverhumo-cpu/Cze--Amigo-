@@ -6,11 +6,12 @@ on:
       - "script.js"
       - "a2-course.js"
       - "b1-b2-courses.js"
+      - "vocabulary-practice.js"
+      - "scripts/test_pronunciation.mjs"
       - "academic-levels.js"
       - "experience.js"
       - "learning-expansion.js"
       - "scripts/generate_vocabulary_audio.py"
-      - "vocabulary-practice.js"
       - "assets/audio/vocabulary-manifest.json"
       - "assets/audio/vocabulary/**"
       - "index.html"
@@ -32,6 +33,7 @@ on:
       - "experience.js"
       - "learning-expansion.js"
       - "scripts/generate_vocabulary_audio.py"
+      - "scripts/test_pronunciation.mjs"
       - "vocabulary-practice.js"
       - "assets/audio/vocabulary-manifest.json"
       - "assets/audio/vocabulary/**"
@@ -45,10 +47,8 @@ on:
       - "backend/cloudflare/**"
       - ".github/workflows/validate-curriculum.yml"
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
   curriculum:
     runs-on: ubuntu-latest
@@ -72,6 +72,7 @@ jobs:
           node --check vocabulary-practice.js
           node --check a2-course.js
           node --check b1-b2-courses.js
+          node --check scripts/test_pronunciation.mjs
           node --check experience.js
           node --check academic-levels.js
           node --check learning-expansion.js
@@ -84,5 +85,7 @@ jobs:
         env:
           ALLOW_PENDING_AUDIO: ${{ github.event_name == 'pull_request' || (github.event_name == 'push' && !contains(github.event.head_commit.modified, 'assets/audio/vocabulary-manifest.json')) }}
         run: node scripts/validate_curriculum.mjs
+      - name: Test Polish phonetic comparison
+        run: node scripts/test_pronunciation.mjs
       - name: Test the GPT-Live backend without external API calls
         run: node scripts/test_ai_worker.mjs

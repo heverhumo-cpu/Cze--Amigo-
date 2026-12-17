@@ -1,27 +1,38 @@
 (()=>{"use strict";
 const normalize=s=>String(s??"").toLocaleLowerCase("pl-PL").normalize("NFC").replace(/[.,!?;:„”"'()]/g," ").replace(/\s+/g," ").trim();
+function phoneticNormalize(value){
+ return normalize(value)
+  .replace(/rz/g,"ż")
+  .replace(/ch/g,"h")
+  .replace(/ó/g,"u")
+  .replace(/ł/g,"w");
+}
 function distance(a,b){
- const row=Array.from({length:b.length+1},(_,i)=>i);
- for(let i=1;i<=a.length;i++){
+ const left=Array.from(a),right=Array.from(b);
+ const row=Array.from({length:right.length+1},(_,i)=>i);
+ for(let i=1;i<=left.length;i++){
   let previous=row[0];row[0]=i;
-  for(let j=1;j<=b.length;j++){
+  for(let j=1;j<=right.length;j++){
    const old=row[j];
-   row[j]=Math.min(row[j]+1,row[j-1]+1,previous+(a[i-1]===b[j-1]?0:1));
+   row[j]=Math.min(row[j]+1,row[j-1]+1,previous+(left[i-1]===right[j-1]?0:1));
    previous=old;
   }
  }
- return row[b.length];
+ return row[right.length];
 }
-function closeEnough(target,heard){
- const a=normalize(target),b=normalize(heard);
- if(!a||!b)return false;
- if(a===b)return true;
- const longest=Math.max(a.length,b.length);
- const edits=distance(a,b);
- if(longest<=4)return false;
- if(longest<=8)return edits===1;
- return 1-edits/longest>=0.9;
+function compare(target,heard){
+ const a=phoneticNormalize(target),b=phoneticNormalize(heard);
+ if(!a||!b)return{correct:false,similarity:0};
+ if(a===b)return{correct:true,similarity:1};
+ const longest=Math.max(Array.from(a).length,Array.from(b).length);
+ const edits=distance(a,b),similarity=Math.max(0,1-edits/Math.max(1,longest));
+ let correct=false;
+ if(longest<=6)correct=false;
+ else if(longest<=8)correct=edits===1;
+ else correct=similarity>=0.9;
+ return{correct,similarity};
 }
+const closeEnough=(target,heard)=>compare(target,heard).correct;
 let active=null;
 function setFeedback(element,message,correct=null){
  if(!element)return;
@@ -35,7 +46,7 @@ function restoreButton(button,word){
  button.classList.remove("is-listening");
  button.textContent="🎙️";
  button.setAttribute("aria-label","Practicar pronunciación de "+word);
- button.title="Pronuncia esta palabra";
+ button.title="Comparación aproximada de la transcripción del navegador; no mide cada fonema.";
 }
 function stopActive(){
  if(!active)return;
@@ -60,26 +71,31 @@ function practice(button){
  active=session;
  recognition.lang="pl-PL";
  recognition.interimResults=false;
- recognition.maxAlternatives=3;
+ recognition.maxAlternatives=5;
  recognition.continuous=false;
  button.disabled=true;
  button.classList.add("is-listening");
  button.textContent="●";
  button.setAttribute("aria-label","Escuchando tu pronunciación");
- setFeedback(feedback,"Escuchando… Pronuncia la palabra en polaco.");
+ button.title="Escuchando en polaco";
+ setFeedback(feedback,"Escuchando… Di la palabra. La comparación se basa en la transcripción del navegador, no en una medición fonética completa.");
  recognition.onresult=event=>{
   if(active!==session)return;
-  const alternatives=Array.from(event.results?.[0]||[]);
-  const transcripts=alternatives.map(item=>String(item.transcript||"").trim()).filter(Boolean);
-  if(!transcripts.length){
+  const alternatives=Array.from(event.results?.[0]||[])
+   .map(item=>({transcript:String(item.transcript||"").trim(),confidence:Number.isFinite(item.confidence)?item.confidence:null}))
+   .filter(item=>item.transcript)
+   .map(item=>({...item,comparison:compare(word,item.transcript)}));
+  if(!alternatives.length){
    setFeedback(feedback,"No he podido entender la respuesta. Inténtalo otra vez.",false);
    return;
   }
-  const correct=alternatives.some(item=>closeEnough(word,item.transcript));
-  const heard=transcripts.join(" / ");
-  setFeedback(feedback,correct
-   ?"¡Muy bien! ✓ La transcripción coincide con la palabra."
-   :"He entendido: «"+heard+"». Escucha el modelo y vuelve a intentarlo.",correct);
+  const accepted=alternatives.filter(item=>item.comparison.correct)
+   .sort((a,b)=>(b.confidence??0)-(a.confidence??0));
+  const ranked=accepted.length?accepted:alternatives.sort((a,b)=>b.comparison.similarity-a.comparison.similarity||(b.confidence??0)-(a.confidence??0));
+  const best=ranked[0];
+  setFeedback(feedback,best.comparison.correct
+   ?"¡Muy bien! ✓ El navegador ha reconocido la palabra. Esta comprobación es aproximada."
+   :"He entendido: «"+best.transcript+"». El reconocimiento puede equivocarse; escucha el modelo y vuelve a intentarlo.",best.comparison.correct);
  };
  recognition.onnomatch=()=>{
   if(active===session)setFeedback(feedback,"No he reconocido la palabra. Escucha el modelo y vuelve a intentarlo.",false);
@@ -115,5 +131,5 @@ document.addEventListener("click",event=>{
  event.preventDefault();
  practice(button);
 });
-window.CzeAmigoPronunciation={practice,stop(){stopActive();},compare:closeEnough};
+window.CzeAmigoPronunciation={practice,stop(){stopActive();},compare:closeEnough,evaluate:compare,phoneticNormalize};
 })();
