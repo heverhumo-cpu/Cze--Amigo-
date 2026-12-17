@@ -6820,8 +6820,8 @@ function renderVocabularyLibraryList() {
       '<div class="vocab-card-heading"><div><span class="vocab-unit">' +
       escapeVocabulary(item.unitTitle) + '</span><h3>' + escapeVocabulary(item.word) +
       '</h3></div><button type="button" class="polish-audio-button" data-polish-audio="' +
-      escapeVocabulary(item.word) + '" aria-label="Escuchar en polaco" title="Reproducir audio en polaco" aria-label="Escuchar ' + escapeVocabulary(item.word) +
-      '">▶</button></div>' +
+      escapeVocabulary(item.word) + '" aria-label="Escuchar '+ escapeVocabulary(item.word) +
+      '" title="Reproducir audio en polaco">▶</button></div>' +
       '<p class="vocab-meaning">' + escapeVocabulary(item.meaning) + '</p>' +
       '<p class="vocab-pronunciation">Pronunciación: <strong>' +
       escapeVocabulary(item.pronunciation) + '</strong></p>' +
