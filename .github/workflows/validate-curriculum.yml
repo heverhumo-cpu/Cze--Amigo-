@@ -35,6 +35,7 @@ on:
       - "learning-expansion.js"
       - "scripts/generate_vocabulary_audio.py"
       - "scripts/test_pronunciation.mjs"
+      - "scripts/test_adaptive_memory.mjs"
       - "vocabulary-practice.js"
       - "assets/audio/vocabulary-manifest.json"
       - "assets/audio/vocabulary/**"
