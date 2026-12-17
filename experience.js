@@ -10,7 +10,7 @@
   const write=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true;}catch{return false;}};
   const baseWords=[
     {id:"ex-czesc",pl:"Cześć",es:"Hola",say:"CHÉSHCH",kind:"saludo"},
-    {id:"ex-dzien",pl:"Dzień dobry",es:"Buenos días",say:"DYEN DÓ-bri",kind:"saludo"},
+    {id:"ex-dzien",pl:"Dzień dobry",es:"Buenos días",say:"DYEN DÓ-brɨ",kind:"saludo"},
     {id:"ex-prosze",pl:"Proszę",es:"Por favor / aquí tiene",say:"PRÓ-she",kind:"cortesía"},
     {id:"ex-dziekuje",pl:"Dziękuję",es:"Gracias",say:"dzhyen-KÚ-ye",kind:"cortesía"},
     {id:"ex-kawa",pl:"Kawa",es:"Café",say:"KÁ-va",kind:"comida"},
