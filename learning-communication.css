@@ -38,3 +38,6 @@
 .comm-conversation-link button{flex:0 0 auto}
 @media(max-width:620px){.comm-options{grid-template-columns:1fr}.comm-conversation-link{align-items:stretch;flex-direction:column}.comm-conversation-link button{width:100%}.comm-task-actions>*{flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){.comm-tab,.comm-option,.comm-audio{transition:none}}
+
+.comm-conversation-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media(max-width:620px){.comm-conversation-actions{display:grid;grid-template-columns:1fr}.comm-conversation-actions button{width:100%}}
