@@ -1886,7 +1886,11 @@ function getCourseRoute() {
 }
 function renderCourseRoute(route) {
   if (!route || !["curso-a0","curso-a1"].includes(route.screen)) return false;
-  showScreen(route.screen);
+  const targetScreen = findScreen(route.screen);
+  if (!targetScreen) return false;
+  // La navegación entre unidades/lecciones ocurre dentro de la misma pantalla.
+  // No volver a ejecutar showScreen si ya está visible: evita saltos al inicio.
+  if (targetScreen.hidden) showScreen(route.screen);
   if (route.screen === "curso-a0") {
     if (route.view === "lesson") renderA0Lesson(route.lessonId);
     else if (route.view === "unit") renderA0Unit(route.unitId);
@@ -6501,6 +6505,8 @@ function registerA0Word(button) {
 // -------------------------------------------------------
 
 a0Container.addEventListener("click", event => {
+  event.preventDefault();
+  event.stopPropagation();
   const target = event.target;
 
   if (!(target instanceof Element)) return;
