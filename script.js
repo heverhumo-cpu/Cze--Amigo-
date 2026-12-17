@@ -3773,7 +3773,12 @@ function getCountryFlagIllustration(word) {
 function makeVocabularySticker(symbol,label) {
  return '<svg viewBox="0 0 112 112" role="img" aria-label="Sticker de '+label+'" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="5" width="102" height="102" rx="25" fill="#FFF0D5" stroke="#604B3D" stroke-width="3"/><circle cx="56" cy="48" r="34" fill="#fff" stroke="#B5C94A" stroke-width="3"/><text x="56" y="63" text-anchor="middle" font-size="43" font-family="Arial,sans-serif">'+symbol+'</text><path d="M25 91h62" stroke="#E8D8BE" stroke-width="3" stroke-linecap="round"/></svg>';
 }
-function getVisualWordIcon(word) {
+function getVisualWordIcon(word, context = '') {
+ if (String(context).startsWith('a0-')) {
+  const a0Stickers = {"mama":["👩","mamá"],"tata":["👨","papá"],"a":["A","letra A"],"y":["Y","letra Y"],"ó":["Ó","letra Ó"],"ą":["Ą","letra Ą"],"cześć":["👋","saludo informal"],"miś":["🧸","osito"],"cz":["CZ","sonido CH"],"sz":["SZ","sonido SH"],"rz":["RZ","sonido ZH"],"ń":["Ń","letra Ñ suave"],"kobieta":["👩","mujer"],"dziękuję":["🙏","dar las gracias"],"dobry":["👍","bueno"],"dzień":["🌞","día"],"dzień dobry":["🌞","saludo de día"],"dobry wieczór":["🌆","saludo de tarde"],"do widzenia":["👋","despedida formal"],"pa":["👋","despedida informal"],"dobranoc":["🌙","buenas noches"],"imię":["🪪","nombre"],"nazywam się":["🪪","presentarse"],"jak":["❓","pregunta"],"mam":["👐","tener"],"pan":["👔","tratamiento formal"],"pani":["👩‍💼","tratamiento formal"],"dobrze":["😊","bien"],"bardzo":["⭐","muy"],"źle":["🙁","mal"],"tak sobie":["😐","así así"],"zero":["0","cero"],"jeden":["1","uno"],"dwa":["2","dos"],"trzy":["3","tres"],"cztery":["4","cuatro"],"pięć":["5","cinco"],"sześć":["6","seis"],"siedem":["7","siete"],"osiem":["8","ocho"],"dziewięć":["9","nueve"],"dziesięć":["10","diez"],"jedenaście":["11","once"],"dwanaście":["12","doce"],"trzynaście":["13","trece"],"czternaście":["14","catorce"],"piętnaście":["15","quince"],"szesnaście":["16","dieciséis"],"siedemnaście":["17","diecisiete"],"osiemnaście":["18","dieciocho"],"dziewiętnaście":["19","diecinueve"],"dwadzieścia":["20","veinte"],"ile":["❓","cuántos"],"lat":["🎂","edad en años"],"masz":["👉","tienes"],"rok":["📅","año"],"lata":["🗓️","años"],"skąd":["🌍","origen"],"kosztuje":["💰","precio"],"proszę":["🙏","por favor"],"wszystko":["🛍️","todo"],"karta":["💳","tarjeta"],"drogi":["💸","caro"],"tani":["🏷️","barato"],"dworzec":["🚉","estación"],"gdzie":["📍","dónde"],"tutaj":["📍","aquí"],"tam":["➡️","allí"],"blisko":["🔎","cerca"],"daleko":["🗺️","lejos"],"jest":["📌","es / está"],"prosto":["⬆️","recto"],"w lewo":["⬅️","a la izquierda"],"w prawo":["➡️","a la derecha"],"tramwaj":["🚋","tranvía"],"przystanek":["🚏","parada"],"ja":["🙋","yo"],"ty":["🫵","tú"],"on":["👨","él"],"ona":["👩","ella"],"my":["👥","nosotros"],"wy":["👥","ustedes"],"jestem":["🙋","soy / estoy"],"są":["👥","son / están"],"mieć":["👐","tener"],"nie":["🚫","no"],"mieszkać":["🏠","vivir"],"lubić":["❤️","gustar"],"co":["❓","qué"],"kto":["👤","quién"],"czy":["❔","pregunta de sí o no"],"dz":["DZ","sonido dz"],"dź":["DŹ","sonido dź"],"dż":["DŻ","sonido dż"],"dzwon":["🔔","campana"],"dźwięk":["🔊","sonido"],"dżem":["🍓","mermelada"],"ch":["CH","sonido de ch"]};
+  const specific = a0Stickers[String(word.word || '').toLocaleLowerCase('pl-PL')];
+  if (specific) return makeVocabularySticker(specific[0], specific[1]);
+ }
  const flag=getCountryFlagIllustration(word); if(flag)return flag;
  const text=(String(word.meaning||"")+" "+String(word.word||"")).toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ł/g,"l");
  const stickers=[
@@ -3792,11 +3797,11 @@ function renderVocabularyMatchGame(vocabulary, gameId) {
   const pairs = vocabulary.slice(0, Math.min(4, vocabulary.length));
   const key = escapeVisualWord(gameId);
   const left = pairs.map((word,index) =>
-    '<button type="button" class="match-choice match-polish" data-match-side="polish" data-match-index="' + index + '" data-match-game="' + key + '">' +
+    '<button type="button" class="match-choice match-polish" data-match-side="polish" data-match-index="' + index + '" data-match-game="' + key + '" aria-pressed="false">' +
     '<span>' + (index + 1) + '</span><strong>' + escapeVisualWord(word.word) + '</strong></button>'
   ).join("");
   const right = pairs.map((word,index) => ({word,index})).reverse().map(({word,index}) =>
-    '<button type="button" class="match-choice match-meaning" data-match-side="meaning" data-match-index="' + index + '" data-match-game="' + key + '">' +
+    '<button type="button" class="match-choice match-meaning" data-match-side="meaning" data-match-index="' + index + '" data-match-game="' + key + '" aria-pressed="false">' +
     escapeVisualWord(word.meaning) + '</button>'
   ).join("");
   return '<section class="section-block vocabulary-match-section" data-match-container="' + key + '">' +
@@ -3817,6 +3822,7 @@ document.addEventListener("click", event => {
       const count = container.querySelectorAll(".match-polish").length;
       container.querySelectorAll(".match-choice").forEach(button => {
         button.classList.remove("selected","matched","wrong");
+        button.setAttribute("aria-pressed","false");
         button.disabled = false;
       });
       const feedback = container.querySelector("[data-match-feedback]");
@@ -3902,7 +3908,7 @@ function renderInteractiveVocabularyScene(vocabulary, sceneLabel) {
       const meaning = escapeVisualWord(word.meaning);
       const pronunciation = escapeVisualWord(word.pronunciation || "");
       return '<article class="visual-word-card"><button type="button" class="visual-word-trigger" data-visual-toggle="' + id + '" aria-expanded="false" aria-controls="visual-detail-' + id + '">' +
-        '<span class="visual-word-illustration" aria-hidden="true">' + getVisualWordIcon(word) + '</span><span class="visual-word-polish">' + polish + '</span><span class="visual-word-hint">Toca para descubrir</span></button>' +
+        '<span class="visual-word-illustration" aria-hidden="true">' + getVisualWordIcon(word, sceneLabel) + '</span><span class="visual-word-polish">' + polish + '</span><span class="visual-word-hint">Toca para descubrir</span></button>' +
         '<div class="visual-word-detail" id="visual-detail-' + id + '" hidden><strong>' + meaning + '</strong><span>Pronunciación: ' + pronunciation + '</span><button type="button" class="polish-audio-button" data-polish-audio="' + polish + '" aria-label="Escuchar en polaco" title="Reproducir audio en polaco">▶</button></div></article>';
     }).join("") + '</div></section>';
 }
@@ -3982,6 +3988,17 @@ document.addEventListener("click",event=>{
     lesson: 20,
     evaluation: 25
   };
+
+  const A0_ALPHABET = [
+    ["A","auto","coche"],["Ą","są","son / están"],["B","brat","hermano"],["C","co","qué"],
+    ["Ć","pięć","cinco"],["D","dom","casa"],["E","ekran","pantalla"],["Ę","ręka","mano"],
+    ["F","film","película"],["G","góra","montaña"],["H","herbata","té"],["I","imię","nombre"],
+    ["J","jabłko","manzana"],["K","kot","gato"],["L","lato","verano"],["Ł","łóżko","cama"],
+    ["M","mama","mamá"],["N","noc","noche"],["Ń","koń","caballo"],["O","okno","ventana"],
+    ["Ó","ósmy","octavo"],["P","pies","perro"],["R","ryba","pescado"],["S","sok","zumo"],
+    ["Ś","środa","miércoles"],["T","tata","papá"],["U","ulica","calle"],["W","woda","agua"],
+    ["Y","syn","hijo"],["Z","zupa","sopa"],["Ź","źle","mal"],["Ż","żaba","rana"]
+  ];
 
   function createA0State() {
     return {
@@ -4150,7 +4167,7 @@ Las vocales son: A, Ą, E, Ę, I, O, Ó, U, Y.
 
 Hay algunas diferencias importantes:
 • Ó y U representan el mismo sonido.
-• Y no suena igual que la I española.
+• Y representa el sonido /ɨ/. No existe exactamente en español: se produce con la lengua algo más atrás que para la i.
 • Ą y Ę son vocales nasales. Su sonido cambia ligeramente
   según las consonantes que las acompañan.
 • Ł se pronuncia como una U breve que enlaza con la vocal
@@ -4167,7 +4184,7 @@ una pronunciación perfecta desde el primer día.`,
             A0V("a0-word-mama", "mama", "mamá", "MA-ma"),
             A0V("a0-word-tata", "tata", "papá", "TA-ta"),
             A0V("a0-u1-l1-vowel-a", "a", "vocal A", "A"),
-            A0V("a0-u1-l1-vowel-y", "y", "vocal polaca Y", "sonido entre I y E"),
+            A0V("a0-u1-l1-vowel-y", "y", "vocal polaca Y", "sonido central /ɨ/"),
             A0V("a0-u1-l1-vowel-ó", "ó", "vocal con el mismo sonido que U", "U"),
             A0V("a0-u1-l1-vowel-ą", "ą", "vocal nasal", "vocal nasal aproximada")
           ],
@@ -4211,10 +4228,15 @@ una pronunciación perfecta desde el primer día.`,
 También existen combinaciones de dos letras que representan
 un solo sonido.
 
-Las más importantes son:
+Los grupos de dos letras más habituales son:
+CH, CZ, DZ, DŹ, DŻ, RZ y SZ. Cada grupo se escribe con
+dos letras, pero representa un solo sonido.
 
 SZ: sonido parecido a SH.
 CZ: parecido a CH.
+DZ: una D seguida de Z, pronunciadas como un solo grupo.
+DŹ: consonante suave, parecida a «dy» pronunciada junta.
+DŻ: consonante parecida al sonido de la J inglesa en «jam».
 RZ y Ż: normalmente representan el mismo sonido.
 CH y H: normalmente representan el mismo sonido.
 Ś: sonido parecido a una SH suave.
@@ -4241,13 +4263,21 @@ en español.`,
             A0V("a0-u1-l2-cz", "cz", "combinación parecida a CH", "CH"),
             A0V("a0-u1-l2-sz", "sz", "combinación parecida a SH", "SH"),
             A0V("a0-u1-l2-rz", "rz", "sonido equivalente normalmente a Ż", "ZH"),
-            A0V("a0-u1-l2-n", "ń", "consonante nasal suave", "Ñ")
+            A0V("a0-u1-l2-n", "ń", "consonante nasal suave", "Ñ"),
+            A0V("a0-u1-l2-ch", "ch", "grupo con sonido parecido a H fuerte", "J"),
+            A0V("a0-u1-l2-dz", "dz", "grupo consonántico sonoro", "D-Z"),
+            A0V("a0-u1-l2-dz-soft", "dź", "grupo consonántico suave", "DY"),
+            A0V("a0-u1-l2-dz-hard", "dż", "grupo consonántico sonoro", "DYZH")
           ],
           [
             A0E("szkoła", "escuela", "SHKÓ-ua"),
             A0E("cześć", "hola / adiós informal", "CHÉSHCH"),
             A0E("żaba", "rana", "ZHÁ-ba"),
-            A0E("miś", "osito", "MISH")
+            A0E("miś", "osito", "MISH"),
+            A0E("chleb", "pan", "HLEP"),
+            A0E("dzwon", "campana", "D-ZVON"),
+            A0E("dźwięk", "sonido", "DYEVYENK"),
+            A0E("dżem", "mermelada", "DYEM")
           ],
           [
             A0Q(
@@ -4457,7 +4487,7 @@ sino «bien» como respuesta sobre cómo estás.`,
           [
             A0V("a0-word-dobrze", "dobrze", "bien", "DO-bzhe"),
             A0V("a0-word-bardzo", "bardzo", "muy", "BAR-dzo"),
-            A0V("a0-word-zle", "źle", "mal", "ZHWE"),
+            A0V("a0-word-zle", "źle", "mal", "ZH-LE"),
             A0V("a0-word-tak-sobie", "tak sobie", "así así", "TAK SÓ-bye"),
             A0V("a0-u2-l3-dziekuje", "dziękuję", "gracias", "dyen-KÚ-ye")
           ],
@@ -5047,7 +5077,6 @@ ona jest: ella es / está.
 ono jest: ello es / está.
 my jesteśmy: nosotros somos / estamos.
 wy jesteście: vosotros sois / estáis; ustedes son / están.
-wy macie: vosotros tenéis; ustedes tienen.
 oni są: ellos son / están (grupo masculino personal).
 one są: son / están (grupos femeninos o no masculinos personales).
 
@@ -5068,11 +5097,11 @@ Soy de Colombia.
 No necesitas decir siempre ja jestem.`,
           [
             A0V("a0-pron-ja", "ja", "yo", "YA"),
-            A0V("a0-pron-ty", "ty", "tú", "TI"),
+            A0V("a0-pron-ty", "ty", "tú", "T + Y polaca"),
             A0V("a0-pron-on", "on", "él", "ON"),
             A0V("a0-pron-ona", "ona", "ella", "Ó-na"),
             A0V("a0-pron-my", "my", "nosotros", "MI"),
-            A0V("a0-pron-wy", "wy", "vosotros / ustedes", "VI"),
+            A0V("a0-pron-wy", "wy", "vosotros / ustedes", "V + Y polaca"),
             A0V("a0-u6-l1-jestem", "jestem", "soy / estoy", "YES-tem"),
             A0V("a0-u6-l1-sa", "są", "son / están", "SON")
           ],
@@ -5181,8 +5210,10 @@ Czy mówisz po polsku? ¿Hablas polaco?
 En w Polsce, la W se ensordece delante de P y suena
 aproximadamente como F: f POL-she.
 
-En wy, la Y se aproxima a una I española breve:
-VI.`,
+En wy, la Y representa el sonido polaco /ɨ/. No tiene
+equivalente exacto en español: se produce con la lengua
+algo más atrás que para la i. No la pronuncies como una
+I española normal.`,
           [
             A0V("a0-sentence-mieszkac", "mieszkać", "vivir / residir", "MYÉSH-kach"),
             A0V("a0-sentence-lubic", "lubić", "gustar", "LÚ-bich"),
@@ -5333,6 +5364,25 @@ function saveA0State() {
     console.error("No se pudo guardar el progreso académico A0:", error);
     return false;
   }
+}
+
+
+function renderA0AlphabetGrid() {
+  const cards = A0_ALPHABET.map(([letter, example, meaning]) =>
+    '<article class="a0-alphabet-card">' +
+      '<strong class="a0-alphabet-letter">' + escapeA0(letter) + '</strong>' +
+      '<span class="a0-alphabet-word" lang="pl">' + escapeA0(example) + '</span>' +
+      '<span class="a0-alphabet-meaning">' + escapeA0(meaning) + '</span>' +
+      '<button type="button" class="polish-audio-button" data-polish-audio="' + escapeA0(example) +
+      '" aria-label="Escuchar ' + escapeA0(example) + ' en polaco">▶</button>' +
+    '</article>'
+  ).join("");
+  return '<section class="section-block a0-alphabet-section">' +
+    '<div class="section-heading"><h2>Las 32 letras del alfabeto</h2>' +
+    '<p>Escucha una palabra de ejemplo para reconocer cada letra dentro de una palabra real.</p></div>' +
+    '<div class="a0-alphabet-grid">' + cards + '</div>' +
+    '<p class="a0-alphabet-note">Q, V y X no forman parte de las 32 letras tradicionales; aparecen sobre todo en nombres y palabras extranjeras.</p>' +
+    '</section>';
 }
 
 function renderA0Header(title, subtitle = "") {
@@ -5664,6 +5714,7 @@ function renderA0Lesson(lessonId) {
 
   html += `
     ${renderLessonExplanationCards(lesson.explanation, "A0")}
+    ${lesson.id === "a0-u1-l1" ? renderA0AlphabetGrid() : ""}
 
     ${renderInteractiveVocabularyScene(lesson.vocabulary, "a0-" + lesson.id)}
     ${renderVocabularyMatchGame(lesson.vocabulary, "a0-match-" + lesson.id)}
@@ -6528,6 +6579,18 @@ function synchronizeA0Progress() {
       !a0State.completedLessons.includes(id)
     ) {
       a0State.completedLessons.push(id);
+      changed = true;
+    }
+  });
+
+  A0_UNITS.forEach(unit => {
+    const evaluationId = unit.id + "-evaluation";
+    if (
+      Array.isArray(snapshot.rewardedActivities) &&
+      snapshot.rewardedActivities.includes("special-evaluation:" + evaluationId) &&
+      !a0State.completedEvaluations.includes(evaluationId)
+    ) {
+      a0State.completedEvaluations.push(evaluationId);
       changed = true;
     }
   });
