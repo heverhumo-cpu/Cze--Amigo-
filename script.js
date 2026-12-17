@@ -4234,7 +4234,7 @@ dos letras, pero representa un solo sonido.
 
 SZ: sonido parecido a SH.
 CZ: parecido a CH.
-DZ: una D seguida de Z, pronunciadas como un solo grupo.
+DZ: una consonante africada sonora; se pronuncia como un solo sonido.
 DŹ: consonante suave, parecida a «dy» pronunciada junta.
 DŻ: consonante parecida al sonido de la J inglesa en «jam».
 RZ y Ż: normalmente representan el mismo sonido.
@@ -4805,7 +4805,7 @@ como una P.`,
             A0V("a0-food-mleko", "mleko", "leche", "MLÉ-ko"),
             A0V("a0-food-kawa", "kawa", "café", "KA-va"),
             A0V("a0-food-herbata", "herbata", "té", "her-BA-ta"),
-            A0V("a0-u4-l2-jablko", "jabłko", "manzana", "YÁP-kwo"),
+            A0V("a0-u4-l2-jablko", "jabłko", "manzana", "YÁP-uko"),
             A0V("a0-u4-l2-ser", "ser", "queso", "SER")
           ],
           [
@@ -7228,8 +7228,8 @@ const A1_UNITS = [
     [
       A1L("a1-u3-l1","Alimentos y bebidas","Reconocer alimentos básicos y pedir algo para comer o beber.",
         "En los pedidos aparece con frecuencia el acusativo: la forma que usamos para el objeto directo.\n\n• woda → wodę: Poproszę wodę. (Quisiera agua.)\n• kawa → kawę: Poproszę kawę. (Quisiera café.)\n• chleb permanece chleb: Poproszę chleb.\n\nNo hace falta memorizar todas las terminaciones de una vez. Aprende primero las combinaciones frecuentes y escucha cómo cambian.",
-        [A1V("a1-u3-chleb","chleb","pan","JLEP"),A1V("a1-u3-ser","ser","queso","SER"),A1V("a1-u3-jajko","jajko","huevo","YÁY-ko"),A1V("a1-u3-jablko","jabłko","manzana","YÁP-ko"),A1V("a1-u3-woda","woda","agua","VÓ-da"),A1V("a1-u3-mleko","mleko","leche","MLE-ko"),A1V("a1-u3-zupa","zupa","sopa","ZÚ-pa")],
-        [A1E("Jem chleb i ser.","Como pan y queso.","YEM JLEP i SER"),A1E("Poproszę wodę.","Quisiera agua, por favor.","po-PRÓ-she VÓ-de"),A1E("Lubię jabłka.","Me gustan las manzanas.","LÚ-bye YÁP-ka"),A1E("Sofía lubi jabłka.","A Sofía le gustan las manzanas.","SO-fya LÚ-bi YÁP-ka")],
+        [A1V("a1-u3-chleb","chleb","pan","JLEP"),A1V("a1-u3-ser","ser","queso","SER"),A1V("a1-u3-jajko","jajko","huevo","YÁY-ko"),A1V("a1-u3-jablko","jabłko","manzana","YÁP-uko"),A1V("a1-u3-woda","woda","agua","VÓ-da"),A1V("a1-u3-mleko","mleko","leche","MLE-ko"),A1V("a1-u3-zupa","zupa","sopa","ZÚ-pa")],
+        [A1E("Jem chleb i ser.","Como pan y queso.","YEM JLEP i SER"),A1E("Poproszę wodę.","Quisiera agua, por favor.","po-PRÓ-she VÓ-de"),A1E("Lubię jabłka.","Me gustan las manzanas.","LÚ-bye YÁP-uka"),A1E("Sofía lubi jabłka.","A Sofía le gustan las manzanas.","SO-fya LÚ-bi YÁP-uka")],
         [A1Q("¿Qué significa «jajko»?",["queso","huevo","pan"],1,"Jajko significa huevo."),A1Q("¿Cómo pides agua?",["Poproszę wodę.","Poproszę woda.","Mam woda."],0,"En esta expresión, woda cambia a wodę."),A1Q("¿Qué significa «Jem chleb i ser»?",["Bebo agua y leche.","Como pan y queso.","Compro pan y huevos."],1,"Jem significa como; chleb es pan e ser es queso.")]),
       A1L("a1-u3-l2","Pedir en una cafetería","Pedir bebidas, consultar el menú y solicitar la cuenta.",
         "Para pedir con educación puedes usar Poproszę… (Quisiera…). También puedes preguntar Czy mogę prosić…? (¿Me puede dar…?).\n\n• Poproszę kawę z mlekiem. = Un café con leche, por favor.\n• Czy mogę prosić menu? = ¿Me puede dar el menú?\n• Poproszę rachunek. = La cuenta, por favor.\n\nObserva que kawa pasa a kawę cuando la pedimos. Aprende las frases como bloques útiles para una conversación.",
@@ -7239,7 +7239,7 @@ const A1_UNITS = [
       A1L("a1-u3-l3","Precios y cantidades","Preguntar cuánto cuesta algo y comprar cantidades sencillas.",
         "Para preguntar el precio usamos Ile kosztuje…? (¿Cuánto cuesta…?). Para cantidades puedes memorizar expresiones frecuentes:\n\n• kilogram = kilogramo\n• pół kilo = medio kilo\n• Poproszę pół kilo sera. = Medio kilo de queso, por favor.\n• Czy mogę zapłacić kartą? = ¿Puedo pagar con tarjeta?\n\nEn las preguntas de precio algunas palabras cambian de forma, por ejemplo jabłka en kilogram jabłek. Aprende la frase completa antes de estudiar la regla con más detalle.",
         [A1V("a1-u3-sklep","sklep","tienda","SKLEP"),A1V("a1-u3-ile-kosztuje","Ile kosztuje?","¿Cuánto cuesta?","Í-le kosh-TÚ-ye"),A1V("a1-u3-kilogram","kilogram","kilogramo","KÍ-lo-gram"),A1V("a1-u3-pol-kilo","pół kilo","medio kilo","PÚU KÍ-lo"),A1V("a1-u3-drogi","drogi","caro","DRÓ-gui"),A1V("a1-u3-tani","tani","barato","TÁ-ni"),A1V("a1-u3-karta","karta","tarjeta","KÁR-ta")],
-        [A1E("Ile kosztuje kilogram jabłek?","¿Cuánto cuesta un kilo de manzanas?","Í-le kosh-TÚ-ye KÍ-lo-gram YÁP-wek"),A1E("Poproszę pół kilo sera.","Medio kilo de queso, por favor.","po-PRÓ-she PÚU KÍ-lo SÉ-ra"),A1E("Czy mogę zapłacić kartą?","¿Puedo pagar con tarjeta?","chi MÓ-ge za-PWÁ-chich KÁR-tong")],
+        [A1E("Ile kosztuje kilogram jabłek?","¿Cuánto cuesta un kilo de manzanas?","Í-le kosh-TÚ-ye KÍ-lo-gram YÁP-uek"),A1E("Poproszę pół kilo sera.","Medio kilo de queso, por favor.","po-PRÓ-she PÚU KÍ-lo SÉ-ra"),A1E("Czy mogę zapłacić kartą?","¿Puedo pagar con tarjeta?","chi MÓ-ge za-PWÁ-chich KÁR-tong")],
         [A1Q("¿Cómo preguntas «¿Cuánto cuesta?»?",["Ile kosztuje?","Gdzie mieszkasz?","Co robisz?"],0,"Ile kosztuje? sirve para preguntar el precio."),A1Q("¿Qué significa «pół kilo»?",["un kilo","medio kilo","dos kilos"],1,"Pół significa medio."),A1Q("¿Cómo preguntas si puedes pagar con tarjeta?",["Czy mogę zapłacić kartą?","Czy mogę kawę?","Ile masz lat?"],0,"Zapłacić significa pagar y kartą es con tarjeta.")])
     ]
   ),
