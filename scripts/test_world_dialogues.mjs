@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 const source = await readFile(new URL("../poland-world.js", import.meta.url), "utf8");
 const startMarker = "const conversations=";
 const start = source.indexOf(startMarker);
-const end = source.indexOf("\n  const vocab=", start);
+const end = source.indexOf("\n  const getTalkTurns=", start);
 assert.ok(start >= 0 && end > start, "Debe existir el catálogo de conversaciones.");
 const literal = source.slice(start + startMarker.length, end).trim().replace(/;$/, "");
 const conversations = new Function("return (" + literal + ");")();
