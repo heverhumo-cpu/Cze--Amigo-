@@ -59,6 +59,12 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Check Python generator syntax
+        run: python -m py_compile scripts/generate_vocabulary_audio.py
       - name: Check JavaScript syntax
         run: |
           node --check script.js
