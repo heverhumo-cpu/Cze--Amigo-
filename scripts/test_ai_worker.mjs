@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import worker from "../backend/cloudflare/worker.mjs";
+import { readFile } from "node:fs/promises";
 
 const store = new Map();
 const kv = {
@@ -50,6 +51,28 @@ try {
   assert.match(lastUpstreamBody.session.instructions, /Anna/);
   assert.equal(lastUpstreamBody.transport.type, "webrtc");
 
+  const intermediate = await worker.fetch(makeRequest({
+    ip: "192.0.2.20",
+    body: { character: "marek", level: "B1", sdp: "offer" }
+  }), env);
+  assert.equal(intermediate.status, 201);
+  assert.match(lastUpstreamBody.session.instructions, /nivel B1/i);
+  assert.match(lastUpstreamBody.session.instructions, /Intermedio/);
+
+  const advanced = await worker.fetch(makeRequest({
+    ip: "192.0.2.21",
+    body: { character: "zofia", level: "B2", sdp: "offer" }
+  }), env);
+  assert.equal(advanced.status, 201);
+  assert.match(lastUpstreamBody.session.instructions, /nivel B2/i);
+  assert.match(lastUpstreamBody.session.instructions, /Intermedio alto/);
+
+  const frontend = await readFile(new URL("../ai-conversations.js", import.meta.url), "utf8");
+  assert.match(frontend, /value="B1"/);
+  assert.match(frontend, /value="B2"/);
+  assert.match(frontend, /let selectedLevel="A0"/);
+  assert.match(frontend, /selectedLevel=event.target.value/);
+
   const second = await worker.fetch(makeRequest({
     body: { character: "anna", level: "A0", sdp: "offer" }
   }), env);
@@ -79,6 +102,11 @@ try {
     body: { character: "unknown", level: "A0", sdp: "offer" }
   }), env);
   assert.equal(invalidCharacter.status, 400);
+  const invalidLevel = await worker.fetch(makeRequest({
+    ip: "192.0.2.22",
+    body: { character: "anna", level: "C1", sdp: "offer" }
+  }), env);
+  assert.equal(invalidLevel.status, 400);
 
   upstreamMode = "failure";
   const providerFailure = await worker.fetch(makeRequest({

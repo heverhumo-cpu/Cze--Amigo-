@@ -45,7 +45,9 @@ const CHARACTERS = {
 const LEVELS = {
   A0: "Principiante absoluto. Usa palabras muy frecuentes, frases muy cortas y una sola pregunta cada vez. Habla con ritmo pausado. Si el alumno se bloquea, ofrece una frase modelo muy sencilla.",
   A1: "Principiante. Usa frases cotidianas breves, presente y estructuras básicas ya estudiadas. Introduce una novedad cada vez y evita vocabulario raro.",
-  A2: "Elemental alto. Usa conversaciones naturales de dos o tres frases, pasado, futuro y opiniones sencillas. Explica expresiones nuevas con palabras simples."
+  A2: "Elemental alto. Usa conversaciones naturales de dos o tres frases, pasado, futuro y opiniones sencillas. Explica expresiones nuevas con palabras simples.",
+  B1: "Intermedio. Mantén una conversación fluida sobre trabajo, vivienda, salud, trámites y vida cotidiana. Usa pasado, futuro, subordinadas frecuentes y conectores. Pide aclaraciones, explica motivos y expresa opiniones con cortesía. Introduce vocabulario frecuente de nivel B1 y corrige con tacto sin interrumpir.",
+  B2: "Intermedio alto. Habla con naturalidad y variedad sintáctica. Ayuda al alumno a argumentar, negociar, justificar decisiones, expresar matices y manejar registros formales e informales. Usa conectores, condicionales y estructuras complejas de forma natural. Usa vocabulario variado de nivel B2 sin recurrir a tecnicismos innecesarios."
 };
 
 function response(body, status, origin) {
