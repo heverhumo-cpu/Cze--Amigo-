@@ -36,3 +36,7 @@ La fotografía del encabezado de Polonia interactiva procede de Wikimedia Common
 Las conversaciones incorporan un flujo de generación de audio local con Piper TTS. El workflow de GitHub Actions descarga las voces polacas `pl_PL-gosia-medium` y `pl_PL-darkman-medium` y genera archivos WAV reutilizables para las frases de los interlocutores. Si el manifiesto de audio aún no está disponible, se mantiene como alternativa la voz polaca instalada en el navegador. Las voces se seleccionan por personaje. La generación se ejecuta en GitHub Actions y no consume créditos de OpenAI. Los precios de la tienda son ficticios y no representan precios actuales. Los reconocimientos son internos de Cześć Amigo y no acreditan oficialmente un nivel lingüístico.
 
 La revisión estática del código no sustituye pruebas manuales en navegadores y teléfonos reales.
+
+ 
+### Respuestas por micrófono
+Las conversaciones incluyen reconocimiento de voz del navegador (SpeechRecognition / webkitSpeechRecognition) configurado en pl-PL. El navegador puede requerir conexión y permiso de micrófono; según el proveedor, el audio puede procesarse fuera del dispositivo. La respuesta se compara con las opciones del ejercicio mediante coincidencia textual normalizada; no constituye una evaluación fonética ni una puntuación profesional de pronunciación. Si el navegador no lo admite, siguen disponibles las respuestas táctiles.
