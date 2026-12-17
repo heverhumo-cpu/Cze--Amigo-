@@ -66,7 +66,7 @@
   if(!root)return;
   function getCatalog(){
     const all=[];
-    ["CzeAmigoA0","CzeAmigoA1","CzeAmigoA2"].forEach(name=>{
+    ["CzeAmigoA0","CzeAmigoA1","CzeAmigoA2","CzeAmigoB1","CzeAmigoB2"].forEach(name=>{
       const api=window[name];
       if(api&&typeof api.getVocabularyCatalog==="function"){try{all.push(...api.getVocabularyCatalog());}catch{}}
     });
