@@ -70,11 +70,11 @@
     ]}
   };
   const vocab=[
-    ["comida","🍎","jabłko","manzana","YÁP-ko"],["comida","🍞","chleb","pan","JLEP"],["comida","🥛","mleko","leche","MLE-ko"],["comida","🧀","ser","queso","SER"],["comida","🥔","ziemniak","patata","ZHEM-nyak"],["comida","🐟","ryba","pescado","RÍ-ba"],
+    ["comida","🍎","jabłko","manzana","YÁP-uko"],["comida","🍞","chleb","pan","JLEP"],["comida","🥛","mleko","leche","MLE-ko"],["comida","🧀","ser","queso","SER"],["comida","🥔","ziemniak","patata","ZHEM-nyak"],["comida","🐟","ryba","pescado","Rɨ-ba"],
     ["lugares","🏠","dom","casa","DOM"],["lugares","🏥","szpital","hospital","SHPI-tal"],["lugares","💊","apteka","farmacia","ap-TÉ-ka"],["lugares","🚉","dworzec","estación","DVÓ-zhets"],["lugares","🛒","sklep","tienda","SKLEP"],["lugares","🏢","urząd","oficina pública","Ú-zhont"],
-    ["personas","👩","kobieta","mujer","ko-BYÉ-ta"],["personas","👨","mężczyzna","hombre","men-CHÍZ-na"],["personas","👧","dziecko","niño/a","DZHÉTS-ko"],["personas","👨‍👩‍👧","rodzina","familia","ro-DZÍ-na"],
+    ["personas","👩","kobieta","mujer","ko-BYÉ-ta"],["personas","👨","mężczyzna","hombre","men-CHɨZ-na"],["personas","👧","dziecko","niño/a","DZHÉTS-ko"],["personas","👨‍👩‍👧","rodzina","familia","ro-DZÍ-na"],
     ["acciones","🚌","jechać","ir en vehículo","YÉ-hach"],["acciones","🚶","iść","ir a pie","ISHCH"],["acciones","🛍️","kupować","comprar","ku-po-VACH"],["acciones","🗣️","mówić","hablar","MÚ-vich"],
-    ["comida","🍓","truskawka","fresa","trus-KÁF-ka"],["comida","🍌","banan","plátano","BÁ-nan"],["comida","🍅","pomidor","tomate","po-MÍ-dor"],["comida","🥕","marchewka","zanahoria","mar-JÉF-ka"],["comida","🍚","ryż","arroz","RISH"],["comida","🍲","zupa","sopa","ZÚ-pa"],
+    ["comida","🍓","truskawka","fresa","trus-KÁF-ka"],["comida","🍌","banan","plátano","BÁ-nan"],["comida","🍅","pomidor","tomate","po-MÍ-dor"],["comida","🥕","marchewka","zanahoria","mar-JÉF-ka"],["comida","🍚","ryż","arroz","RɨZH"],["comida","🍲","zupa","sopa","ZÚ-pa"],
     ["lugares","🏫","szkoła","escuela","SHKÓ-ua"],["lugares","🏦","bank","banco","BANK"],["lugares","📮","poczta","correo","PÓCH-ta"],["lugares","🏬","centrum handlowe","centro comercial","TSÉN-trum jan-DLÓ-ve"],["lugares","🚏","przystanek","parada","PSHɨ-sta-nek"],
     ["personas","👶","niemowlę","bebé","nye-MÓV-le"],["personas","👩‍⚕️","lekarka","médica","le-KÁR-ka"],["personas","👨‍🏫","nauczyciel","profesor","nau-CHɨ-tsyel"],["personas","👵","babcia","abuela","BÁP-cha"],
     ["acciones","🧹","sprzątać","limpiar","SPSHON-tach"],["acciones","🍳","gotować","cocinar","go-to-VACH"],["acciones","📖","czytać","leer","CHɨ-tach"],["acciones","✍️","pisać","escribir","PÍ-sach"],["acciones","😴","spać","dormir","SPACH"]
