@@ -93,9 +93,17 @@ function practice(button){
    .sort((a,b)=>(b.confidence??0)-(a.confidence??0));
   const ranked=accepted.length?accepted:alternatives.sort((a,b)=>b.comparison.similarity-a.comparison.similarity||(b.confidence??0)-(a.confidence??0));
   const best=ranked[0];
+  const wordId=button.dataset.wordId||"";
+  const growth=window.CzeAmigoGrowth;
+  let savedForReview=false;
+  if(best.comparison.correct){
+   if(wordId)growth?.recordCorrect?.(wordId);
+  }else if(wordId){
+   savedForReview=Boolean(growth?.recordMistake?.(wordId,word,"pronunciation"));
+  }
   setFeedback(feedback,best.comparison.correct
    ?"¡Muy bien! ✓ El navegador ha reconocido la palabra. Esta comprobación es aproximada."
-   :"He entendido: «"+best.transcript+"». El reconocimiento puede equivocarse; escucha el modelo y vuelve a intentarlo.",best.comparison.correct);
+   :"He entendido: «"+best.transcript+"». El reconocimiento puede equivocarse; escucha el modelo y vuelve a intentarlo."+(savedForReview?" La añadiré a tu repaso personal.":""),best.comparison.correct);
  };
  recognition.onnomatch=()=>{
   if(active===session)setFeedback(feedback,"No he reconocido la palabra. Escucha el modelo y vuelve a intentarlo.",false);
