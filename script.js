@@ -6201,10 +6201,10 @@ function findGrowthQuestionWord(question, units) {
   const normalizeMatch = value => String(value || "")
     .toLocaleLowerCase("pl-PL")
     .normalize("NFD")
-    .replace(/[\\u0300-\\u036f]/g, "")
+    .replace(/[\u0300-\u036f]/g, "")
     .replace(/ł/g, "l")
     .replace(/[^a-z0-9 ]/g, " ")
-    .replace(/\\s+/g, " ")
+    .replace(/\s+/g, " ")
     .trim();
   const correctOption = Array.isArray(question.options)
     ? question.options[question.correct] || ""
