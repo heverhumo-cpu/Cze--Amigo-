@@ -4265,7 +4265,7 @@ en español.`,
             A0V("a0-u1-l2-rz", "rz", "sonido equivalente normalmente a Ż", "ZH"),
             A0V("a0-u1-l2-n", "ń", "consonante nasal suave", "Ñ"),
             A0V("a0-u1-l2-ch", "ch", "grupo con sonido parecido a H fuerte", "J"),
-            A0V("a0-u1-l2-dz", "dz", "grupo consonántico sonoro", "D-Z"),
+            A0V("a0-u1-l2-dz", "dz", "grupo consonántico sonoro", "DZ"),
             A0V("a0-u1-l2-dz-soft", "dź", "grupo consonántico suave", "DY"),
             A0V("a0-u1-l2-dz-hard", "dż", "grupo consonántico sonoro", "DYZH")
           ],
@@ -4275,9 +4275,9 @@ en español.`,
             A0E("żaba", "rana", "ZHÁ-ba"),
             A0E("miś", "osito", "MISH"),
             A0E("chleb", "pan", "JLEP"),
-            A0E("dzwon", "campana", "D-ZVON"),
+            A0E("dzwon", "campana", "DZVON"),
             A0E("dźwięk", "sonido", "DYEVYENK"),
-            A0E("dżem", "mermelada", "DYEM")
+            A0E("dżem", "mermelada", "DYZHEM")
           ],
           [
             A0Q(
@@ -4863,7 +4863,7 @@ puede ser «por favor», «aquí tiene» o una invitación a continuar.`,
             A0E("Ile to kosztuje?", "¿Cuánto cuesta?", "Í-le to kosh-TÚ-ye"),
             A0E("Poproszę chleb.", "Pan, por favor.", "po-PRO-she JLEP"),
             A0E("To wszystko, dziękuję.", "Eso es todo, gracias.", "TO FSHɨST-ko, dyen-KÚ-ye"),
-            A0E("Czy mogę zapłacić kartą?", "¿Puedo pagar con tarjeta?", "CHI MÓ-ge za-PWA-chich KAR-tom")
+            A0E("Czy mogę zapłacić kartą?", "¿Puedo pagar con tarjeta?", "CHɨ MÓ-ge za-PWA-chich KAR-tom")
           ],
           [
             A0Q("¿Cómo preguntas cuánto cuesta algo?", ["Ile to kosztuje?", "Jak się masz?", "Gdzie mieszkasz?"], 0, "Ile to kosztuje? significa ¿Cuánto cuesta?"),
@@ -5228,7 +5228,7 @@ I española normal.`,
             A0E("Lubię kawę.", "Me gusta el café.", "LÚ-bye KA-ve"),
             A0E("Co to jest?", "¿Qué es esto?", "TSO TO YES"),
             A0E("Gdzie mieszkasz?", "¿Dónde vives?", "GDYE MYÉSH-kash"),
-            A0E("Czy mówisz po polsku?", "¿Hablas polaco?", "CHI MÚ-vish po POL-sku")
+            A0E("Czy mówisz po polsku?", "¿Hablas polaco?", "CHɨ MÚ-vish po POL-sku")
           ],
           [
             A0Q("¿Qué significa Mieszkam w Polsce?", ["Trabajo en Polonia", "Vivo en Polonia", "Voy a Polonia"], 1, "Mieszkam w Polsce significa Vivo en Polonia."),
