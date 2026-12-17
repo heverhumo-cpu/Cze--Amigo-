@@ -134,3 +134,43 @@ button[data-action]::after,button[data-a0-action]::after{
 .main-navigation button:hover,.passport-tabs button:hover,.back-button:hover,.explanation-nav-button:hover,.secondary-button:hover{filter:brightness(1.06) saturate(1.08);transform:translateY(-1px);box-shadow:inset 0 1px 1px rgba(255,255,255,.98),inset 0 -2px 3px rgba(28,111,128,.2),0 7px 16px rgba(38,139,157,.2)}
 .main-navigation button:active,.passport-tabs button:active,.back-button:active,.explanation-nav-button:active,.secondary-button:active{transform:translateY(1px) scale(.98);filter:brightness(1.1)}
 .main-navigation button:active::after,.passport-tabs button:active::after,.back-button:active::after,.explanation-nav-button:active::after,.secondary-button:active::after{animation:ca-metal-shine .55s ease-out 1}
+
+
+/* Ajuste 3: navegación violeta amatista con acabado metálico */
+:root{
+ --navigation-amethyst:#A58AD8;
+ --navigation-amethyst-light:#F0E9FF;
+ --navigation-amethyst-mid:#C9B6F0;
+ --navigation-amethyst-deep:#8063B8;
+}
+.main-navigation button,.passport-tabs button,.back-button,.explanation-nav-button{
+ position:relative;isolation:isolate;overflow:hidden;
+ background:linear-gradient(155deg,#F0E9FF 0%,#C9B6F0 34%,#A58AD8 70%,#8063B8 100%)!important;
+ color:#392B58!important;border:1px solid rgba(255,255,255,.86)!important;
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.98),inset 0 -2px 3px rgba(73,48,116,.2),0 4px 11px rgba(102,76,151,.2);
+ text-shadow:0 1px rgba(255,255,255,.55);
+ transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;
+}
+.main-navigation button.active,.passport-tabs button.active{
+ background:linear-gradient(150deg,#E7DCFF 0%,#BDA5EB 48%,#9677CE 100%)!important;
+ color:#30204F!important;border-color:#9677CE!important;
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.98),inset 0 -2px 3px rgba(73,48,116,.16),0 4px 12px rgba(102,76,151,.25);
+}
+.main-navigation button::after,.passport-tabs button::after,.back-button::after,.explanation-nav-button::after{
+ content:"";position:absolute;z-index:2;top:-45%;left:-78%;width:48%;height:190%;
+ background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.16) 28%,rgba(255,255,255,.98) 50%,rgba(255,255,255,.22) 72%,transparent 100%);
+ transform:skewX(-22deg);pointer-events:none;animation:ca-metal-shine 1.15s ease-out .25s 1 both;
+}
+.main-navigation button:hover,.passport-tabs button:hover,.back-button:hover,.explanation-nav-button:hover{
+ filter:brightness(1.07) saturate(1.08);transform:translateY(-1px);
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.99),inset 0 -2px 3px rgba(73,48,116,.22),0 7px 16px rgba(102,76,151,.25);
+}
+.main-navigation button:active,.passport-tabs button:active,.back-button:active,.explanation-nav-button:active{
+ transform:translateY(1px) scale(.98);filter:brightness(1.12);
+}
+.main-navigation button:active::after,.passport-tabs button:active::after,.back-button:active::after,.explanation-nav-button:active::after{
+ animation:ca-metal-shine .55s ease-out 1;
+}
+@media(prefers-reduced-motion:reduce){
+ .main-navigation button::after,.passport-tabs button::after,.back-button::after,.explanation-nav-button::after{display:none}
+}
