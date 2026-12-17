@@ -139,7 +139,7 @@ async function startSession(){
    audioElement.play().catch(()=>status("La sesión está conectada. Toca la pantalla si el navegador bloquea el audio.","info"));
   });
   peer.addEventListener("connectionstatechange",()=>{
-   if(peer.connectionState==="failed")status("Se perdió la conexión de voz. Termina la sesión y vuelve a intentarlo.","error");
+   if(peer.connectionState==="failed")stopSession("Se perdió la conexión de voz. La sesión se ha cerrado; puedes volver a intentarlo.");
   });
   status("Preparando la conexión de voz…");
   const offer=await peer.createOffer();
