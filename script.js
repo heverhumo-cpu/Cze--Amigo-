@@ -5966,7 +5966,7 @@ function renderA0Lesson(lessonId) {
       <article class="lesson-card">
         <div class="unit-content">
           <h3 class="polish-language"><em>${escapeA0(word.word)}</em></h3><span class="language-label">POLACO</span>
-          <div class="word-practice-controls"><button type="button" class="polish-audio-button" data-polish-audio="${escapeA0(word.word)}" data-require-piper="true" aria-label="Escuchar audio Piper en polaco" title="Audio polaco generado con Piper">▶</button><button type="button" class="word-mic-button" data-practice-pronunciation="${escapeA0(word.word)}" aria-label="Practicar pronunciación de ${escapeA0(word.word)}" title="Pronuncia esta palabra">🎙️</button></div><p class="pronunciation-feedback" aria-live="polite"></p>
+          <div class="word-practice-controls"><button type="button" class="polish-audio-button" data-polish-audio="${escapeA0(word.word)}" data-require-piper="true" aria-label="Escuchar audio Piper en polaco" title="Audio polaco generado con Piper">▶</button><button type="button" class="word-mic-button" data-practice-pronunciation="${escapeA0(word.word)}" data-word-id="${escapeA0(word.id)}" aria-label="Practicar pronunciación de ${escapeA0(word.word)}" title="Pronuncia esta palabra">🎙️</button></div><p class="pronunciation-feedback" aria-live="polite"></p>
           <p class="spanish-language">${escapeA0(word.meaning)}</p><span class="language-label">ESPAÑOL</span>
 
           <p class="pronunciation">
@@ -7833,7 +7833,7 @@ function renderA1Lesson(lessonId) {
     const saved = learned.has(word.id);
     html += '<article class="a1-word-card"><h3 class="polish-language"><em>' + escapeA1(word.word) + '</em></h3><span class="language-label">POLACO</span>' +
       '<div class="word-practice-controls"><button type="button" class="polish-audio-button" data-polish-audio="' +
-      escapeA1(word.word) + '" data-require-piper="true" aria-label="Escuchar audio Piper en polaco" title="Audio polaco generado con Piper">▶</button><button type="button" class="word-mic-button" data-practice-pronunciation="' + escapeA1(word.word) + '" aria-label="Practicar pronunciación de ' + escapeA1(word.word) + '" title="Pronuncia esta palabra">🎙️</button></div><p class="pronunciation-feedback" aria-live="polite"></p><p>' + '<span class="spanish-language">' + escapeA1(word.meaning) + '</span></p><span class="language-label">ESPAÑOL</span><p class="pronunciation">Pronunciación: ' + escapeA1(word.pronunciation) + '</p>' +
+      escapeA1(word.word) + '" data-require-piper="true" aria-label="Escuchar audio Piper en polaco" title="Audio polaco generado con Piper">▶</button><button type="button" class="word-mic-button" data-practice-pronunciation="' + escapeA1(word.word) + '" data-word-id="' + escapeA1(word.id) + '" aria-label="Practicar pronunciación de ' + escapeA1(word.word) + '" title="Pronuncia esta palabra">🎙️</button></div><p class="pronunciation-feedback" aria-live="polite"></p><p>' + '<span class="spanish-language">' + escapeA1(word.meaning) + '</span></p><span class="language-label">ESPAÑOL</span><p class="pronunciation">Pronunciación: ' + escapeA1(word.pronunciation) + '</p>' +
       '<button type="button" class="text-button" data-a1-action="register-word" data-lesson-id="' + lesson.id + '" data-word-id="' +
       word.id + '" data-word="' + escapeA1(word.word) + '"' + (saved ? " disabled" : "") + '>' +
       (saved ? "✓ En mi colección" : "＋ Añadir a mis palabras") + '</button></article>';
