@@ -5,6 +5,9 @@ self.addEventListener("activate",event=>event.waitUntil((async()=>{const keys=aw
 self.addEventListener("fetch",event=>{
  const request=event.request,url=new URL(request.url);
  if(request.method!=="GET"||url.origin!==self.location.origin)return;
+ if(url.pathname.endsWith("/assets/audio/vocabulary-manifest.json")){
+  event.respondWith((async()=>{try{const response=await fetch(request,{cache:"no-store"});if(response.ok){const cache=await caches.open(CACHE);cache.put(request,response.clone());}return response;}catch{return(await caches.match(request))||Response.error();}})());return;
+ }
  if(request.mode==="navigate"){
   event.respondWith((async()=>{try{const response=await fetch(request);const cache=await caches.open(CACHE);cache.put("./index.html",response.clone());return response;}catch{return(await caches.match("./index.html"))||Response.error();}})());return;
  }
