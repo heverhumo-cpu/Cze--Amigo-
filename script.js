@@ -4154,7 +4154,7 @@ function renderInteractiveVocabularyScene(vocabulary, sceneLabel) {
         '<div class="visual-word-detail" id="visual-detail-' + id + '" hidden><strong>' + meaning + '</strong><span>Pronunciación: ' + pronunciation + '</span>' +
         (phoneme ? '<span class="phoneme-ipa">IPA [' + phoneme.ipa + '] · ' + phoneme.description + '</span>' : '') +
         audioControl + '</div></article>';
-    }).join("") + '</div><p class="phoneme-source-note">Los sonidos aislados proceden del portal académico PolFon, con grabaciones de tres locutores. <a href="https://polfon.upol.cz/?page=home" target="_blank" rel="noopener noreferrer">Conocer PolFon</a>.</p></section>';
+    }).join("") + '</div><p class="phoneme-source-note">Cada botón abre la ficha exacta del fonema en PolFon, con tres grabaciones aisladas de hablantes. <a href="https://polfon.upol.cz/?page=home" target="_blank" rel="noopener noreferrer">Conocer PolFon</a>.</p></section>';
 }
 document.addEventListener("click", event => {
   const toggle = event.target.closest("[data-visual-toggle]");
@@ -8267,13 +8267,13 @@ document.addEventListener("click", event => {
   const button = event.target.closest("[data-phoneme-page]");
   if (!button) return;
   event.preventDefault();
-  const url = "https://polfon.upol.cz/index.php?page=home";
+  const url = "https://polfon.upol.cz/?sound=" + encodeURIComponent(button.dataset.phonemePage);
   let dialog = document.getElementById("phoneme-audio-dialog");
   if (!dialog) {
     dialog = document.createElement("dialog");
     dialog.id = "phoneme-audio-dialog";
     dialog.className = "phoneme-audio-dialog";
-    dialog.innerHTML = '<div class="phoneme-dialog-head"><strong>Sonido polaco aislado</strong><button type="button" data-phoneme-close aria-label="Cerrar">✕</button></div><iframe title="Grabaciones aisladas del fonema polaco" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe><p>En el inventario de consonantes, selecciona el símbolo IPA de esta tarjeta y pulsa Play. Puedes elegir entre Ania, Marcin y Ola en los ejercicios del portal.</p><a class="phoneme-source-link" target="_blank" rel="noopener noreferrer">Abrir grabaciones en otra pestaña</a>';
+    dialog.innerHTML = '<div class="phoneme-dialog-head"><strong>Sonido polaco aislado</strong><button type="button" data-phoneme-close aria-label="Cerrar">✕</button></div><iframe title="Grabaciones aisladas del fonema polaco" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe><p>Esta ficha contiene tres grabaciones del sonido aislado. Pulsa Play bajo Ania, Marcin u Ola para escucharlas.</p><a class="phoneme-source-link" target="_blank" rel="noopener noreferrer">Abrir grabaciones en otra pestaña</a>';
     document.body.appendChild(dialog);
     dialog.querySelector("[data-phoneme-close]").addEventListener("click", () => dialog.close());
     dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
