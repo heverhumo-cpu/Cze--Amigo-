@@ -11,7 +11,7 @@ Las fotografías y el mapa se cargan desde Wikimedia Commons mediante sus págin
 5. **Mahanga**, *Polish pierogi - meat and potato* (2009). CC BY 3.0. https://commons.wikimedia.org/wiki/File:Polish_pierogi_-_meat_and_potato.jpg
 6. **Ethan Doyle White**, *The Chopin Monument in Warsaw* (2019). CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:The_Chopin_Monument_in_Warsaw.jpg
 7. **Tomasz "odder" Kozłowski**, *Wojewodztwa.svg*, mapa administrativa de los 16 voivodatos. Licencias Creative Commons Attribution-ShareAlike y GNU FDL indicadas en la ficha. https://commons.wikimedia.org/wiki/File:Wojewodztwa.svg
-8. **Marek Ślusarczyk (Tupungato)**, *Tatra Mountains, Poland* (2003). Atribución requerida; consultar condiciones en la ficha. https://commons.wikimedia.org/wiki/File:Tatra_Mountains,_Poland.jpg
+8. **Marek Ślusarczyk (Tupungato)**, *Tatra Mountains, Poland* (2003). CC BY 3.0; atribución a Marek Ślusarczyk (Tupungato). https://commons.wikimedia.org/wiki/File:Tatra_Mountains,_Poland.jpg
 
 ## Fuentes de contenido
 
