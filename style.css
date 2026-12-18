@@ -317,9 +317,17 @@ p {
   align-items: center;
   min-width: 125px;
   min-height: 125px;
-  background: var(--blue-soft);
-  border-radius: 25px;
-  font-size: 78px;
+  background: transparent;
+  border-radius: 0;
+  overflow: visible;
+}
+.welcome-mascot img {
+  display: block;
+  width: 100%;
+  max-width: 530px;
+  height: auto;
+  object-fit: contain;
+  background: transparent;
 }
 
 .welcome > p:not(.eyebrow) {
