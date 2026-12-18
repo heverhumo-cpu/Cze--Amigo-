@@ -18,3 +18,13 @@
 @media(max-width:760px){.ip-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.ip-tradition-grid,.ip-living-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ip-hero{min-height:330px}.ip-hero-eagle{right:4%;bottom:3%;opacity:.55}.ip-passport-cta{grid-template-columns:52px 1fr}.ip-cta-icon{width:50px;height:50px}.ip-cta-button{grid-column:1/-1;width:100%}}
 @media(max-width:520px){.ip-screen{padding:10px}.ip-hero{min-height:370px;border-radius:19px}.ip-hero-shade{background:linear-gradient(90deg,rgba(18,39,26,.88),rgba(22,47,31,.48))}.ip-hero-content{padding:23px 20px}.ip-hero h1{font-size:2.45rem}.ip-hero p{font-size:.95rem}.ip-hero-eagle{font-size:4rem}.ip-progress-wrap>div:first-child{font-size:.76rem}.ip-tabs{gap:6px}.ip-tabs button{min-height:68px;font-size:.72rem}.ip-content{padding:14px;border-radius:17px}.ip-symbol-grid,.ip-tradition-grid,.ip-living-grid,.ip-region-photo{grid-template-columns:1fr}.ip-symbol-wide{grid-column:auto}.ip-holiday-list article{grid-template-columns:100px 1fr;gap:10px}.ip-independence-callout{align-items:flex-start;flex-direction:column;gap:5px;background:linear-gradient(to bottom,#fff 0 50%,#dc143c 50% 100%)}.ip-region-photo img{height:190px}.ip-top-label{font-size:.6rem}}
 @media(prefers-reduced-motion:reduce){.ip-tabs button,.ip-progress span{transition:none}}
+
+/* Ampliación cultural: mapas, gastronomía, patrimonio y arte */
+.ip-section-illustration{display:block;width:100%;max-height:300px;object-fit:contain;margin:10px auto 24px;border-radius:18px;background:#f4f6ed}
+.ip-detail-grid,.ip-food-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:18px 0}
+.ip-detail-grid article,.ip-food-grid article{padding:18px;border:1px solid var(--ip-line);border-radius:16px;background:#f9fbf7}
+.ip-detail-grid h3,.ip-food-grid h3{margin:0 0 7px;color:#2f5138}
+.ip-detail-grid p,.ip-food-grid p{margin:7px 0;color:#58665a;line-height:1.65}
+.ip-food-grid article{position:relative;padding-top:20px}
+.ip-food-grid article:before{content:"";position:absolute;left:18px;top:0;width:42px;height:4px;border-radius:0 0 5px 5px;background:#e68a32}
+@media(max-width:650px){.ip-detail-grid,.ip-food-grid{grid-template-columns:1fr}.ip-section-illustration{max-height:220px}}
