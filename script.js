@@ -26,6 +26,7 @@ const XP_REWARDS = {
 
 const MODULE_SCREENS = {
   vocabulario: "cursos",
+  verbos: "cursos",
   gramatica: "cursos",
   conversaciones: "cursos",
   ejercicios: "cursos",
@@ -1849,6 +1850,10 @@ function showScreen(screenName) {
     top: 0,
     behavior: "smooth"
   });
+
+  if (screenName === "verbos" && window.CzeAmigoVerbs?.render) {
+    window.CzeAmigoVerbs.render();
+  }
 
   if (
     screenName === "vocabulario" &&
