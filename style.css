@@ -5813,3 +5813,121 @@ textarea:focus-visible {
  object-fit:contain;
  filter:drop-shadow(0 5px 8px rgba(67,85,32,.12));
 }
+
+
+/* CZEŚĆ AMIGO · CONTROLES DE AUDIO Y VOZ — INTERFAZ MODERNA */
+.audio-play-button,
+.polish-audio-button,
+.mission-audio-button,
+.story-audio-button,
+.comm-audio {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-width:44px;
+  min-height:44px;
+  padding:0 16px;
+  border:1px solid rgba(86,112,54,.18);
+  border-radius:999px;
+  background:linear-gradient(145deg,#F7FAEF 0%,#E6EED5 100%);
+  color:#40552C;
+  font:inherit;
+  font-size:13px;
+  font-weight:750;
+  line-height:1;
+  box-shadow:0 3px 9px rgba(49,67,35,.09),inset 0 1px 0 rgba(255,255,255,.9);
+  cursor:pointer;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.audio-play-button,.polish-audio-button,.mission-audio-button{
+  width:44px;height:44px;min-width:44px;min-height:44px;padding:0;
+  border-radius:50%;font-size:18px;
+}
+.audio-play-button:hover,
+.polish-audio-button:hover,
+.mission-audio-button:hover,
+.story-audio-button:hover,
+.comm-audio:hover{
+  transform:translateY(-2px);
+  border-color:rgba(86,112,54,.35);
+  background:linear-gradient(145deg,#FFFFFF 0%,#EAF2D9 100%);
+  color:#344923;
+  box-shadow:0 6px 14px rgba(49,67,35,.13),inset 0 1px 0 #fff;
+}
+.audio-play-button:active,
+.polish-audio-button:active,
+.mission-audio-button:active,
+.story-audio-button:active,
+.comm-audio:active{transform:scale(.96)}
+.audio-play-button:focus-visible,
+.polish-audio-button:focus-visible,
+.mission-audio-button:focus-visible,
+.story-audio-button:focus-visible,
+.comm-audio:focus-visible,
+.mission-mic-button:focus-visible,
+.word-mic-button:focus-visible,
+.comm-mic-start:focus-visible,
+.comm-mic-stop:focus-visible{outline:3px solid rgba(36,126,105,.32);outline-offset:3px}
+.audio-play-button:disabled,
+.polish-audio-button:disabled,
+.mission-audio-button:disabled,
+.story-audio-button:disabled,
+.comm-audio:disabled{opacity:.6;cursor:wait;transform:none;box-shadow:none}
+
+/* Botones de micrófono: claros, táctiles y con estado de escucha */
+.mission-mic-button,
+.word-mic-button,
+.comm-mic-start,
+.comm-mic-stop{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-height:48px;
+  padding:0 19px;
+  border:1px solid rgba(20,115,105,.2);
+  border-radius:999px;
+  background:linear-gradient(135deg,#DDF7F0 0%,#B8E9DB 100%);
+  color:#145C50;
+  font:inherit;
+  font-size:13px;
+  font-weight:800;
+  box-shadow:0 4px 11px rgba(20,92,80,.1),inset 0 1px 0 rgba(255,255,255,.85);
+  cursor:pointer;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.word-mic-button{width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border-radius:50%;font-size:18px}
+.mission-mic-button{width:100%;border-color:rgba(20,115,105,.2);background:linear-gradient(135deg,#DDF7F0,#B8E9DB);color:#145C50}
+.comm-mic-stop{background:linear-gradient(135deg,#FFF0EC,#F8D8CF);border-color:rgba(183,76,57,.2);color:#984638}
+.mission-mic-button:hover,
+.word-mic-button:hover,
+.comm-mic-start:hover,
+.comm-mic-stop:hover{transform:translateY(-2px);box-shadow:0 7px 16px rgba(20,92,80,.15)}
+.mission-mic-button:active,
+.word-mic-button:active,
+.comm-mic-start:active,
+.comm-mic-stop:active{transform:scale(.97)}
+.mission-mic-button:disabled,
+.word-mic-button:disabled,
+.comm-mic-start:disabled{opacity:.58;cursor:wait;transform:none;box-shadow:none}
+.word-mic-button.is-listening,
+.comm-mic-start:disabled{
+  background:linear-gradient(135deg,#FFE9E6,#F5C7C0);
+  border-color:rgba(183,76,57,.25);
+  color:#963E35;
+  animation:modernMicPulse 1.6s ease-in-out infinite;
+}
+@keyframes modernMicPulse{
+  50%{box-shadow:0 0 0 5px rgba(217,104,104,.12),0 5px 14px rgba(150,62,53,.12)}
+}
+@media(hover:none){
+ .audio-play-button:hover,.polish-audio-button:hover,.mission-audio-button:hover,.story-audio-button:hover,.comm-audio:hover,
+ .mission-mic-button:hover,.word-mic-button:hover,.comm-mic-start:hover,.comm-mic-stop:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .audio-play-button,.polish-audio-button,.mission-audio-button,.story-audio-button,.comm-audio,
+ .mission-mic-button,.word-mic-button,.comm-mic-start,.comm-mic-stop{transition:none;animation:none}
+}
