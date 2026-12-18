@@ -244,3 +244,7 @@
  .welcome-mascot:not(.is-greeting-done) img,
  .welcome-mascot:not(.is-greeting-done)::after{animation:none!important}
 }
+
+/* Álex saluda una sola vez al entrar y queda quieto en la portada. */
+.welcome-mascot.eagle-mascot img{animation:alex-greet 1.05s cubic-bezier(.2,.8,.25,1) 1 both;}
+@media(prefers-reduced-motion:reduce){.welcome-mascot.eagle-mascot img{animation:none!important;transform:none!important}}
