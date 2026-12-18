@@ -203,3 +203,44 @@
 @media(prefers-reduced-motion:reduce){
  .welcome-mascot img{animation:none}
 }
+
+/* ÁLEX · saludo breve al entrar y después imagen inmóvil */
+.welcome-mascot:not(.is-greeting-done) img{
+ animation:alex-welcome-greeting 1.9s ease-in-out 1 both!important;
+}
+.welcome-mascot.is-greeting-done img,
+.eagle-companion-toggle.is-greeting-done img{
+ animation:none!important;
+ transform:none!important;
+ will-change:auto!important;
+}
+.welcome-mascot:not(.is-greeting-done)::after{
+ content:"¡Cześć!";
+ position:absolute;
+ top:2%;
+ right:0;
+ padding:7px 12px;
+ border-radius:14px 14px 14px 3px;
+ background:#FFFFFF;
+ color:#245A3A;
+ font-size:clamp(12px,1.5vw,15px);
+ font-weight:900;
+ box-shadow:0 4px 14px rgba(40,60,35,.14);
+ opacity:0;
+ animation:alex-greeting-word 1.9s ease-out 1 both;
+}
+@keyframes alex-welcome-greeting{
+ 0%{transform:translateY(12px) rotate(-5deg) scale(.94)}
+ 35%{transform:translateY(-13px) rotate(5deg) scale(1.04)}
+ 62%{transform:translateY(-5px) rotate(-3deg) scale(1.02)}
+ 100%{transform:translateY(0) rotate(0) scale(1)}
+}
+@keyframes alex-greeting-word{
+ 0%,12%{opacity:0;transform:translateY(5px) scale(.9)}
+ 28%,72%{opacity:1;transform:translateY(0) scale(1)}
+ 100%{opacity:0;transform:translateY(-3px) scale(.96)}
+}
+@media(prefers-reduced-motion:reduce){
+ .welcome-mascot:not(.is-greeting-done) img,
+ .welcome-mascot:not(.is-greeting-done)::after{animation:none!important}
+}
