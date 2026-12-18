@@ -130,8 +130,7 @@ function startRecognition(level,mode){
      const count=normalize(transcript).split(" ").filter(Boolean).length;
      setSpeechFeedback(level,mode,"Tu respuesta reconocida: «"+transcript+"». Palabras detectadas: "+count+". Comprueba que respondiste a la consigna. La app no califica automáticamente tu gramática ni tu pronunciación.");
     }
-    recordProgress(level,{daily:mode==="daily"});
-    updateSpeechProgress(level);
+    if(!session.recorded){recordProgress(level,{daily:mode==="daily"});session.recorded=true;updateSpeechProgress(level);}
    }else if(interim){
     setSpeechFeedback(level,mode,"Te estoy escuchando… «"+interim+"»");
    }
