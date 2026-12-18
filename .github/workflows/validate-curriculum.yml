@@ -14,6 +14,14 @@ on:
       - "scripts/test_adaptive_memory.mjs"
       - "academic-levels.js"
       - "experience.js"
+      - "story-library.js"
+      - "account-system.js"
+      - "mascot-life.js"
+      - "scripts/test_communication_lab.mjs"
+      - "story-library.js"
+      - "account-system.js"
+      - "mascot-life.js"
+      - "scripts/test_communication_lab.mjs"
       - "learning-expansion.js"
       - "scripts/generate_vocabulary_audio.py"
       - "assets/audio/vocabulary-manifest.json"
@@ -91,6 +99,9 @@ jobs:
           node --check scripts/test_pronunciation.mjs
           node --check scripts/test_adaptive_memory.mjs
           node --check experience.js
+          node --check story-library.js
+          node --check account-system.js
+          node --check mascot-life.js
           node --check academic-levels.js
           node --check learning-expansion.js
           node --check poland-world.js
