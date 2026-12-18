@@ -112,5 +112,5 @@ jobs:
         run: node scripts/test_adaptive_memory.mjs
       - name: Test the communication lab and audio coverage
         run: node scripts/test_communication_lab.mjs
-      - name: Test the GPT-Live backend without external API calls
+      - name: Test Cloudflare Workers AI chat and legacy voice backend without external API calls
         run: node scripts/test_ai_worker.mjs
