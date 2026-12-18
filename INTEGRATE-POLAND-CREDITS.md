@@ -6,7 +6,7 @@ Las fotografías y el mapa se cargan desde Wikimedia Commons mediante sus págin
 
 1. **Gerda Arendt**, *View of Gdańsk, towards Old Town*. CC0 1.0. https://commons.wikimedia.org/wiki/File:View_of_Gda%C5%84sk,_towards_Old_Town.jpg
 2. **Lotse8**, *Wawel Castle Krakow*. CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Wawel_Castle_Krakow.jpg
-3. **Jan Matejko**, *Konstytucja 3 Maja 1791* (1891). Obra de dominio público. https://commons.wikimedia.org/wiki/File:Konstytucja_3_Maja_1791.jpg
+3. **Autor desconocido**, *Józef Piłsudski in Warsaw (1918-11-11)*. Fotografía histórica del 11 de noviembre de 1918, dominio público. https://commons.wikimedia.org/wiki/File:J%C3%B3zef_Pi%C5%82sudski_in_Warsaw_(1918-11-11).jpg
 4. **AgataP1912**, *Polish Folk Dancer* (2017). CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Polish_Folk_Dancer.jpg
 5. **Mahanga**, *Polish pierogi - meat and potato* (2009). CC BY 3.0. https://commons.wikimedia.org/wiki/File:Polish_pierogi_-_meat_and_potato.jpg
 6. **Ethan Doyle White**, *The Chopin Monument in Warsaw* (2019). CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:The_Chopin_Monument_in_Warsaw.jpg
