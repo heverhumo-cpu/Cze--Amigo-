@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="learning-communication.css?v=20261218-05">
   <link rel="stylesheet" href="story-library.css?v=20261218-05">
   <link rel="stylesheet" href="account-system.css?v=20261218-05">
+  <link rel="stylesheet" href="verbs-reference.css?v=20261218-01">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/alex-icon.svg?v=20261218-10" type="image/svg+xml">
   <style>
@@ -40,6 +41,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="supabase-config.js?v=20261218-06" defer></script>
   <script src="account-system.js?v=20261218-06" defer></script>
+  <script src="verbs-reference.js?v=20261218-01" defer></script>
 </head>
 
 <body>
@@ -364,6 +366,9 @@
             <span>Intermedio alto</span>
             <small>Comunicación fluida</small>
           </button>
+        </div>
+        <div class="section-block">
+          <button type="button" class="feature-card" data-view="verbos"><span class="feature-icon">🔤</span><span class="feature-content"><strong>Verbos frecuentes</strong><span>Consulta conjugaciones en presente y practica las formas más usadas según tu nivel.</span></span></button>
         </div>
       </section>
 
@@ -734,6 +739,8 @@
       </div>
     </section>
 
+
+    <section id="verbos" class="app-screen" data-screen="verbos" hidden></section>
 
     <!-- =====================================
          INFORMACIÓN Y CRÉDITOS
