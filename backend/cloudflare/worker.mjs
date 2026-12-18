@@ -90,6 +90,81 @@ function buildInstructions(character, level) {
   ].join(" ");
 }
 
+
+const CHAT_MODEL = "@cf/zai-org/glm-4.7-flash";
+const CHAT_MINUTE_LIMIT = 8;
+const CHAT_DAILY_LIMIT = 40;
+
+function buildChatInstructions(character, level) {
+  return [
+    "Eres " + character.name + ", " + character.role + ". Personalidad: " + character.style + ".",
+    "Participas en una conversación natural para enseñar polaco a una persona hispanohablante.",
+    "Nivel " + level + ": " + LEVELS[level],
+    "Habla principalmente en polaco. Responde a lo que la persona realmente dice y mantén el contexto de la conversación.",
+    "En A0/A1 usa una frase breve y una pregunta cada vez. A medida que suba el nivel, aumenta la naturalidad, longitud y complejidad.",
+    "No conviertas el diálogo en una clase ni des la respuesta por adelantado. Si la persona pide ayuda, explícale en español de forma breve.",
+    "Corrige solo errores relevantes: muestra una versión natural en polaco y explica en español el motivo en una frase sencilla. No inventes errores.",
+    "Devuelve SIEMPRE un único objeto JSON válido, sin Markdown ni texto fuera del JSON, con estas claves exactas: reply (respuesta que dirías en polaco), translation (traducción al español), correction (corrección breve en español o cadena vacía si no hace falta).",
+    "No solicites datos sensibles ni inventes datos personales del estudiante. Mantente dentro del aprendizaje del polaco y la situación cotidiana."
+  ].join(" ");
+}
+
+async function handleChat(request, env, origin) {
+  if (request.method !== "POST") return response({ error: "Método no permitido." }, 405, origin);
+  if (!env.AI || !env.AI_LIMITS) {
+    return response({ error: "Falta activar el vínculo Workers AI (AI) o el espacio KV (AI_LIMITS) en Cloudflare." }, 503, origin);
+  }
+  const declaredLength = Number(request.headers.get("Content-Length") || 0);
+  if (declaredLength > 20_000) return response({ error: "La conversación es demasiado larga." }, 413, origin);
+  const raw = await request.text();
+  if (new TextEncoder().encode(raw).byteLength > 20_000) return response({ error: "La conversación es demasiado larga." }, 413, origin);
+  let body;
+  try { body = JSON.parse(raw); } catch { return response({ error: "Formato de solicitud no válido." }, 400, origin); }
+  const character = CHARACTERS[body.character];
+  const level = LEVELS[body.level];
+  const messages = Array.isArray(body.messages) ? body.messages : [];
+  if (!character || !level || !messages.length || messages.length > 12) {
+    return response({ error: "Personaje, nivel o historial no válido." }, 400, origin);
+  }
+  const cleanMessages = [];
+  for (const item of messages) {
+    if (!item || !["user", "assistant"].includes(item.role) || typeof item.content !== "string" || !item.content.trim() || item.content.length > 700) {
+      return response({ error: "Hay un mensaje no válido en la conversación." }, 400, origin);
+    }
+    cleanMessages.push({ role: item.role, content: item.content.trim() });
+  }
+  if (cleanMessages[cleanMessages.length - 1].role !== "user") {
+    return response({ error: "El último mensaje debe ser del estudiante." }, 400, origin);
+  }
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  const ipHash = await hash(ip);
+  const minuteKey = "chat-minute:" + ipHash + ":" + Math.floor(Date.now() / 60_000);
+  const dayKey = "chat-day:" + ipHash + ":" + new Date().toISOString().slice(0, 10);
+  if (!(await takeLimit(env.AI_LIMITS, minuteKey, CHAT_MINUTE_LIMIT, 120))) {
+    return response({ error: "Has enviado varios mensajes seguidos. Espera un minuto." }, 429, origin);
+  }
+  if (!(await takeLimit(env.AI_LIMITS, dayKey, CHAT_DAILY_LIMIT, 86_400))) {
+    return response({ error: "Has alcanzado el límite diario de práctica de esta dirección. Vuelve mañana." }, 429, origin);
+  }
+  try {
+    const result = await env.AI.run(CHAT_MODEL, {
+      messages: [
+        { role: "system", content: buildChatInstructions(character, body.level) },
+        ...cleanMessages
+      ],
+      max_tokens: 260,
+      temperature: 0.65
+    });
+    const output = typeof result?.response === "string" ? result.response : "";
+    if (!output.trim()) return response({ error: "El modelo no devolvió una respuesta. Inténtalo otra vez." }, 502, origin);
+    return response({ reply: output, character: body.character, level: body.level, model: CHAT_MODEL }, 200, origin);
+  } catch (error) {
+    const message = String(error?.message || "");
+    const busy = /limit|quota|capacity|429/i.test(message);
+    return response({ error: busy ? "El servicio gratuito está ocupado o ha alcanzado su cuota diaria. Inténtalo más tarde." : "No se pudo generar la respuesta. Inténtalo de nuevo en unos momentos." }, busy ? 429 : 502, origin);
+  }
+}
+
 export default {
   async fetch(request, env) {
     const allowedOrigin = env.ALLOWED_ORIGIN || DEFAULT_ORIGIN;
@@ -110,6 +185,7 @@ export default {
     }
 
     const url = new URL(request.url);
+    if (url.pathname === "/api/chat") return handleChat(request, env, allowedOrigin);
     if (url.pathname !== "/api/live") return response({ error: "Ruta no encontrada." }, 404, allowedOrigin);
     if (request.method !== "POST") return response({ error: "Método no permitido." }, 405, allowedOrigin);
     if (!env.OPENAI_API_KEY || !env.AI_LIMITS) {
