@@ -62,8 +62,10 @@ async function sendMessage(text){
  addBubble("user",message);
  busy=true;updateControls();status("Pensando en polaco…");
  const loading=el("div","ai-chat-loading","Preparando la respuesta…");area.append(loading);area.scrollTop=area.scrollHeight;
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),45000);
  try{
-  const response=await fetch(endpoint+"/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({character:selected,level:selectedLevel,messages:conversation.slice(-12).map(x=>({role:x.role,content:x.content}))})});
+  const response=await fetch(endpoint+"/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({character:selected,level:selectedLevel,messages:conversation.slice(-12).map(x=>({role:x.role,content:x.content}))}),signal:controller.signal});
   let data={};try{data=await response.json();}catch{}
   if(!response.ok)throw new Error(data.error||"No se pudo obtener una respuesta.");
   const parsed=parseReply(data.reply);
@@ -72,8 +74,10 @@ async function sendMessage(text){
   loading.remove();addBubble("assistant",parsed.reply,{parsed});
   status("Respuesta recibida. ¡Sigue la conversación!","success");
  }catch(error){
-  loading.remove();status(error.message||"No se pudo conectar con el servicio. Inténtalo de nuevo.","error");
- }finally{busy=false;updateControls();input?.focus();}
+  loading.remove();
+  const message=error.name==="AbortError"?"La respuesta tardó demasiado. Comprueba tu conexión e inténtalo de nuevo.":(error.message||"No se pudo conectar con el servicio. Inténtalo de nuevo.");
+  status(message,"error");
+ }finally{clearTimeout(timeout);busy=false;updateControls();input?.focus();}
 }
 function speak(text){
  if(!("speechSynthesis"in window)||typeof SpeechSynthesisUtterance==="undefined"){status("Tu navegador no dispone de lectura de voz.","error");return;}
