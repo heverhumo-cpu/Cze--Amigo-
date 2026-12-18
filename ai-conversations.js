@@ -1,7 +1,7 @@
 (()=>{"use strict";
 const host=document.getElementById("conversation-content");
 if(!host)return;
-const endpoint=String(window.CZE_AMIGO_AI_ENDPOINT||"").replace(/\\/+$/,"");
+const endpoint=String(window.CZE_AMIGO_AI_ENDPOINT||"").replace(/\/+$/,"");
 const characters=[
  {id:"anna",name:"Anna",role:"Camarera en Gdańsk",description:"Pedidos, cafeterías y conversaciones cotidianas.",photo:"anna"},
  {id:"marek",name:"Marek",role:"Compañero de trabajo",description:"Turnos, tareas e instrucciones en el trabajo.",photo:"marek"},
