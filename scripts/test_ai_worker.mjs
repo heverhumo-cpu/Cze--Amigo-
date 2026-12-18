@@ -122,7 +122,7 @@ try {
   assert.ok(frontend.includes('levels=["A0","A1","A2","B1","B2"]'));
   assert.ok(frontend.includes('endpoint+"/api/chat"'));
   assert.equal(frontend.includes('"/api/live"'), false);
-  assert.match(frontend, /let selectedLevel="A0"/);
+  assert.match(frontend, /selectedLevel="A0"/);
   assert.match(frontend, /selectedLevel=event.target.value/);
 
   const second = await worker.fetch(makeRequest({
