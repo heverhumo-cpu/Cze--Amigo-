@@ -4146,7 +4146,7 @@ function renderInteractiveVocabularyScene(vocabulary, sceneLabel) {
       const audioControl = phoneme
         ? '<button type="button" class="phoneme-isolated-button" data-phoneme-page="' + phoneme.id +
           '" aria-label="Escuchar el sonido aislado ' + escapeVisualWord(phoneme.ipa) +
-          '" title="Abrir grabaciones fonéticas originales">▶ <span>Escuchar sonido aislado</span></button>'
+          '" title="Abrir grabaciones fonéticas originales">▶ <span>Reproducir fonema</span></button>'
         : '<button type="button" class="polish-audio-button" data-polish-audio="' + polish +
           '" aria-label="Escuchar en polaco" title="Reproducir audio en polaco">▶</button>';
       return '<article class="visual-word-card"><button type="button" class="visual-word-trigger" data-visual-toggle="' + id + '" aria-expanded="false" aria-controls="visual-detail-' + id + '">' +
