@@ -55,3 +55,12 @@
 .comm-speech-feedback{min-height:44px;padding:10px 12px;border-radius:11px;background:#F0F3E9;color:#52634A;overflow-wrap:anywhere}
 .comm-speech-feedback:empty{display:none}
 @media(max-width:620px){.comm-mic-actions{display:grid;grid-template-columns:1fr}.comm-mic-actions button{width:100%}}
+
+/* Botones de audio y voz del laboratorio */
+.comm-audio{margin:8px 0}
+.comm-mic-actions button{min-height:46px}
+.comm-mic-start{background:linear-gradient(135deg,#DDF7F0,#B8E9DB);color:#145C50}
+.comm-mic-start:disabled{background:linear-gradient(135deg,#FFE9E6,#F5C7C0);color:#963E35;animation:commMicPulse 1.6s ease-in-out infinite}
+.comm-mic-stop{background:linear-gradient(135deg,#FFF0EC,#F8D8CF);color:#984638}
+@keyframes commMicPulse{50%{box-shadow:0 0 0 5px rgba(217,104,104,.12)}}
+@media(prefers-reduced-motion:reduce){.comm-mic-start:disabled{animation:none}}
