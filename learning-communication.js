@@ -158,6 +158,8 @@ function startRecognition(level,mode){
   rec.start();
  }catch(error){
   activeRecognition=null;
+  if(startButton){startButton.disabled=false;startButton.textContent=mode==="repeat"?"🎙️ Repetir con micrófono":mode==="free"?"🎙️ Responder libremente":"🎙️ Practicar este reto";}
+  if(stopButton)stopButton.hidden=true;
   setSpeechFeedback(level,mode,"No se pudo iniciar el micrófono. Comprueba que la página está abierta por HTTPS y que Chrome tiene permiso para usarlo.");
  }
 }
