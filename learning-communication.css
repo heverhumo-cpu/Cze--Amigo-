@@ -47,3 +47,11 @@
 .comm-daily-card button{justify-self:start}
 .comm-daily-card button:disabled{opacity:.72;cursor:default}
 @media(max-width:620px){.comm-daily-card button{width:100%}}
+
+/* Micrófono: estados visibles y resultados separados por ejercicio */
+.comm-mic-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.comm-mic-actions button{min-height:44px}
+.comm-mic-actions button:disabled{opacity:.68;cursor:wait}
+.comm-speech-feedback{min-height:44px;padding:10px 12px;border-radius:11px;background:#F0F3E9;color:#52634A;overflow-wrap:anywhere}
+.comm-speech-feedback:empty{display:none}
+@media(max-width:620px){.comm-mic-actions{display:grid;grid-template-columns:1fr}.comm-mic-actions button{width:100%}}
