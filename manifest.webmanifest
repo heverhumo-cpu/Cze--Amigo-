@@ -10,9 +10,9 @@
   "theme_color": "#E7ECD9",
   "icons": [
     {
-      "src": "assets/alex-full-body.webp?v=20261218-09",
+      "src": "assets/alex-icon.svg?v=20261218-10",
       "sizes": "any",
-      "type": "image/webp",
+      "type": "image/svg+xml",
       "purpose": "any"
     }
   ]
