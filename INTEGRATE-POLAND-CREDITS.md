@@ -13,6 +13,8 @@ Las fotografías y el mapa se cargan desde Wikimedia Commons mediante sus págin
 7. **Tomasz "odder" Kozłowski**, *Wojewodztwa.svg*, mapa administrativa de los 16 voivodatos. Licencias Creative Commons Attribution-ShareAlike y GNU FDL indicadas en la ficha. https://commons.wikimedia.org/wiki/File:Wojewodztwa.svg
 8. **Marek Ślusarczyk (Tupungato)**, *Tatra Mountains, Poland* (2003). CC BY 3.0; atribución a Marek Ślusarczyk (Tupungato). https://commons.wikimedia.org/wiki/File:Tatra_Mountains,_Poland.jpg
 
+9. **Datos de límites administrativos**: Geoportal de Polonia, conjunto de datos de límites de voivodatos en WGS84, actualización de agosto de 2025, reutilización gratuita. Datos descargados de https://github.com/waszkiewiczja/GeoJSON-Polska-Wojewodztwa-Powiaty-Gminy (archivo `wojewodztwa.json`). Mapa SVG simplificado y generado para Cześć Amigo.
+
 ## Fuentes de contenido
 
 - Ministerio de Asuntos Exteriores de Polonia: https://www.gov.pl/web/diplomacy/national-independence-day
