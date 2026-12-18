@@ -246,5 +246,5 @@
 }
 
 /* Álex saluda una sola vez al entrar y queda estático en la portada. */
-.welcome-mascot.eagle-mascot img{animation:alex-greet 1.05s cubic-bezier(.2,.8,.25,1) 1 both;}
+.welcome-mascot.eagle-mascot img{animation:alex-welcome-greeting 1.9s ease-out 1 both;}
 @media(prefers-reduced-motion:reduce){.welcome-mascot.eagle-mascot img{animation:none!important;transform:none!important}}
