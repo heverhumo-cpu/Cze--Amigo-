@@ -1,26 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 340" role="img" aria-labelledby="eagle-title eagle-desc">
-<title id="eagle-title">Álex, icono de Cześć Amigo</title><desc id="eagle-desc">Águila joven y amistosa de plumaje dorado y crema, ojos expresivos y pañuelo verde pistacho.</desc>
-<defs><linearGradient id="feather" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#DFA85E"/><stop offset="1" stop-color="#A96736"/></linearGradient><linearGradient id="cream" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#FFF8E9"/><stop offset="1" stop-color="#EBD8B8"/></linearGradient><linearGradient id="beak" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFB23E"/><stop offset="1" stop-color="#E66A22"/></linearGradient><filter id="soft-shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="5"/></filter></defs>
-<style>
-#eagle-body{transform-origin:160px 276px;animation:eagle-bob 3.6s ease-in-out infinite}#eagle-wing-left{transform-box:fill-box;transform-origin:92% 78%;animation:eagle-flap-left 3.8s ease-in-out infinite}#eagle-wing-right{transform-box:fill-box;transform-origin:8% 78%;animation:eagle-flap-right 3.8s ease-in-out infinite}#eagle-tail{transform-box:fill-box;transform-origin:50% 0;animation:eagle-tail-sway 3s ease-in-out infinite}#eagle-scarf{transform-origin:160px 210px;animation:eagle-scarf-sway 3.6s ease-in-out infinite}#eagle-eyes{animation:eagle-blink 5.2s infinite}#eagle-blink-lines{opacity:0;animation:eagle-blink-lines 5.2s infinite}
-@keyframes eagle-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}@keyframes eagle-flap-left{0%,100%{transform:rotate(0)}40%{transform:rotate(7deg)}52%{transform:rotate(-5deg)}}@keyframes eagle-flap-right{0%,100%{transform:rotate(0)}40%{transform:rotate(-7deg)}52%{transform:rotate(5deg)}}@keyframes eagle-tail-sway{0%,100%{transform:rotate(0)}50%{transform:rotate(5deg)}}@keyframes eagle-scarf-sway{0%,100%{transform:rotate(0)}50%{transform:rotate(-2deg)}}@keyframes eagle-blink{0%,89%,94%,100%{transform:scaleY(1)}91%,92%{transform:scaleY(.08)}}@keyframes eagle-blink-lines{0%,89%,94%,100%{opacity:0}91%,92%{opacity:1}}
-@media(prefers-reduced-motion:reduce){#eagle-body,#eagle-wing-left,#eagle-wing-right,#eagle-tail,#eagle-scarf,#eagle-eyes,#eagle-blink-lines{animation:none}}
-</style>
-<ellipse cx="160" cy="316" rx="82" ry="12" fill="#604B3D" opacity=".12" filter="url(#soft-shadow)"/>
-<g id="eagle-tail"><path d="M132 254 93 301q29-8 52-24l15 25 15-25q23 16 52 24l-39-47z" fill="#8B5432" stroke="#604B3D" stroke-width="5" stroke-linejoin="round"/><path d="m125 271-18 20 30-10m58-10 18 20-30-10" fill="none" stroke="#D8A15B" stroke-width="4" stroke-linecap="round"/></g>
-<g id="eagle-wing-left"><path d="M115 153Q73 112 27 139q20 2 34 17-28-3-45 19 34-4 57 16-22 4-31 23 43-5 79 24l26-39z" fill="url(#feather)" stroke="#604B3D" stroke-width="5" stroke-linejoin="round"/><path d="M49 161q31 5 57 28M35 190q36 1 66 23M52 214q29-1 48 15" fill="none" stroke="#F0C27F" stroke-width="5" stroke-linecap="round"/></g>
-<g id="eagle-wing-right"><path d="M205 153q42-41 88-14-20 2-34 17 28-3 45 19-34-4-57 16 22 4 31 23-43-5-79 24l-26-39z" fill="url(#feather)" stroke="#604B3D" stroke-width="5" stroke-linejoin="round"/><path d="M271 161q-31 5-57 28m71 1q-36 1-66 23m49 1q-29-1-48 15" fill="none" stroke="#F0C27F" stroke-width="5" stroke-linecap="round"/></g>
-<g id="eagle-body"><path d="M104 180q-4-34 12-55 18-24 44-24t44 24q16 21 12 55l-7 96q-15 26-49 26t-49-26z" fill="url(#feather)" stroke="#604B3D" stroke-width="5"/><path d="M116 215q44-25 88 0l-4 48q-18 21-40 21t-40-21z" fill="url(#cream)" stroke="#604B3D" stroke-width="4"/><path d="M132 247q-8 13-7 27m25-31q-4 16-1 28m28-28q4 16 1 28m25-24q8 13 7 27" fill="none" stroke="#D7BE99" stroke-width="3" stroke-linecap="round"/>
-<path d="M117 129q-13-34 8-63-1 20 11 29 7-35 31-48-7 26 8 42 21-5 31-27 8 35-13 67z" fill="#A96736" stroke="#604B3D" stroke-width="5" stroke-linejoin="round"/><path d="M104 117q8-30 30-39 27-11 53 0 22 9 29 39 5 23-6 48-15 25-50 25t-50-25q-11-25-6-48" fill="url(#cream)" stroke="#604B3D" stroke-width="5"/><path d="M111 111q12-19 31-20m36 0q19 1 31 20" fill="none" stroke="#B77B45" stroke-width="8" stroke-linecap="round"/>
-<g id="eagle-eyes"><ellipse cx="136" cy="128" rx="12" ry="15" fill="#FFFFFF" stroke="#604B3D" stroke-width="3"/><ellipse cx="184" cy="128" rx="12" ry="15" fill="#FFFFFF" stroke="#604B3D" stroke-width="3"/><ellipse cx="139" cy="131" rx="6" ry="9" fill="#604B3D"/><ellipse cx="181" cy="131" rx="6" ry="9" fill="#604B3D"/><circle cx="141" cy="127" r="2.8" fill="#FFFFFF"/><circle cx="183" cy="127" r="2.8" fill="#FFFFFF"/></g><g id="eagle-blink-lines" fill="none" stroke="#604B3D" stroke-width="4" stroke-linecap="round"><path d="M124 130q12 8 24 0m24 0q12 8 24 0"/></g><path d="M151 146q9 7 18 0" fill="none" stroke="#B66B4C" stroke-width="3" stroke-linecap="round"/><path d="M145 149q15-9 30 0l-12 24q-4 6-8 0z" fill="url(#beak)" stroke="#604B3D" stroke-width="4" stroke-linejoin="round"/><path d="M154 153q7-4 13 0" fill="none" stroke="#FFD47C" stroke-width="3" stroke-linecap="round"/><path d="M128 182q32 16 64 0" fill="none" stroke="#C28B58" stroke-width="4" stroke-linecap="round"/>
-<g id="eagle-scarf"><path d="M112 202q48 23 96 0l-4 22q-44 20-88 0z" fill="#B5C94A" stroke="#657A27" stroke-width="4" stroke-linejoin="round"/><path d="M181 218q16 4 24 0l-2 42-19-14z" fill="#A4BA3F" stroke="#657A27" stroke-width="4" stroke-linejoin="round"/><path d="M133 213q27 10 54 0" fill="none" stroke="#EAF3B8" stroke-width="4" stroke-linecap="round"/><path d="M151 210l9 8 9-8-9 18z" fill="#FFF0D5" opacity=".95"/></g><path d="M128 292l-7 16h27l12-16m8 0 12 16h27l-7-16" fill="#D58C35" stroke="#604B3D" stroke-width="4" stroke-linejoin="round"/><path d="M118 308h31m20 0h31" stroke="#604B3D" stroke-width="5" stroke-linecap="round"/></g>
-<g id="poland-badge" aria-label="Bandera de Polonia">
- <circle cx="274" cy="292" r="29" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="7"/>
- <clipPath id="flag-circle"><circle cx="274" cy="292" r="22"/></clipPath>
- <g clip-path="url(#flag-circle)">
-  <rect x="252" y="270" width="44" height="22" fill="#FFFFFF"/>
-  <rect x="252" y="292" width="44" height="22" fill="#DC143C"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="t d">
+<title id="t">Álex, mascota de Cześć Amigo</title>
+<desc id="d">Primer plano de un águila joven de plumaje marrón, rostro crema, ojos ámbar y una pequeña bandera de Polonia.</desc>
+<defs>
+ <radialGradient id="bg" cx="48%" cy="35%" r="75%"><stop stop-color="#D9EF83"/><stop offset="1" stop-color="#91B92E"/></radialGradient>
+ <linearGradient id="feathers" x2="0.9" y2="1"><stop stop-color="#B96A32"/><stop offset=".55" stop-color="#8B4726"/><stop offset="1" stop-color="#63351F"/></linearGradient>
+ <linearGradient id="cream" x2=".3" y2="1"><stop stop-color="#FFF8E9"/><stop offset="1" stop-color="#E9D7B9"/></linearGradient>
+ <linearGradient id="beak" x2="0" y2="1"><stop stop-color="#FFD34F"/><stop offset="1" stop-color="#E99A18"/></linearGradient>
+ <clipPath id="round"><rect width="512" height="512" rx="112"/></clipPath>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#3C2A1E" flood-opacity=".28"/></filter>
+</defs>
+<g clip-path="url(#round)">
+ <rect width="512" height="512" fill="url(#bg)"/>
+ <circle cx="256" cy="248" r="220" fill="#FFFFFF" opacity=".08"/>
+ <g filter="url(#shadow)">
+  <path d="M92 235Q40 177 77 103q6 45 39 48Q103 79 168 39q-10 45 22 63Q228 44 278 28q-12 48 19 75 54-22 87-70 3 66-32 112 72-12 102 53-47-17-78 12 50 17 61 74-46-27-91-6 28 44 12 91-35-42-79-35-20 72-83 94-72-16-100-94-48-8-83 34-15-50 13-91-49-16-88 12 8-60 61-81-32-28-70-11 38-66 101-64z" fill="url(#feathers)" stroke="#5B321F" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M104 242q-20-77 31-125 52-49 121-42 84 8 129 83 32 54 7 125-24 77-87 108-52 27-112 3-76-30-89-152z" fill="url(#cream)" stroke="#633A25" stroke-width="10"/>
+  <path d="M120 159q34-50 88-49m96 0q53 0 86 49" fill="none" stroke="#B77B45" stroke-width="17" stroke-linecap="round"/>
+  <path d="M133 210q41-41 88-4" fill="none" stroke="#6B3B25" stroke-width="19" stroke-linecap="round"/>
+  <path d="M292 206q44-45 91 0" fill="none" stroke="#6B3B25" stroke-width="19" stroke-linecap="round"/>
+  <ellipse cx="187" cy="236" rx="48" ry="58" fill="#FFFFFF" stroke="#70452D" stroke-width="7"/>
+  <ellipse cx="335" cy="236" rx="48" ry="58" fill="#FFFFFF" stroke="#70452D" stroke-width="7"/>
+  <ellipse cx="194" cy="246" rx="27" ry="38" fill="#A85B20"/><ellipse cx="328" cy="246" rx="27" ry="38" fill="#A85B20"/>
+  <ellipse cx="198" cy="249" rx="15" ry="25" fill="#241A15"/><ellipse cx="324" cy="249" rx="15" ry="25" fill="#241A15"/>
+  <circle cx="205" cy="231" r="10" fill="#FFFFFF"/><circle cx="331" cy="231" r="10" fill="#FFFFFF"/>
+  <path d="M218 300q38-27 76 0l-37 84q-8 15-17 0z" fill="url(#beak)" stroke="#75411D" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M237 310q18-11 37 0" fill="none" stroke="#FFE28A" stroke-width="8" stroke-linecap="round"/>
+  <path d="M238 377q20 16 39 0" fill="none" stroke="#A9573D" stroke-width="7" stroke-linecap="round"/>
+  <path d="M139 414q117 53 234 0l-13 65q-103 44-208 0z" fill="#D52D3D" stroke="#9D2633" stroke-width="8"/>
+  <path d="M150 424q106 42 212 0" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round"/>
  </g>
- <circle cx="274" cy="292" r="22" fill="none" stroke="#D7DCCB" stroke-width="1.5"/>
+ <g transform="translate(382 52) rotate(9)">
+  <path d="M8 15v110" stroke="#8A5A24" stroke-width="8" stroke-linecap="round"/>
+  <path d="M14 20q46-14 91 1v42q-44-13-91 0z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M14 62q46-13 91 1v42q-44-13-91 0z" fill="#DC143C" stroke="#DC143C" stroke-width="4" stroke-linejoin="round"/>
+ </g>
 </g>
 </svg>
