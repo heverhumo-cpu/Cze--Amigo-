@@ -68,7 +68,7 @@
   root.innerHTML=`
    <section class="eagle-companion-bubble" id="alex-companion-panel" hidden aria-live="polite">
     <div class="alex-bubble-heading"><strong>Álex · Tu compañero</strong><button type="button" class="alex-close" aria-label="Cerrar">×</button></div>
-    <p class="alex-message">¡Hola! Soy Álex. Estoy aquí para aprender polaco contigo. 🦅</p>
+    <p class="alex-message">¡Hola! Soy Álex. Estoy aquí para aprender polaco contigo.</p>
     <div class="alex-quiz" hidden></div>
     <div class="alex-actions">
      <button type="button" data-alex-action="phrase">🇵🇱 Una palabra</button>
