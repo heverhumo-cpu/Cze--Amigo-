@@ -1855,6 +1855,10 @@ function showScreen(screenName) {
     window.CzeAmigoVerbs.render();
   }
 
+  if (screenName === "gramatica" && window.CzeAmigoGrammar?.render) {
+    window.CzeAmigoGrammar.render();
+  }
+
   if (
     screenName === "vocabulario" &&
     typeof window.renderVocabularyModule === "function"
