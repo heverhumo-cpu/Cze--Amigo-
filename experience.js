@@ -75,7 +75,7 @@
     return [...map.values()].map(w=>({id:w.id,pl:w.word,es:w.meaning,say:w.pronunciation||""}));
   }
   function mascot(mood="idle",message="¡Vamos paso a paso! Cada intento te enseña algo."){
-    return '<div class="eagle-mascot is-'+esc(mood)+'"><img src="alex-mascot.svg" alt="Águila de Cześć Amigo"></div><div class="eagle-speech" aria-live="polite">'+esc(message)+'</div>';
+    return '<div class="eagle-mascot is-'+esc(mood)+'"><img src="assets/mascot-alex-flag.webp?v=20261218-07" alt="Álex, mascota de Cześć Amigo"></div><div class="eagle-speech" aria-live="polite">'+esc(message)+'</div>';
   }
   function panelButton(text,action,extra=""){return '<button type="button" class="experience-action '+extra+'" data-exp-action="'+action+'">'+text+'</button>';}
   function speak(text,rate=.86){
@@ -109,7 +109,7 @@
     if(state.daily[key])return false;
     const api=window.CzeAmigoProgress;
     if(!api||typeof api.completeChallenge!=="function")return false;
-    const result=api.completeChallenge("eagle-daily-"+key,"Reto diario del águila");
+    const result=api.completeChallenge("eagle-daily-"+key,"Reto diario de Álex");
     if(result&&result.saved){state.daily[key]=true;write(STORE,state);return Boolean(result.awarded);}
     if(result&&result.duplicate){state.daily[key]=true;write(STORE,state);}
     return Boolean(state.daily[key]);
@@ -251,7 +251,7 @@
       if(state.daily[today()]){announce("El reto diario ya está completado. ¡Vuelve mañana!");return;}
       const correct=button.dataset.answer===button.dataset.correct;
       const pronunciation=root.querySelector("[data-daily-reveal]");if(pronunciation)pronunciation.hidden=false;
-      if(correct){const earned=awardDaily();saveSession(true);announce(earned?"¡Correcto! El águila celebra contigo. Has ganado 10 XP.":"¡Correcto! El reto se ha resuelto; la recompensa diaria ya estaba registrada o no se pudo guardar.","good");button.classList.add("is-correct");$(".eagle-speech",root).textContent="¡Eso es! ¡Buen trabajo!";$(".eagle-mascot",root).classList.add("is-proud");}
+      if(correct){const earned=awardDaily();saveSession(true);announce(earned?"¡Correcto! Álex celebra contigo. Has ganado 10 XP.":"¡Correcto! El reto se ha resuelto; la recompensa diaria ya estaba registrada o no se pudo guardar.","good");button.classList.add("is-correct");$(".eagle-speech",root).textContent="¡Eso es! ¡Buen trabajo!";$(".eagle-mascot",root).classList.add("is-proud");}
       else{addMistake("daily-"+today());saveSession(false);announce("Casi. Vuelve a intentarlo; equivocarse también forma parte del aprendizaje.","bad");button.classList.add("is-wrong");}
       return;
     }
@@ -351,7 +351,7 @@
   render();
   const companion=document.createElement("aside");
   companion.className="eagle-companion";
-  companion.innerHTML='<button type="button" class="eagle-companion-toggle" aria-label="Abrir el asistente Álex" aria-expanded="false"><img src="alex-mascot.svg" alt="Álex, mascota de Cześć Amigo"><span class="alex-companion-dot" aria-hidden="true"></span></button><section class="eagle-companion-bubble" aria-label="Asistente Álex" hidden><div class="alex-bubble-heading"><strong>¡Cześć! Soy Álex</strong><button type="button" data-alex-action="close" aria-label="Cerrar">×</button></div><p class="alex-message" aria-live="polite">Estoy contigo en toda tu aventura. ¿Qué hacemos?</p><div class="alex-actions"><button type="button" data-alex-action="hint">💡 Pista</button><button type="button" data-alex-action="cheer">⭐ Ánimo</button><button type="button" data-alex-action="phrase">🔊 Frase polaca</button><button type="button" data-alex-action="quiz">🎯 Mini reto</button></div><div class="alex-quiz" hidden><strong>¿Qué significa esta expresión?</strong><p class="alex-quiz-word"></p><div class="alex-quiz-options"></div><small class="alex-quiz-feedback" aria-live="polite"></small></div><a class="alex-practice-link" href="#laboratorio">Practicar con Álex →</a></section>';
+  companion.innerHTML='<button type="button" class="eagle-companion-toggle" aria-label="Abrir el asistente Álex" aria-expanded="false"><img src="assets/mascot-alex-flag.webp?v=20261218-07" alt="Álex, mascota de Cześć Amigo"><span class="alex-companion-dot" aria-hidden="true"></span></button><section class="eagle-companion-bubble" aria-label="Asistente Álex" hidden><div class="alex-bubble-heading"><strong>¡Cześć! Soy Álex</strong><button type="button" data-alex-action="close" aria-label="Cerrar">×</button></div><p class="alex-message" aria-live="polite">Estoy contigo en toda tu aventura. ¿Qué hacemos?</p><div class="alex-actions"><button type="button" data-alex-action="hint">💡 Pista</button><button type="button" data-alex-action="cheer">⭐ Ánimo</button><button type="button" data-alex-action="phrase">🔊 Frase polaca</button><button type="button" data-alex-action="quiz">🎯 Mini reto</button></div><div class="alex-quiz" hidden><strong>¿Qué significa esta expresión?</strong><p class="alex-quiz-word"></p><div class="alex-quiz-options"></div><small class="alex-quiz-feedback" aria-live="polite"></small></div><a class="alex-practice-link" href="#laboratorio">Practicar con Álex →</a></section>';
   document.body.appendChild(companion);
   const companionToggle=$(".eagle-companion-toggle",companion),companionBubble=$(".eagle-companion-bubble",companion);
   const alexMessage=$(".alex-message",companion),alexQuiz=$(".alex-quiz",companion);
