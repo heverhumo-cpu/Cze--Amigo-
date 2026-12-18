@@ -4,8 +4,7 @@ function phoneticNormalize(value){
  return normalize(value)
   .replace(/rz/g,"ż")
   .replace(/ch/g,"h")
-  .replace(/ó/g,"u")
-  .replace(/ł/g,"w");
+  .replace(/ó/g,"u"); // ł y w son sonidos distintos en polaco.
 }
 function distance(a,b){
  const left=Array.from(a),right=Array.from(b);
@@ -26,11 +25,12 @@ function compare(target,heard){
  if(a===b)return{correct:true,similarity:1};
  const longest=Math.max(Array.from(a).length,Array.from(b).length);
  const edits=distance(a,b),similarity=Math.max(0,1-edits/Math.max(1,longest));
- let correct=false;
- if(longest<=6)correct=false;
- else if(longest<=8)correct=edits===1;
- else correct=similarity>=0.9;
- return{correct,similarity};
+ // Las palabras cortas requieren coincidencia exacta: una sola letra puede
+ // cambiar por completo su significado. En palabras largas se tolera un error
+ // aislado, sin confundir ł (/w/) con w (/v/).
+ const maxEdits = longest <= 4 ? 0 : longest <= 11 ? 1 : Math.min(2, Math.floor(longest * 0.1));
+ const correct = edits <= maxEdits;
+ return{correct,similarity,edits};
 }
 const closeEnough=(target,heard)=>compare(target,heard).correct;
 let active=null;
@@ -46,7 +46,7 @@ function restoreButton(button,word){
  button.classList.remove("is-listening");
  button.textContent="🎙️";
  button.setAttribute("aria-label","Practicar pronunciación de "+word);
- button.title="Comparación aproximada de la transcripción del navegador; no mide cada fonema.";
+ button.title="Practicar pronunciación: comprobación aproximada mediante reconocimiento de voz.";
 }
 function stopActive(){
  if(!active)return;
@@ -62,7 +62,7 @@ function practice(button){
  if(!word){setFeedback(feedback,"No se pudo identificar la palabra que debes practicar.");return;}
  const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!Recognition){
-  setFeedback(feedback,"Este navegador no admite reconocimiento de voz. Escucha el modelo y repite la palabra en voz alta.");
+  setFeedback(feedback,"Este navegador no admite reconocimiento de voz. Puedes escuchar y repetir la palabra.");
   return;
  }
  stopActive();
@@ -78,21 +78,18 @@ function practice(button){
  button.textContent="●";
  button.setAttribute("aria-label","Escuchando tu pronunciación");
  button.title="Escuchando en polaco";
- setFeedback(feedback,"Escuchando… Di la palabra. La comparación se basa en la transcripción del navegador, no en una medición fonética completa.");
+ setFeedback(feedback,"Escuchando… Pronuncia la palabra.");
  recognition.onresult=event=>{
   if(active!==session)return;
-  const alternatives=Array.from(event.results?.[0]||[])
-   .map(item=>({transcript:String(item.transcript||"").trim(),confidence:Number.isFinite(item.confidence)?item.confidence:null}))
-   .filter(item=>item.transcript)
-   .map(item=>({...item,comparison:compare(word,item.transcript)}));
-  if(!alternatives.length){
+  // El navegador ordena las alternativas por confianza. Usar una alternativa
+  // secundaria para dar un acierto puede generar falsos positivos.
+  const primary=event.results?.[0]?.[0];
+  const transcript=String(primary?.transcript||"").trim();
+  if(!transcript){
    setFeedback(feedback,"No he podido entender la respuesta. Inténtalo otra vez.",false);
    return;
   }
-  const accepted=alternatives.filter(item=>item.comparison.correct)
-   .sort((a,b)=>(b.confidence??0)-(a.confidence??0));
-  const ranked=accepted.length?accepted:alternatives.sort((a,b)=>b.comparison.similarity-a.comparison.similarity||(b.confidence??0)-(a.confidence??0));
-  const best=ranked[0];
+  const best={transcript,comparison:compare(word,transcript)};
   const wordId=button.dataset.wordId||"";
   const growth=window.CzeAmigoGrowth;
   let savedForReview=false;
@@ -102,20 +99,20 @@ function practice(button){
    savedForReview=Boolean(growth?.recordMistake?.(wordId,word,"pronunciation"));
   }
   setFeedback(feedback,best.comparison.correct
-   ?"¡Muy bien! ✓ El navegador ha reconocido la palabra. Esta comprobación es aproximada."
-   :"He entendido: «"+best.transcript+"». El reconocimiento puede equivocarse; escucha el modelo y vuelve a intentarlo."+(savedForReview?" La añadiré a tu repaso personal.":""),best.comparison.correct);
+   ?"¡Muy bien! ✓"
+   :"He oído «"+best.transcript+"». Inténtalo otra vez."+(savedForReview?" La añadiré a tu repaso personal.":""),best.comparison.correct);
  };
  recognition.onnomatch=()=>{
-  if(active===session)setFeedback(feedback,"No he reconocido la palabra. Escucha el modelo y vuelve a intentarlo.",false);
+  if(active===session)setFeedback(feedback,"No he reconocido la palabra. Inténtalo otra vez.",false);
  };
  recognition.onerror=event=>{
   if(active!==session)return;
   const messages={
-   "not-allowed":"No hay permiso para usar el micrófono. Actívalo en los permisos del navegador.",
-   "service-not-allowed":"El servicio de reconocimiento de voz no está permitido en este navegador.",
+   "not-allowed":"Permite el acceso al micrófono en tu navegador.",
+   "service-not-allowed":"El reconocimiento de voz no está disponible.",
    "no-speech":"No he detectado voz. Inténtalo otra vez.",
    "audio-capture":"No encuentro un micrófono disponible.",
-   "network":"El reconocimiento necesita conexión y ha fallado la comunicación.",
+   "network":"Falló el reconocimiento. Comprueba tu conexión.",
    "language-not-supported":"Este navegador no dispone de reconocimiento para polaco (pl-PL).",
    "aborted":"La escucha se ha detenido."
   };
