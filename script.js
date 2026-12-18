@@ -2542,7 +2542,7 @@ if ("speechSynthesis" in window && typeof window.speechSynthesis.addEventListene
 function resetPolishAudioButton(button, text) {
   if (!button) return;
   button.disabled = false;
-  button.textContent = "🔊";
+  button.textContent = "▶";
   button.setAttribute("aria-label", "Escuchar en polaco: " + text);
 }
 
@@ -2587,7 +2587,7 @@ function playPiperVocabularyAudio(text, button) {
       });
     } else {
       activePolishAudio.pause();
-      button.textContent = "🔊";
+      button.textContent = "▶";
       button.setAttribute("aria-label", "Reanudar audio en polaco: " + text);
     }
     return;
@@ -2645,7 +2645,7 @@ function playPiperVocabularyAudio(text, button) {
     });
     audio.addEventListener("pause", () => {
       if (activePolishAudio === audio && !audio.ended) {
-        button.textContent = "🔊";
+        button.textContent = "▶";
         button.setAttribute("aria-label", "Reanudar audio en polaco: " + text);
       }
     });
