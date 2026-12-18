@@ -4123,14 +4123,18 @@ document.addEventListener("click", event => {
 
 function renderInteractiveVocabularyScene(vocabulary, sceneLabel) {
   if (!Array.isArray(vocabulary) || !vocabulary.length) return "";
-  // Las combinaciones de dos letras y algunas consonantes aisladas no deben
-  // enviarse solas al sintetizador: el móvil puede deletrearlas como nombres
-  // de letras. Reproducimos una palabra polaca real que contiene el sonido.
-  const phonemeAudioExamples = {
-    "cz":"czas", "sz":"szkoła", "rz":"żaba", "ch":"chleb",
-    "dz":"dzisiaj", "dź":"dzień", "dż":"dżem", "ń":"koń"
+  const isolatedSounds = {
+    "cz": { ipa: "t͡ʂ", id: "4400", description: "Africada retrofleja sorda" },
+    "sz": { ipa: "ʂ", id: "4300", description: "Fricativa retrofleja sorda" },
+    "rz": { ipa: "ʐ", id: "4301", description: "Fricativa retrofleja sonora" },
+    "ż": { ipa: "ʐ", id: "4301", description: "Mismo fonema que RZ" },
+    "ch": { ipa: "x", id: "6300", description: "Fricativa velar sorda" },
+    "h": { ipa: "x", id: "6300", description: "En polaco estándar, mismo fonema que CH" },
+    "dz": { ipa: "d͡z", id: "3401", description: "Africada alveolar sonora" },
+    "dź": { ipa: "d͡ʑ", id: "5411", description: "Africada alveolopalatal sonora" },
+    "dż": { ipa: "d͡ʐ", id: "4401", description: "Africada retrofleja sonora" }
   };
-  const usePhonemeExamples = String(sceneLabel || "").startsWith("a0-");
+  const useIsolatedSounds = String(sceneLabel || "").startsWith("a0-");
   return '<section class="section-block visual-vocabulary-section"><div class="section-heading"><span class="eyebrow">DESCUBRE TOCANDO</span><h2>Explora las palabras</h2><p>Toca cada ilustración para descubrir su significado y escuchar cómo se pronuncia.</p></div><div class="visual-word-grid">' +
     vocabulary.map((word, index) => {
       const id = escapeVisualWord(sceneLabel + "-" + index);
@@ -4138,15 +4142,19 @@ function renderInteractiveVocabularyScene(vocabulary, sceneLabel) {
       const meaning = escapeVisualWord(word.meaning);
       const pronunciation = escapeVisualWord(word.pronunciation || "");
       const normalizedWord = String(word.word || "").normalize("NFC").toLocaleLowerCase("pl-PL");
-      const audioExample = usePhonemeExamples ? (phonemeAudioExamples[normalizedWord] || word.word) : word.word;
-      const audioText = escapeVisualWord(audioExample);
-      const audioLabel = audioExample !== word.word
-        ? "Escuchar una palabra de ejemplo en polaco: " + audioExample
-        : "Escuchar en polaco: " + word.word;
+      const phoneme = useIsolatedSounds ? isolatedSounds[normalizedWord] : null;
+      const audioControl = phoneme
+        ? '<button type="button" class="phoneme-isolated-button" data-phoneme-page="' + phoneme.id +
+          '" aria-label="Escuchar el sonido aislado ' + escapeVisualWord(phoneme.ipa) +
+          '" title="Grabación de fonema aislado, tres locutores">▶ <span>Sonido aislado</span></button>'
+        : '<button type="button" class="polish-audio-button" data-polish-audio="' + polish +
+          '" aria-label="Escuchar en polaco" title="Reproducir audio en polaco">▶</button>';
       return '<article class="visual-word-card"><button type="button" class="visual-word-trigger" data-visual-toggle="' + id + '" aria-expanded="false" aria-controls="visual-detail-' + id + '">' +
         '<span class="visual-word-illustration" aria-hidden="true">' + getVisualWordIcon(word, sceneLabel) + '</span><span class="visual-word-polish">' + polish + '</span><span class="visual-word-hint">Toca para descubrir</span></button>' +
-        '<div class="visual-word-detail" id="visual-detail-' + id + '" hidden><strong>' + meaning + '</strong><span>Pronunciación: ' + pronunciation + '</span><button type="button" class="polish-audio-button" data-polish-audio="' + audioText + '" aria-label="' + escapeVisualWord(audioLabel) + '" title="' + escapeVisualWord(audioLabel) + '">▶</button></div></article>';
-    }).join("") + '</div></section>';
+        '<div class="visual-word-detail" id="visual-detail-' + id + '" hidden><strong>' + meaning + '</strong><span>Pronunciación: ' + pronunciation + '</span>' +
+        (phoneme ? '<span class="phoneme-ipa">IPA [' + phoneme.ipa + '] · ' + phoneme.description + '</span>' : '') +
+        audioControl + '</div></article>';
+    }).join("") + '</div><p class="phoneme-source-note">Los sonidos aislados proceden del portal académico PolFon, con grabaciones de tres locutores. <a href="https://polfon.upol.cz/?page=home" target="_blank" rel="noopener noreferrer">Conocer PolFon</a>.</p></section>';
 }
 document.addEventListener("click", event => {
   const toggle = event.target.closest("[data-visual-toggle]");
@@ -8254,3 +8262,25 @@ if (typeof window.renderVocabularyModule === "function") {
   window.renderVocabularyModule();
 }
 renderA1Module();
+
+document.addEventListener("click", event => {
+  const button = event.target.closest("[data-phoneme-page]");
+  if (!button) return;
+  event.preventDefault();
+  const url = "https://polfon.upol.cz/?sound=" + encodeURIComponent(button.dataset.phonemePage);
+  let dialog = document.getElementById("phoneme-audio-dialog");
+  if (!dialog) {
+    dialog = document.createElement("dialog");
+    dialog.id = "phoneme-audio-dialog";
+    dialog.className = "phoneme-audio-dialog";
+    dialog.innerHTML = '<div class="phoneme-dialog-head"><strong>Sonido polaco aislado</strong><button type="button" data-phoneme-close aria-label="Cerrar">✕</button></div><iframe title="Grabaciones aisladas del fonema polaco" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe><p>Elige cualquiera de los tres locutores en el reproductor del portal.</p><a class="phoneme-source-link" target="_blank" rel="noopener noreferrer">Abrir grabaciones en otra pestaña</a>';
+    document.body.appendChild(dialog);
+    dialog.querySelector("[data-phoneme-close]").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener("close", () => { const frame=dialog.querySelector("iframe"); if(frame) frame.src="about:blank"; });
+  }
+  dialog.querySelector("iframe").src = url;
+  dialog.querySelector(".phoneme-source-link").href = url;
+  if (typeof dialog.showModal === "function") dialog.showModal();
+  else window.open(url, "_blank", "noopener");
+});
