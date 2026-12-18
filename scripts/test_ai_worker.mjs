@@ -9,6 +9,7 @@ const kv = {
 };
 let upstreamMode = "success";
 let lastUpstreamBody = null;
+let lastAIRequest = null;
 const originalFetch = globalThis.fetch;
 
 globalThis.fetch = async (url, options) => {
@@ -34,7 +35,7 @@ function makeRequest({ ip = "192.0.2.10", origin = "https://heverhumo-cpu.github
   });
 }
 
-const env = { OPENAI_API_KEY: "test-secret", AI_LIMITS: kv, ALLOWED_ORIGIN: "https://heverhumo-cpu.github.io" };
+const env = { OPENAI_API_KEY: "test-secret", AI_LIMITS: kv, ALLOWED_ORIGIN: "https://heverhumo-cpu.github.io", AI: { async run(model, options) { lastAIRequest = { model, options }; return { response: JSON.stringify({ reply: "Dzień dobry! Co podać?", translation: "¡Buenos días! ¿Qué desea?", correction: "" }) }; } } };
 
 try {
   const success = await worker.fetch(makeRequest({
@@ -67,9 +68,60 @@ try {
   assert.match(lastUpstreamBody.session.instructions, /nivel B2/i);
   assert.match(lastUpstreamBody.session.instructions, /Intermedio alto/);
 
+  const chat = await worker.fetch(makeRequest({
+    ip: "192.0.2.30", path: "/api/chat",
+    body: { character: "anna", level: "A0", messages: [{ role: "user", content: "Dzień dobry." }] }
+  }), env);
+  assert.equal(chat.status, 200);
+  const chatPayload = await chat.json();
+  assert.equal(chatPayload.model, "@cf/zai-org/glm-4.7-flash");
+  const chatResult = JSON.parse(chatPayload.reply);
+  assert.equal(chatResult.reply, "Dzień dobry! Co podać?");
+  assert.equal(lastAIRequest.model, "@cf/zai-org/glm-4.7-flash");
+  assert.match(lastAIRequest.options.messages[0].content, /Principiante absoluto/);
+  assert.equal(lastAIRequest.options.messages.at(-1).content, "Dzień dobry.");
+
+  const chatContext = await worker.fetch(makeRequest({
+    ip: "192.0.2.31", path: "/api/chat",
+    body: { character: "marek", level: "B1", messages: [
+      { role: "user", content: "Cześć, pracuję na popołudniową zmianę." },
+      { role: "assistant", content: "Rozumiem. O której zaczynasz?" },
+      { role: "user", content: "Zaczynam o dwunastej." }
+    ] }
+  }), env);
+  assert.equal(chatContext.status, 200);
+  assert.match(lastAIRequest.options.messages[0].content, /Intermedio/);
+  assert.equal(lastAIRequest.options.messages.length, 4);
+
+  const invalidChat = await worker.fetch(makeRequest({
+    ip: "192.0.2.32", path: "/api/chat",
+    body: { character: "unknown", level: "A0", messages: [{ role: "user", content: "Hola" }] }
+  }), env);
+  assert.equal(invalidChat.status, 400);
+
+  for (let n = 0; n < 8; n++) {
+    const limited = await worker.fetch(makeRequest({
+      ip: "192.0.2.33", path: "/api/chat",
+      body: { character: "anna", level: "A0", messages: [{ role: "user", content: "Cześć." }] }
+    }), env);
+    assert.equal(limited.status, 200);
+  }
+  const rateLimited = await worker.fetch(makeRequest({
+    ip: "192.0.2.33", path: "/api/chat",
+    body: { character: "anna", level: "A0", messages: [{ role: "user", content: "Jeszcze raz." }] }
+  }), env);
+  assert.equal(rateLimited.status, 429);
+
+  const chatWithoutBinding = await worker.fetch(makeRequest({
+    ip: "192.0.2.34", path: "/api/chat",
+    body: { character: "anna", level: "A0", messages: [{ role: "user", content: "Cześć." }] }
+  }), { AI_LIMITS: kv, ALLOWED_ORIGIN: env.ALLOWED_ORIGIN });
+  assert.equal(chatWithoutBinding.status, 503);
+
   const frontend = await readFile(new URL("../ai-conversations.js", import.meta.url), "utf8");
-  assert.match(frontend, /value="B1"/);
-  assert.match(frontend, /value="B2"/);
+  assert.ok(frontend.includes('levels=["A0","A1","A2","B1","B2"]'));
+  assert.ok(frontend.includes('endpoint+"/api/chat"'));
+  assert.equal(frontend.includes('"/api/live"'), false);
   assert.match(frontend, /let selectedLevel="A0"/);
   assert.match(frontend, /selectedLevel=event.target.value/);
 
@@ -115,7 +167,7 @@ try {
   }), env);
   assert.equal(providerFailure.status, 502);
 
-  console.log("OK: backend GPT-Live, CORS, límites, validación y errores.");
+  console.log("OK: chat Cloudflare Workers AI, contexto, niveles, límites, CORS y backend de voz heredado.");
 } finally {
   globalThis.fetch = originalFetch;
 }
