@@ -28,7 +28,7 @@ function compare(target,heard){
  // Las palabras cortas requieren coincidencia exacta: una sola letra puede
  // cambiar por completo su significado. En palabras largas se tolera un error
  // aislado, sin confundir ł (/w/) con w (/v/).
- const maxEdits = longest <= 4 ? 0 : longest <= 11 ? 1 : Math.min(2, Math.floor(longest * 0.1));
+ const maxEdits = longest <= 7 ? 0 : longest <= 11 ? 1 : Math.min(2, Math.floor(longest * 0.1));
  const correct = edits <= maxEdits;
  return{correct,similarity,edits};
 }
