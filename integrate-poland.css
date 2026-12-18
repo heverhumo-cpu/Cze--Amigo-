@@ -32,3 +32,28 @@
 /* Fotografías documentales y mapa administrativo oficial */
 .ip-real-photo{margin:18px 0 25px}.ip-real-photo img{display:block;width:100%;max-height:430px;object-fit:cover;border-radius:18px}.ip-real-photo figcaption,.ip-map-figure figcaption{margin-top:8px;color:#6b786d;font-size:.76rem;line-height:1.55}.ip-map-figure{margin:18px 0 24px;padding:12px;border:1px solid var(--ip-line);border-radius:18px;background:#f8faf6}.ip-map-figure img{display:block;width:100%;max-height:680px;object-fit:contain;background:#fff;border-radius:12px}.ip-voivodeship-title{margin:24px 0 12px;color:#2f5138}.ip-voivodeship-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 24px}.ip-voivodeship-list article{display:flex;align-items:center;gap:11px;padding:11px 12px;border:1px solid var(--ip-line);border-radius:12px;background:#f9fbf7}.ip-voivodeship-list article>span{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:9px;background:#e8f0df;color:#456a3d;font-size:.72rem;font-weight:900}.ip-voivodeship-list strong,.ip-voivodeship-list small{display:block}.ip-voivodeship-list strong{color:#315d3e;font-size:.88rem}.ip-voivodeship-list small{margin-top:2px;color:#748075;font-size:.76rem}
 @media(max-width:520px){.ip-voivodeship-list{grid-template-columns:1fr}.ip-map-figure{padding:7px}.ip-real-photo img{max-height:300px}}
+
+/* Explorador interactivo de los 16 voivodatos */
+.ip-region-explorer{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(260px,.92fr);gap:16px;margin:22px 0}
+.ip-region-map-panel,.ip-region-details,.ip-region-picker{background:#fff;border:1px solid var(--ip-line);border-radius:20px;padding:16px;box-shadow:0 8px 24px rgba(47,73,48,.06)}
+.ip-region-map-heading{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px}
+.ip-region-map-heading strong{font-size:.98rem}.ip-region-map-heading span,.ip-map-credit{font-size:.76rem;color:var(--ip-muted)}
+.ip-region-map svg{display:block;width:100%;height:auto;max-height:430px}.ip-map-credit{display:block;line-height:1.45;margin-top:8px}
+.ip-region-details{align-self:start;min-height:320px}.ip-region-details h3{font-size:1.55rem;margin:14px 0 2px;color:var(--ip-green)}
+.ip-region-spanish{margin:0 0 14px;color:var(--ip-muted);font-weight:650}
+.ip-region-capital{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:11px 12px;background:#f4f7ef;border-radius:12px;margin:12px 0}
+.ip-region-capital span,.ip-region-facts span{display:block;color:var(--ip-muted);font-size:.75rem;font-weight:750;letter-spacing:.04em}
+.ip-region-capital strong{color:var(--ip-ink);text-align:right}.ip-region-details>p:not(.ip-region-spanish){line-height:1.6}
+.ip-region-facts{display:grid;gap:10px;margin-top:15px}.ip-region-facts>div{padding-top:10px;border-top:1px solid var(--ip-line)}
+.ip-region-facts strong{display:block;margin-top:5px;font-size:.92rem;line-height:1.5}
+.ip-region-tip{margin-top:15px;padding:12px 14px;border-radius:13px;background:#fff2e5;border:1px solid #f4dfca}.ip-region-tip p{margin:5px 0 0;line-height:1.5}
+.ip-region-picker{grid-column:1/-1}.ip-region-picker h3{margin:0 0 4px}.ip-region-picker>p{margin:0 0 13px;color:var(--ip-muted);font-size:.9rem}
+.ip-region-picker-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ip-region-picker-grid button{min-width:0;text-align:left;border:1px solid var(--ip-line);border-radius:12px;background:#f8faf5;padding:10px;cursor:pointer;transition:background .15s,border-color .15s}
+.ip-region-picker-grid button span{display:block;font-weight:800;font-size:.82rem;overflow-wrap:anywhere}
+.ip-region-picker-grid button small{display:block;color:var(--ip-muted);font-size:.72rem;margin-top:3px}
+.ip-region-picker-grid button.is-selected{background:#e8f1df;border-color:#789b62;box-shadow:inset 0 0 0 1px #789b62}
+.ip-region-picker-grid button:focus-visible{outline:3px solid rgba(83,119,180,.45);outline-offset:2px}
+.ip-region-map path.is-selected{stroke:#254c35;stroke-width:5;filter:brightness(.88)}
+@media(max-width:760px){.ip-region-explorer{grid-template-columns:1fr}.ip-region-details{min-height:0}.ip-region-picker-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ip-region-map svg{max-height:360px}}
+@media(max-width:360px){.ip-region-picker-grid button{padding:8px}.ip-region-picker-grid button span{font-size:.75rem}}
