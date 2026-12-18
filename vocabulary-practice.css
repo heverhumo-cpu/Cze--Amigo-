@@ -18,3 +18,9 @@
 .word-practice-controls .polish-audio-button{background:linear-gradient(145deg,#F0E7FF,#D8C6F2 58%,#B89DDC)!important;color:#4C3974!important;border-color:rgba(107,83,151,.22)!important}
 .word-practice-controls .word-mic-button{background:linear-gradient(145deg,#E2F8F3,#BFEADF 58%,#A4D9CD)!important;color:#1D7467!important;border-color:rgba(20,115,105,.2)!important}
 @media(max-width:520px){.word-practice-controls .polish-audio-button,.word-practice-controls .word-mic-button{width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important}}
+
+/* Audio de vocabulario: mismo botón lavanda acordado; se conserva ▶. */
+.word-practice-controls .polish-audio-button,.word-practice-controls .word-mic-button{width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;max-width:42px!important;max-height:42px!important;padding:0!important;border-radius:13px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;box-shadow:0 2px 5px rgba(55,61,72,.10),inset 0 1px 0 rgba(255,255,255,.82)!important;font-size:18px!important;line-height:1!important}
+.word-practice-controls .polish-audio-button{background:#E7DDF7!important;background-image:none!important;border:1px solid #D2C3E9!important;color:#49386D!important}
+.word-practice-controls .word-mic-button{background:#DDF5EE!important;background-image:none!important;border:1px solid #BFE6DA!important;color:#216F61!important}
+.word-practice-controls .polish-audio-button:active,.word-practice-controls .word-mic-button:active{transform:scale(.97)!important}
