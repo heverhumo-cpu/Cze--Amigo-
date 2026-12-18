@@ -4146,7 +4146,7 @@ function renderInteractiveVocabularyScene(vocabulary, sceneLabel) {
       const audioControl = phoneme
         ? '<button type="button" class="phoneme-isolated-button" data-phoneme-page="' + phoneme.id +
           '" aria-label="Escuchar el sonido aislado ' + escapeVisualWord(phoneme.ipa) +
-          '" title="Abrir grabaciones fonéticas originales">▶ <span>Reproducir fonema</span></button>'
+          '" title="Reproducir grabación fonética original">▶ <span>Reproducir fonema</span></button>'
         : '<button type="button" class="polish-audio-button" data-polish-audio="' + polish +
           '" aria-label="Escuchar en polaco" title="Reproducir audio en polaco">▶</button>';
       return '<article class="visual-word-card"><button type="button" class="visual-word-trigger" data-visual-toggle="' + id + '" aria-expanded="false" aria-controls="visual-detail-' + id + '">' +
@@ -4154,7 +4154,7 @@ function renderInteractiveVocabularyScene(vocabulary, sceneLabel) {
         '<div class="visual-word-detail" id="visual-detail-' + id + '" hidden><strong>' + meaning + '</strong><span>Pronunciación: ' + pronunciation + '</span>' +
         (phoneme ? '<span class="phoneme-ipa">IPA [' + phoneme.ipa + '] · ' + phoneme.description + '</span>' : '') +
         audioControl + '</div></article>';
-    }).join("") + '</div><p class="phoneme-source-note">Cada botón abre la ficha exacta del fonema en PolFon, con tres grabaciones aisladas de hablantes. <a href="https://polfon.upol.cz/?page=home" target="_blank" rel="noopener noreferrer">Conocer PolFon</a>.</p></section>';
+    }).join("") + '</div><p class="phoneme-source-note">Cada botón reproduce una grabación original del fonema aislado de PolFon. Si el servidor no permite la reproducción directa, abre la ficha original. <a href="https://polfon.upol.cz/?page=home" target="_blank" rel="noopener noreferrer">Conocer PolFon</a>.</p></section>';
 }
 document.addEventListener("click", event => {
   const toggle = event.target.closest("[data-visual-toggle]");
@@ -8263,24 +8263,21 @@ if (typeof window.renderVocabularyModule === "function") {
 }
 renderA1Module();
 
+let activePolFonAudio = null;
 document.addEventListener("click", event => {
   const button = event.target.closest("[data-phoneme-page]");
   if (!button) return;
   event.preventDefault();
-  const url = "https://polfon.upol.cz/?sound=" + encodeURIComponent(button.dataset.phonemePage);
-  let dialog = document.getElementById("phoneme-audio-dialog");
-  if (!dialog) {
-    dialog = document.createElement("dialog");
-    dialog.id = "phoneme-audio-dialog";
-    dialog.className = "phoneme-audio-dialog";
-    dialog.innerHTML = '<div class="phoneme-dialog-head"><strong>Sonido polaco aislado</strong><button type="button" data-phoneme-close aria-label="Cerrar">✕</button></div><iframe title="Grabaciones aisladas del fonema polaco" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe><p>Esta ficha contiene tres grabaciones del fonema aislado. Pulsa Play para escuchar cada locutor. Si no aparece aquí, ábrela en otra pestaña.</p><a class="phoneme-source-link" target="_blank" rel="noopener noreferrer">Abrir grabaciones en otra pestaña</a>';
-    document.body.appendChild(dialog);
-    dialog.querySelector("[data-phoneme-close]").addEventListener("click", () => dialog.close());
-    dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
-    dialog.addEventListener("close", () => { const frame=dialog.querySelector("iframe"); if(frame) frame.src="about:blank"; });
-  }
-  dialog.querySelector("iframe").src = url;
-  dialog.querySelector(".phoneme-source-link").href = url;
-  if (typeof dialog.showModal === "function") dialog.showModal();
-  else window.open(url, "_blank", "noopener");
+  const id = String(button.dataset.phonemePage || "").replace(/[^0-9]/g, "");
+  if (!id) return;
+  const audioUrl = "https://polfon.upol.cz/sounds/" + id + "/" + id + "_p01-a.mp3";
+  if (activePolFonAudio) { activePolFonAudio.pause(); activePolFonAudio.currentTime = 0; }
+  const audio = new Audio(audioUrl);
+  activePolFonAudio = audio;
+  button.disabled = true;
+  button.classList.add("is-playing");
+  const reset = () => { button.disabled = false; button.classList.remove("is-playing"); if (activePolFonAudio === audio) activePolFonAudio = null; };
+  audio.addEventListener("ended", reset, { once: true });
+  audio.addEventListener("error", () => { reset(); window.open("https://polfon.upol.cz/?sound=" + encodeURIComponent(id), "_blank", "noopener"); }, { once: true });
+  audio.play().catch(() => { reset(); window.open("https://polfon.upol.cz/?sound=" + encodeURIComponent(id), "_blank", "noopener"); });
 });
