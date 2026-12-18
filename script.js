@@ -1805,7 +1805,8 @@ window.CzeAmigoProgress = {
 // 24. NAVEGACIÓN
 // ==================================================
 
-// Los controles data-view se crean también después de cargar la página.\n// La navegación se delega en document para que esos botones dinámicos funcionen.
+// Los controles data-view se crean también después de cargar la página.
+// La navegación se delega en document para que esos botones dinámicos funcionen.
 
 function findScreen(screenName) {
   return Array.from(
