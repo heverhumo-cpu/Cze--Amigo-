@@ -128,7 +128,7 @@ const worker = read("service-worker.js");
 const assetsMatch = worker.match(/const ASSETS=(\[[\s\S]*?\]);/);
 if (!assetsMatch) fail("No se pudo leer la lista de precarga del service worker.");
 const assets = new Set(JSON.parse(assetsMatch[1]));
-const versionedScripts = [...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map(match => "./" + match[1]);
+const versionedScripts = [...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map(match => match[1]).filter(src => !src.startsWith("http")).map(src => "./" + src);
 for (const script of versionedScripts) {
   if (!assets.has(script)) fail("El service worker no precarga la versión actual: " + script);
 }
