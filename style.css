@@ -5802,3 +5802,14 @@ textarea:focus-visible {
   .a0-alphabet-letter { width:34px; height:42px; font-size:20px; }
   .a0-alphabet-card .polish-audio-button { width:34px; min-width:34px; height:34px; min-height:34px; }
 }
+
+
+/* Ilustración propia de respaldo para palabras sin imagen específica */
+.visual-word-illustration .vocabulary-default-art{
+ display:block;
+ width:100%;
+ height:100%;
+ max-width:100%;
+ object-fit:contain;
+ filter:drop-shadow(0 5px 8px rgba(67,85,32,.12));
+}
