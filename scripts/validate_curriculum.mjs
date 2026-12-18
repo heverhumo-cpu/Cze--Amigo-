@@ -128,6 +128,14 @@ const worker = read("service-worker.js");
 const assetsMatch = worker.match(/const ASSETS=(\[[\s\S]*?\]);/);
 if (!assetsMatch) fail("No se pudo leer la lista de precarga del service worker.");
 const assets = new Set(JSON.parse(assetsMatch[1]));
+const allAssetPaths = [...assets].map(asset => asset.replace(/^\.\//, "").split("?")[0]).filter(asset => asset && asset !== ".");
+for (const asset of allAssetPaths) {
+  if (!fs.existsSync(path.join(root, asset))) fail("El service worker intenta precargar un archivo inexistente: " + asset);
+}
+const experienceSource = read("experience.js");
+const mascotAsset = experienceSource.match(/assets\/([A-Za-z0-9._-]+\.(?:webp|png|svg|jpg))/)?.[0];
+if (mascotAsset && !fs.existsSync(path.join(root, mascotAsset))) fail("La ilustración de Álex no existe: " + mascotAsset);
+
 const versionedScripts = [...html.matchAll(/<script[^>]+src="([^"]+)"/g)].map(match => match[1]).filter(src => !src.startsWith("http")).map(src => "./" + src);
 for (const script of versionedScripts) {
   if (!assets.has(script)) fail("El service worker no precarga la versión actual: " + script);
