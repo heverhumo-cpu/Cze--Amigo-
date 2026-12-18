@@ -5,3 +5,6 @@
 .word-practice-controls .polish-audio-button{background:linear-gradient(145deg,#F7FAEF,#E6EED5);border-color:rgba(86,112,54,.18);color:#40552C}
 .word-mic-button{background:linear-gradient(135deg,#DDF7F0,#B8E9DB);border-color:rgba(20,115,105,.2);color:#145C50}
 .word-mic-button.is-listening{background:linear-gradient(135deg,#FFE9E6,#F5C7C0);color:#963E35;animation:modernMicPulse 1.6s ease-in-out infinite}
+
+/* Feedback breve y estable: evita que las tarjetas salten al mostrar el resultado. */
+.pronunciation-feedback{min-height:1.35em;line-height:1.35;overflow-wrap:anywhere}.pronunciation-feedback.is-correct{font-size:.98rem;color:#237a43;font-weight:750}.pronunciation-feedback.is-incorrect{color:#8a5148}
