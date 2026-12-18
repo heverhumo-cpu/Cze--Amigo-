@@ -1805,7 +1805,7 @@ window.CzeAmigoProgress = {
 // 24. NAVEGACIÓN
 // ==================================================
 
-const navigationLinks = document.querySelectorAll("[data-view]");
+// Los controles data-view se crean también después de cargar la página.\n// La navegación se delega en document para que esos botones dinámicos funcionen.
 
 function findScreen(screenName) {
   return Array.from(
@@ -1830,7 +1830,7 @@ function showScreen(screenName) {
 
   const navigationParent = getNavigationParent(screenName);
 
-  navigationLinks.forEach((link) => {
+  document.querySelectorAll("[data-view]").forEach((link) => {
     const isActive = link.dataset.view === navigationParent;
 
     link.classList.toggle("active", isActive);
@@ -1923,15 +1923,14 @@ window.addEventListener("popstate", event => {
 });
 
 
-navigationLinks.forEach((link) => {
-  link.addEventListener("click", (event) => {
-    const screenName = link.dataset.view;
-
-    if (!findScreen(screenName)) return;
-
-    event.preventDefault();
-    navigateTo(screenName);
-  });
+document.addEventListener("click", (event) => {
+  const target = event.target instanceof Element ? event.target : null;
+  const link = target && target.closest("[data-view]");
+  if (!link) return;
+  const screenName = link.dataset.view;
+  if (!findScreen(screenName)) return;
+  event.preventDefault();
+  navigateTo(screenName);
 });
 
 window.addEventListener("hashchange", () => {
