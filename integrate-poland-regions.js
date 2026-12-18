@@ -30,5 +30,6 @@ root.addEventListener("click",e=>{const el=e.target.closest("[data-region]");if(
 root.addEventListener("keydown",e=>{const el=e.target.closest('path[data-region]');if(el&&(e.key==="Enter"||e.key===" ")){e.preventDefault();choose(el.dataset.region,root);}});
 fetch("./assets/cultura/voivodships-interactive.svg").then(r=>{if(!r.ok)throw Error();return r.text();}).then(svg=>{const map=root.querySelector("#ip-region-map");if(!map.isConnected)return;map.innerHTML=svg;choose("pomorskie",root);}).catch(()=>{root.querySelector("#ip-region-map").textContent="No se pudo cargar el mapa. Selecciona una región en la lista.";choose("pomorskie",root);});
 }
-document.addEventListener("click",e=>{const tab=e.target.closest('[data-ip-tab="regions"]');if(!tab)return;const panel=document.querySelector("#ip-panel");if(panel)render(panel);});
+function bindRegionTab(){document.addEventListener("click",e=>{const tab=e.target.closest('[data-ip-tab="regions"]');if(!tab)return;const panel=document.querySelector("#ip-panel");if(panel)render(panel);});}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bindRegionTab,{once:true});else bindRegionTab();
 })();
