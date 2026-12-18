@@ -10,14 +10,14 @@
   "theme_color": "#E7ECD9",
   "icons": [
     {
-      "src": "assets/icons/alex-app-icon.svg?v=20261218-02",
+      "src": "assets/icons/alex-app-icon.svg?v=20261218-03",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
       "src": "alex-transparent.webp?v=20261218-01",
-      "sizes": "383x383",
+      "sizes": "any",
       "type": "image/webp",
       "purpose": "any"
     }
