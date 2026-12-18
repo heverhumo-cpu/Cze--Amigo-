@@ -127,7 +127,7 @@
  }
 
  function freezeAlexAfterGreeting(){
-  const selectors='.welcome-mascot img[src*="alex-app-icon.svg"],.eagle-companion-toggle img[src*="alex-app-icon.svg"]';
+  const selectors='.welcome-mascot img[src*="mascot-alex-flag.webp"],.eagle-companion-toggle img[src*="mascot-alex-flag.webp"]';
   const images=[...document.querySelectorAll(selectors)];
   images.forEach(img=>{
    if(img.dataset.alexFreezeBound)return;
