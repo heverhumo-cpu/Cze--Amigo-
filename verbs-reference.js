@@ -1,5 +1,6 @@
 /* CZEŚĆ AMIGO · GUÍA INTERACTIVA DE VERBOS POLACOS
-   Referencia progresiva A0–B2. Consulta y práctica sin alterar XP. */
+   Referencia progresiva A0–B2. Consulta y práctica sin alterar XP.
+   Las conjugaciones se validan en el flujo de CI del proyecto. */
 (()=>{"use strict";
 const LEVEL_KEY="cze-amigo-selected-level-v1";
 const PEOPLE=["ja","ty","on / ona / ono","my","wy","oni / one"];
