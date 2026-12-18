@@ -33,16 +33,13 @@ El módulo `poland-world.js` y su hoja `poland-world.css` reúnen diez experienc
 9. **Historias:** siete textos breves con traducción, pronunciación y preguntas de comprensión.
 10. **Reto diario:** comprensión breve con el mismo identificador de recompensa del reto del águila para impedir XP duplicados.
 
-## Conversaciones de voz con IA
+## Conversaciones con IA
 
-El módulo `ai-conversations.js` permite preparar conversaciones libres con seis personajes y niveles A0–B2 mediante GPT-Live 1.1 y WebRTC. El backend `backend/cloudflare/worker.mjs` está preparado para Cloudflare Workers y requiere:
+El módulo `ai-conversations.js` ofrece diálogos de texto abiertos con seis personajes y niveles A0–B2. Usa el modelo multilingüe `@cf/zai-org/glm-4.7-flash` de Cloudflare Workers AI, con respuesta en polaco, traducción al español y corrección cuando hace falta. La lectura en voz alta utiliza la voz polaca disponible en el navegador; no se transmite audio.
 
-- El secreto `OPENAI_API_KEY` configurado en el entorno de Cloudflare; nunca debe guardarse en el repositorio ni en el navegador.
-- La variable `ALLOWED_ORIGIN` con el origen exacto de GitHub Pages.
-- Una vinculación KV llamada `AI_LIMITS` para los límites iniciales de uso.
-- La URL del Worker configurada en `ai-config.js`.
+El backend `backend/cloudflare/worker.mjs` expone `/api/chat`, valida personaje, nivel e historial, aplica límites por IP mediante KV y utiliza el vínculo Workers AI `AI`. Requiere desplegar el Worker, vincular Workers AI como `AI`, crear un KV como `AI_LIMITS`, establecer `ALLOWED_ORIGIN=https://heverhumo-cpu.github.io` y configurar la URL pública en `ai-config.js`. No requiere una clave de OpenAI. Sigue `backend/cloudflare/SETUP.md` para activarlo.
 
-La interfaz limita cada sesión a cinco minutos y solicita consentimiento antes de transmitir el micrófono. El Worker aplica límites por IP y desactiva el almacenamiento de la sesión en el servicio. La función permanece inactiva hasta desplegar y configurar el backend. El uso de la API se factura por separado de ChatGPT; no se inicia ninguna sesión ni se incurre en ese coste mientras el endpoint siga sin configurar.
+Cloudflare publica una cuota gratuita de 10.000 Neurons al día para Workers AI en su plan Free; se comparte por cuenta y puede agotarse o cambiar. El chat no conserva el historial al cerrar o recargar la pantalla. Los mensajes se envían a Cloudflare para inferencia. El módulo permanece desconectado hasta que se configure la URL real del Worker.
 
 ## Progreso y privacidad
 
