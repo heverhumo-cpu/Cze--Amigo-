@@ -32,4 +32,5 @@ fetch("./assets/cultura/voivodships-interactive.svg").then(r=>{if(!r.ok)throw Er
 }
 function bindRegionTab(){document.addEventListener("click",e=>{const tab=e.target.closest('[data-ip-tab="regions"]');if(!tab)return;const panel=document.querySelector("#ip-panel");if(panel)render(panel);});}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bindRegionTab,{once:true});else bindRegionTab();
+document.addEventListener("error",e=>{const img=e.target;if(!(img instanceof HTMLImageElement)||!img.closest("#integrate-poland"))return;const holder=img.closest("figure")||img.parentElement;if(!holder)return;holder.classList.add("ip-image-unavailable");img.hidden=true;if(!holder.querySelector(".ip-image-fallback")){const note=document.createElement("span");note.className="ip-image-fallback";note.textContent="Fotografía temporalmente no disponible. Consulta su ficha de origen.";holder.appendChild(note);}},true);
 })();
