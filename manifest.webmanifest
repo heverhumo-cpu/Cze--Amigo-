@@ -10,13 +10,7 @@
   "theme_color": "#E7ECD9",
   "icons": [
     {
-      "src": "assets/icons/alex-app-icon.svg?v=20261218-05",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    },
-    {
-      "src": "alex-transparent.webp?v=20261218-01",
+      "src": "assets/mascot-alex-flag.webp?v=20261218-07",
       "sizes": "any",
       "type": "image/webp",
       "purpose": "any"
