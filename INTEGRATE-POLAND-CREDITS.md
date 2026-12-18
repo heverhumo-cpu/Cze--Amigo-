@@ -1,27 +1,25 @@
 # Créditos y licencias · Intégrate a Polonia
 
-Las fotografías se muestran desde Wikimedia Commons y sus servidores de medios. En esta versión no se han copiado físicamente al repositorio; se conservan las fichas de origen y las licencias para atribución.
+Las fotografías y el mapa se cargan desde Wikimedia Commons mediante sus páginas de archivo. No se presentan ilustraciones generadas como si fueran fotografías documentales.
 
-1. **Jan Matejko**, *Constitución del 3 de mayo de 1791* (1891). Dominio público por antigüedad de la obra. https://commons.wikimedia.org/wiki/File:Konstytucja_3_Maja_1791.jpg
-2. **Marian Grabski**, fotografía de un soldado del Ejército Nacional en el Levantamiento de Varsovia (1944). Dominio público según ficha de Commons. https://commons.wikimedia.org/wiki/File:Warsaw_uprising_456789123.jpg
-3. **Gerda Arendt**, vista de Gdańsk hacia el casco antiguo (2025). CC0 1.0. https://commons.wikimedia.org/wiki/File:View_of_Gda%C5%84sk,_towards_Old_Town.jpg
-4. **Piotr Bart**, águila blanca histórica (1955–1980). Dominio público como símbolo oficial; pueden existir restricciones legales independientes sobre el uso de símbolos nacionales. https://commons.wikimedia.org/wiki/File:Polish_White_Eagle_(1955-1980).svg
+## Fotografías y mapa
+
+1. **Gerda Arendt**, *View of Gdańsk, towards Old Town*. CC0 1.0. https://commons.wikimedia.org/wiki/File:View_of_Gda%C5%84sk,_towards_Old_Town.jpg
+2. **Lotse8**, *Wawel Castle Krakow*. CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Wawel_Castle_Krakow.jpg
+3. **Jan Matejko**, *Konstytucja 3 Maja 1791* (1891). Obra de dominio público. https://commons.wikimedia.org/wiki/File:Konstytucja_3_Maja_1791.jpg
+4. **AgataP1912**, *Polish Folk Dancer* (2017). CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Polish_Folk_Dancer.jpg
+5. **Mahanga**, *Polish pierogi - meat and potato* (2009). CC BY 3.0. https://commons.wikimedia.org/wiki/File:Polish_pierogi_-_meat_and_potato.jpg
+6. **Ethan Doyle White**, *The Chopin Monument in Warsaw* (2019). CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:The_Chopin_Monument_in_Warsaw.jpg
+7. **Tomasz "odder" Kozłowski**, *Wojewodztwa.svg*, mapa administrativa de los 16 voivodatos. Licencias Creative Commons Attribution-ShareAlike y GNU FDL indicadas en la ficha. https://commons.wikimedia.org/wiki/File:Wojewodztwa.svg
+8. **Marek Ślusarczyk (Tupungato)**, *Tatra Mountains, Poland* (2003). Atribución requerida; consultar condiciones en la ficha. https://commons.wikimedia.org/wiki/File:Tatra_Mountains,_Poland.jpg
 
 ## Fuentes de contenido
+
 - Ministerio de Asuntos Exteriores de Polonia: https://www.gov.pl/web/diplomacy/national-independence-day
 - Oficina para Extranjeros, cronología: https://www.gov.pl/attachment/f54d5abd-e8a2-43b1-a615-16f49b13378c#page=6
 - Senado de Polonia, Constitución, artículo 28: https://www.senat.gov.pl/en/about-the-senate/konstytucja/chapter-i/
 - Portal educativo nacional, símbolos e himno: https://zpe.gov.pl/a/polskie-symbole-narodowe/DYsZTMZx8
 
-## Ilustraciones originales alojadas en el repositorio
-Las siguientes ilustraciones SVG fueron creadas para Cześć Amigo y se sirven desde la propia carpeta `assets/cultura/`. No son fotografías documentales ni pretenden representar documentos históricos:
-- `polonia-portada.svg`: escena urbana inspirada en la arquitectura portuaria del Báltico.
-- `wawel-ilustracion.svg`: interpretación ilustrada del castillo de Wawel.
-- `tradiciones-folk.svg`: personaje y motivos folclóricos originales.
-- `gastronomia.svg`: ilustración de pierogi y productos de mesa.
-- `polonia-regiones.svg`: esquema educativo no administrativo de regiones.
-- `musica-folk.svg`: composición gráfica sobre música y baile popular.
-- `aguila-ilustrada.svg`: águila original de Cześć Amigo; no es el escudo oficial polaco.
+## Ilustración propia
 
-## Fotografías documentales
-Las fotografías de archivo y las fotos de lugares reales deben incorporarse como archivos locales únicamente después de descargar y verificar sus fichas de autoría y licencia. El entorno de edición de esta sesión no permitió transferir los binarios originales de Wikimedia Commons al repositorio; por eso esta ampliación utiliza ilustraciones locales en vez de presentar imágenes externas como si estuvieran alojadas en GitHub.
+- `aguila-ilustrada.svg`: águila original de Cześć Amigo; no es el escudo oficial polaco.
