@@ -4,12 +4,24 @@ import vm from "node:vm";
 import path from "node:path";
 const root=process.cwd();
 const source=fs.readFileSync(path.join(root,"learning-communication.js"),"utf8");
+const navigation=fs.readFileSync(path.join(root,"script.js"),"utf8");
+const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
+const serviceWorker=fs.readFileSync(path.join(root,"service-worker.js"),"utf8");
 const manifest=JSON.parse(fs.readFileSync(path.join(root,"assets/audio/vocabulary-manifest.json"),"utf8"));
 const document={addEventListener(){},querySelectorAll(){return[]},querySelector(){return null}};
 const window={addEventListener(){}};
 vm.runInNewContext(source,{window,document,console,fetch:()=>{},Map,Set,Math,String,Array,Object,Number,RegExp});
 const api=window.CzeAmigoCommunicationLab;
 assert.ok(api,"El motor de comunicación debe exponer su API de prueba.");
+for(const mode of ["repeat","free","daily"]){
+ assert.ok(source.includes(`data-speech-feedback="${mode}"`),"Cada práctica oral debe tener su propio panel de resultados: "+mode);
+}
+assert.ok(source.includes("rec.interimResults=true"),"El micrófono debe mostrar resultados parciales mientras escucha.");
+assert.ok(source.includes('data-comm-action="speak-stop"'),"La persona debe poder detener manualmente la escucha.");
+assert.ok(navigation.includes('target.closest("[data-view]")'),"La navegación debe admitir botones data-view creados dinámicamente.");
+assert.ok(!navigation.includes("const navigationLinks = document.querySelectorAll"),"La navegación no debe depender de una lista estática de enlaces.");
+assert.ok(html.includes("learning-communication.js?v=20261218-06"),"La página debe cargar la versión actual del laboratorio oral.");
+assert.ok(serviceWorker.includes("learning-communication.js?v=20261218-06"),"El service worker debe precargar la versión actual del laboratorio oral.");
 assert.equal(typeof api.getDailyChallenge,"function","Debe ofrecer retos diarios deterministas.");
 assert.equal(typeof api.countConsecutiveDays,"function","Debe calcular rachas de práctica.");
 const fixedDate=new Date(2026,11,18,12,0,0);
