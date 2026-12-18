@@ -30,3 +30,8 @@
 .story-feedback{font-size:.9rem;color:#526B39;margin:4px 0 0;min-height:1.2em}
 .story-score{font-weight:800;color:#38542E;margin-top:12px}
 @media(max-width:620px){.story-reading,.story-library-head,.story-vocabulary,.story-quiz{padding:14px}.story-text{font-size:1rem;line-height:1.8}.story-actions>*{width:100%}.story-meta{font-size:.8rem}}
+
+.story-audio-button{min-height:46px;padding:0 19px;border-radius:999px;background:linear-gradient(135deg,#DDF7F0,#B8E9DB);border:1px solid rgba(20,115,105,.2);color:#145C50;box-shadow:0 4px 11px rgba(20,92,80,.1),inset 0 1px 0 rgba(255,255,255,.85);transition:transform .18s ease,box-shadow .18s ease}
+.story-audio-button:hover{transform:translateY(-2px);box-shadow:0 7px 16px rgba(20,92,80,.15)}
+.story-audio-button:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){.story-audio-button{transition:none}}
