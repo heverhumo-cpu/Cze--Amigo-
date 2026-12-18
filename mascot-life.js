@@ -79,7 +79,7 @@
     <small class="alex-companion-tip">Tócame cuando quieras para practicar.</small>
    </section>
    <button type="button" class="eagle-companion-toggle is-idle" aria-controls="alex-companion-panel" aria-expanded="false" aria-label="Hablar con Álex">
-    <img src="alex-transparent.webp?v=20261218-01" alt="" draggable="false"><span class="alex-companion-dot" aria-hidden="true"></span>
+    <img src="assets/icons/alex-app-icon.svg?v=20261218-02" alt="" draggable="false"><span class="alex-companion-dot" aria-hidden="true"></span>
    </button>`;
   document.body.append(root);
   toggle=$(".eagle-companion-toggle",root);bubble=$(".eagle-companion-bubble",root);
