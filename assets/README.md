@@ -17,7 +17,7 @@ evitar que la interfaz duplique textos o iconos. No se alteró el contenido ilus
 - polish-weather-rain.webp
 - polish-calendar-day.webp
 - polish-clock-time.webp
-- mascot-alex-flag.webp
+- alex-full-body.webp
 - vocab-coffee.webp
 - vocab-house.webp
 - vocab-train.webp
@@ -33,7 +33,4 @@ evitar que la interfaz duplique textos o iconos. No se alteró el contenido ilus
 - vocab-shopping.webp
 - vocab-wordbook.webp
 
-Formato: WebP, calidad 88. Los archivos están listos para copiarse a
-`assets/illustrations/` en el repositorio. La conexión de GitHub disponible en
-esta sesión permite editar archivos de texto, pero no adjuntar directamente
-archivos binarios; por eso este paquete no se ha publicado todavía en GitHub.
+Álex es la mascota oficial actual de Cześć Amigo. La ilustración anterior se ha retirado del código.
