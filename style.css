@@ -5931,3 +5931,121 @@ textarea:focus-visible {
  .audio-play-button,.polish-audio-button,.mission-audio-button,.story-audio-button,.comm-audio,
  .mission-mic-button,.word-mic-button,.comm-mic-start,.comm-mic-stop{transition:none;animation:none}
 }
+
+
+/* CZEŚĆ AMIGO · CONTROLES PLANOS, ESTILO APP MÓVIL · 2026-12-18 */
+.audio-play-button,
+.polish-audio-button,
+.mission-audio-button,
+.story-audio-button,
+.comm-audio {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:42px;
+  min-width:42px;
+  height:42px;
+  min-height:42px;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  background:#EAF0D9;
+  color:#536B35;
+  box-shadow:none;
+  font:inherit;
+  font-size:19px;
+  font-weight:700;
+  line-height:1;
+  cursor:pointer;
+  transition:background-color .16s ease,color .16s ease,transform .16s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.audio-play-button:hover,
+.polish-audio-button:hover,
+.mission-audio-button:hover,
+.story-audio-button:hover,
+.comm-audio:hover {
+  background:#DDE8C5;
+  color:#40572A;
+  box-shadow:none;
+  transform:none;
+}
+.audio-play-button:active,
+.polish-audio-button:active,
+.mission-audio-button:active,
+.story-audio-button:active,
+.comm-audio:active { transform:scale(.94); }
+.audio-play-button:disabled,
+.polish-audio-button:disabled,
+.mission-audio-button:disabled,
+.story-audio-button:disabled,
+.comm-audio:disabled { opacity:.5; box-shadow:none; transform:none; }
+
+.mission-mic-button,
+.word-mic-button,
+.comm-mic-start,
+.comm-mic-stop {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-height:44px;
+  padding:0 17px;
+  border:0;
+  border-radius:999px;
+  background:#DDF2EB;
+  color:#286B5D;
+  box-shadow:none;
+  font:inherit;
+  font-size:13px;
+  font-weight:750;
+  cursor:pointer;
+  transition:background-color .16s ease,color .16s ease,transform .16s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.word-mic-button {
+  width:44px;
+  min-width:44px;
+  height:44px;
+  min-height:44px;
+  padding:0;
+  border-radius:50%;
+  font-size:18px;
+}
+.mission-mic-button { width:100%; background:#DDF2EB; color:#286B5D; }
+.comm-mic-stop { background:#FBE8E3; color:#B45B4D; }
+.mission-mic-button:hover,
+.word-mic-button:hover,
+.comm-mic-start:hover { background:#CDE9DF; color:#205B50; box-shadow:none; transform:none; }
+.comm-mic-stop:hover { background:#F6DAD3; color:#A34C40; box-shadow:none; transform:none; }
+.mission-mic-button:active,
+.word-mic-button:active,
+.comm-mic-start:active,
+.comm-mic-stop:active { transform:scale(.97); }
+.word-mic-button.is-listening,
+.comm-mic-start.is-listening,
+.comm-mic-start:disabled {
+  background:#F9E2DE;
+  color:#B44F45;
+  box-shadow:none;
+  animation:flatMicPulse 1.5s ease-in-out infinite;
+}
+@keyframes flatMicPulse {
+  50% { background:#F3CBC5; }
+}
+.mission-mic-button:disabled,
+.word-mic-button:disabled,
+.comm-mic-start:disabled { opacity:.65; box-shadow:none; }
+.audio-play-button:focus-visible,
+.polish-audio-button:focus-visible,
+.mission-audio-button:focus-visible,
+.story-audio-button:focus-visible,
+.comm-audio:focus-visible,
+.mission-mic-button:focus-visible,
+.word-mic-button:focus-visible,
+.comm-mic-start:focus-visible,
+.comm-mic-stop:focus-visible { outline:2px solid #6B8C54; outline-offset:3px; }
+@media(prefers-reduced-motion:reduce) {
+ .audio-play-button,.polish-audio-button,.mission-audio-button,.story-audio-button,.comm-audio,
+ .mission-mic-button,.word-mic-button,.comm-mic-start,.comm-mic-stop { transition:none; animation:none; }
+}
