@@ -35,7 +35,8 @@ const MODULE_SCREENS = {
   "curso-a0": "cursos",
   "curso-a1": "cursos",
   "placement-test": "cursos",
-  laboratorio: "laboratorio"
+  laboratorio: "laboratorio",
+  "integrate-poland": "pasaporte"
 };
 
 const AVAILABLE_LEVELS = ["A0", "A1", "A2", "B1", "B2"];
@@ -3970,7 +3971,7 @@ if (!showScreen(normalizedInitialScreen)) {
 
 // ==================================================
 // FIN DEL MOTOR CZEŚĆ AMIGO
-// VERSIÓN 6
+// VERSIÓN 6.1 · CULTURA
 // ==================================================
 
 /* LÁMINAS VISUALES INTERACTIVAS COMPARTIDAS POR A0 Y A1 */
