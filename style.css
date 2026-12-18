@@ -6051,8 +6051,7 @@ textarea:focus-visible {
 }
 
 /* CZEŚĆ AMIGO · FONEMAS AISLADOS */
-.phoneme-isolated-button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:#EAF0D9;color:#536B35;box-shadow:none;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
-.phoneme-isolated-button span{font-size:12px}
+.phoneme-isolated-button{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:#EAF0D9;color:#536B35;box-shadow:none;font:inherit;font-size:17px;font-weight:700;cursor:pointer}
 .phoneme-ipa{display:block;color:#66745B;font-size:12px}
 .phoneme-source-note{font-size:12px;color:#75806D;margin-top:12px}
 .phoneme-source-note a,.phoneme-source-link{color:#386D8C;text-decoration:underline}
