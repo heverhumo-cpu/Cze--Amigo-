@@ -6,11 +6,11 @@
 
 - Titular legal: **Hever Humo Meta**, persona física residente en Polonia.
 - Nombre comercial/producto: Cześć Amigo.
-- Dirección postal profesional para comunicaciones legales: **[PENDIENTE: designar una dirección profesional o servicio postal válido antes de publicar]**.
+- Dirección postal profesional para comunicaciones legales: **Reduta Miś 2/18, 80-743 Gdańsk, Polonia**.
 - Correo de privacidad: **afuegomedio7@gmail.com**
 - Delegado de protección de datos: **[PENDIENTE: determinar si aplica; no inventar uno]**
 
-La dirección residencial anterior se ha retirado de la versión actual del documento público. No volver a incluirla. NEXPLO es el nombre previsto para una futura empresa matriz, pero no se ha confirmado su constitución ni que sea el responsable. No atribuirle el tratamiento hasta verificarlo.
+NEXPLO es el nombre previsto para una futura empresa matriz, pero no se ha confirmado su constitución ni que sea el responsable. No atribuirle el tratamiento hasta verificarlo.
 
 ## 2. Qué datos puede tratar la aplicación
 
