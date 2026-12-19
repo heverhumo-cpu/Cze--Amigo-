@@ -2,6 +2,7 @@ package com.heverhumo.cesciamigo.missions
 
 import com.heverhumo.cesciamigo.R
 
+import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
@@ -16,6 +17,7 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -94,7 +96,7 @@ fun MissionsScreen(modifier: Modifier = Modifier) {
                 }
                 val elevation by animateDpAsState(if (active?.id == mission.id) 8.dp else 3.dp, label = "mission-card-elevation")
                 Card(
-                    modifier = Modifier.fillMaxWidth().clickable { active = mission; step = 0 },
+                    modifier = Modifier.fillMaxWidth().animateContentSize().clickable { active = mission; step = 0 },
                     shape = RoundedCornerShape(22.dp),
                     border = BorderStroke(1.dp, Color(0xFF687B35).copy(alpha = .10f)),
                     elevation = CardDefaults.cardElevation(defaultElevation = elevation),
@@ -109,7 +111,7 @@ fun MissionsScreen(modifier: Modifier = Modifier) {
                         Image(
                             painter = painterResource(imageRes),
                             contentDescription = mission.title,
-                            modifier = Modifier.size(88.dp),
+                            modifier = Modifier.size(88.dp).clip(RoundedCornerShape(16.dp)),
                             contentScale = ContentScale.Crop
                         )
                         Icon(if (done) Icons.Default.CheckCircle else Icons.Default.PlayArrow, contentDescription = null, tint = Color(0xFF687B35))
