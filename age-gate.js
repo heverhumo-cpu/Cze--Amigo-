@@ -1,7 +1,7 @@
 /* Cześć Amigo · Declaración de edad mínima */
 (() => {
   "use strict";
-  const KEY = "cze-amigo-age-16-v1";
+  const KEY = "ca-age-16-v1";
   const gate = document.getElementById("age-gate");
   if (!gate) return;
   const yes = document.getElementById("age-gate-yes");
