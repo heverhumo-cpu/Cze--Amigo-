@@ -59,8 +59,13 @@ fun CzescAmigoApp() {
         ) { padding ->
             when (selected) {
                 "Inicio" -> HomeScreen(Modifier.padding(padding), progress.xp, onNavigate = { selected = it })
-                "Cursos" -> if (showStarterLesson) StarterLessonScreen(Modifier.padding(padding), progress.completedLessons.contains(StarterLessons.a0Greetings.id), progressStore) { showStarterLesson = false }
-                    else -> CoursesScreen(Modifier.padding(padding)) { showStarterLesson = true }
+                "Cursos" -> {
+                    if (showStarterLesson) {
+                        StarterLessonScreen(Modifier.padding(padding), progress.completedLessons.contains(StarterLessons.a0Greetings.id), progressStore) { showStarterLesson = false }
+                    } else {
+                        CoursesScreen(Modifier.padding(padding)) { showStarterLesson = true }
+                    }
+                }
                 "Misiones" -> SectionScreen("Misiones", "Aprende polaco en situaciones reales.", listOf("Un café en Polonia", "Buscando vivienda", "Un viaje en tren", "Tu primer día de trabajo"), Modifier.padding(padding))
                 "Pasaporte" -> SectionScreen("Pasaporte de Polonia", "Explora el país y consigue sellos al aprender.", listOf("Gdańsk · Costa báltica", "Warszawa · Capital", "Kraków · Historia", "Wrocław · Cultura"), Modifier.padding(padding))
                 else -> SectionScreen("Mi perfil", "Tu progreso se guarda localmente en este dispositivo.", listOf("XP: ${progress.xp}", "Lecciones completadas: ${progress.completedLessons.size}", "Preferencias", "Privacidad y cuenta"), Modifier.padding(padding))
