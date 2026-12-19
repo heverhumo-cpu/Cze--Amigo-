@@ -15,7 +15,9 @@ Estado: documento interno de trabajo. No es una certificación legal ni de segur
 - SpeechRecognition del navegador se usa en prácticas de micrófono. Su proveedor y tratamiento pueden depender del navegador/dispositivo; no afirmar que el audio siempre permanece en el teléfono.
 - El SDK de Supabase se carga desde jsDelivr; el código de cuenta conserva una alternativa unpkg. Hay dependencia de terceros para el arranque del login.
 - Se añadió un control de entrada por declaración de edad mínima de 16 años. No recoge fecha de nacimiento ni documentos y no es una verificación de identidad/edad resistente a manipulación.
-- La Edge Function `delete-account` figura ACTIVE, versión 1 y `verify_jwt: true`. El código valida el JWT y elimina el usuario autenticado mediante la API administrativa. La FK `user_progress_user_id_fkey` usa `ON DELETE CASCADE`. Falta comprobar que el secreto `SUPABASE_SERVICE_ROLE_KEY` esté configurado y completar la prueba E2E con una cuenta QA desechable.
+- La Edge Function `delete-account` figura ACTIVE, versión 1 y `verify_jwt: true`. El código valida el JWT y elimina el usuario autenticado mediante la API administrativa. La relación `user_progress_user_id_fkey` usa `ON DELETE CASCADE` según la verificación previa. No se pudo confirmar la presencia/validez de `SUPABASE_SERVICE_ROLE_KEY` ni ejecutar una prueba E2E con cuenta QA; por tanto, el borrado de cuenta no debe anunciarse como probado.
+- Verificación de esta revisión (19-12-2026): proyecto Supabase `ACTIVE_HEALTHY`, región `eu-central-1`; advisors actuales de seguridad, rendimiento y salud completados sin findings (`issues: []`). La consulta actual de filas de `user_progress` devolvió 0. Esto no sustituye pruebas funcionales ni auditoría independiente.
+- PR #93 está fusionado y restaura la dirección postal de contacto autorizada por el titular. En los borradores se etiqueta como dirección postal de contacto, no como domicilio profesional.
 - El procedimiento de borrado local del dispositivo es distinto del borrado de cuenta/sincronización.
 - No se detectó integración de AdSense, CMP, analítica ni pagos en los archivos revisados. No activar estas funciones sin revisión y avisos adecuados.
 - El README documenta que el reconocimiento de voz compara transcripciones aproximadas y no certifica pronunciación; los certificados internos no son titulaciones oficiales.
@@ -29,7 +31,7 @@ Estado: documento interno de trabajo. No es una certificación legal ni de segur
 5. **Micrófono:** mantener aviso contextual de que el reconocimiento de voz depende del navegador y puede procesar audio mediante un proveedor remoto; ofrecer alternativa táctil.
 6. **Menores:** la auto-declaración de 16 años no es verificación robusta. Evaluar edad, consentimiento y condiciones contractuales para cada mercado.
 7. **Calidad y accesibilidad:** pruebas manuales en Android/iOS, teclado, lector de pantalla, contraste, fallos de red, restauración de progreso y recuperación ante errores.
-8. **Dirección en repositorio público:** revisar si se desea mantener una dirección residencial en documentación pública; sustituirla por un domicilio profesional o servicio postal válido antes de publicar documentos legales definitivos.
+8. **Dirección y titularidad:** el titular autorizó publicar la dirección postal de contacto incluida en los borradores. Confirmar que puede recibir comunicaciones legales en esa dirección y que el domicilio indicado es exacto. No describirla como domicilio profesional sin que lo sea.
 9. **Distribución y monetización:** mantener PWA como canal principal. No publicar ficha comercial, activar anuncios ni cobrar suscripciones hasta cerrar los puntos legales, fiscales, de consentimiento y pruebas.
 
 ## Criterio de salida
