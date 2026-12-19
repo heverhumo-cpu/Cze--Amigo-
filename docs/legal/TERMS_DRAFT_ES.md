@@ -6,10 +6,10 @@
 
 Titular previsto: **Hever Humo Meta**, persona física residente en Polonia.  
 Producto: **Cześć Amigo**, servicio educativo independiente.  
-Dirección postal profesional para comunicaciones legales: **[PENDIENTE: designar una dirección profesional o servicio postal válido antes de publicar]**.  
+Dirección postal profesional para comunicaciones legales: **Reduta Miś 2/18, 80-743 Gdańsk, Polonia**.  
 Correo de soporte: **afuegomedio7@gmail.com**.
 
-La dirección residencial anterior se ha retirado de la versión actual del documento público. No volver a incluirla. NEXPLO es un nombre previsto para una futura empresa matriz; no es actualmente el titular ni una entidad que deba figurar como parte contractual.
+NEXPLO es un nombre previsto para una futura empresa matriz; no es actualmente el titular ni una entidad que deba figurar como parte contractual.
 
 ## 2. Servicio
 
