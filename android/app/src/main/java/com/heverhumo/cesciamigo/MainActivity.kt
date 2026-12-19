@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -19,6 +20,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.layout.ContentScale
 import com.heverhumo.cesciamigo.learning.StarterLessons
 import com.heverhumo.cesciamigo.progress.ProgressStore
 import com.heverhumo.cesciamigo.missions.MissionsScreen
@@ -79,6 +82,12 @@ fun CzescAmigoApp() {
 private fun HomeScreen(modifier: Modifier = Modifier, xp: Int, onNavigate: (String) -> Unit) {
     LazyColumn(modifier.fillMaxSize(), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         item {
+            Image(
+                painter = painterResource(id = R.drawable.alex_full_body),
+                contentDescription = "Álex, mascota de Cześć Amigo",
+                modifier = Modifier.fillMaxWidth().height(190.dp),
+                contentScale = ContentScale.Fit
+            )
             Text("CZEŚĆ AMIGO", color = Olive, fontWeight = FontWeight.Black, letterSpacing = 2.sp)
             Text("¡Hola! ¿Listo para aprender polaco?", fontSize = 27.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold, color = Ink)
             Text("Tu aventura en Polonia empieza aquí.", color = Ink.copy(alpha = .7f))
