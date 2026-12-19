@@ -7,6 +7,11 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.VolumeUp
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.ui.Alignment
 import android.speech.tts.TextToSpeech
 import androidx.compose.ui.platform.LocalContext
 import java.util.Locale
@@ -37,6 +42,7 @@ fun NativeCoursesScreen(
     var selectedAnswer by remember { mutableIntStateOf(-1) }
     var correctCount by remember { mutableIntStateOf(0) }
     var finished by remember { mutableStateOf(false) }
+    var activeWord by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
     var speech by remember { mutableStateOf<TextToSpeech?>(null) }
@@ -161,25 +167,72 @@ fun NativeCoursesScreen(
                 item { Text(current.explanation, color = CourseInk, lineHeight = 23.sp) }
                 item { Text("Vocabulario", fontSize = 19.sp, fontWeight = FontWeight.Bold, color = CourseInk) }
                 current.vocabulary.forEach { word ->
-                    item {
-                        Card(colors = CardDefaults.cardColors(containerColor = Color.White), shape = RoundedCornerShape(13.dp)) {
-                            Column(Modifier.fillMaxWidth().padding(13.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                                Text(word.word, fontWeight = FontWeight.Bold, fontSize = 18.sp, color = CourseInk)
-                                Text(word.meaning, color = CourseInk.copy(alpha = .8f))
-                                if (word.pronunciation.isNotBlank()) Text("Pronunciación: ${word.pronunciation}", color = CourseOlive, fontSize = 12.sp)
-                                TextButton(onClick = { speech?.speak(word.word, TextToSpeech.QUEUE_FLUSH, null, word.word) }) { Text("🔊 Escuchar polaco") }
+                    item(key = "vocab-${word.word}") {
+                        val isActive = activeWord == word.word
+                        Card(
+                            modifier = Modifier.fillMaxWidth().clickable {
+                                activeWord = word.word
+                                speech?.speak(word.word, TextToSpeech.QUEUE_FLUSH, null, word.word)
+                            },
+                            colors = CardDefaults.cardColors(
+                                containerColor = if (isActive) Color(0xFFF0F5E3) else Color.White
+                            ),
+                            border = BorderStroke(
+                                if (isActive) 1.5.dp else 1.dp,
+                                if (isActive) CourseOlive.copy(alpha = .65f) else CourseOlive.copy(alpha = .12f)
+                            ),
+                            shape = RoundedCornerShape(20.dp),
+                            elevation = CardDefaults.cardElevation(defaultElevation = if (isActive) 4.dp else 1.dp)
+                        ) {
+                            Row(
+                                Modifier.fillMaxWidth().padding(start = 17.dp, top = 15.dp, bottom = 15.dp, end = 12.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                                    Text(word.word, fontWeight = FontWeight.Bold, fontSize = 21.sp, color = CourseInk)
+                                    Text(word.meaning, color = CourseInk.copy(alpha = .82f), fontSize = 16.sp)
+                                    if (word.pronunciation.isNotBlank()) {
+                                        Text("Cómo suena: ${word.pronunciation}", color = CourseOlive, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                                    }
+                                    Text(if (isActive) "Reproduciendo / toca para repetir" else "Toca la tarjeta para escuchar", color = CourseInk.copy(alpha = .55f), fontSize = 11.sp)
+                                }
+                                IconButton(onClick = {
+                                    activeWord = word.word
+                                    speech?.speak(word.word, TextToSpeech.QUEUE_FLUSH, null, word.word)
+                                }) {
+                                    Icon(Icons.Default.VolumeUp, contentDescription = "Escuchar ${word.word}", tint = CourseOlive)
+                                }
                             }
                         }
                     }
                 }
-                item { Text("Ejemplos", fontSize = 19.sp, fontWeight = FontWeight.Bold, color = CourseInk) }
+                item {
+                    Text("Ejemplos", fontSize = 19.sp, fontWeight = FontWeight.Bold, color = CourseInk)
+                    Text("Escucha la frase completa y relaciona su significado.", color = CourseInk.copy(alpha = .65f), fontSize = 13.sp)
+                }
                 current.examples.forEach { example ->
-                    item {
-                        Column(Modifier.fillMaxWidth().padding(vertical = 5.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                            Text(example.polish, fontWeight = FontWeight.SemiBold, color = CourseInk)
-                            Text(example.translation, color = CourseInk.copy(alpha = .72f))
-                            if (example.pronunciation.isNotBlank()) Text(example.pronunciation, color = CourseOlive, fontSize = 12.sp)
-                            TextButton(onClick = { speech?.speak(example.polish, TextToSpeech.QUEUE_FLUSH, null, example.polish) }) { Text("🔊 Escuchar frase") }
+                    item(key = "example-${example.polish}") {
+                        Card(
+                            modifier = Modifier.fillMaxWidth(),
+                            colors = CardDefaults.cardColors(containerColor = Color.White),
+                            border = BorderStroke(1.dp, CourseOlive.copy(alpha = .12f)),
+                            shape = RoundedCornerShape(18.dp)
+                        ) {
+                            Row(
+                                Modifier.fillMaxWidth().padding(16.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                                    Text(example.polish, fontWeight = FontWeight.Bold, color = CourseInk, fontSize = 17.sp)
+                                    Text(example.translation, color = CourseInk.copy(alpha = .78f))
+                                    if (example.pronunciation.isNotBlank()) Text("Pronunciación: ${example.pronunciation}", color = CourseOlive, fontSize = 12.sp)
+                                }
+                                IconButton(onClick = {
+                                    speech?.speak(example.polish, TextToSpeech.QUEUE_FLUSH, null, example.polish)
+                                }) {
+                                    Icon(Icons.Default.VolumeUp, contentDescription = "Escuchar frase", tint = CourseOlive)
+                                }
+                            }
                         }
                     }
                 }
