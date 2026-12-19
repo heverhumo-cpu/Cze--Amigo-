@@ -88,7 +88,7 @@ fun CzescAmigoApp() {
                 )
                 "Misiones" -> MissionsScreen(Modifier.padding(padding))
                 "Pasaporte" -> PassportScreen(Modifier.padding(padding))
-                else -> ProfileScreen(Modifier.padding(padding), progress.xp, progress.completedLessons.size)
+                else -> ProfileScreen(Modifier.padding(padding), progress.xp, progress.completedLessons.count { !it.startsWith("mission-") })
             }
         }
     }
