@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalContext
 import com.heverhumo.cesciamigo.learning.StarterLessons
 import com.heverhumo.cesciamigo.progress.ProgressStore
+import com.heverhumo.cesciamigo.missions.MissionsScreen
 import kotlinx.coroutines.launch
 
 private val Olive = Color(0xFF687B35)
@@ -66,7 +67,7 @@ fun CzescAmigoApp() {
                         CoursesScreen(Modifier.padding(padding)) { showStarterLesson = true }
                     }
                 }
-                "Misiones" -> SectionScreen("Misiones", "Aprende polaco en situaciones reales.", listOf("Un café en Polonia", "Buscando vivienda", "Un viaje en tren", "Tu primer día de trabajo"), Modifier.padding(padding))
+                "Misiones" -> MissionsScreen(Modifier.padding(padding))
                 "Pasaporte" -> SectionScreen("Pasaporte de Polonia", "Explora el país y consigue sellos al aprender.", listOf("Gdańsk · Costa báltica", "Warszawa · Capital", "Kraków · Historia", "Wrocław · Cultura"), Modifier.padding(padding))
                 else -> SectionScreen("Mi perfil", "Tu progreso se guarda localmente en este dispositivo.", listOf("XP: ${progress.xp}", "Lecciones completadas: ${progress.completedLessons.size}", "Preferencias", "Privacidad y cuenta"), Modifier.padding(padding))
             }
