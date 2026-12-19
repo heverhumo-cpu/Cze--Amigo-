@@ -13,31 +13,31 @@ const [html, account, privacy, terms, deletion, audit, runbook] = await Promise.
 ]);
 
 // Age gate must be present before application content is exposed.
-assert.match(html, /id="age-gate"/);
-assert.match(html, /ca-age-16-v1/);
-assert.match(html, /age-gate\\.js/);
+assert.ok(html.includes('id="age-gate"'));
+assert.ok(html.includes("ca-age-16-v1"));
+assert.ok(html.includes("age-gate.js"));
 
 // Account deletion must call the authenticated server function and fail closed.
-assert.match(account, /functions\\.invoke\\(["']delete-account["']/);
-assert.match(account, /data\\?\\.success/);
-assert.match(deletion, /auth\\.getUser\\(token\\)/);
-assert.match(deletion, /auth\\.admin\\.deleteUser\\(userData\\.user\\.id\\)/);
-assert.match(deletion, /SUPABASE_SECRET_KEYS/);
-assert.match(deletion, /SUPABASE_PUBLISHABLE_KEYS/);
-assert.match(deletion, /SUPABASE_SERVICE_ROLE_KEY/); // backward compatibility only
-assert.match(deletion, /SUPABASE_ANON_KEY/); // backward compatibility only
-assert.match(deletion, /503/);
+assert.ok(account.includes('functions.invoke("delete-account"'));
+assert.ok(account.includes("data?.success"));
+assert.ok(deletion.includes("auth.getUser(token)"));
+assert.ok(deletion.includes("auth.admin.deleteUser(userData.user.id)"));
+assert.ok(deletion.includes("SUPABASE_SECRET_KEYS"));
+assert.ok(deletion.includes("SUPABASE_PUBLISHABLE_KEYS"));
+assert.ok(deletion.includes("SUPABASE_SERVICE_ROLE_KEY")); // backward compatibility only
+assert.ok(deletion.includes("SUPABASE_ANON_KEY")); // backward compatibility only
+assert.ok(deletion.includes("503"));
 assert.doesNotMatch(account, /SUPABASE_SECRET_KEYS|SUPABASE_SERVICE_ROLE_KEY|service_role/i);
-assert.match(runbook, /versión 2/);
-assert.match(runbook, /SUPABASE_SECRET_KEYS/);
+assert.ok(runbook.includes("versión 2"));
+assert.ok(runbook.includes("SUPABASE_SECRET_KEYS"));
 
 // No removed AI backend should silently return to the client.
-assert.doesNotMatch(html + account, /cze-amigo-ai\\.workers\\.dev|ai-config\\.js|ai-conversation/i);
+assert.doesNotMatch(html + account, /cze-amigo-ai|ai-config\.js|ai-conversation/i);
 
 // Prevent accidental publication of unfinished legal drafts.
 assert.match(privacy, /NO PUBLICAR TODAVÍA/);
 assert.match(terms, /NO PUBLICAR TODAVÍA/);
-assert.match(privacy, /\\[PENDIENTE:/);
+assert.ok(privacy.includes("[PENDIENTE:"));
 assert.match(terms, /PENDIENTE DE REVISIÓN JURÍDICA/);
 assert.match(audit, /No marcar el lanzamiento comercial como listo/);
 
