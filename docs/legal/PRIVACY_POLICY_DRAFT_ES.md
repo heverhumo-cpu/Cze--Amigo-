@@ -72,4 +72,4 @@ Explicar localStorage, service worker/cache y cualquier cookie o almacenamiento 
 
 Fecha de entrada en vigor: **[PENDIENTE]**  
 Versión: borrador interno.  
-Contacto: **[PENDIENTE]**
+Contacto de privacidad: **afuegomedio7@gmail.com**
