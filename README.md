@@ -33,13 +33,9 @@ El módulo `poland-world.js` y su hoja `poland-world.css` reúnen diez experienc
 9. **Historias:** siete textos breves con traducción, pronunciación y preguntas de comprensión.
 10. **Reto diario:** comprensión breve con el mismo identificador de recompensa del reto del águila para impedir XP duplicados.
 
-## Conversaciones con IA
+## Diálogos guiados
 
-El módulo `ai-conversations.js` ofrece diálogos de texto abiertos con seis personajes y niveles A0–B2. Usa el modelo multilingüe `@cf/zai-org/glm-4.7-flash` de Cloudflare Workers AI, con respuesta en polaco, traducción al español y corrección cuando hace falta. La lectura en voz alta utiliza la voz polaca disponible en el navegador; no se transmite audio.
-
-El backend `backend/cloudflare/worker.mjs` expone `/api/chat`, valida personaje, nivel e historial, aplica límites por IP mediante KV y utiliza el vínculo Workers AI `AI`. Requiere desplegar el Worker, vincular Workers AI como `AI`, crear un KV como `AI_LIMITS`, establecer `ALLOWED_ORIGIN=https://heverhumo-cpu.github.io` y configurar la URL pública en `ai-config.js`. No requiere una clave de OpenAI. Sigue `backend/cloudflare/SETUP.md` para activarlo.
-
-Cloudflare publica una cuota gratuita de 10.000 Neurons al día para Workers AI en su plan Free; se comparte por cuenta y puede agotarse o cambiar. El chat no conserva el historial al cerrar o recargar la pantalla. Los mensajes se envían a Cloudflare para inferencia. El módulo permanece desconectado hasta que se configure la URL real del Worker.
+Cześć Amigo mantiene las conversaciones guiadas de Polonia interactiva: personajes con frases preparadas, traducción, audio local y respuestas seleccionables. No ofrece chat libre con inteligencia artificial ni envía mensajes de conversación a un backend de IA.
 
 ## Progreso y privacidad
 
@@ -61,4 +57,4 @@ Las conversaciones incluyen reconocimiento de voz del navegador (SpeechRecogniti
 
 El módulo `learning-communication.js` se integra en las pantallas A0–B2 y añade cinco prácticas: comprensión auditiva con selección, dictado, construcción de frases, expresión oral con micrófono y producción escrita con modelo y criterios de revisión. Cada nivel tiene consignas y frases adecuadas a su dificultad. Los audios se resuelven desde `assets/audio/vocabulary-manifest.json`; el validador comprueba que cada frase tenga su archivo local.
 
-La comparación de voz del navegador evalúa únicamente coincidencia aproximada de transcripción. No es una evaluación fonética, de acento ni de fluidez certificada. La disponibilidad de `SpeechRecognition` depende del navegador y algunos motores envían el audio a un servicio remoto; la interfaz lo advierte. Las prácticas del laboratorio no otorgan XP para evitar duplicar recompensas. La conversación libre con IA sigue siendo un módulo separado y requiere consentimiento y backend configurado.
+La comparación de voz del navegador evalúa únicamente coincidencia aproximada de transcripción. No es una evaluación fonética, de acento ni de fluidez certificada. La disponibilidad de `SpeechRecognition` depende del navegador y algunos motores envían el audio a un servicio remoto; la interfaz lo advierte. Las prácticas del laboratorio no otorgan XP para evitar duplicar recompensas. El laboratorio funciona de forma independiente y complementa los diálogos guiados con ejercicios de escucha, escritura, construcción de frases y expresión oral.
