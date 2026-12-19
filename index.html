@@ -7,6 +7,8 @@
   <meta name="theme-color" content="#E7ECD9">
   <meta name="description" content="Aprende polaco desde cero con Cześć Amigo. Cursos, misiones y aventuras para desenvolverte en Polonia.">
   <title>Cześć Amigo | Aprende polaco</title>
+  <script>try{if(localStorage.getItem("ca-age-16-v1")!=="accepted")document.documentElement.classList.add("age-gate-pending");}catch(e){document.documentElement.classList.add("age-gate-pending");}</script>
+  <link rel="stylesheet" href="age-gate.css?v=20261219-01">
   <link rel="stylesheet" href="style.css?v=20261218-06">
   <link rel="stylesheet" href="experience.css?v=20261218-09">
   <link rel="stylesheet" href="learning-expansion.css?v=20261217-02">
@@ -17,7 +19,7 @@
   <link rel="stylesheet" href="ai-conversations.css?v=20261218-10">
   <link rel="stylesheet" href="learning-communication.css?v=20261218-05">
   <link rel="stylesheet" href="story-library.css?v=20261218-05">
-  <link rel="stylesheet" href="account-system.css?v=20261219-privacy-01">
+  <link rel="stylesheet" href="account-system.css?v=20261219-privacy-02">
   <link rel="stylesheet" href="verbs-reference.css?v=20261218-01">
   <link rel="stylesheet" href="grammar-course.css?v=20261218-02">
   <link rel="manifest" href="manifest.webmanifest">
@@ -27,6 +29,7 @@
       display: none !important;
     }
   </style>
+  <script src="age-gate.js?v=20261219-01" defer></script>
   <script src="script.js?v=20261219-03" defer></script>
   <script src="vocabulary-practice.js?v=20261218-03" defer></script>
   <script src="a2-course.js?v=20261218-01" defer></script>
@@ -44,12 +47,25 @@
   <script src="story-library.js?v=20261218-05" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
   <script src="supabase-config.js?v=20261218-06" defer></script>
-  <script src="account-system.js?v=20261219-privacy-01" defer></script>
+  <script src="account-system.js?v=20261219-privacy-02" defer></script>
   <script src="verbs-reference.js?v=20261218-01" defer></script>
   <script src="grammar-course.js?v=20261218-03" defer></script>
 </head>
 
 <body>
+  <section id="age-gate" class="age-gate" hidden role="dialog" aria-modal="true" aria-labelledby="age-gate-title" aria-describedby="age-gate-description">
+    <div class="age-gate-card">
+      <img src="assets/alex-icon.svg?v=20261219-03" alt="" class="age-gate-alex">
+      <span class="eyebrow">ANTES DE ENTRAR</span>
+      <h1 id="age-gate-title">¿Tienes 16 años o más?</h1>
+      <p id="age-gate-description">Cześć Amigo establece una edad mínima de uso de 16 años. No necesitamos tu fecha de nacimiento ni un documento para esta declaración.</p>
+      <div class="age-gate-actions">
+        <button id="age-gate-yes" type="button" class="age-gate-yes">Sí, tengo 16 años o más</button>
+        <button id="age-gate-no" type="button" class="age-gate-no">No, tengo menos de 16 años</button>
+      </div>
+      <p id="age-gate-message" class="age-gate-message" aria-live="polite">Esta comprobación es una declaración de edad, no una verificación documental.</p>
+    </div>
+  </section>
 
   <!-- =====================================
        CABECERA Y NAVEGACIÓN
