@@ -10,16 +10,18 @@ import kotlinx.coroutines.flow.map
 
 private val Context.progressDataStore by preferencesDataStore(name = "learning_progress")
 
-data class LearningProgress(val xp: Int, val completedLessons: Set<String>)
+data class LearningProgress(val xp: Int, val completedLessons: Set<String>, val passportStamps: Set<String> = emptySet())
 
 class ProgressStore(private val context: Context) {
     private val xpKey = intPreferencesKey("xp")
     private val completedKey = stringSetPreferencesKey("completed_lessons")
+    private val passportKey = stringSetPreferencesKey("passport_stamps")
 
     val progress: Flow<LearningProgress> = context.progressDataStore.data.map { preferences ->
         LearningProgress(
             xp = preferences[xpKey] ?: 0,
-            completedLessons = preferences[completedKey] ?: emptySet()
+            completedLessons = preferences[completedKey] ?: emptySet(),
+            passportStamps = preferences[passportKey] ?: emptySet()
         )
     }
 
@@ -33,3 +35,14 @@ class ProgressStore(private val context: Context) {
         }
     }
 }
+
+
+    suspend fun collectPassportStamp(stampId: String, rewardXp: Int = 10) {
+        context.progressDataStore.edit { preferences ->
+            val stamps = preferences[passportKey] ?: emptySet()
+            if (stampId !in stamps) {
+                preferences[passportKey] = stamps + stampId
+                preferences[xpKey] = (preferences[xpKey] ?: 0) + rewardXp
+            }
+        }
+    }
