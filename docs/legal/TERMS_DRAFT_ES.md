@@ -32,7 +32,7 @@ Definir titularidad y licencias del código, marca, mascota Alex, textos, audios
 Describir mantenimiento, interrupciones de proveedores, cambios de funciones y límites de uso. No prometer disponibilidad ininterrumpida ni cuotas gratuitas permanentes.
 
 ## 8. Publicidad y pagos
-Actualmente no se ha detectado integración de anuncios ni pagos en el código revisado. Si se incorporan, añadir condiciones específicas, precios, renovaciones, cancelación, facturación y consentimiento publicitario antes de activarlos.
+El modelo previsto es gratuito inicialmente. La publicidad y las suscripciones son opciones futuras y no están activas actualmente. En el código revisado no se detectó integración de anuncios ni pagos. Si se incorporan, añadir condiciones específicas, precios, renovaciones, cancelación, facturación y consentimiento publicitario antes de activarlos.
 
 ## 9. Responsabilidad y derechos del consumidor
 Redactar las cláusulas de conformidad con las normas imperativas aplicables en los países donde se ofrezca el servicio. No incluir exclusiones generales que limiten derechos legales del consumidor.
