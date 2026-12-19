@@ -28,12 +28,13 @@ Completar una tabla definitiva después de revisar los flujos:
 - Prestar la aplicación y guardar progreso: **[determinar base jurídica aplicable]**.
 - Crear y mantener cuenta: **[determinar base jurídica]**.
 - Seguridad, prevención de abuso y límites de uso: **[evaluar interés legítimo y prueba de ponderación, si procede]**.
-- Analítica o publicidad: actualmente no se encontró integración en el código revisado. No añadir hasta definir proveedor, base jurídica y consentimiento cuando sea necesario.
+- Publicidad: el titular ha decidido estudiar la monetización mediante anuncios, pero no existe integración activa ni cuenta publicitaria confirmada en esta revisión. Antes de incorporar publicidad deberán identificarse Google/AdSense u otra red, CMP certificada aplicable, proveedores publicitarios, finalidades, bases jurídicas, transferencias, conservación, señales de consentimiento y mecanismos de retirada. No describir anuncios como activos hasta desplegar y verificar la integración.
 
 ## 4. Proveedores y destinatarios
 
 Inventario técnico detectado, pendiente de contratos y regiones:
 - Supabase: autenticación y sincronización de progreso. El proyecto conectado está en `eu-central-1` (Frankfurt); la región primaria cubre base de datos, Auth y backups. La documentación de Supabase advierte que metadatos de cuenta, soporte, telemetría y logs pueden procesarse fuera de la región elegida.
+- Red publicitaria y CMP: no seleccionadas ni integradas. Si se elige Google AdSense, añadir Google y todos los proveedores de tecnología publicitaria que efectivamente se habiliten, con enlaces a sus políticas y datos de transferencias.
 - jsDelivr/unpkg: distribución del SDK de Supabase.
 - GitHub Pages: alojamiento estático del sitio.
 
