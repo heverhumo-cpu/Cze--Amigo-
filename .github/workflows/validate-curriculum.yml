@@ -24,14 +24,9 @@ on:
       - "index.html"
       - "service-worker.js"
       - "scripts/validate_curriculum.mjs"
-      - "scripts/test_ai_worker.mjs"
-      - "ai-config.js"
-      - "ai-conversations.js"
-      - "ai-conversations.css"
       - "learning-communication.js"
       - "learning-communication.css"
       - "scripts/test_communication_lab.mjs"
-      - "backend/cloudflare/**"
       - ".github/workflows/validate-curriculum.yml"
   pull_request:
     branches: [main]
@@ -57,14 +52,9 @@ on:
       - "index.html"
       - "service-worker.js"
       - "scripts/validate_curriculum.mjs"
-      - "scripts/test_ai_worker.mjs"
-      - "ai-config.js"
-      - "ai-conversations.js"
-      - "ai-conversations.css"
       - "learning-communication.js"
       - "learning-communication.css"
       - "scripts/test_communication_lab.mjs"
-      - "backend/cloudflare/**"
       - ".github/workflows/validate-curriculum.yml"
   workflow_dispatch:
 permissions:
@@ -103,12 +93,8 @@ jobs:
           node --check academic-levels.js
           node --check learning-expansion.js
           node --check poland-world.js
-          node --check ai-config.js
-          node --check ai-conversations.js
           node --check learning-communication.js
           node --check scripts/test_communication_lab.mjs
-          node --check backend/cloudflare/worker.mjs
-          node --check scripts/test_ai_worker.mjs
       - name: Validate A0, A1, A2, B1, B2 and Piper audio coverage
         env:
           ALLOW_PENDING_AUDIO: ${{ github.event_name == 'pull_request' || (github.event_name == 'push' && !contains(github.event.head_commit.modified, 'assets/audio/vocabulary-manifest.json')) }}
@@ -121,5 +107,3 @@ jobs:
         run: node scripts/test_adaptive_memory.mjs
       - name: Test the communication lab and audio coverage
         run: node scripts/test_communication_lab.mjs
-      - name: Test Cloudflare Workers AI chat and legacy voice backend without external API calls
-        run: node scripts/test_ai_worker.mjs
