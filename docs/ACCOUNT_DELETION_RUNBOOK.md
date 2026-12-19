@@ -1,33 +1,34 @@
-# Procedimiento interno: solicitudes de eliminación de cuenta
+# Procedimiento interno: eliminación de cuenta y datos asociados
 
-**Estado: eliminación automática desplegada; verificar en entorno de prueba antes de abrir al público.**
+**Estado: Edge Function desplegada; pruebas de extremo a extremo pendientes con una cuenta desechable de QA.**
 
 ## Flujo visible para el usuario
 
-En el panel autenticado, la persona puede pulsar «Eliminar mi cuenta y mis datos». La interfaz exige una confirmación explícita y llama a la Edge Function `delete-account`.
+En el panel autenticado, la persona puede pulsar «Eliminar mi cuenta y mis datos». La interfaz exige una confirmación explícita. Si confirma, llama a la Edge Function delete-account. Solo muestra éxito cuando recibe una respuesta `{ success: true }`.
 
-## Tratamiento por el responsable
+La acción separada «Borrar progreso de este dispositivo» elimina únicamente las claves de progreso local después de una confirmación. No elimina la cuenta ni la copia sincronizada.
 
-1. Recibir la solicitud en el buzón de privacidad.
-2. Verificar que la solicitud procede del correo asociado a la cuenta. No pedir documentos de identidad por defecto; solicitar información adicional solo si existe una duda razonable y de forma proporcionada.
-3. Identificar la cuenta en Supabase Auth y revisar el registro correspondiente en `public.user_progress`.
-4. La función valida el token con `auth.getUser(token)` y ejecuta `auth.admin.deleteUser(user.id)` con `SUPABASE_SERVICE_ROLE_KEY` en el entorno servidor. La clave nunca debe aparecer en frontend, repositorio ni correos.
-5. La FK `user_progress_user_id_fkey` fue verificada con `ON DELETE CASCADE`.
-6. El cliente limpia el progreso local del dispositivo y cierra la sesión solo después de recibir `{ success: true }`.
-7. Mantener un canal de soporte para fallos parciales y explicar cualquier dato que deba conservarse por obligación legal, junto con el plazo aplicable.
+## Funcionamiento técnico
 
-## Límites actuales
-
-- La aplicación no elimina cuentas por sí sola. El botón abre un correo prellenado; el usuario debe enviarlo.
-- El panel de cuenta ahora incluye la acción «Borrar progreso de este dispositivo», que elimina las claves de progreso local de Cześć Amigo tras una confirmación. No elimina la copia sincronizada de Supabase ni la cuenta. Para borrar esos datos se debe tramitar también la solicitud de eliminación de cuenta.
-- El borrado de la cuenta en Supabase no demuestra por sí solo la eliminación inmediata de copias de seguridad o registros de proveedores. Verificar los periodos contractuales y explicar las excepciones.
-- No procesar solicitudes por medio de una función frontend que use una clave privilegiada.
+1. La Edge Function delete-account está desplegada en el proyecto Supabase y tiene la verificación JWT activada.
+2. La función exige una petición POST desde el origen oficial, extrae el token Bearer y valida la sesión mediante auth.getUser(token).
+3. Solo después de validar la identidad obtiene el ID del usuario autenticado y ejecuta auth.admin.deleteUser(user.id) con SUPABASE_SERVICE_ROLE_KEY en el entorno servidor. La clave privilegiada nunca debe aparecer en frontend, repositorio ni correos.
+4. Se verificó en PostgreSQL que la FK user_progress_user_id_fkey referencia auth.users(id) ON DELETE CASCADE.
+5. Si el servidor confirma la eliminación, el cliente borra las claves de progreso local, cierra la sesión local y recarga la aplicación.
+6. Si la función devuelve error o la red falla, la interfaz no debe afirmar que la cuenta fue eliminada. Revisar Auth y user_progress antes de reintentar para evitar confusión por un resultado incierto.
 
 ## Pruebas pendientes antes del lanzamiento
 
-- Crear una cuenta de prueba y guardar progreso sincronizado.
-- Solicitar la eliminación desde esa sesión y confirmar respuesta exitosa.
-- Verificar que la cuenta desaparece de Supabase Auth y que la fila de `user_progress` se elimina por cascada.
+- Crear una cuenta de prueba desechable y guardar progreso sincronizado.
+- Iniciar sesión desde la aplicación y ejecutar la eliminación.
+- Verificar que la cuenta desaparece de Supabase Auth y que la fila de user_progress desaparece por cascada.
 - Verificar que el progreso local se limpia y que la sesión queda cerrada.
-- Probar sesión caducada, solicitud sin JWT, fallo de red y reintento; no mostrar éxito si el servidor no lo confirma.
-- Mantener logs mínimos y no registrar tokens ni contenido de progreso.
+- Probar solicitud sin JWT, sesión caducada, origen no permitido, fallo de red y reintento.
+- No realizar estas pruebas con la cuenta personal del titular ni con cuentas de usuarios finales.
+- Mantener logs mínimos; nunca registrar tokens ni contenido del progreso.
+
+## Conservación y límites
+
+- La eliminación de la cuenta y de la fila de progreso no demuestra la eliminación inmediata de copias de seguridad, registros técnicos o datos conservados por proveedores. Confirmar los plazos contractuales y explicar las excepciones legales aplicables.
+- Si una persona utiliza varios dispositivos, debe iniciar el borrado local en cada uno. La eliminación de cuenta no puede borrar a distancia el almacenamiento local de otros dispositivos.
+- Mantener un canal de soporte para fallos parciales y solicitudes de acceso, rectificación, exportación y demás derechos.
