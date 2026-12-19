@@ -75,7 +75,23 @@ fun NativeCoursesScreen(
             item {
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     listOf("A0", "A1", "A2", "B1", "B2").forEach { value ->
-                        FilterChip(selected = level == value, onClick = { level = value }, label = { Text(value) })
+                        FilterChip(
+                            selected = level == value,
+                            onClick = { level = value },
+                            label = { Text(value, fontWeight = FontWeight.SemiBold) },
+                            colors = FilterChipDefaults.filterChipColors(
+                                selectedContainerColor = Color(0xFFE5EDCF),
+                                selectedLabelColor = CourseOlive,
+                                containerColor = Color.White,
+                                labelColor = CourseInk
+                            ),
+                            border = FilterChipDefaults.filterChipBorder(
+                                enabled = true,
+                                selected = level == value,
+                                borderColor = CourseOlive.copy(alpha = .35f),
+                                selectedBorderColor = CourseOlive.copy(alpha = .55f)
+                            )
+                        )
                     }
                 }
             }
