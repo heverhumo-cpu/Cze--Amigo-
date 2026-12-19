@@ -1,0 +1,40 @@
+name: Privacy and account release guardrails
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "account-system.js"
+      - "supabase/functions/delete-account/**"
+      - "docs/legal/**"
+      - "docs/LAUNCH_READINESS_AUDIT.md"
+      - "scripts/test_privacy_guardrails.mjs"
+      - ".github/workflows/privacy-guardrails.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "account-system.js"
+      - "supabase/functions/delete-account/**"
+      - "docs/legal/**"
+      - "docs/LAUNCH_READINESS_AUDIT.md"
+      - "scripts/test_privacy_guardrails.mjs"
+      - ".github/workflows/privacy-guardrails.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  guardrails:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check account-system.js
+          node --check age-gate.js
+          node --check scripts/test_privacy_guardrails.mjs
+      - name: Verify privacy and account safety guardrails
+        run: node scripts/test_privacy_guardrails.mjs
