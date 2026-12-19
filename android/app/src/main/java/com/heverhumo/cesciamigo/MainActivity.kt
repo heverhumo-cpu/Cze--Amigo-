@@ -27,6 +27,7 @@ import com.heverhumo.cesciamigo.learning.CourseCatalog
 import com.heverhumo.cesciamigo.learning.NativeCoursesScreen
 import com.heverhumo.cesciamigo.progress.ProgressStore
 import com.heverhumo.cesciamigo.missions.MissionsScreen
+import com.heverhumo.cesciamigo.passport.PassportScreen
 import kotlinx.coroutines.launch
 
 private val Olive = Color(0xFF687B35)
@@ -73,7 +74,7 @@ fun CzescAmigoApp() {
                     completedLessons = progress.completedLessons
                 )
                 "Misiones" -> MissionsScreen(Modifier.padding(padding))
-                "Pasaporte" -> SectionScreen("Pasaporte de Polonia", "Explora el país y consigue sellos al aprender.", listOf("Gdańsk · Costa báltica", "Warszawa · Capital", "Kraków · Historia", "Wrocław · Cultura"), Modifier.padding(padding))
+                "Pasaporte" -> PassportScreen(Modifier.padding(padding))
                 else -> SectionScreen("Mi perfil", "Tu progreso se guarda localmente en este dispositivo.", listOf("XP: ${progress.xp}", "Lecciones completadas: ${progress.completedLessons.size}", "Preferencias", "Privacidad y cuenta"), Modifier.padding(padding))
             }
         }
