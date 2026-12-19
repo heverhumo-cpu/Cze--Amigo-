@@ -2,7 +2,7 @@ package com.heverhumo.cesciamigo.missions
 
 import com.heverhumo.cesciamigo.R
 
-import androidx.compose.animation.animateDpAsState
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.Image
