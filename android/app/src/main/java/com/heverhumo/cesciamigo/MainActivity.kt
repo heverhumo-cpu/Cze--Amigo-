@@ -101,7 +101,7 @@ private fun HomeScreen(modifier: Modifier = Modifier, xp: Int, onNavigate: (Stri
             Image(
                 painter = painterResource(id = R.drawable.alex_full_body),
                 contentDescription = "Álex, mascota de Cześć Amigo",
-                modifier = Modifier.fillMaxWidth().height(190.dp),
+                modifier = Modifier.fillMaxWidth().height(150.dp),
                 contentScale = ContentScale.Fit
             )
             Text("CZEŚĆ AMIGO", color = Olive, fontWeight = FontWeight.Black, letterSpacing = 2.sp)
@@ -113,7 +113,8 @@ private fun HomeScreen(modifier: Modifier = Modifier, xp: Int, onNavigate: (Stri
                 Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text("TU PROGRESO", color = Color.White.copy(alpha = .8f), fontWeight = FontWeight.Bold)
                     Text("Nivel A0 · Principiante", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
-                    LinearProgressIndicator(progress = { if (xp > 0) .25f else .05f }, color = Orange, trackColor = Color.White.copy(alpha = .25f), modifier = Modifier.fillMaxWidth())
+                    Text("Progreso hacia los próximos 100 XP", color = Color.White.copy(alpha = .82f), fontSize = 12.sp)
+                    LinearProgressIndicator(progress = { (xp % 100) / 100f }, color = Orange, trackColor = Color.White.copy(alpha = .25f), modifier = Modifier.fillMaxWidth())
                     Text("$xp XP acumulados", color = Color.White)
                 }
             }
@@ -210,14 +211,14 @@ private fun StarterLessonScreen(modifier: Modifier = Modifier, alreadyCompleted:
 
 @Composable
 private fun FeatureCard(title: String, description: String, action: String, accent: Color, onClick: () -> Unit) {
-    Card(shape = RoundedCornerShape(24.dp), elevation = CardDefaults.cardElevation(defaultElevation = 4.dp), colors = CardDefaults.cardColors(containerColor = Color.White), modifier = Modifier.animateContentSize()) {
+    Card(shape = RoundedCornerShape(24.dp), elevation = CardDefaults.cardElevation(defaultElevation = 4.dp), colors = CardDefaults.cardColors(containerColor = Color.White), modifier = Modifier.fillMaxWidth().animateContentSize().clickable(onClick = onClick)) {
         Row(Modifier.fillMaxWidth().padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(9.dp, 64.dp).background(accent, RoundedCornerShape(8.dp)))
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(title, fontWeight = FontWeight.Bold, color = Ink)
                 Text(description, color = Ink.copy(alpha = .7f), fontSize = 13.sp)
-                TextButton(onClick = onClick, contentPadding = PaddingValues(0.dp)) { Text(action, color = Olive) }
+                Text(action + "  →", color = Olive, fontWeight = FontWeight.Bold, fontSize = 14.sp)
             }
         }
     }
