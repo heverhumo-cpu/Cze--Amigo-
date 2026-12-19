@@ -28,7 +28,6 @@ const MODULE_SCREENS = {
   vocabulario: "cursos",
   verbos: "cursos",
   gramatica: "cursos",
-  conversaciones: "cursos",
   ejercicios: "cursos",
   "cafe-mission": "misiones",
   "mission-stage": "misiones",
