@@ -43,6 +43,7 @@ fun CzescAmigoApp() {
     var showStarterLesson by remember { mutableStateOf(false) }
     val context = LocalContext.current
     val progressStore = remember { ProgressStore(context) }
+    val curriculum = remember { CourseCatalog.load(context) }
     val progress by progressStore.progress.collectAsState(initial = com.heverhumo.cesciamigo.progress.LearningProgress(0, emptySet()))
 
     MaterialTheme(colorScheme = lightColorScheme(primary = Olive, secondary = Cyan, tertiary = Orange, background = Canvas, surface = Color.White, onSurface = Ink)) {
@@ -60,13 +61,12 @@ fun CzescAmigoApp() {
         ) { padding ->
             when (selected) {
                 "Inicio" -> HomeScreen(Modifier.padding(padding), progress.xp, onNavigate = { selected = it })
-                "Cursos" -> {
-                    if (showStarterLesson) {
-                        StarterLessonScreen(Modifier.padding(padding), progress.completedLessons.contains(StarterLessons.a0Greetings.id), progressStore) { showStarterLesson = false }
-                    } else {
-                        CoursesScreen(Modifier.padding(padding)) { showStarterLesson = true }
-                    }
-                }
+                "Cursos" -> NativeCoursesScreen(
+                    modifier = Modifier.padding(padding),
+                    catalog = curriculum,
+                    progressStore = progressStore,
+                    completedLessons = progress.completedLessons
+                )
                 "Misiones" -> MissionsScreen(Modifier.padding(padding))
                 "Pasaporte" -> SectionScreen("Pasaporte de Polonia", "Explora el país y consigue sellos al aprender.", listOf("Gdańsk · Costa báltica", "Warszawa · Capital", "Kraków · Historia", "Wrocław · Cultura"), Modifier.padding(padding))
                 else -> SectionScreen("Mi perfil", "Tu progreso se guarda localmente en este dispositivo.", listOf("XP: ${progress.xp}", "Lecciones completadas: ${progress.completedLessons.size}", "Preferencias", "Privacidad y cuenta"), Modifier.padding(padding))
