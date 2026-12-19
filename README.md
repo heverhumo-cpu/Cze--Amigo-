@@ -58,3 +58,16 @@ Las conversaciones incluyen reconocimiento de voz del navegador (SpeechRecogniti
 El módulo `learning-communication.js` se integra en las pantallas A0–B2 y añade cinco prácticas: comprensión auditiva con selección, dictado, construcción de frases, expresión oral con micrófono y producción escrita con modelo y criterios de revisión. Cada nivel tiene consignas y frases adecuadas a su dificultad. Los audios se resuelven desde `assets/audio/vocabulary-manifest.json`; el validador comprueba que cada frase tenga su archivo local.
 
 La comparación de voz del navegador evalúa únicamente coincidencia aproximada de transcripción. No es una evaluación fonética, de acento ni de fluidez certificada. La disponibilidad de `SpeechRecognition` depende del navegador y algunos motores envían el audio a un servicio remoto; la interfaz lo advierte. Las prácticas del laboratorio no otorgan XP para evitar duplicar recompensas. El laboratorio funciona de forma independiente y complementa los diálogos guiados con ejercicios de escucha, escritura, construcción de frases y expresión oral.
+
+## Privacidad y condiciones
+
+La aplicación incluye páginas informativas para privacidad, términos de uso y almacenamiento:
+- `privacidad.html`
+- `terminos.html`
+- `cookies.html`
+
+La edad mínima configurada es de 16 años. El registro solicita aceptar los términos y la política de privacidad. Los textos legales son borradores técnicos y requieren completar la identidad y dirección del responsable, confirmar las condiciones de los proveedores y una revisión legal antes de abrir el servicio al público.
+
+## Monetización
+
+La preparación y los requisitos están documentados en `MONETIZACION.md`. No hay pagos activos, suscripciones ni publicidad. Google AdSense está descartado. La recomendación actual es mantener GitHub Pages para el frontend y Supabase para las cuentas, sin introducir una migración de alojamiento innecesaria.
