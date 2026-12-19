@@ -50,3 +50,8 @@ Si aparece un error 503, revisa los vínculos `AI` y `AI_LIMITS`. Si aparece 403
 Los mensajes escritos se envían a Cloudflare Workers AI para generar respuestas. El chat no guarda el historial en una cuenta ni en el almacenamiento local: permanece en memoria mientras la pantalla está abierta. No se envía audio; el botón de lectura utiliza la voz polaca que tenga el navegador. No escribas contraseñas, documentos ni información sensible.
 
 La cuota gratuita de Workers AI puede cambiar y se comparte con otros usos de la misma cuenta. Al agotarse, las conversaciones se detendrán hasta que se restablezca la cuota o se active un plan de pago. La aplicación no debe activar facturación automática para esta función.
+
+
+## Ruta de voz en vivo heredada (revisión pendiente)
+
+El archivo actual del Worker también contiene una ruta separada `POST /api/live`. Esta ruta no forma parte del flujo de chat de texto descrito arriba: exige el secreto `OPENAI_API_KEY`, recibe una oferta SDP para WebRTC y solicita una sesión de voz remota. No la habilites ni la anuncies como función disponible hasta verificar que existe un cliente activo en el frontend, configurar y probar el consentimiento de micrófono, actualizar la política de privacidad y revisar los términos del proveedor. Si se decide mantenerla, `OPENAI_API_KEY` debe guardarse exclusivamente como secreto del Worker, nunca en el repositorio ni en el navegador. Si no se utiliza, planificar su retirada para reducir superficie de ataque y confusión documental.
