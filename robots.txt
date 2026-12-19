@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://heverhumo-cpu.github.io/Cze--Amigo-/sitemap.xml
