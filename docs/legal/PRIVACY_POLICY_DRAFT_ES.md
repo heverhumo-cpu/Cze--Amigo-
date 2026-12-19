@@ -4,10 +4,10 @@
 
 ## 1. Responsable del tratamiento
 
-- Titular legal: **[PENDIENTE: persona física o entidad legal registrada]**
+- Titular legal: **Hever Humo Meta**, persona física residente en Polonia.
 - Nombre comercial/producto: Cześć Amigo.
-- Dirección postal: **[PENDIENTE]**
-- Correo de privacidad: **[PENDIENTE: dirección monitorizada]**
+- Dirección postal de contacto: **Reduta Miś 2/18, 80-743 Gdańsk, Polonia**.
+- Correo de privacidad: **afuegomedio7@gmail.com**
 - Delegado de protección de datos: **[PENDIENTE: determinar si aplica; no inventar uno]**
 
 NEXPLO es el nombre previsto para una futura empresa matriz, pero no se ha confirmado su constitución ni que sea el responsable. No atribuirle el tratamiento hasta verificarlo.
@@ -62,7 +62,7 @@ Describir países y garantías solo después de confirmar ubicaciones de alojami
 
 ## 8. Menores
 
-**[Definir edad mínima, diseño del servicio y medidas aplicables antes del lanzamiento.]** No incluir publicidad comportamental a menores. No afirmar que el servicio está dirigido a menores sin evaluación específica.
+Edad mínima prevista para el servicio: **16 años**. Esta decisión debe validarse frente a los flujos reales de registro, consentimiento y tratamiento de datos antes del lanzamiento. No incluir publicidad comportamental a menores. No afirmar que el servicio está dirigido a menores sin evaluación específica.
 
 ## 9. Cookies y almacenamiento local
 
