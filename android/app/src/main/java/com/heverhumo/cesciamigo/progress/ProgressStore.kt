@@ -34,8 +34,6 @@ class ProgressStore(private val context: Context) {
             }
         }
     }
-}
-
 
     suspend fun collectPassportStamp(stampId: String, rewardXp: Int = 10) {
         context.progressDataStore.edit { preferences ->
@@ -46,3 +44,4 @@ class ProgressStore(private val context: Context) {
             }
         }
     }
+}
