@@ -1,41 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<defs>
- <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#F5F8EA"/><stop offset="1" stop-color="#DCE8C8"/></linearGradient>
- <linearGradient id="feather" x2="0.8" y2="1"><stop stop-color="#C97835"/><stop offset="1" stop-color="#713514"/></linearGradient>
- <linearGradient id="beak" x2="0" y2="1"><stop stop-color="#FFD43B"/><stop offset="1" stop-color="#E88700"/></linearGradient>
- <clipPath id="round"><circle cx="256" cy="256" r="248"/></clipPath>
-</defs>
-<g clip-path="url(#round)">
- <rect width="512" height="512" fill="url(#bg)"/>
- <circle cx="256" cy="260" r="220" fill="#FFFFFF" opacity=".22"/>
- <!-- crest -->
- <path d="M167 144 C118 94 160 52 211 102 C204 54 253 30 272 91 C293 49 344 71 321 132 C367 91 402 126 349 177Z" fill="url(#feather)" stroke="#713514" stroke-width="8" stroke-linejoin="round"/>
- <!-- head -->
- <path d="M91 282 C76 180 140 104 256 104 C372 104 436 180 421 282 C414 383 342 445 256 445 C170 445 98 383 91 282Z" fill="url(#feather)" stroke="#713514" stroke-width="10"/>
- <!-- side feather tufts -->
- <path d="M103 249 Q54 232 75 190 Q99 203 116 220 M409 249 Q458 232 437 190 Q413 203 396 220" fill="#9A4E22" stroke="#713514" stroke-width="8" stroke-linejoin="round"/>
- <!-- white face -->
- <path d="M118 273 C123 199 174 158 256 160 C338 158 389 199 394 273 C400 354 339 405 256 407 C173 405 112 354 118 273Z" fill="#FFF5E5"/>
- <!-- brows -->
- <path d="M150 225 Q191 183 230 220 M282 220 Q321 183 362 225" fill="none" stroke="#6D351B" stroke-width="17" stroke-linecap="round"/>
- <!-- eyes -->
- <ellipse cx="194" cy="270" rx="49" ry="62" fill="#FFFFFF" stroke="#6D351B" stroke-width="8"/>
- <ellipse cx="318" cy="270" rx="49" ry="62" fill="#FFFFFF" stroke="#6D351B" stroke-width="8"/>
- <ellipse cx="201" cy="278" rx="31" ry="43" fill="#A85B20"/>
- <ellipse cx="311" cy="278" rx="31" ry="43" fill="#A85B20"/>
- <ellipse cx="205" cy="282" rx="19" ry="29" fill="#171717"/>
- <ellipse cx="307" cy="282" rx="19" ry="29" fill="#171717"/>
- <circle cx="214" cy="258" r="12" fill="#FFFFFF"/><circle cx="316" cy="258" r="12" fill="#FFFFFF"/>
- <!-- beak -->
- <path d="M190 319 Q256 266 322 319 Q314 388 256 397 Q198 388 190 319Z" fill="url(#beak)" stroke="#B65D08" stroke-width="9"/>
- <path d="M207 333 Q256 360 305 333 Q291 387 256 389 Q221 387 207 333Z" fill="#7B241D"/>
- <path d="M226 365 Q256 345 286 365 Q277 390 256 391 Q235 390 226 365Z" fill="#E95B61"/>
- <!-- scarf -->
- <path d="M104 405 Q256 450 408 405 L394 463 Q256 499 118 463Z" fill="#D92C32" stroke="#A51D27" stroke-width="8"/>
- <path d="M158 418 Q178 429 198 433 L190 478 Q170 474 151 465Z M310 435 Q330 430 350 419 L358 465 Q338 475 318 479Z" fill="#FFFFFF"/>
- <!-- polish flag badge -->
- <rect x="218" y="431" width="76" height="48" rx="9" fill="#FFFFFF" stroke="#D3D3D3" stroke-width="5"/>
- <path d="M223 436 H289 V455 H223Z" fill="#FFFFFF"/><path d="M223 455 H289 V474 H223Z" fill="#D4212D"/>
-</g>
-<circle cx="256" cy="256" r="248" fill="none" stroke="#FFFFFF" stroke-width="12"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="80 0 680 680">
+  <defs>
+    <clipPath id="circle"><circle cx="420" cy="340" r="330"/></clipPath>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#F5F8EA"/><stop offset="1" stop-color="#DCE8C8"/></linearGradient>
+  </defs>
+  <circle cx="420" cy="340" r="340" fill="url(#bg)"/>
+  <g clip-path="url(#circle)">
+    <image href="alex-full-body.webp" x="0" y="0" width="843" height="1024" preserveAspectRatio="none"/>
+  </g>
+  <circle cx="420" cy="340" r="330" fill="none" stroke="#FFFFFF" stroke-width="18"/>
 </svg>
