@@ -23,7 +23,7 @@ El contenido básico puede utilizarse sin cuenta. La cuenta opcional permite aut
 
 La persona usuaria debe facilitar información correcta y proteger sus credenciales. La edad mínima anunciada es de 16 años. El control actual es una declaración de edad almacenada en el navegador; no verifica documentalmente la edad y puede eludirse manipulando o borrando el almacenamiento del dispositivo.
 
-La aplicación dispone de una acción autenticada para solicitar la eliminación de la cuenta y los datos de progreso sincronizados asociados. El cliente solo confirma el éxito cuando la función de servidor devuelve confirmación. El borrado local del dispositivo es una acción separada y no borra automáticamente el almacenamiento de otros dispositivos, copias de seguridad o registros que deban conservar los proveedores conforme a sus políticas. El flujo técnico aún necesita una prueba completa con una cuenta QA desechable antes de anunciarlo como probado.
+La aplicación dispone de una acción autenticada para solicitar la eliminación de la cuenta y los datos de progreso sincronizados asociados. El cliente solo confirma el éxito cuando la función de servidor devuelve confirmación. El borrado local del dispositivo es una acción separada y no borra automáticamente el almacenamiento de otros dispositivos, copias de seguridad o registros que deban conservar los proveedores conforme a sus políticas. El flujo técnico se probó de extremo a extremo el 19 de diciembre de 2026 con una cuenta QA desechable: la cuenta desapareció de Supabase Auth y su fila asociada de progreso desapareció por cascada. Esta prueba no garantiza el borrado inmediato de backups, logs ni almacenamiento local en otros dispositivos.
 
 ## 4. Micrófono y reconocimiento de voz
 
