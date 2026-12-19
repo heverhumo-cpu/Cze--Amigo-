@@ -1,43 +1,59 @@
 # Condiciones de uso — borrador interno
 
-**NO PUBLICAR TODAVÍA.** Completar los campos y someter a revisión jurídica antes de aceptar usuarios como servicio comercial.
+**NO PUBLICAR TODAVÍA.** Este texto requiere completar la revisión jurídica y confirmar los datos operativos del servicio antes de aceptarlo como contrato.
 
 ## 1. Titular y contacto
-Titular legal: **Hever Humo Meta**, persona física residente en Polonia.  
-Dirección postal de contacto: **Reduta Miś 2/18, 80-743 Gdańsk, Polonia**  
-Correo de soporte: **afuegomedio7@gmail.com**
 
-Cześć Amigo es un producto educativo independiente. NEXPLO es el nombre previsto para una futura empresa matriz, pero no se debe presentar como titular hasta confirmar su constitución y relación contractual.
+Titular previsto: **Hever Humo Meta**, persona física residente en Polonia.  
+Producto: **Cześć Amigo**, servicio educativo independiente.  
+Correo de soporte: **afuegomedio7@gmail.com**.
+
+La dirección postal de contacto que figura en la documentación interna debe confirmarse como dirección apta para comunicaciones legales antes de publicar los documentos. NEXPLO es un nombre previsto para una futura empresa matriz; no es actualmente el titular ni una entidad que deba figurar como parte contractual.
 
 ## 2. Servicio
-Cześć Amigo ofrece recursos de aprendizaje de polaco en español, cursos orientativos A0–B2, ejercicios, misiones, audio, funciones de práctica y, cuando estén disponibles, herramientas de IA. La disponibilidad puede variar según dispositivo, navegador, conexión y proveedor.
 
-Los niveles, ejercicios, XP, insignias y certificados son elementos didácticos internos. No equivalen a titulaciones oficiales ni acreditan por sí mismos competencia lingüística.
+Cześć Amigo ofrece recursos para aprender polaco desde el español: cursos orientativos A0–B2, ejercicios, misiones, audio, prácticas de comunicación y contenidos culturales. La disponibilidad puede variar según dispositivo, navegador, conexión y proveedores externos.
+
+Los niveles, XP, insignias y certificados son elementos didácticos internos. No equivalen a titulaciones oficiales ni acreditan por sí mismos competencia lingüística.
 
 ## 3. Cuenta y progreso
-El uso básico puede estar disponible sin cuenta. Las funciones de cuenta permiten guardar/sincronizar progreso. El usuario debe facilitar datos correctos y proteger sus credenciales. La edad mínima prevista es 16 años. La cuenta permite solicitar por correo la eliminación; el proceso es manual y no borra automáticamente el almacenamiento local del navegador. Completar reglas de recuperación y automatización del borrado tras revisar Supabase Auth y los flujos reales.
 
-## 4. IA, micrófono y audio
-Los mensajes enviados a funciones de IA pueden ser procesados por proveedores externos para generar respuestas. El reconocimiento de voz puede depender de servicios del navegador. Las funciones de voz en vivo pueden transmitir audio a un proveedor externo si se habilitan. Mostrar un aviso claro y obtener la elección correspondiente antes de activar estas funciones.
+El contenido básico puede utilizarse sin cuenta. La cuenta opcional permite autenticación y sincronización de progreso. El progreso sin cuenta puede permanecer en el almacenamiento local del navegador.
 
-No introducir datos sensibles, contraseñas ni documentos en chats de práctica.
+La persona usuaria debe facilitar información correcta y proteger sus credenciales. La edad mínima anunciada es de 16 años. El control actual es una declaración de edad almacenada en el navegador; no verifica documentalmente la edad y puede eludirse manipulando o borrando el almacenamiento del dispositivo.
+
+La aplicación dispone de una acción autenticada para solicitar la eliminación de la cuenta y los datos de progreso sincronizados asociados. El cliente solo confirma el éxito cuando la función de servidor devuelve confirmación. El borrado local del dispositivo es una acción separada y no borra automáticamente el almacenamiento de otros dispositivos, copias de seguridad o registros que deban conservar los proveedores conforme a sus políticas. El flujo técnico aún necesita una prueba completa con una cuenta QA desechable antes de anunciarlo como probado.
+
+## 4. Micrófono y reconocimiento de voz
+
+Algunas prácticas ofrecen reconocimiento de voz mediante SpeechRecognition del navegador. La disponibilidad y el proveedor dependen del navegador y del dispositivo; determinados motores pueden procesar el audio mediante servicios remotos. Se debe conceder permiso de micrófono y existe una alternativa táctil cuando el navegador no admite esta función.
+
+El reconocimiento compara transcripciones aproximadas y no constituye una evaluación fonética, de acento ni una certificación profesional de pronunciación. No introducir contraseñas, documentos ni información sensible en ejercicios de voz.
+
+Cześć Amigo ya no ofrece chat libre con inteligencia artificial ni conversaciones abiertas procesadas por un backend de IA. Se mantienen los diálogos guiados con frases preparadas y audio.
 
 ## 5. Uso aceptable
+
 No utilizar el servicio para actividades ilícitas, interferir con su seguridad, abusar de los límites técnicos, intentar acceder a cuentas ajenas ni cargar contenido que infrinja derechos de terceros.
 
-## 6. Propiedad intelectual
-Definir titularidad y licencias del código, marca, mascota Alex, textos, audios e ilustraciones. Mantener atribuciones y licencias de recursos de terceros en la sección de créditos. No afirmar que todos los materiales son propiedad exclusiva de Cześć Amigo.
+## 6. Propiedad intelectual y contenidos de terceros
+
+La titularidad y las licencias del código, marca, mascota Alex, textos, audios e ilustraciones deben interpretarse junto con los avisos de créditos y las licencias de cada recurso. No todos los materiales de terceros son propiedad exclusiva de Cześć Amigo. Deben respetarse las atribuciones y condiciones de uso indicadas para cada recurso.
 
 ## 7. Disponibilidad y cambios
-Describir mantenimiento, interrupciones de proveedores, cambios de funciones y límites de uso. No prometer disponibilidad ininterrumpida ni cuotas gratuitas permanentes.
+
+El servicio puede experimentar interrupciones por mantenimiento, conectividad, navegadores o proveedores externos. Las funciones pueden modificarse para corregir errores, mejorar el aprendizaje o mantener la seguridad. No se promete disponibilidad ininterrumpida ni una cuota gratuita permanente.
 
 ## 8. Publicidad y pagos
-El modelo previsto es gratuito inicialmente. La publicidad y las suscripciones son opciones futuras y no están activas actualmente. En el código revisado no se detectó integración de anuncios ni pagos. Si se incorporan, añadir condiciones específicas, precios, renovaciones, cancelación, facturación y consentimiento publicitario antes de activarlos.
 
-## 9. Responsabilidad y derechos del consumidor
-Redactar las cláusulas de conformidad con las normas imperativas aplicables en los países donde se ofrezca el servicio. No incluir exclusiones generales que limiten derechos legales del consumidor.
+El servicio está previsto como gratuito inicialmente. En el código revisado no se detectó integración activa de publicidad ni pagos. La publicidad y las suscripciones son posibilidades futuras, no prestaciones actualmente activas. Antes de incorporarlas deberán publicarse condiciones específicas sobre precios, renovaciones, cancelación, facturación y consentimiento publicitario cuando corresponda.
+
+## 9. Derechos de consumidores y responsabilidad
+
+Las condiciones definitivas deberán respetar las normas imperativas aplicables en los países donde se ofrezca el servicio. No se excluirán derechos legales de consumidores ni se limitará la responsabilidad de forma contraria a la ley.
 
 ## 10. Ley aplicable y reclamaciones
-**[PENDIENTE: definir ley aplicable y mecanismos de reclamación con asesoría jurídica. No incluir cláusulas que priven a consumidores de protecciones obligatorias.]**
 
-Versión: borrador interno. Fecha efectiva: **[PENDIENTE]**.
+**PENDIENTE DE REVISIÓN JURÍDICA.** Definir ley aplicable, jurisdicción, mecanismos de reclamación y cualquier información obligatoria para consumidores sin privarles de las protecciones imperativas de su país de residencia.
+
+Versión: borrador interno. Fecha efectiva: pendiente.

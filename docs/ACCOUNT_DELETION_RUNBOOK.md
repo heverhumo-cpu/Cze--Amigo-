@@ -1,27 +1,29 @@
 # Procedimiento interno: eliminación de cuenta y datos asociados
 
-**Estado: Edge Function desplegada; pruebas de extremo a extremo pendientes con una cuenta desechable de QA.**
+**Estado: función desplegada; pruebas de extremo a extremo pendientes con una cuenta QA desechable. No declarar el flujo probado hasta completar esa prueba.**
 
 ## Flujo visible para el usuario
 
-En el panel autenticado, la persona puede pulsar «Eliminar mi cuenta y mis datos». La interfaz exige una confirmación explícita. Si confirma, llama a la Edge Function delete-account. Solo muestra éxito cuando recibe una respuesta `{ success: true }`.
+En el panel autenticado, la persona puede pulsar «Eliminar mi cuenta y mis datos». La interfaz exige confirmación explícita e invoca la Edge Function `delete-account`. Solo muestra éxito si recibe `{ success: true }`.
 
 La acción separada «Borrar progreso de este dispositivo» elimina únicamente las claves de progreso local después de una confirmación. No elimina la cuenta ni la copia sincronizada.
 
-## Funcionamiento técnico
+## Funcionamiento técnico verificado
 
-1. La Edge Function delete-account está desplegada en el proyecto Supabase y tiene la verificación JWT activada.
-2. La función exige una petición POST desde el origen oficial, extrae el token Bearer y valida la sesión mediante auth.getUser(token).
-3. Solo después de validar la identidad obtiene el ID del usuario autenticado y ejecuta auth.admin.deleteUser(user.id) con SUPABASE_SERVICE_ROLE_KEY en el entorno servidor. La clave privilegiada nunca debe aparecer en frontend, repositorio ni correos.
-4. Se verificó en PostgreSQL que la FK user_progress_user_id_fkey referencia auth.users(id) ON DELETE CASCADE.
-5. Si el servidor confirma la eliminación, el cliente borra las claves de progreso local, cierra la sesión local y recarga la aplicación.
-6. Si la función devuelve error o la red falla, la interfaz no debe afirmar que la cuenta fue eliminada. Revisar Auth y user_progress antes de reintentar para evitar confusión por un resultado incierto.
+1. La Edge Function `delete-account` está desplegada en el proyecto Supabase y figura ACTIVE, versión 1, con `verify_jwt: true`.
+2. El código exige el origen oficial, POST, token Bearer y valida la sesión mediante `auth.getUser(token)`.
+3. Solo después de validar la identidad ejecuta `auth.admin.deleteUser(user.id)` con `SUPABASE_SERVICE_ROLE_KEY` en el entorno servidor. La clave privilegiada no debe aparecer en frontend, repositorio ni correos.
+4. La función devuelve 503 si faltan las variables de entorno necesarias. La presencia y validez de `SUPABASE_SERVICE_ROLE_KEY` no se han podido verificar mediante la conexión disponible; confirmar su configuración sin revelar su valor.
+5. Se verificó en PostgreSQL que `user_progress_user_id_fkey` referencia `auth.users(id) ON DELETE CASCADE`.
+6. Si el servidor confirma la eliminación, el cliente borra también el progreso local, cierra la sesión local y recarga la aplicación.
+7. Si la función devuelve error o la red falla, la interfaz no debe afirmar que la cuenta fue eliminada. Revisar Auth y `user_progress` antes de reintentar para evitar confusión por un resultado incierto.
 
 ## Pruebas pendientes antes del lanzamiento
 
+- Confirmar la variable secreta del servidor sin mostrarla ni copiarla a GitHub.
 - Crear una cuenta de prueba desechable y guardar progreso sincronizado.
 - Iniciar sesión desde la aplicación y ejecutar la eliminación.
-- Verificar que la cuenta desaparece de Supabase Auth y que la fila de user_progress desaparece por cascada.
+- Verificar que la cuenta desaparece de Supabase Auth y que la fila de `user_progress` desaparece por cascada.
 - Verificar que el progreso local se limpia y que la sesión queda cerrada.
 - Probar solicitud sin JWT, sesión caducada, origen no permitido, fallo de red y reintento.
 - No realizar estas pruebas con la cuenta personal del titular ni con cuentas de usuarios finales.
