@@ -3,6 +3,7 @@ package com.heverhumo.cesciamigo
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -130,7 +131,7 @@ private fun CourseCard(title: String, description: String, available: Boolean, o
     Card(shape = RoundedCornerShape(18.dp), colors = CardDefaults.cardColors(containerColor = Color.White), modifier = Modifier.fillMaxWidth().clickable(enabled = available, onClick = onClick)) {
         Row(Modifier.padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                Text(title, fontWeight = FontWeight.Bold, color = Ink)
+                Text(title, fontWeight = FontWeight.Bold, color = Ink, fontSize = 17.sp)
                 Text(description, color = Ink.copy(alpha = .7f), fontSize = 13.sp)
                 Text(if (available) "COMENZAR" else "PRÓXIMAMENTE", color = Olive, fontSize = 11.sp, fontWeight = FontWeight.Bold)
             }
@@ -197,9 +198,9 @@ private fun StarterLessonScreen(modifier: Modifier = Modifier, alreadyCompleted:
 
 @Composable
 private fun FeatureCard(title: String, description: String, action: String, accent: Color, onClick: () -> Unit) {
-    Card(shape = RoundedCornerShape(20.dp), colors = CardDefaults.cardColors(containerColor = Color.White)) {
-        Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(8.dp, 54.dp).background(accent, RoundedCornerShape(8.dp)))
+    Card(shape = RoundedCornerShape(24.dp), elevation = CardDefaults.cardElevation(defaultElevation = 4.dp), colors = CardDefaults.cardColors(containerColor = Color.White), modifier = Modifier.animateContentSize()) {
+        Row(Modifier.fillMaxWidth().padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(9.dp, 64.dp).background(accent, RoundedCornerShape(8.dp)))
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(title, fontWeight = FontWeight.Bold, color = Ink)
