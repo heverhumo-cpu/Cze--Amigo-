@@ -2,3 +2,10 @@
 .account-data-actions{margin-top:22px;padding-top:18px;border-top:1px solid #e4d7bf}.account-data-actions h3{margin:0 0 8px;color:#52631e;font-size:1.05rem}.account-data-actions p{font-size:.9rem;line-height:1.55}.account-data-actions a.account-button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;margin:4px 0}.account-data-actions .account-privacy{margin-top:8px}
 
 .account-local-clear{margin-top:16px;padding-top:14px;border-top:1px solid #e4d7bf}.account-local-clear p{font-size:.88rem;line-height:1.5}
+
+.account-legal-consent{margin:8px 0 4px;padding:12px;border:1px solid #dce5c8;border-radius:12px;background:#f7f9ef}
+.account-legal-consent[hidden]{display:none!important}
+.account-consent-label{display:flex!important;align-items:flex-start;gap:9px;font-weight:500!important;line-height:1.45}
+.account-consent-label input{width:18px;height:18px;min-height:18px;flex:0 0 18px;margin-top:2px;accent-color:#82952d}
+.account-consent-label a{color:#526b20;text-decoration:underline}
+.account-legal-consent p{font-size:.82rem;margin:7px 0 0 27px}
