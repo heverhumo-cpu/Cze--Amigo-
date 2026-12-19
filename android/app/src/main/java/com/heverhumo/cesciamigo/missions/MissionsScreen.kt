@@ -8,7 +8,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -19,6 +19,8 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.layout.ContentScale
+import android.speech.tts.TextToSpeech
+import java.util.Locale
 import com.heverhumo.cesciamigo.progress.ProgressStore
 import kotlinx.coroutines.launch
 
@@ -61,6 +63,15 @@ fun MissionsScreen(modifier: Modifier = Modifier) {
     var active by remember { mutableStateOf<Mission?>(null) }
     var step by remember { mutableIntStateOf(0) }
     val scope = rememberCoroutineScope()
+    var speech by remember { mutableStateOf<TextToSpeech?>(null) }
+    DisposableEffect(context) {
+        var engine: TextToSpeech? = null
+        engine = TextToSpeech(context) { status ->
+            if (status == TextToSpeech.SUCCESS) engine?.language = Locale("pl", "PL")
+        }
+        speech = engine
+        onDispose { speech?.stop(); speech?.shutdown(); speech = null }
+    }
 
     LazyColumn(modifier.fillMaxSize(), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         if (active == null) {
@@ -94,7 +105,7 @@ fun MissionsScreen(modifier: Modifier = Modifier) {
                             modifier = Modifier.size(76.dp),
                             contentScale = ContentScale.Crop
                         )
-                        Icon(if (done) Icons.Default.CheckCircle else Icons.Default.Lock, contentDescription = null, tint = Color(0xFF687B35))
+                        Icon(if (done) Icons.Default.CheckCircle else Icons.Default.PlayArrow, contentDescription = null, tint = Color(0xFF687B35))
                     }
                 }
             }
@@ -110,6 +121,9 @@ fun MissionsScreen(modifier: Modifier = Modifier) {
                 Text("Expresión ${step + 1} de ${mission.lines.size}", color = Color(0xFF687B35), fontWeight = FontWeight.Bold)
                 Text(mission.lines[step].first, fontSize = 23.sp, fontWeight = FontWeight.Bold)
                 Text(mission.lines[step].second, fontSize = 17.sp, color = Color.DarkGray)
+                TextButton(onClick = { speech?.speak(mission.lines[step].first, TextToSpeech.QUEUE_FLUSH, null, "mission-${mission.id}-${step}") }) {
+                    Text("🔊 Escuchar pronunciación")
+                }
             }
             item {
                 Button(
