@@ -3,12 +3,12 @@
   "use strict";
   const config = window.CZE_AMIGO_ADS_CONFIG || {};
   const publisherId = String(config.publisherId || "");
-  if (config.enabled !== true || !/^ca-pub-\\d{16}$/.test(publisherId)) return;
+  if (config.enabled !== true || !/^ca-pub-\d{16}$/.test(publisherId)) return;
 
   const placements = [...document.querySelectorAll("[data-ad-slot-key]")].map(node => ({
     node,
     slot: String(config.slots?.[node.dataset.adSlotKey] || "")
-  })).filter(item => /^\\d{6,}$/.test(item.slot));
+  })).filter(item => /^\d{6,}$/.test(item.slot));
 
   if (!placements.length) return;
 
