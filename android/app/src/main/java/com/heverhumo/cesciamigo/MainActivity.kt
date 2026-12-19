@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -17,6 +18,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.platform.LocalContext
+import com.heverhumo.cesciamigo.learning.StarterLessons
+import com.heverhumo.cesciamigo.progress.ProgressStore
+import kotlinx.coroutines.launch
 
 private val Olive = Color(0xFF687B35)
 private val Orange = Color(0xFFFF8A24)
@@ -34,12 +39,12 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun CzescAmigoApp() {
     var selected by remember { mutableStateOf("Inicio") }
-    MaterialTheme(
-        colorScheme = lightColorScheme(
-            primary = Olive, secondary = Cyan, tertiary = Orange,
-            background = Canvas, surface = Color.White, onSurface = Ink
-        )
-    ) {
+    var showStarterLesson by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+    val progressStore = remember { ProgressStore(context) }
+    val progress by progressStore.progress.collectAsState(initial = com.heverhumo.cesciamigo.progress.LearningProgress(0, emptySet()))
+
+    MaterialTheme(colorScheme = lightColorScheme(primary = Olive, secondary = Cyan, tertiary = Orange, background = Canvas, surface = Color.White, onSurface = Ink)) {
         Scaffold(
             containerColor = Canvas,
             bottomBar = {
@@ -47,29 +52,25 @@ fun CzescAmigoApp() {
                     val tabs = listOf("Inicio", "Misiones", "Cursos", "Pasaporte", "Perfil")
                     val icons = listOf(Icons.Default.Home, Icons.Default.Flag, Icons.Default.School, Icons.Default.Map, Icons.Default.Person)
                     tabs.forEachIndexed { index, tab ->
-                        NavigationBarItem(
-                            selected = selected == tab,
-                            onClick = { selected = tab },
-                            icon = { Icon(icons[index], contentDescription = tab) },
-                            label = { Text(tab, fontSize = 10.sp) }
-                        )
+                        NavigationBarItem(selected = selected == tab, onClick = { selected = tab; showStarterLesson = false }, icon = { Icon(icons[index], contentDescription = tab) }, label = { Text(tab, fontSize = 10.sp) })
                     }
                 }
             }
         ) { padding ->
             when (selected) {
-                "Inicio" -> HomeScreen(Modifier.padding(padding), onNavigate = { selected = it })
+                "Inicio" -> HomeScreen(Modifier.padding(padding), progress.xp, onNavigate = { selected = it })
+                "Cursos" -> if (showStarterLesson) StarterLessonScreen(Modifier.padding(padding), progress.completedLessons.contains(StarterLessons.a0Greetings.id), progressStore) { showStarterLesson = false }
+                    else -> CoursesScreen(Modifier.padding(padding)) { showStarterLesson = true }
                 "Misiones" -> SectionScreen("Misiones", "Aprende polaco en situaciones reales.", listOf("Un café en Polonia", "Buscando vivienda", "Un viaje en tren", "Tu primer día de trabajo"), Modifier.padding(padding))
-                "Cursos" -> SectionScreen("Cursos", "Tu camino desde A0 hasta B2.", listOf("A0 · Primeros pasos", "A1 · Comunicación básica", "A2 · Vida cotidiana", "B1 · Independencia", "B2 · Fluidez"), Modifier.padding(padding))
                 "Pasaporte" -> SectionScreen("Pasaporte de Polonia", "Explora el país y consigue sellos al aprender.", listOf("Gdańsk · Costa báltica", "Warszawa · Capital", "Kraków · Historia", "Wrocław · Cultura"), Modifier.padding(padding))
-                else -> SectionScreen("Mi perfil", "Tu progreso se guardará en este dispositivo.", listOf("Progreso de aprendizaje", "Insignias", "Preferencias", "Privacidad y cuenta"), Modifier.padding(padding))
+                else -> SectionScreen("Mi perfil", "Tu progreso se guarda localmente en este dispositivo.", listOf("XP: ${progress.xp}", "Lecciones completadas: ${progress.completedLessons.size}", "Preferencias", "Privacidad y cuenta"), Modifier.padding(padding))
             }
         }
     }
 }
 
 @Composable
-private fun HomeScreen(modifier: Modifier = Modifier, onNavigate: (String) -> Unit) {
+private fun HomeScreen(modifier: Modifier = Modifier, xp: Int, onNavigate: (String) -> Unit) {
     LazyColumn(modifier.fillMaxSize(), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         item {
             Text("CZEŚĆ AMIGO", color = Olive, fontWeight = FontWeight.Black, letterSpacing = 2.sp)
@@ -81,17 +82,97 @@ private fun HomeScreen(modifier: Modifier = Modifier, onNavigate: (String) -> Un
                 Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text("TU PROGRESO", color = Color.White.copy(alpha = .8f), fontWeight = FontWeight.Bold)
                     Text("Nivel A0 · Principiante", color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
-                    LinearProgressIndicator(progress = { 0.12f }, color = Orange, trackColor = Color.White.copy(alpha = .25f), modifier = Modifier.fillMaxWidth())
-                    Text("12% completado · 0 XP", color = Color.White)
+                    LinearProgressIndicator(progress = { if (xp > 0) .25f else .05f }, color = Orange, trackColor = Color.White.copy(alpha = .25f), modifier = Modifier.fillMaxWidth())
+                    Text("$xp XP acumulados", color = Color.White)
                 }
             }
         }
         item { FeatureCard("Continúa aprendiendo", "Empieza con saludos y expresiones esenciales.", "Abrir curso", Orange) { onNavigate("Cursos") } }
         item { FeatureCard("Tu próxima misión", "Un café en Polonia · A0", "Ver misiones", Cyan) { onNavigate("Misiones") } }
         item { FeatureCard("Descubre Polonia", "Lugares, tradiciones y cultura.", "Abrir pasaporte", Olive) { onNavigate("Pasaporte") } }
-        item {
-            Text("Álex te acompaña", fontWeight = FontWeight.Bold, fontSize = 18.sp, color = Ink)
-            Text("La mascota y los recursos visuales originales se integrarán en la siguiente fase de migración de assets.", color = Ink.copy(alpha = .7f))
+        item { Text("Álex te acompaña", fontWeight = FontWeight.Bold, fontSize = 18.sp, color = Ink) }
+    }
+}
+
+@Composable
+private fun CoursesScreen(modifier: Modifier = Modifier, openLesson: () -> Unit) {
+    LazyColumn(modifier.fillMaxSize(), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        item { Text("Cursos", fontSize = 28.sp, fontWeight = FontWeight.Bold, color = Ink) }
+        item { Text("Tu camino desde A0 hasta B2.", color = Ink.copy(alpha = .7f)) }
+        item { CourseCard("A0 · Primeros pasos", "Saludos, presentaciones y expresiones básicas.", true, openLesson) }
+        item { CourseCard("A1 · Comunicación básica", "Conversaciones cotidianas.", false) {} }
+        item { CourseCard("A2 · Vida cotidiana", "Situaciones habituales en Polonia.", false) {} }
+        item { CourseCard("B1 · Independencia", "Expresarte con más soltura.", false) {} }
+        item { CourseCard("B2 · Fluidez", "Comunicación avanzada.", false) {} }
+    }
+}
+
+@Composable
+private fun CourseCard(title: String, description: String, available: Boolean, onClick: () -> Unit) {
+    Card(shape = RoundedCornerShape(18.dp), colors = CardDefaults.cardColors(containerColor = Color.White), modifier = Modifier.fillMaxWidth().clickable(enabled = available, onClick = onClick)) {
+        Row(Modifier.padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                Text(title, fontWeight = FontWeight.Bold, color = Ink)
+                Text(description, color = Ink.copy(alpha = .7f), fontSize = 13.sp)
+                Text(if (available) "COMENZAR" else "PRÓXIMAMENTE", color = Olive, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+            }
+            Icon(if (available) Icons.Default.PlayArrow else Icons.Default.Lock, contentDescription = null, tint = Olive)
+        }
+    }
+}
+
+@Composable
+private fun StarterLessonScreen(modifier: Modifier = Modifier, alreadyCompleted: Boolean, progressStore: ProgressStore, onBack: () -> Unit) {
+    val lesson = StarterLessons.a0Greetings
+    var index by remember { mutableIntStateOf(0) }
+    var selected by remember { mutableIntStateOf(-1) }
+    var correctCount by remember { mutableIntStateOf(0) }
+    var finished by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    val exercise = lesson.exercises[index]
+    LazyColumn(modifier.fillMaxSize(), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        item { TextButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, null); Spacer(Modifier.width(6.dp)); Text("Volver a cursos") } }
+        item { Text("A0 · LECCIÓN 1", color = Olive, fontWeight = FontWeight.Bold, letterSpacing = 1.sp) }
+        item { Text(lesson.title, fontSize = 27.sp, fontWeight = FontWeight.Bold, color = Ink) }
+        item { LinearProgressIndicator(progress = { (index + if (selected >= 0) 1 else 0).toFloat() / lesson.exercises.size }, modifier = Modifier.fillMaxWidth(), color = Olive) }
+        if (!finished) {
+            item { Text("Pregunta ${index + 1} de ${lesson.exercises.size}", color = Olive, fontWeight = FontWeight.SemiBold) }
+            item { Text(exercise.prompt, fontSize = 21.sp, fontWeight = FontWeight.Bold, color = Ink) }
+            item { Text(exercise.instruction, color = Ink.copy(alpha = .7f)) }
+            items(exercise.options.size) { optionIndex ->
+                val option = exercise.options[optionIndex]
+                val isSelected = selected == optionIndex
+                Card(
+                    modifier = Modifier.fillMaxWidth().clickable(enabled = selected == -1) { selected = optionIndex; if (optionIndex == exercise.correctIndex) correctCount++ },
+                    colors = CardDefaults.cardColors(containerColor = if (isSelected) (if (optionIndex == exercise.correctIndex) Color(0xFFE1F2D8) else Color(0xFFFBE4DF)) else Color.White),
+                    shape = RoundedCornerShape(16.dp)
+                ) {
+                    Column(Modifier.padding(16.dp)) {
+                        Text(option.polish, fontWeight = FontWeight.Bold, fontSize = 19.sp, color = Ink)
+                        Text(option.meaning, color = Ink.copy(alpha = .7f), fontSize = 13.sp)
+                    }
+                }
+            }
+            if (selected >= 0) {
+                item {
+                    Text(if (selected == exercise.correctIndex) "¡Correcto!" else "No exactamente. La respuesta correcta es ${exercise.options[exercise.correctIndex].polish}.", color = if (selected == exercise.correctIndex) Olive else Color(0xFFB34B35), fontWeight = FontWeight.Bold)
+                    Text(exercise.explanation, color = Ink.copy(alpha = .8f))
+                }
+                item {
+                    Button(onClick = { if (index < lesson.exercises.lastIndex) { index++; selected = -1 } else finished = true }, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = Orange)) {
+                        Text(if (index < lesson.exercises.lastIndex) "Siguiente" else "Ver resultado", color = Color.White)
+                    }
+                }
+            }
+        } else {
+            item { Text("¡Lección terminada!", fontSize = 25.sp, fontWeight = FontWeight.Bold, color = Olive) }
+            item { Text("Respuestas correctas: $correctCount de ${lesson.exercises.size}.", color = Ink) }
+            item {
+                Button(onClick = { scope.launch { progressStore.completeLesson(lesson.id, 20) }; onBack() }, enabled = !alreadyCompleted, modifier = Modifier.fillMaxWidth()) {
+                    Text(if (alreadyCompleted) "Lección ya completada · XP recibido" else "Guardar progreso · +20 XP")
+                }
+            }
+            item { Text("Puedes repetir la lección. La recompensa solo se concede la primera vez.", color = Ink.copy(alpha = .7f), fontSize = 13.sp) }
         }
     }
 }
