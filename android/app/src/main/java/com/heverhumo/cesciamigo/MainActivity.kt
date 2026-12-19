@@ -61,7 +61,19 @@ fun CzescAmigoApp() {
                     val tabs = listOf("Inicio", "Misiones", "Cursos", "Pasaporte", "Perfil")
                     val icons = listOf(Icons.Default.Home, Icons.Default.Flag, Icons.Default.School, Icons.Default.Map, Icons.Default.Person)
                     tabs.forEachIndexed { index, tab ->
-                        NavigationBarItem(selected = selected == tab, onClick = { selected = tab; showStarterLesson = false }, icon = { Icon(icons[index], contentDescription = tab) }, label = { Text(tab, fontSize = 10.sp) })
+                        NavigationBarItem(
+                            selected = selected == tab,
+                            onClick = { selected = tab; showStarterLesson = false },
+                            icon = { Icon(icons[index], contentDescription = tab) },
+                            label = { Text(tab, fontSize = 10.sp) },
+                            colors = NavigationBarItemDefaults.colors(
+                                selectedIconColor = Olive,
+                                selectedTextColor = Olive,
+                                indicatorColor = Color(0xFFE5EDCF),
+                                unselectedIconColor = Ink.copy(alpha = .68f),
+                                unselectedTextColor = Ink.copy(alpha = .68f)
+                            )
+                        )
                     }
                 }
             }
