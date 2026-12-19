@@ -5,6 +5,7 @@ import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -100,6 +101,31 @@ fun PassportScreen(modifier: Modifier = Modifier) {
                             )
                         }
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                            Box(
+                                modifier = Modifier.size(58.dp).background(
+                                    when (place.id) {
+                                        "gdansk" -> Color(0xFFDDF2F0)
+                                        "krakow" -> Color(0xFFF8E8D8)
+                                        "wroclaw" -> Color(0xFFE9E2F7)
+                                        "poznan" -> Color(0xFFE8EFD9)
+                                        else -> Color(0xFFE5EDCF)
+                                    },
+                                    RoundedCornerShape(17.dp)
+                                ),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    when (place.id) {
+                                        "gdansk" -> "⚓"
+                                        "krakow" -> "🏰"
+                                        "wroclaw" -> "🌉"
+                                        "poznan" -> "🐐"
+                                        else -> "🏛️"
+                                    },
+                                    fontSize = 28.sp
+                                )
+                            }
+                            Spacer(Modifier.width(13.dp))
                             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                                 Text(place.city, fontSize = 21.sp, fontWeight = FontWeight.Bold, color = ink)
                                 Text(place.region, color = olive, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
