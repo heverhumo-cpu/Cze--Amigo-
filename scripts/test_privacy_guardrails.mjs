@@ -32,7 +32,7 @@ assert.doesNotMatch(html + account, /cze-amigo-ai\.workers\.dev|ai-config\.js|ai
 assert.match(privacy, /NO PUBLICAR TODAVÍA/);
 assert.match(terms, /NO PUBLICAR TODAVÍA/);
 assert.match(privacy, /\[PENDIENTE:/);
-assert.match(terms, /\[PENDIENTE/);
+assert.match(terms, /PENDIENTE DE REVISIÓN JURÍDICA/);
 assert.match(audit, /No marcar el lanzamiento comercial como listo/);
 
 console.log("OK: age gate, authenticated account deletion, server-only privilege, removed AI backend and legal-draft publication guardrails.");
