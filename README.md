@@ -66,8 +66,11 @@ La aplicación incluye páginas informativas para privacidad, términos de uso y
 - `terminos.html`
 - `cookies.html`
 
-El titular del proyecto es Hever Humo Meta, persona física. La edad mínima configurada es de 16 años. El registro solicita aceptar los términos y la política de privacidad. Los textos legales son borradores técnicos y requieren completar la identidad y dirección del responsable, confirmar las condiciones de los proveedores y una revisión legal antes de abrir el servicio al público.
+El titular del proyecto es Hever Humo Meta, persona física. La edad mínima configurada es de 16 años. El registro solicita aceptar los términos y la política de privacidad. Los textos identifican al titular personal y sus datos de contacto. Antes de activar publicidad, deben revisarse las condiciones concretas de Supabase, la CMP de Google y las obligaciones fiscales y migratorias aplicables.
 
 ## Monetización
 
 La preparación y los requisitos están documentados en `MONETIZACION.md`. No hay pagos ni anuncios activos todavía. Se ha preparado una integración opcional de Google AdSense, desactivada hasta disponer de la aprobación, los identificadores oficiales y una CMP certificada. La recomendación es mantener GitHub Pages para el frontend y Supabase para las cuentas, sin introducir una migración de alojamiento innecesaria.
+
+
+También se ha añadido `sobre.html`, `sitemap.xml` y `robots.txt` para explicar el proyecto y facilitar la indexación de las páginas públicas.
