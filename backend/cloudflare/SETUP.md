@@ -14,7 +14,7 @@ El módulo de conversación usa Cloudflare Workers AI con el modelo `@cf/zai-org
 En la configuración del Worker, abre **Bindings**:
 
 - Añade **Workers AI** con el nombre de variable exactamente `AI`.
-- Crea un espacio **KV namespace** llamado, por ejemplo, `CZE_AMIGO_AI_LIMITS`, y vincúlalo con el nombre de variable exactamente `AI_LIMITS`.
+- Crea un espacio **KV namespace** con jurisdicción **EU** (jurisdiction `eu`), por ejemplo `CZE_AMIGO_AI_LIMITS_EU`, y vincúlalo con el nombre de variable exactamente `AI_LIMITS`. La jurisdicción solo puede elegirse al crear el namespace. En producción, verifica que el binding `AI_LIMITS` apunta al namespace europeo; no elimines namespaces anteriores hasta comprobar que ya no se usan.
 
 El Worker usa KV para aplicar límites por dirección IP: ocho mensajes por minuto y cuarenta por día. Son topes de protección de esta aplicación, no una promesa de disponibilidad de Cloudflare.
 
