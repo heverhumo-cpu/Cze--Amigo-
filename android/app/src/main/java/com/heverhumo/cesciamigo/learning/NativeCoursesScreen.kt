@@ -5,6 +5,9 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
+import android.speech.tts.TextToSpeech
+import androidx.compose.ui.platform.LocalContext
+import java.util.Locale
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -33,6 +36,22 @@ fun NativeCoursesScreen(
     var correctCount by remember { mutableIntStateOf(0) }
     var finished by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
+    var speech by remember { mutableStateOf<TextToSpeech?>(null) }
+    DisposableEffect(context) {
+        var engine: TextToSpeech? = null
+        engine = TextToSpeech(context) { status ->
+            if (status == TextToSpeech.SUCCESS) {
+                engine?.language = Locale("pl", "PL")
+            }
+        }
+        speech = engine
+        onDispose {
+            speech?.stop()
+            speech?.shutdown()
+            speech = null
+        }
+    }
     val course = catalog[level]
 
     fun resetLesson() {
@@ -123,6 +142,7 @@ fun NativeCoursesScreen(
                                 Text(word.word, fontWeight = FontWeight.Bold, fontSize = 18.sp, color = CourseInk)
                                 Text(word.meaning, color = CourseInk.copy(alpha = .8f))
                                 if (word.pronunciation.isNotBlank()) Text("Pronunciación: ${word.pronunciation}", color = CourseOlive, fontSize = 12.sp)
+                                TextButton(onClick = { speech?.speak(word.word, TextToSpeech.QUEUE_FLUSH, null, word.word) }) { Text("🔊 Escuchar polaco") }
                             }
                         }
                     }
@@ -134,6 +154,7 @@ fun NativeCoursesScreen(
                             Text(example.polish, fontWeight = FontWeight.SemiBold, color = CourseInk)
                             Text(example.translation, color = CourseInk.copy(alpha = .72f))
                             if (example.pronunciation.isNotBlank()) Text(example.pronunciation, color = CourseOlive, fontSize = 12.sp)
+                            TextButton(onClick = { speech?.speak(example.polish, TextToSpeech.QUEUE_FLUSH, null, example.polish) }) { Text("🔊 Escuchar frase") }
                         }
                     }
                 }
