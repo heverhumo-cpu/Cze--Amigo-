@@ -17,6 +17,16 @@ function reply(body: Record<string, unknown>, status: number, origin: string) {
   });
 }
 
+function getDefaultKey(raw: string | undefined): string {
+  if (!raw) return "";
+  try {
+    const keys = JSON.parse(raw);
+    return typeof keys?.default === "string" ? keys.default : "";
+  } catch {
+    return "";
+  }
+}
+
 Deno.serve(async (req: Request) => {
   const origin = req.headers.get("Origin") ?? "";
   if (origin !== ALLOWED_ORIGIN) return new Response("Forbidden", { status: 403 });
@@ -36,20 +46,20 @@ Deno.serve(async (req: Request) => {
   if (!token) return reply({ error: "Inicia sesión para solicitar la eliminación." }, 401, origin);
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
-  const anonKey = Deno.env.get("SUPABASE_ANON_KEY") ?? "";
-  const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
-  if (!supabaseUrl || !anonKey || !serviceRoleKey) {
+  const publishableKey = getDefaultKey(Deno.env.get("SUPABASE_PUBLISHABLE_KEYS")) || Deno.env.get("SUPABASE_ANON_KEY") || "";
+  const secretKey = getDefaultKey(Deno.env.get("SUPABASE_SECRET_KEYS")) || Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
+  if (!supabaseUrl || !publishableKey || !secretKey) {
     return reply({ error: "El servicio de eliminación no está configurado. Contacta con soporte." }, 503, origin);
   }
 
-  const userClient = createClient(supabaseUrl, anonKey, {
+  const userClient = createClient(supabaseUrl, publishableKey, {
     global: { headers: { Authorization: "Bearer " + token } },
     auth: { persistSession: false, autoRefreshToken: false },
   });
   const { data: userData, error: userError } = await userClient.auth.getUser(token);
   if (userError || !userData.user) return reply({ error: "La sesión no es válida o ha caducado. Vuelve a iniciar sesión." }, 401, origin);
 
-  const adminClient = createClient(supabaseUrl, serviceRoleKey, {
+  const adminClient = createClient(supabaseUrl, secretKey, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
   const { error: deleteError } = await adminClient.auth.admin.deleteUser(userData.user.id);
