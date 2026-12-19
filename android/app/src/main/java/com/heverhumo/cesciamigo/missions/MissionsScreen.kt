@@ -2,6 +2,8 @@ package com.heverhumo.cesciamigo.missions
 
 import com.heverhumo.cesciamigo.R
 
+import androidx.compose.animation.animateDpAsState
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
@@ -90,9 +92,12 @@ fun MissionsScreen(modifier: Modifier = Modifier) {
                     "mission-work" -> R.drawable.mission_work
                     else -> R.drawable.mission_shopping
                 }
+                val elevation by animateDpAsState(if (active?.id == mission.id) 8.dp else 3.dp, label = "mission-card-elevation")
                 Card(
                     modifier = Modifier.fillMaxWidth().clickable { active = mission; step = 0 },
-                    shape = RoundedCornerShape(18.dp),
+                    shape = RoundedCornerShape(22.dp),
+                    border = BorderStroke(1.dp, Color(0xFF687B35).copy(alpha = .10f)),
+                    elevation = CardDefaults.cardElevation(defaultElevation = elevation),
                     colors = CardDefaults.cardColors(containerColor = Color.White)
                 ) {
                     Row(Modifier.padding(18.dp), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -104,7 +109,7 @@ fun MissionsScreen(modifier: Modifier = Modifier) {
                         Image(
                             painter = painterResource(imageRes),
                             contentDescription = mission.title,
-                            modifier = Modifier.size(76.dp),
+                            modifier = Modifier.size(88.dp),
                             contentScale = ContentScale.Crop
                         )
                         Icon(if (done) Icons.Default.CheckCircle else Icons.Default.PlayArrow, contentDescription = null, tint = Color(0xFF687B35))
