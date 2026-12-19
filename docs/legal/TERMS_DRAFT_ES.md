@@ -15,7 +15,7 @@ Cześć Amigo ofrece recursos de aprendizaje de polaco en español, cursos orien
 Los niveles, ejercicios, XP, insignias y certificados son elementos didácticos internos. No equivalen a titulaciones oficiales ni acreditan por sí mismos competencia lingüística.
 
 ## 3. Cuenta y progreso
-El uso básico puede estar disponible sin cuenta. Las funciones de cuenta permiten guardar/sincronizar progreso. El usuario debe facilitar datos correctos y proteger sus credenciales. Completar reglas de edad, recuperación y eliminación de cuenta después de revisar Supabase Auth y los flujos reales.
+El uso básico puede estar disponible sin cuenta. Las funciones de cuenta permiten guardar/sincronizar progreso. El usuario debe facilitar datos correctos y proteger sus credenciales. La edad mínima prevista es 16 años. La cuenta permite solicitar por correo la eliminación; el proceso es manual y no borra automáticamente el almacenamiento local del navegador. Completar reglas de recuperación y automatización del borrado tras revisar Supabase Auth y los flujos reales.
 
 ## 4. IA, micrófono y audio
 Los mensajes enviados a funciones de IA pueden ser procesados por proveedores externos para generar respuestas. El reconocimiento de voz puede depender de servicios del navegador. Las funciones de voz en vivo pueden transmitir audio a un proveedor externo si se habilitan. Mostrar un aviso claro y obtener la elección correspondiente antes de activar estas funciones.

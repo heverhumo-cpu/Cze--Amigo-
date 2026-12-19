@@ -36,9 +36,9 @@ Completar una tabla definitiva después de revisar los flujos:
 ## 4. Proveedores y destinatarios
 
 Inventario técnico detectado, pendiente de contratos y regiones:
-- Supabase: autenticación y sincronización de progreso.
-- Cloudflare: hosting del Worker y Workers AI/KV para el chat de texto; confirmar logs, región, subencargados y retención.
-- OpenAI: la ruta de voz en vivo del Worker puede utilizar la API si se configura; confirmar activación, contrato, datos enviados y retención.
+- Supabase: autenticación y sincronización de progreso. El proyecto conectado está en `eu-central-1` (Frankfurt); la región primaria cubre base de datos, Auth y backups. La documentación de Supabase advierte que metadatos de cuenta, soporte, telemetría y logs pueden procesarse fuera de la región elegida.
+- Cloudflare: hosting del Worker y Workers AI/KV para el chat de texto. La configuración desplegada inspeccionada muestra logs y traces desactivados. El Worker genera un hash truncado de la IP para límites de frecuencia y almacena contadores en KV; el namespace no se ha verificado como restringido a la UE. KV estándar usa almacenamiento central y caché global; confirmar jurisdicción del namespace, subencargados, DPA y retención.
+- OpenAI: la ruta de voz en vivo del Worker puede utilizar `/v1/live/sessions` si se configura y activa. La documentación de OpenAI indica que los logs de abuso de API se conservan por defecto hasta 30 días y que el endpoint de voz en vivo tiene reglas de retención específicas. Confirmar si la ruta está activa, el contrato/DPA, configuración real de Data Controls, datos enviados y retención antes de publicar. No afirmar que `store:false` elimina los logs de abuso.
 - jsDelivr/unpkg: distribución del SDK de Supabase.
 - GitHub Pages: alojamiento estático del sitio.
 
@@ -58,7 +58,7 @@ Explicar cómo solicitar acceso, rectificación, supresión, limitación, oposic
 
 ## 7. Transferencias internacionales
 
-Describir países y garantías solo después de confirmar ubicaciones de alojamiento, subencargados, decisiones de adecuación y cláusulas contractuales tipo u otros mecanismos aplicables.
+Supabase: región primaria confirmada Frankfurt, pero su documentación indica que metadatos de cuenta, soporte, telemetría y logs pueden procesarse fuera de la región elegida. Cloudflare KV estándar usa almacenamiento central y caché global; la jurisdicción UE solo limita almacenamiento duradero, no necesariamente el acceso desde cualquier ubicación ni la caché. OpenAI API puede conservar logs de abuso hasta 30 días por defecto, con condiciones y excepciones por endpoint. Describir países y garantías solo después de confirmar configuraciones de cuenta, DPAs, subencargados, transferencias y mecanismos aplicables.
 
 ## 8. Menores
 
