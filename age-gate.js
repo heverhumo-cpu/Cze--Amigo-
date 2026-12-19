@@ -19,6 +19,7 @@
   yes?.addEventListener("click", () => {
     try { localStorage.setItem(KEY, "accepted"); } catch (_) { /* La aceptación vale solo durante esta sesión. */ }
     gate.hidden = true;
+    window.dispatchEvent(new CustomEvent("ca:age-confirmed"));
     document.body.classList.remove("age-gate-open");
     document.documentElement.classList.remove("age-gate-pending");
   });
