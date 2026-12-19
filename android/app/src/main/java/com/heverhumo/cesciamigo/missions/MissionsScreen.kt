@@ -1,5 +1,7 @@
 package com.heverhumo.cesciamigo.missions
 
+import com.heverhumo.cesciamigo.R
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
