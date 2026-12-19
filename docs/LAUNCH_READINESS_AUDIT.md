@@ -20,11 +20,11 @@ Estado: documento interno de trabajo. No es una certificación legal ni de segur
 
 ## Bloqueos antes de abrir el servicio como producto comercial
 
-1. Identidad y contacto del responsable: falta definir el titular legal y una dirección de contacto válida. NEXPLO es el nombre previsto para la empresa matriz, pero no consta que esté constituida. Cześć Amigo es un producto independiente.
+1. Identidad y contacto del responsable: se han facilitado el nombre del titular persona física, país, correo de privacidad/soporte y dirección postal de contacto para los borradores. La validez y disponibilidad de esa dirección para recibir comunicaciones oficiales deben confirmarse antes de publicar los documentos. NEXPLO es el nombre previsto para una futura empresa matriz, pero no consta que esté constituida. Cześć Amigo es un producto independiente.
 2. Inventario de proveedores: confirmar regiones, subencargados, contratos, transferencias internacionales y periodos de conservación de Supabase, Cloudflare, OpenAI (solo si se habilita voz en vivo) y CDN.
 3. Datos de cuenta: documentar el ciclo de vida de cuenta, borrado de cuenta/progreso, recuperación, retención y exportación. El frontend actual ofrece cerrar sesión, pero no una función de eliminación de cuenta.
 4. Micrófono y voz en vivo: separar con claridad reconocimiento del navegador, TTS local y sesiones de voz remotas; consentimiento y aviso contextual antes de activar el micrófono o transmitir audio.
-5. Menores: decidir edad mínima y tratamiento de usuarios menores antes de publicar anuncios o perfiles. No asumir que una app educativa es automáticamente apta para menores.
+5. Menores: edad mínima de producto propuesta: 16 años. Verificar el flujo de edad, consentimiento y condiciones contractuales; el umbral del artículo 8 RGPD se refiere al consentimiento para servicios de la sociedad de la información ofrecidos directamente al menor, no resuelve por sí solo todos los tratamientos ni la capacidad contractual.
 6. Seguridad: revisar políticas RLS desplegadas en el proyecto real, configuración de Auth, límites de Worker, protección contra abuso, logs y gestión de secretos. El SQL del repositorio no demuestra por sí solo que se haya aplicado en producción.
 7. Accesibilidad y calidad: pruebas manuales en Android/iOS, teclado, lector de pantalla, contraste, fallos de red, restauración de progreso y recuperación ante errores.
 8. Publicidad: no instalar AdSense hasta tener política completa, CMP certificada compatible con TCF para anuncios personalizados en EEE/Reino Unido/Suiza, flujo de rechazo y retirada de consentimiento, y validación de la experiencia sin anuncios. La publicidad no debe bloquear ejercicios ni audio.
@@ -32,7 +32,7 @@ Estado: documento interno de trabajo. No es una certificación legal ni de segur
 ## Fases de trabajo
 
 ### Fase 1 — Privacidad, términos y transparencia
-- Confirmar titular, correo de privacidad y dirección legal.
+- Confirmar titular, correo de privacidad y dirección postal de contacto; verificar que puede usarse para comunicaciones legales.
 - Completar el inventario de datos/proveedores y los periodos de conservación.
 - Revisar contratos y transferencias con proveedores.
 - Publicar política de privacidad, términos, cookies/tecnologías similares y contacto; enlazarlos desde pie de página y registro.
@@ -63,7 +63,7 @@ Estado: documento interno de trabajo. No es una certificación legal ni de segur
 ## Criterio de salida
 
 No marcar el lanzamiento comercial como listo hasta que:
-- titular y contacto estén confirmados;
+- titular, contacto y dirección postal hayan sido verificados;
 - documentos legales hayan sido revisados por profesional competente para los mercados objetivo;
 - inventario de proveedores y transferencias esté validado;
 - controles de cuenta/datos estén implementados y probados;
