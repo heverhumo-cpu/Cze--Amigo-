@@ -1,5 +1,7 @@
 package com.heverhumo.cesciamigo.learning
 
+import androidx.compose.animation.animateDpAsState
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -80,15 +82,21 @@ fun NativeCoursesScreen(
             item { Text(course?.let { "${it.units.size} unidades disponibles" } ?: "Cargando nivel…", color = CourseOlive, fontWeight = FontWeight.Bold) }
             course?.units?.forEach { currentUnit ->
                 item(key = currentUnit.id) {
+                    val cardElevation by animateDpAsState(if (unit?.id == currentUnit.id) 8.dp else 2.dp, label = "unit-card-elevation")
                     Card(
                         modifier = Modifier.fillMaxWidth().clickable { unit = currentUnit },
-                        shape = RoundedCornerShape(16.dp),
+                        shape = RoundedCornerShape(22.dp),
+                        border = BorderStroke(1.dp, CourseOlive.copy(alpha = .10f)),
+                        elevation = CardDefaults.cardElevation(defaultElevation = cardElevation),
                         colors = CardDefaults.cardColors(containerColor = Color.White)
                     ) {
-                        Column(Modifier.padding(17.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                            Text(currentUnit.title, fontWeight = FontWeight.Bold, color = CourseInk)
+                        Row(Modifier.fillMaxWidth().padding(17.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                            Text(currentUnit.title, fontWeight = FontWeight.Bold, color = CourseInk, fontSize = 17.sp)
                             Text(currentUnit.description, color = CourseInk.copy(alpha = .72f), fontSize = 13.sp)
                             Text("${currentUnit.lessons.size} lecciones", color = CourseOlive, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
+                            }
+                            Text("›", color = CourseOlive, fontSize = 28.sp, fontWeight = FontWeight.Bold)
                         }
                     }
                 }
@@ -111,7 +119,8 @@ fun NativeCoursesScreen(
                             finished = false
                         },
                         colors = CardDefaults.cardColors(containerColor = Color.White),
-                        shape = RoundedCornerShape(16.dp)
+                        shape = RoundedCornerShape(20.dp),
+                        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
                     ) {
                         Row(Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.SpaceBetween) {
                             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
