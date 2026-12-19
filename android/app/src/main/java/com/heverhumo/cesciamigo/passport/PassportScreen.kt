@@ -1,11 +1,16 @@
 package com.heverhumo.cesciamigo.passport
 
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -75,12 +80,17 @@ fun PassportScreen(modifier: Modifier = Modifier) {
             item(key = place.id) {
                 val stamped = place.id in progress.passportStamps
                 val isExpanded = expanded == place.id
+                val cardElevation by animateDpAsState(if (isExpanded) 9.dp else 2.dp, label = "passport-card-elevation")
                 Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(18.dp),
+                    modifier = Modifier.fillMaxWidth()
+                        .animateContentSize()
+                        .clickable { expanded = if (isExpanded) null else place.id },
+                    shape = RoundedCornerShape(22.dp),
+                    border = if (isExpanded) BorderStroke(1.dp, olive.copy(alpha = .35f)) else null,
+                    elevation = CardDefaults.cardElevation(defaultElevation = cardElevation),
                     colors = CardDefaults.cardColors(containerColor = Color.White)
                 ) {
-                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
+                    Column(Modifier.padding(17.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         if (place.image != null) {
                             Image(
                                 painter = painterResource(place.image),
@@ -89,16 +99,19 @@ fun PassportScreen(modifier: Modifier = Modifier) {
                                 contentScale = ContentScale.Crop
                             )
                         }
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                            Column(Modifier.weight(1f)) {
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                                 Text(place.city, fontSize = 21.sp, fontWeight = FontWeight.Bold, color = ink)
                                 Text(place.region, color = olive, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                             }
-                            Text(if (stamped) "✦ SELLO" else "○ PENDIENTE", color = olive, fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                            Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                                Text(if (stamped) "✦ SELLO" else "○ PENDIENTE", color = olive, fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                                Text(if (isExpanded) "⌃" else "›", color = olive, fontSize = 25.sp, fontWeight = FontWeight.Bold)
+                            }
                         }
                         Text(if (isExpanded) place.fact else place.fact.take(105) + if (place.fact.length > 105) "…" else "", color = ink.copy(alpha = .78f))
-                        TextButton(onClick = { expanded = if (isExpanded) null else place.id }) {
-                            Text(if (isExpanded) "Mostrar menos" else "Descubrir ciudad")
+                        if (!isExpanded) {
+                            Text("Toca para explorar esta ciudad", color = olive, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                         }
                         if (isExpanded) {
                             HorizontalDivider()
