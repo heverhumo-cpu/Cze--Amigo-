@@ -88,8 +88,74 @@ fun CzescAmigoApp() {
                 )
                 "Misiones" -> MissionsScreen(Modifier.padding(padding))
                 "Pasaporte" -> PassportScreen(Modifier.padding(padding))
-                else -> SectionScreen("Mi perfil", "Tu progreso se guarda localmente en este dispositivo.", listOf("XP: ${progress.xp}", "Lecciones completadas: ${progress.completedLessons.size}", "Preferencias", "Privacidad y cuenta"), Modifier.padding(padding))
+                else -> ProfileScreen(Modifier.padding(padding), progress.xp, progress.completedLessons.size)
             }
+        }
+    }
+}
+
+@Composable
+private fun ProfileScreen(modifier: Modifier = Modifier, xp: Int, completed: Int) {
+    LazyColumn(
+        modifier.fillMaxSize(),
+        contentPadding = PaddingValues(20.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        item {
+            Text("Mi perfil", fontSize = 28.sp, fontWeight = FontWeight.Bold, color = Ink)
+            Text("Tu recorrido de aprendizaje en Cześć Amigo.", color = Ink.copy(alpha = .7f))
+        }
+        item {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(24.dp),
+                colors = CardDefaults.cardColors(containerColor = Olive)
+            ) {
+                Row(
+                    Modifier.fillMaxWidth().padding(20.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(Icons.Default.Person, contentDescription = null, tint = Color.White, modifier = Modifier.size(48.dp))
+                    Spacer(Modifier.width(14.dp))
+                    Column {
+                        Text("Explorador de Polonia", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 20.sp)
+                        Text("Nivel A0 · Principiante", color = Color.White.copy(alpha = .82f))
+                    }
+                }
+            }
+        }
+        item {
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                ProfileStat("XP acumulados", xp.toString(), Modifier.weight(1f))
+                ProfileStat("Lecciones", completed.toString(), Modifier.weight(1f))
+            }
+        }
+        item {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(20.dp),
+                colors = CardDefaults.cardColors(containerColor = Color.White)
+            ) {
+                Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("Tus datos", color = Ink, fontWeight = FontWeight.Bold, fontSize = 17.sp)
+                    Text("El progreso de esta versión se guarda en este dispositivo.", color = Ink.copy(alpha = .75f))
+                    Text("La sincronización de cuenta todavía no está activada en Android.", color = Olive, fontWeight = FontWeight.SemiBold, fontSize = 13.sp)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ProfileStat(label: String, value: String, modifier: Modifier = Modifier) {
+    Card(
+        modifier = modifier,
+        shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.cardColors(containerColor = Color.White)
+    ) {
+        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+            Text(value, fontSize = 25.sp, fontWeight = FontWeight.Bold, color = Olive)
+            Text(label, color = Ink.copy(alpha = .7f), fontSize = 12.sp)
         }
     }
 }
