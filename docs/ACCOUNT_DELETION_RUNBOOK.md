@@ -19,7 +19,7 @@ En el panel de cuenta, una persona autenticada puede abrir un correo dirigido al
 ## Límites actuales
 
 - La aplicación no elimina cuentas por sí sola. El botón abre un correo prellenado; el usuario debe enviarlo.
-- El progreso guardado en el almacenamiento local del navegador no se elimina al borrar la cuenta de Supabase. El usuario debe borrar los datos del sitio en el dispositivo, o debe añadirse una función local de borrado independiente con confirmación.
+- El panel de cuenta ahora incluye la acción «Borrar progreso de este dispositivo», que elimina las claves de progreso local de Cześć Amigo tras una confirmación. No elimina la copia sincronizada de Supabase ni la cuenta. Para borrar esos datos se debe tramitar también la solicitud de eliminación de cuenta.
 - El borrado de la cuenta en Supabase no demuestra por sí solo la eliminación inmediata de copias de seguridad o registros de proveedores. Verificar los periodos contractuales y explicar las excepciones.
 - No procesar solicitudes por medio de una función frontend que use una clave privilegiada.
 
