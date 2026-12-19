@@ -3,9 +3,9 @@
 **NO PUBLICAR TODAVÍA.** Completar los campos y someter a revisión jurídica antes de aceptar usuarios como servicio comercial.
 
 ## 1. Titular y contacto
-Titular legal: **[PENDIENTE: persona física o entidad registrada]**  
-Dirección: **[PENDIENTE]**  
-Correo de soporte: **[PENDIENTE]**
+Titular legal: **Hever Humo Meta**, persona física residente en Polonia.  
+Dirección postal de contacto: **Reduta Miś 2/18, 80-743 Gdańsk, Polonia**  
+Correo de soporte: **afuegomedio7@gmail.com**
 
 Cześć Amigo es un producto educativo independiente. NEXPLO es el nombre previsto para una futura empresa matriz, pero no se debe presentar como titular hasta confirmar su constitución y relación contractual.
 
