@@ -44,6 +44,8 @@ jobs:
           gradle-version: "8.13"
       - name: Export verified A0-B2 curriculum into Android assets
         run: node android/scripts/export-curriculum.mjs
+      - name: Download Alex and mission illustrations
+        run: node android/scripts/download-visual-assets.mjs
       - name: Run unit tests and assemble debug APK
         working-directory: android
         run: gradle :app:testDebugUnitTest :app:assembleDebug
