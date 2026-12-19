@@ -1,0 +1,72 @@
+# Cześć Amigo — auditoría y plan de preparación internacional
+
+Fecha de revisión: 19 de diciembre de 2026  
+Estado: documento interno de trabajo. No es una certificación legal ni de seguridad.
+
+## Situación comprobada en el repositorio
+
+- Aplicación web estática publicada mediante GitHub Pages; manifest PWA y service worker presentes.
+- Interfaz y contenidos principales en español; cursos A0–B2, misiones, audio, pasaporte y práctica.
+- Cuentas opcionales con Supabase Auth. El código de cuenta usa correo, contraseña gestionada por Supabase, apodo y campos opcionales de país y objetivo de aprendizaje.
+- La sincronización guarda en `public.user_progress` un objeto JSON con claves de progreso local que empiezan por `cze-amigo` o `cze[A-Z]`. El esquema SQL activa RLS y limita SELECT/INSERT/UPDATE al usuario autenticado mediante `auth.uid() = user_id`.
+- El progreso sin cuenta se conserva en `localStorage`; el README declara que no se sincroniza entre dispositivos sin cuenta.
+- El chat de texto con IA muestra una casilla de consentimiento específica y envía el historial reciente a `/api/chat` en Cloudflare Workers AI. El código del Worker aplica límites por IP y utiliza KV; no se debe describir como anónimo ni como libre de registros del proveedor sin confirmar sus condiciones de tratamiento y retención.
+- El Worker también contiene una ruta `/api/live` que requiere `OPENAI_API_KEY`, procesa una oferta SDP/WebRTC y crea una sesión de voz remota. La guía SETUP describe principalmente el chat de texto y no documenta suficientemente esta ruta. Debe determinarse si está activa y actualizarse el aviso de privacidad antes de promocionarla.
+- SpeechRecognition del navegador se usa en prácticas de micrófono. Su proveedor y tratamiento pueden depender del navegador/dispositivo; no se debe afirmar que el audio siempre permanece en el teléfono.
+- El SDK de Supabase se carga desde jsDelivr, con alternativa unpkg en el código de cuenta. Hay dependencia de terceros para el arranque del login.
+- No se encontraron páginas de política de privacidad, términos de uso ni política de cookies en el árbol principal del repositorio.
+- No se encontró integración de AdSense, CMP ni analítica en los archivos revisados.
+- El README explica varias limitaciones pedagógicas: el reconocimiento de voz compara transcripciones aproximadas y no certifica pronunciación; los certificados internos no son titulaciones oficiales.
+
+## Bloqueos antes de abrir el servicio como producto comercial
+
+1. Identidad y contacto del responsable: se han facilitado el nombre del titular persona física, país, correo de privacidad/soporte y dirección postal de contacto para los borradores. La validez y disponibilidad de esa dirección para recibir comunicaciones oficiales deben confirmarse antes de publicar los documentos. NEXPLO es el nombre previsto para una futura empresa matriz, pero no consta que esté constituida. Cześć Amigo es un producto independiente.
+2. Inventario de proveedores: confirmar regiones, subencargados, contratos, transferencias internacionales y periodos de conservación de Supabase, Cloudflare, OpenAI (solo si se habilita voz en vivo) y CDN.
+3. Datos de cuenta: documentar el ciclo de vida de cuenta, borrado de cuenta/progreso, recuperación, retención y exportación. El frontend actual ofrece cerrar sesión, pero no una función de eliminación de cuenta.
+4. Micrófono y voz en vivo: separar con claridad reconocimiento del navegador, TTS local y sesiones de voz remotas; consentimiento y aviso contextual antes de activar el micrófono o transmitir audio.
+5. Menores: edad mínima de producto propuesta: 16 años. Verificar el flujo de edad, consentimiento y condiciones contractuales; el umbral del artículo 8 RGPD se refiere al consentimiento para servicios de la sociedad de la información ofrecidos directamente al menor, no resuelve por sí solo todos los tratamientos ni la capacidad contractual.
+6. Seguridad: revisar políticas RLS desplegadas en el proyecto real, configuración de Auth, límites de Worker, protección contra abuso, logs y gestión de secretos. El SQL del repositorio no demuestra por sí solo que se haya aplicado en producción.
+7. Accesibilidad y calidad: pruebas manuales en Android/iOS, teclado, lector de pantalla, contraste, fallos de red, restauración de progreso y recuperación ante errores.
+8. Publicidad: no instalar AdSense hasta tener política completa, CMP certificada compatible con TCF para anuncios personalizados en EEE/Reino Unido/Suiza, flujo de rechazo y retirada de consentimiento, y validación de la experiencia sin anuncios. La publicidad no debe bloquear ejercicios ni audio.
+
+## Fases de trabajo
+
+### Fase 1 — Privacidad, términos y transparencia
+- Confirmar titular, correo de privacidad y dirección postal de contacto; verificar que puede usarse para comunicaciones legales.
+- Completar el inventario de datos/proveedores y los periodos de conservación.
+- Revisar contratos y transferencias con proveedores.
+- Publicar política de privacidad, términos, cookies/tecnologías similares y contacto; enlazarlos desde pie de página y registro.
+- Añadir controles de acceso, rectificación, exportación y borrado de cuenta/progreso, según proceda.
+- No publicar borradores con campos pendientes como si fueran documentos definitivos.
+
+### Fase 2 — Internacionalización
+- Mantener español como idioma inicial y separar textos de interfaz de lógica.
+- Preparar selección de idioma y estructura para variantes es-419/es-ES; no traducir automáticamente el contenido polaco.
+- Usar formato local de fechas/números y zona horaria del dispositivo.
+- Revisar enlaces, monedas de ejemplos, precios ficticios y referencias administrativas para que se entiendan fuera de Polonia.
+- Añadir una página de ayuda y contacto accesible.
+
+### Fase 3 — Distribución
+- Mantener PWA como canal principal durante la validación.
+- Preparar iconos PNG adaptativos, capturas, descripción, ficha de soporte y política pública.
+- Evaluar envoltorio Android/TWA solo después de comprobar dominio, HTTPS, manifest, service worker, navegación, enlaces externos, autenticación y flujo de actualización.
+- Crear cuenta Play Console y completar verificación del desarrollador cuando el titular esté definido.
+- No crear una ficha pública ni enviar la app a revisión con datos legales provisionales.
+
+### Fase 4 — Monetización
+- Medir primero uso y retención con métricas mínimas y respetuosas con la privacidad; no activar analítica sin base y aviso adecuados.
+- Evaluar AdSense después de la política y CMP. Para anuncios personalizados en EEE/Reino Unido/Suiza, Google exige CMP certificada integrada con TCF.
+- Probar la app completa sin consentimiento publicitario y sin anuncios.
+- Mantener anuncios fuera de ejercicios, evaluaciones, chat, micrófono y navegación principal.
+- Revisar requisitos fiscales y de facturación del titular antes de recibir ingresos.
+
+## Criterio de salida
+
+No marcar el lanzamiento comercial como listo hasta que:
+- titular, contacto y dirección postal hayan sido verificados;
+- documentos legales hayan sido revisados por profesional competente para los mercados objetivo;
+- inventario de proveedores y transferencias esté validado;
+- controles de cuenta/datos estén implementados y probados;
+- PWA y, si procede, paquete Android superen pruebas en dispositivos reales;
+- la experiencia con consentimiento rechazado siga funcionando;
+- no haya secretos privados en el frontend ni permisos de base de datos excesivos.
