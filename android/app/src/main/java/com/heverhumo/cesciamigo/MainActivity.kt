@@ -23,6 +23,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.layout.ContentScale
 import com.heverhumo.cesciamigo.learning.StarterLessons
+import com.heverhumo.cesciamigo.learning.CourseCatalog
+import com.heverhumo.cesciamigo.learning.NativeCoursesScreen
 import com.heverhumo.cesciamigo.progress.ProgressStore
 import com.heverhumo.cesciamigo.missions.MissionsScreen
 import kotlinx.coroutines.launch
