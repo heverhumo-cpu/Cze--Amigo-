@@ -1,6 +1,7 @@
 package com.heverhumo.cesciamigo.missions
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -16,6 +17,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.layout.ContentScale
 import com.heverhumo.cesciamigo.progress.ProgressStore
 import kotlinx.coroutines.launch
 
@@ -67,6 +70,13 @@ fun MissionsScreen(modifier: Modifier = Modifier) {
             items(missions.size) { i ->
                 val mission = missions[i]
                 val done = mission.id in progress.completedLessons
+                val imageRes = when (mission.id) {
+                    "mission-cafe" -> R.drawable.mission_cafeteria
+                    "mission-housing" -> R.drawable.mission_housing
+                    "mission-train" -> R.drawable.mission_train
+                    "mission-work" -> R.drawable.mission_work
+                    else -> R.drawable.mission_shopping
+                }
                 Card(
                     modifier = Modifier.fillMaxWidth().clickable { active = mission; step = 0 },
                     shape = RoundedCornerShape(18.dp),
@@ -78,6 +88,12 @@ fun MissionsScreen(modifier: Modifier = Modifier) {
                             Text(mission.setting, color = Color.DarkGray, fontSize = 13.sp)
                             Text(if (done) "COMPLETADA" else "+${mission.reward} XP", color = Color(0xFF687B35), fontWeight = FontWeight.Bold, fontSize = 11.sp)
                         }
+                        Image(
+                            painter = painterResource(imageRes),
+                            contentDescription = mission.title,
+                            modifier = Modifier.size(76.dp),
+                            contentScale = ContentScale.Crop
+                        )
                         Icon(if (done) Icons.Default.CheckCircle else Icons.Default.Lock, contentDescription = null, tint = Color(0xFF687B35))
                     }
                 }
